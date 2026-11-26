@@ -136,6 +136,15 @@ The result also includes every member whose value equals the fifth one. Members 
 
 `Aggregate` over an empty set returns an empty cell. Earlier versions showed 0.00, `IsEmpty` returned false and `NON EMPTY` kept the row. A comparison measure whose comparison period has no data is therefore empty and its row can be suppressed.
 
+### Page filters in formulas
+
+A filter on the page (or on the component's filter area) applies to every calculation in the component, including calculated measures and the values they read through tuples:
+
+- **A specific member replaces the filter on its hierarchy.** With Year = 2025 selected, `([Measures].[Sales], [Date].[year].[2024])` returns 2024 sales, and `([Measures].[Sales], [Date].[year].CurrentMember.PrevMember)` returns last year's.
+- **The All member does not remove the filter.** With Region = West selected, `([Measures].[Sales], [Region].[region].DefaultMember)` still returns West, not all regions. The same holds for `[All …]` and `Levels(0).Members.Item(0)`.
+
+To compare a filtered value with the overall total (for example "this store vs all stores"), keep the total out of the filter: model it as a separate measure or table that the filtered dimension does not join, or show it in a component that the filter does not link to.
+
 ### Parameters in formulas
 
 | Form | How it works |
