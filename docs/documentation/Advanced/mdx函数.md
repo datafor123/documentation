@@ -45,6 +45,12 @@ Member navigation uses properties written after the member, not functions:
 | `Ancestor(<Member>, <Level>)` | Ancestor at a level | `Ancestor([Time].CurrentMember, [Time].[Year])` |
 | `Descendants(<Member>, <Level>)` | Descendants at a level | `Descendants([Time].[1997], [Time].[Month])` |
 
+`.PrevMember` on the first member of a level, `.NextMember` on the last one and `.Lag` beyond either end return the null member, whose `.Name` and `.Caption` are `#null`. Test for it before showing a name:
+
+```text
+IIf([Date].[year].CurrentMember.PrevMember IS NULL, "", [Date].[year].CurrentMember.PrevMember.Caption)
+```
+
 ### Time
 
 | Function | Use | Example |
