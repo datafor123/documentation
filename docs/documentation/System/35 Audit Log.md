@@ -154,8 +154,6 @@ Records past their retention are deleted every day at about 03:30 server time. T
 
 The **Overview** panel on the right shows the status, the number of records, the oldest record, **Current storage (est.)**, **At full retention (est.)**, **Write status**, the last cleanup and who last changed the settings.
 
-When an administrator opens the console, a notice **Audit log needs attention** appears at the top right if audit logging is off, if records cannot be written to the database, or if the estimated storage at full retention exceeds the warning threshold. **View** opens this tab.
-
 ## Storage and capacity
 
 Records are stored in Datafor's configuration database, the same one that holds users and settings: the `datafor_modeler_auth` connection if it exists, otherwise the Hibernate repository database. With the bundled PostgreSQL this is included in [backups](/documentation/System/backup/) with **Content and settings**.
