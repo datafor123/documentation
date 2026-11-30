@@ -38,7 +38,7 @@ curl -u analyst1:password "http://localhost:28080/datafor/plugin/datafor-modeler
 ]
 ```
 
-The response is the array itself, newest first, not wrapped in `success`/`data`; `[]` when the list is empty. The fields are those of [Get favorites](/api/Favorites/Get%20favorites/).
+The response is the array itself, newest first, not wrapped in `success`/`data`; `[]` when the list is empty. It holds at most 50 entries, the server's limit for the list (see [Add recent](/api/Recent/Add%20recent/)). The fields are those of [Get favorites](/api/Favorites/Get%20favorites/).
 
 ## Errors
 

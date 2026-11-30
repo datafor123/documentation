@@ -24,7 +24,7 @@ Adds entries to the front of the signed-in user's recent list, or replaces the l
 | `append` | query | boolean | No | `true` puts the body entries in front of the stored list. Without it, the body replaces the list. |
 | `distinct` | query | boolean | No | With `append=true`: drop stored entries whose `fullPath` is also in the body, so a reopened file moves to the top instead of appearing twice. |
 
-The list has no length limit on the server; trim it by replacing the whole list.
+The server keeps at most 50 entries: after adding or replacing, entries beyond the 50th (the oldest, when you append) are dropped.
 
 ## Example
 
