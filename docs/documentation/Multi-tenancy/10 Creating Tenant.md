@@ -43,6 +43,12 @@ Settings that a tenant keeps for itself are not shared: a tenant needs its own [
 
 Every new tenant is a copy of **template0**: its branding, data sources, models, sample reports and folders. Changes to template0 apply to tenants created afterwards, not to existing ones. template0 cannot be deleted; keep it as a template and do not give it to a customer.
 
+What a new tenant gets from template0, as of 10.03:
+
+- **Personal folders under `/home` are not copied.** Only shared content is. Put sample reports the tenant should have in a shared folder of template0, not in an admin's personal folder.
+- **File datasets** of template0 appear in the tenant's file dataset list marked **Built-in dataset**. Models and reports can use them, but nobody in the tenant can upload files to them or replace them; to use their own data, the tenant creates a new file dataset.
+- Readers and Creators of the tenant can open **paginated reports** built on template0's models, with the permissions they have on those models.
+
 An upgrade package does not create template0. Until it exists, creating a tenant fails with *Tenant template0 does not exist,create it first*. Create it with **New tenant** and the Tenant ID `template0`; it is the only tenant that can be created without a template.
 
 ## Create a tenant

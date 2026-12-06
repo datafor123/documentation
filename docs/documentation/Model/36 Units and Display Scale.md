@@ -19,6 +19,16 @@ For example, a sales amount can have unit **USD** and display scale **M**. The a
 
 These settings do not convert source data or change a formula or aggregation. Changing **USD** to **EUR** does not convert dollars to euros. If the source already stores amounts in thousands, selecting **K** would scale those numbers again. Define the measure in the intended base unit before choosing its display scale.
 
+### Negative numbers and zero
+
+A **Data Format** can have up to four sections separated by semicolons: positive; negative; zero; empty. The accounting format `#,##0;(#,##0);-` shows -1234 as **(1,234)** and 0 as **-**.
+
+- The zero section can be a number format or plain text such as `-`. A negative value that rounds to zero also uses it.
+- The fourth (empty) section is ignored; empty cells follow the component's **Empty values as** setting.
+- An empty negative or zero section falls back to the positive one.
+
+Before 10.03 a three- or four-section format made every component using the measure fail with a loading error.
+
 ## Set a measure's unit and display scale
 
 You need permission to edit and save the analysis model.

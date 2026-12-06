@@ -22,7 +22,7 @@ Readers explore a report through the components themselves: clicking, right-clic
 | **Drill through** | A drill-through is set up | Opens the target report or URL. See [Drill through](/documentation/Analysis/Drill-through/). |
 | **Copy value** | Always | Copies the value as displayed. |
 
-The menu is available on charts in the report and in the editor, not on tables, GIS maps or phones. The *Others* item of a row limit offers only **Copy value**.
+The menu is available on charts in the report and in the editor, not on GIS maps or phones. The *Others* item of a row limit offers only **Copy value**. Tables and pivot tables have their own cell menu, see below.
 
 ### View details
 
@@ -30,7 +30,9 @@ The menu is available on charts in the report and in the editor, not on tables, 
 
 ![Details of South China down to store level](./images/view-details-dialog.png)
 
-To offer it, select the chart and turn on **Actions → Interactions → View details** (off by default). The rows are aggregated at the most detailed model level, not raw fact rows; data permissions apply; the table stops at the page's **Max query records**.
+In a **table** or **pivot table**, right-click a cell and choose **View details**. The details are those of the cell's row and column members: right-clicking the *Furniture* × *2025* cell of a pivot table with Category on rows and Year on columns lists Furniture in 2025, broken down to the most detailed level of both hierarchies. Total and subtotal cells and the *Others* row of a row limit do not offer it.
+
+The switch is **Actions → Interactions → View details**. Since 10.03 it is on for new charts, tables and pivot tables; components created earlier keep their setting, so turn it on where readers need it, and off on components whose details readers should not browse. The rows are aggregated at the most detailed model level, not raw fact rows; data permissions apply; the table stops at the page's **Max query records**.
 
 ## The component toolbar
 

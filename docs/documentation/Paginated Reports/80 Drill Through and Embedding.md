@@ -28,7 +28,7 @@ How the values arrive:
 
 Excluded members, expressions and fields without a mapping are not passed. Member names must match the model behind the paginated report; a drill-through between two reports on the same model always matches.
 
-The target opens at `…/api/repos/<path>/viewer?p_<name>=<value>…`, the same address as **Copy link** in the viewer, so what the reader sees is exactly a parameterised run of the report. For readers to use it they need read permission on the paginated report and its model or connection.
+The target opens at `…/api/repos/<path>/viewer?p_<name>=<value>…`, the same address the viewer shows when opened in a new tab, so what the reader sees is exactly a parameterised run of the report. For readers to use it they need read permission on the paginated report and its model or connection.
 
 ## Embedding the viewer
 

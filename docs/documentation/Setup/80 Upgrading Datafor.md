@@ -80,13 +80,32 @@ The replaced files are kept in `bi-server/update/backup<time stamp>/`, in the sa
 | Repository connections, passwords, ports, `RemoteIpValve` | `tomcat/conf/server.xml` | Copy your `<Resource>`, `<Connector>` and `<Valve>` settings into the new file. Without this, a [separated repository](/documentation/Setup/Repository-Separation-Deployment-Guide/) is replaced by the built-in database again, and a [proxy setup](/documentation/Setup/Deploying-Datafor-Behind-Nginx/) loses its forwarded-header handling. |
 | Connection pool defaults, engine properties | `pentaho-solutions/system/pentaho.xml`, `pentaho-solutions/system/datafor/mondrian.properties` | Set your values again. |
 | AI Agent shared secret, AI Agent on another server | `-Ddatafor.agent.secret` in `CATALINA_OPTS` in `start-server.sh` or `start-server.bat` | Add the option again, or move the value to the `DATAFOR_AGENT_SECRET` environment variable, which updates do not touch. A co-located AI Agent needs nothing: Datafor reads the value from `ai-agent/instance-secrets.env`. Since 10.01 `<agent-secret>` in the modeler's `settings.xml` is ignored ([AI Agent Shared Secret](/documentation/AI-Agent/Agent-Shared-Secret/#_7-upgrading-from-10-00)). |
-| AI Agent settings | `ai-agent/.env` | The package can change this file (it then appears in `change-list.md`). Compare it with your copy and restore your settings. |
+| AI Agent settings | `ai-agent/.env` | Since 10.03 the package does not contain `.env` and never replaces yours; it updates only the template `ai-agent/.env.example`. Before 10.03 the package could change `.env` (it then appeared in `change-list.md`): compare it with your copy and restore your settings. |
 
 Stop Datafor, copy your values into the new files rather than copying the old files back (a new file can contain new entries), and start Datafor again.
 
-## 4. Steps for 10.02
+## 4. Steps for 10.03
 
-When you upgrade to 10.02, also do the following. If you come from an earlier version, do the steps for 10.01 (section 5) and 10.00 (section 6) as well. The full list of changes is in the [10.02 Upgrade notes](/release/10.02/#upgrade-notes).
+When you upgrade to 10.03, also do the following. If you come from an earlier version, do the steps for 10.02 (section 5), 10.01 (section 6) and 10.00 (section 7) as well. The full list of changes is in the [10.03 Upgrade notes](/release/10.03/#upgrade-notes).
+
+- **Platform patch jar.** The update package backs up and removes `WEB-INF/lib/datafor-pba-patch.jar`, `soap-2.3.jar` and `tomcat/lib/hsqldb-2.3.2.jar`, and installs new `pentaho-platform-*` jars. If you copy files by hand instead, delete `datafor-pba-patch.jar` yourself: left in place, it conflicts with the new jars.
+- **Start scripts.** `start-server.sh`, `start-server.bat` and `service.bat` are replaced; they now write a GC log to `tomcat/logs/gc.log` (5 files of 20 MB) and a heap dump (`tomcat/logs/java_pid*.hprof`) on the first out-of-memory error. If you changed these scripts, for example the memory options or `-Ddatafor.agent.secret`, copy your changes into the new files instead of restoring the old ones (section 3).
+- **Your own `applicationContext-spring-security.xml`.** Delete the two anonymous rules whose pattern contains `(require)(-js)?(-cfg)?.js` and restart. They let any address that ends in `/require.js` skip the sign-in check. The file in the package no longer has them.
+- **Your own integrations.** `/plugin/datafor/api/core/getSysteminfo`, `core/server/*` and `core/auth/*` need a signed-in user, and queries are served only at `/plugin/datafor/api/cube/query`. Scripts that called them anonymously or used another query address get 401 or 404; sign them in (for example with a [JWT](/documentation/System/JWT/)) and use the query address above.
+- **Paginated reports.** Install the Datafor plugin and the paginated report plugin (`datafor-pagereport`) from 10.03 together: share links of paginated reports need both.
+- **Drill-throughs.** Conditions that have no mapping are now passed to the target's field of the same name (**Pass filters by matching field names**, on for every drill-through). Open the target reports that should not be narrowed by such a condition and choose **Do not pass** for it. See [Drill through](/documentation/Analysis/Drill-through/).
+- **Reports on previous-period measures.** Top N, sorting and condition filters on *last year* and *year on year* measures returned wrong results before. Compare the reports whose numbers are checked against other systems.
+- **Tenants created before 10.03** got copies of template0's personal folders under `/home`. If a user of such a tenant cannot open their home folder, recent items or favorites, a tenant administrator deletes that user's folder under `/home` and the user signs in again. See [template0](/documentation/Multi-tenancy/Multi-tenancy/#template0).
+- **Model files you keep outside Datafor.** A model in which one table carries several dimensions is refused on upload. Fix it before you upload it again; see [Upload and download](/documentation/Model/Managing-Analysis-Models/#upload-and-download).
+- **AI Agent configuration.** The package no longer contains `ai-agent/.env`, so your file stays as it is. Every setting has a built-in default, and settings new in 10.03 need no line in `.env`. The package adds `ai-agent/.env.example`, a commented template of the common settings; a new installation creates `.env` from it on the first start. The lines that older packages wrote into `.env` (`ENV`, `AGENT_VNEXT_WORKER_BROKER_URL`, `AGENT_VNEXT_PUBLIC_URL` and the three MCP lines) equal the defaults and can stay.
+- **Linux.** The render service needs glibc 2.17 or later. The MCP server now listens on port 38081 by default, also on installations upgraded from the 10.02 Linux package, whose `.env` lacked `MCP_SERVER_MODE=http`.
+- **Site address.** Set **Settings › Site address** to the address users open. Report links from the AI Agent and AI clients, and the MCP sign-in confirmation, now use it; without it they fall back to `DATAFOR_PUBLIC_URL` or `DATAFOR_URL`, often `127.0.0.1`. See [Site Address](/documentation/System/Site-Address/).
+- **AI Agent data retention.** Run records, diagnostic records and report drafts are still kept indefinitely after the upgrade. To delete old ones, the platform administrator turns on **Delete expired records** in **Settings › AI Agent › Platform settings**; see [Agent data retention](/documentation/AI-Agent/AI-Operations-and-Quotas/#_4-agent-data-retention). Retention values you had in `ai-agent/.env` keep working and are shown as **From .env**.
+- **AI clients.** `generate_sample_questions` is removed and `compose_report` and `describe_report` are added. Claude Desktop users turn the Datafor extension off and on once; see [After upgrading](/documentation/AI-Agent/Connect-AI-Clients/#_8-7-after-upgrading).
+
+## 5. Steps for 10.02
+
+When you upgrade to 10.02, also do the following. If you come from an earlier version, do the steps for 10.01 (section 6) and 10.00 (section 7) as well. The full list of changes is in the [10.02 Upgrade notes](/release/10.02/#upgrade-notes).
 
 - **Install the new plugins with the others.** Subscriptions and alerts (`datafor-notify`) and IM platforms (`datafor-im`) are new; the audit log (`datafor-audit`) is rebuilt. Paginated report subscriptions send nothing without `datafor-notify`.
 - **Render service.** If the AI Agent you upgrade has no render service yet, copy the `ai-agent-render` program, its start scripts, `render-runtime-*.properties` and the whole `browsers` folder from the new package. Without them, subscriptions go out without screenshots and PDF. On Linux, install its libraries and fonts before you apply the package (step 1 of the Linux steps in section 2).
@@ -102,9 +121,9 @@ When you upgrade to 10.02, also do the following. If you come from an earlier ve
 - **Branding.** If you use branding, open **Settings › General › Branding**: settings still on the old version's defaults are marked, and **Review and update** moves them to the current look and to the brand color. Fill in **Product name**, **Documentation address** and **Support email** if they should not say Datafor. In a multi-tenant installation, tenants without branding of their own now show the default tenant's; see [Branding › Tenants](/documentation/Console/Branding/#tenants).
 - **Home sample reports.** Home keeps the samples it showed before. To get the 10.02 samples, import the sample package: see [Importing the Sample Reports](/documentation/Setup/Importing-the-Sample-Reports/). To list your own reports instead, create a folder under **Public** with read-only access for readers and choose it in **Settings › General › System configuration › Home page**; dashboard covers need the render service. See [Sample reports](/documentation/Console/Quick-Tour-of-the-Console/#sample-reports).
 
-## 5. Steps for 10.01
+## 6. Steps for 10.01
 
-When you upgrade to 10.01, also do the following. If you come from a version before 10.00, do the steps for 10.00 (section 6) as well. The full list of changes is in the [10.01 Upgrade notes](/release/10.01/#upgrade-notes).
+When you upgrade to 10.01, also do the following. If you come from a version before 10.00, do the steps for 10.00 (section 7) as well. The full list of changes is in the [10.01 Upgrade notes](/release/10.01/#upgrade-notes).
 
 - **Install the modeler plugin and the AI Agent together.** 10.01 moves the AI Agent shared secret out of the modeler's `settings.xml`, and a 10.00 modeler with a 10.01 AI Agent (or the other way round) loses it.
 - **AI Agent on another server.** If you set `<agent-secret>` in `settings.xml` by hand, 10.01 ignores it: set the same value as the `DATAFOR_AGENT_SECRET` environment variable of the Datafor server and restart Datafor. A co-located AI Agent needs nothing. See [Upgrading from 10.00](/documentation/AI-Agent/Agent-Shared-Secret/#_7-upgrading-from-10-00).
@@ -115,7 +134,7 @@ When you upgrade to 10.01, also do the following. If you come from a version bef
 - **List filters on a time field that defaulted to Last** now default to **Latest period**: the most recent period that has data, no longer the last member of the date table. Check reports that relied on the old behavior to show a future month.
 - **Action buttons bound to a model field** keep working as **Data button (legacy)**. Nothing to do; see [Action button](/documentation/Visualization/Action-Button/#data-button-legacy) if you want to convert them.
 
-## 6. Steps for 10.00
+## 7. Steps for 10.00
 
 When you upgrade to 10.00, also do the following. The full list of changes is in the [10.00 Upgrade notes](/release/10.00/#upgrade-notes).
 
@@ -128,7 +147,7 @@ When you upgrade to 10.00, also do the following. The full list of changes is in
 - **Permissions.** Deleting content needs **Delete** or **Full control**, and publishing a model or changing its data source needs Read on the data source. Check that users you disabled are still disabled. See [Managing Analysis Models](/documentation/Model/Managing-Analysis-Models/).
 - **Conversations.** A follow-up in a conversation started before the upgrade may not continue a hierarchy from the earlier turn; start **New Chat**.
 
-## 7. Check the upgrade
+## 8. Check the upgrade
 
 1. Check the server log (`tomcat/logs/catalina.out` on Linux, the server console on Windows) for errors during the update and start.
 2. Sign in as an administrator. Open a few reports and models and check that they show data. If your content is missing and only the sample content appears, Datafor is connected to the built-in database: reapply `server.xml` (section 3).

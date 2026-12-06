@@ -57,7 +57,7 @@ The **Total** setting of a column (and the aggregate of a crosstab measure) deci
 | Setting | Calculation |
 | --- | --- |
 | **None** | No value in total rows. |
-| **Sum**, **Count**, **Average**, **Min**, **Max** | Calculated by the report engine over the detail rows of the group or the whole table. Text columns can only be counted. |
+| **Sum**, **Count**, **Average**, **Min**, **Max** | Calculated by the report engine over the detail rows of the group or the whole table. Text columns can only be counted. A field placed in two columns can be totalled differently in each, for example summed in one and its maximum in the other. |
 | **By model** | Model datasets only. The report asks the analysis model for the value at the group level, so the model's own aggregation applies. Blank on an SQL dataset. |
 
 Use **By model** for measures that cannot be added up: averages, distinct counts, ratios and other calculated measures. Summing an *Average Order Value* column would give a meaningless number; **By model** returns the average over all orders in the region, the same figure a dashboard pivot table shows. The designer chooses the default when you add a model field (Sum for sums and counts, Min and Max as in the model, By model for the rest) and warns when you pick Sum, Count or Average for such a measure. The canvas shows **Σ** for engine totals and the setting's name for the others.
@@ -74,7 +74,7 @@ A table can arrange its rows as a tree instead of groups: each row has its own I
 
 ### Set it up
 
-The quickest way is the wizard's **Parent-child** layout (see [Creating a Paginated Report](/documentation/Paginated-Reports/Creating-a-Paginated-Report/#build-the-first-table-with-the-wizard)). On an existing table, select it and tick **Data › Parent-child hierarchy › Arrange rows as a parent-child hierarchy**; the node and parent fields are filled in when their names make them obvious (for example *item_id* and *parent_id*). Groups and a parent-child hierarchy cannot be combined; remove the groups first.
+The quickest way is the wizard's **Parent-child** layout (see [Creating a Paginated Report](/documentation/Paginated-Reports/Creating-a-Paginated-Report/#build-the-first-table-with-the-wizard)). On an existing table, select it and tick **Data › Parent-child hierarchy › Arrange rows as a parent-child hierarchy**, then choose the node and parent fields; they are left empty for you to pick. Groups and a parent-child hierarchy cannot be combined; remove the groups first.
 
 <img src="./images/designer-tree-panel.png" alt="Parent-child hierarchy settings: Structure dataset ds2, node and parent fields in the structure, Order of siblings Line No, ID field in the table's dataset, Totals On a separate row after the children, Total row label Total {name}, Indent per level 5 mm, Show levels down to All, and Side by side (account form)" width="300" align="right" />
 
@@ -144,7 +144,7 @@ A crosstab has **Row dimensions**, **Column dimensions** and **Measures**. Drop 
 | Setting | Notes |
 | --- | --- |
 | **Total** on a row or column dimension | Adds a *Total* row or column for that level; inner levels get *Subtotal*. With several row dimensions, the total label spans all inner row header columns. Total rows of the outermost row dimension use the **Total** style, those of inner levels the **Subtotal** style, as in tables. |
-| **Aggregate** of a measure | Sum, Count, Average, Min, Max or **By model**, with the same meaning as for table columns. Totals of ratios should be **By model**. |
+| **Aggregate** of a measure | Sum, Count, Average, Min, Max or **By model**, with the same meaning as for table columns. **Count** counts the rows that have a value, so a row-column combination without data stays empty. Totals of ratios should be **By model**. |
 | **Format** of a measure | Number pattern. |
 | **Row header width** (mm), **Cell width** (mm) | On the **Style** tab. The canvas draws the crosstab at these widths. |
 | **Fit to page width** | Off for new crosstabs: value columns keep the cell width, so the layout is predictable. On: they shrink down to 8 mm when there are many columns. When the table is narrower than the paper, value columns are widened to fill it either way. |

@@ -20,7 +20,7 @@ The value is called `DATAFOR_AGENT_SECRET` on both sides. This guide applies to 
 The questions you ask on the **AI Agent** page use the model profiles assigned to the Agent stages on the **LLM** page (see [LLM Configuration](/documentation/AI-Agent/LLM-Configuration/)) and do not depend on the secret. Some features fall back to an LLM configured in Datafor when their Agent stage has no assignment, and only those need it:
 
 - AI insight on dashboards (stage **Dashboard Review**);
-- the model's welcome brief and sample questions (stages **Model Brief** and **Question Suggestions**), including the MCP tool `generate_sample_questions`;
+- the model's welcome brief and sample questions (stages **Model Brief** and **Question Suggestions**);
 - metadata trimming for large models.
 
 Administrators are never affected. Keep the secret in place even when every stage is assigned, so that a later change to the assignments does not break these features for other users.

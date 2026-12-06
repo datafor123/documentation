@@ -39,7 +39,7 @@ Fields go into areas on the right: **Group** and **Column** for a grouped report
 
 ![Wizard step 2 with Parent-child selected: Item ID as Node ID, Parent Item ID as Parent ID, Item as Name, Closing Balance and Opening Balance in Other columns, Fill in parents that have no data of their own ticked](./images/wizard-parent-child.png)
 
-For a balance sheet, a chart of accounts or an organization list. When the field names make it obvious, the wizard fills in **Node ID**, **Parent ID** and **Name** for you (*Chosen by field name; drag a field out to replace it*). Each of the three takes one dimension field (any field for an SQL dataset); dropping another one replaces it. **Other columns** take the numbers that parents total from their children, such as balances, and any further columns. **Generate** stays disabled until the first three are filled; hovering it says which one is missing.
+For a balance sheet, a chart of accounts or an organization list. The three areas start empty. Click the fields in the order node, parent, name: the first click fills **Node ID**, the second **Parent ID**, the third **Name**. (Before 10.03 the wizard guessed them from the field names, which often picked the wrong pair.) Each of the three takes one dimension field (any field for an SQL dataset); dropping another one replaces it. **Other columns** take the numbers that parents total from their children, such as balances, and any further columns. **Generate** stays disabled until the first three are filled; hovering it says which one is missing.
 
 | Option | Effect |
 | --- | --- |

@@ -34,7 +34,8 @@ For a target of 100, the boundaries 0, 50, 70, 90, 105 and 120 below define an i
 
 ## The scale
 
-- **Each row has its own scale range.** Bar lengths are not comparable between rows; compare each bar with its own target and ranges.
+- **Each row has its own scale range** by default. Bar lengths are then not comparable between rows; compare each bar with its own target and ranges.
+- **Scale → Shared scale for all rows** (off by default) gives every row the same range, from the smallest to the largest boundary or value of all rows, and draws the scale once at the bottom. Turn it on when readers should compare the bars across rows, for example sales of regions of very different size against one national target.
 - Without a **Maximum** (measure or percentage), a row's scale ends at least 5% above its largest value, rounded up to two significant digits (for example 1,052,565 → 1,200,000), so the target marker never sits on the right edge. The last range extends to the end of the scale.
 - Tick labels pick K, M or B automatically from the tick interval, with one unit for the whole chart, chosen from its largest tick; percent-formatted measures get percentage ticks. Chinese interfaces use `万` and `亿`.
 - The number of ticks follows the component's width. To reduce crowded ticks, widen the component or hide the scale.
@@ -47,6 +48,7 @@ For a target of 100, the boundaries 0, 50, 70, 90, 105 and 120 below define an i
 | **Colors → Value color**, **Target value color** | Actual bar and target marker. | Blue (#4285F4) |
 | **Colors → Minimum color** … **Excellent color** | One color per range. | Greys from dark to light for new bullets; grey, red, orange, green and dark green in reports from earlier versions |
 | **Scale → Show scale** | Scale ticks and values. | On |
+| **Scale → Shared scale for all rows** | One range for every row, scale drawn once at the bottom. | Off |
 | **Scale → Scale color** | Font size, color and family of the scale text. | 10 px, grey |
 | **Category labels** | **Show labels**, font, and **Label width** (maximum width of a category name). | On, 12 px, 70 |
 | **Tooltip labels** | Names used in the tooltip for each threshold, the target and the value, in business terms. | |

@@ -23,7 +23,7 @@ Use this procedure when analysis tasks are backing up and the model service, Dat
 
 ### Edit the deployment configuration
 
-Open `.env` in that directory. Create it as a plain-text file if it does not exist. Add or update this single line:
+Open `.env` in that directory. Since 10.03 the AI Agent creates it on its first start from `.env.example`, with every line commented out; on an older installation, create it as a plain-text file if it does not exist. Remove the `#` in front of the line, or add or update this single line:
 
 ```dotenv
 AI_AGENT_DISPATCH_WORKERS=3

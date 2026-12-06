@@ -15,6 +15,8 @@ The Data panel controls which source objects enter the model. The canvas shows t
 2. Search for the required table.
 3. Click its add control, double-click it, or drag it onto the canvas.
 
+If the database has comments on the columns, adding a table writes each comment into the **Description** of the attribute or measure created from the column, where the AI Agent reads it (see [Business Semantics for AI](/documentation/Model/Business-Semantics-for-AI/)). The same happens when you make a column an attribute or a measure from the canvas. Point to a field of a table on the canvas to see its comment. Comments that only repeat the column name are left out, long ones are cut at 500 characters, and existing attributes and measures are not changed.
+
 The **Schema** list shows how the model uses each schema. Schemas the model already has tables from come first under **Used in this model**, each with its table count (*3 tables*; a table added twice under two aliases counts once); the rest follow under **Other schemas**. The bottom line sums it up, for example *This model: 2 schema(s), 5 table(s)*, with a separate line for SQL views, which belong to no schema, and for tables that are not in this data source. Use it to see at a glance whether a model mixes schemas.
 
 ![The Schema list of a model on foodmart: Used in this model with foodmart 4 tables, Other schemas information_schema, pg_catalog and public, and the line This model: 1 schema(s), 4 table(s)](./images/modeler-schema-list.png)

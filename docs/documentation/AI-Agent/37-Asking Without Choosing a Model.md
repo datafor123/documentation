@@ -25,7 +25,7 @@ This page explains the steps, then what each role can do. For the composer, the 
 
 | Case | Result |
 | --- | --- |
-| The question continues an earlier analysis in the conversation | It stays on that analysis's model. The Agent never switches models in the middle of a conversation. |
+| The question continues an earlier analysis in the conversation | It stays on that analysis's model, unless that model lacks what the question needs; then the Agent moves to, or offers, another model that has it. See [Follow-ups and switching models](/documentation/AI-Agent/AI-Chat/#follow-ups-and-switching-models). |
 | You can see only one analysis model | That model is used. |
 | The question names one model you can see, by its name or by its full title of at least 3 characters (*sales of workshop-model last month*) | That model is used. Metrics Library bindings cannot move the question to another model. When the question names several models, the choice stays among them. |
 | The question comes from an IM app that has a default model, and names none | The app's default model, if you can see it |
@@ -136,11 +136,12 @@ The card above the first answer states the model and the basis. Each basis point
 
 | Basis line | What it tells you | If the model is wrong |
 | --- | --- | --- |
-| the governed metric "…" is bound to this model | A binding decided. | The binding is in the wrong model, or a test copy carries it. Fix the binding (model author). |
+| a governed metric matching the question is bound to this model | A binding decided. | The binding is in the wrong model, or a test copy carries it. Fix the binding (model author). |
 | the models' fields, descriptions and your recent use | No bound metric was found in your question. | If the question named a registered metric: add the wording as a synonym, or bind the metric in a model you can see (metric owner, model author). Otherwise improve the model descriptions (model author). |
 | the only analysis model you can see | You have access to one model. | Ask an administrator for access to the model you need. |
 | your choice | You picked it when asked. | Use `Answer with "Y" instead`, or pick another model in the selector. |
 | the model of the analysis this continues | A follow-up stayed on the conversation's model. | Click **New Chat** for a different subject. |
+| “X” does not hold what this question needs, so it was answered here | A follow-up needed a field or measure that model X lacks; this model has it. | Pick X in the selector if you meant X; ask the model author whether X should have the field. |
 
 `Also bound in: Y` means the metric is bound in other models you can see, and the Agent chose by dimension fit or recent use. If that happens often for the same metric, describe the models' differences (section 3, item 6).
 
@@ -149,19 +150,19 @@ The card above the first answer states the model and the basis. Each basis point
 | Symptom | Likely cause | What to do | Who |
 | --- | --- | --- | --- |
 | The Agent asks which model to use every time a metric is named | The metric is bound in several models you can see and nothing recorded separates them | Remove bindings from test and copy models, or their access; describe the models' scope; name the distinguishing dimension in the question | Model author, administrator, user |
-| Answered from the wrong model, basis "governed metric" | A binding in the wrong model | Rebind the metric in the right model and save both models | Model author |
+| Answered from the wrong model, basis "a governed metric matching the question" | A binding in the wrong model | Rebind the metric in the right model and save both models | Model author |
 | Answered from the wrong model, basis "fields, descriptions" | The question's wording did not reach a bound metric, and another model looked closer | Add the wording as a synonym; bind the metric; improve the model descriptions | Metric owner, model author |
 | A registered metric is never used to choose | No synonym in the question; bound only in models the user cannot see; model not saved after binding (**Not registered**) | Add synonyms; check the user's model access; save the model | Metric owner, model author, administrator |
 | Two users asking the same question get different models | They can see different models, or have used different models recently | Expected. Bind and describe the models so the choice does not depend on recent use | Model author |
 | The Agent asks about models that obviously do not fit | The question names no metric, and the models have no description or no knowledge index | Write descriptions; build the indexes | Model author, administrator |
 | "No analysis model could be chosen …" or "Which model to use is still unclear …" | The evidence named no model, or the reply to the model question named none of the candidates | Pick the model in the selector | User |
-| A follow-up about a different metric gets a poor answer | The conversation stays on its first model | Click **New Chat** | User |
+| A follow-up about a different metric gets a poor answer | The conversation stays on its first model while that model has a measure that fits | Click **New Chat** | User |
 
 For the other messages, see [When no model can be chosen](/documentation/AI-Agent/AI-Chat/#when-no-model-can-be-chosen).
 
 ## 8. AI clients over MCP
 
-`ask_datafor` without a `model` follows the same steps under the token owner's permissions. The response names the model in `data.resolved_model`; a choice comes back as `clarification_needed` with the candidates as options. A follow-up that passes the previous step's `analysis_context_id` stays on that model. The client's own AI does not see the knowledge index evidence. See [Connect AI Clients](/documentation/AI-Agent/Connect-AI-Clients/).
+`ask_datafor` without a `model` follows the same steps under the token owner's permissions. The response names the model in `data.resolved_model`; a choice comes back as `clarification_needed` with the candidates as options. A follow-up that passes the previous step's `analysis_context_id` stays on that model; when that model lacks what the question needs, the response lists models that have it in `data.model_handoff.options` (one to three), and the client asks again with `model` set to the chosen option. The client's own AI does not see the knowledge index evidence. See [Connect AI Clients](/documentation/AI-Agent/Connect-AI-Clients/).
 
 ## 9. Numbers at a glance
 

@@ -42,7 +42,9 @@ Switching the level generates the insight again. Datafor remembers the level in 
 
 ![Chart by chart section of a detailed dashboard insight: one paragraph each for Net Sales by Month, by Store, Gross Profit by Product, Net Sales by Region and by Channel Type](./images/dashboard-insight-chart-by-chart.png)
 
-In the **AI Agent** panel of a report, the **Dashboard Insights** quick action (lightning icon) produces the same insight in the conversation. Each switch adds a new answer instead of replacing the old one; insights in the conversation history have no switch.
+In the **AI Agent** panel of a report, the welcome card's main button **Analyze this dashboard** (*Reads the charts on this page and sums up the highlights and risks.*) produces the same insight in the conversation, as does the **Dashboard Insights** quick action (lightning icon). While it works, the card shows what it reads, for example *Reading 6 chart(s): Net Sales by Month, …*, and how many components without data it left out. Each switch adds a new answer instead of replacing the old one; insights in the conversation history have no switch.
+
+Section titles (**Overview**, **Key insights**, **Top risk**, **Top opportunity**, **Chart by chart**) and the coverage sentence are written in the interface language: English, Chinese (simplified and traditional), Japanese, Italian, French, German, Spanish or Portuguese; other languages get English. Numbers are read the way the page shows them, so *26.930* in a German or Italian dashboard is 26930, and a percentage column is read as a percentage.
 
 Both levels read the same data. Detailed does not load more rows; it covers every chart instead of only the most important findings.
 

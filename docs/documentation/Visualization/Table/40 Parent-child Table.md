@@ -96,9 +96,19 @@ Clicking a name or a measure cell filters the components set in **Actions → In
 | --- | --- |
 | **Parent**, **Child** | **Show items with no data** |
 | **Caption**, dimensions in **Fields** | **Rename display name**, **Row limit** |
-| Measures in **Fields** | **Rename display name**, **Row limit**, **Format** |
+| Measures in **Fields** | **Rename display name**, **Row limit**, **Format**, **Font color**, **Background color**, **Data bars**, **Icons** |
 
-Sorting, aggregation, **Empty values as**, conditional formatting (font and background colour, data bars, icons) and drill-through are not available.
+Sorting, aggregation, **Empty values as** and drill-through are not available.
+
+## Colours, data bars and icons
+
+Since 10.03, measures in **Fields** take the same cell elements as on a Table: **Font color**, **Background color**, **Data bars** and **Icons**, set up in the same dialogs. See [Conditional Formatting](/documentation/Visualization/Conditional-Colors/).
+
+- Every row is compared with every other row of the column, at any depth, open or closed. Because a parent row shows its own record, not its branch total, a regional director's bar sits on the same scale as a sales representative's, and the longest bar is the record with the highest value, wherever it is in the tree.
+- The range (lowest and highest value) is taken from all rows the table loaded, so a filter that narrows the tree also rescales the bars and gradients.
+- Rules with **Scope › Whole row** colour the whole row of a matching record, including the tree column.
+- The **Grand total** row only takes rules whose **Apply to** includes totals (**Values and totals** or **Totals only**).
+- Hovering over a row does not cover a conditional background, and a selected row keeps the selection colour.
 
 ## Data, export and limits
 

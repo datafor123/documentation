@@ -69,17 +69,28 @@ The card's title reads `Answered from the analysis model "X"`, followed by the b
 
 | Basis line | Meaning |
 | --- | --- |
-| Basis: the governed metric "…" is bound to this model. | A metric in your question is bound to this model in Metrics Library. |
+| Basis: a governed metric matching the question is bound to this model. | A metric in your question is bound to this model in Metrics Library. |
 | Basis: the models' fields, descriptions and your recent use. | The model's content and your recent use decided. |
 | Basis: the only analysis model you can see. | You have access to one model. |
 | Basis: your choice. | You picked the model when the Agent asked. |
 | Basis: the model of the analysis this continues. | The question continues an earlier analysis. |
+| Basis: you named this model in your question. | The question names the model. |
+| Basis: “X” does not hold what this question needs, so it was answered here. | A follow-up needed something the conversation's model X does not have, and the Agent moved to this model (see below). |
 
 The next line lists the alternatives: `Also bound in: Y` when the metric is bound in other models too, or `Other models you can use: Y`. Each alternative has a button `Answer with "Y" instead`, which selects Y and asks the same question again as a new question on Y in the same conversation. The buttons are not shown when you reopen a conversation from **History**.
 
 ### Follow-ups and switching models
 
-Once a model is settled, the next questions in the conversation are follow-ups on that model. The Agent does not switch models in the middle of a conversation. To ask about another model, pick it in the selector or click **New Chat**.
+Once a model is settled, the next questions in the conversation are follow-ups on that model. Since 10.03, when a follow-up needs a field or measure that model does not have, the Agent looks in the other models you can see:
+
+| Situation | What happens |
+| --- | --- |
+| The Agent chose the conversation's model, and exactly one other model has what the question needs | It asks the question again on that model and says so: *“Retail Sales” does not hold what this question needs; answering with “Retail Returns” instead.* |
+| You chose the model, or several models fit | It offers the model as a button, *“Retail Returns” holds what this question needs.*, or up to three under *These models hold what this question needs:*. Click one to ask the same question there. |
+
+The Agent switches at most once per question, and the new model starts without the earlier analysis: a follow-up such as `only East China` then refers to the answer given on the new model. To go back, pick the model in the selector.
+
+**New Chat** keeps a model you chose in the selector, but not one the Agent chose for the previous conversation: the new conversation starts on **Auto-select model**.
 
 ### When no model can be chosen
 
@@ -153,7 +164,16 @@ If no step finished, the answer reads "The multi-step investigation ran past its
 
 ### No matching data
 
-When the query returns no rows, the answer is a **No matching data** card and nothing else: no insight text and no follow-up suggestions. The card lists the conditions that were actually used (**Metrics**, the filters, **Period** with its date dimension, **Grouped by**) and suggests removing a breakdown or a filter, or widening the time range. Compare these conditions with what you meant before asking again.
+When the query returns no rows, the answer is a **No matching data** card, without insight text. The card lists the conditions that were actually used (**Metrics**, the filters, **Period** with its date dimension, **Grouped by**) and suggests removing a breakdown or a filter, or widening the time range. Compare these conditions with what you meant before asking again.
+
+When the period lies outside the data, the card says so and offers one follow-up:
+
+| Card says | Follow-up offered |
+| --- | --- |
+| *The data runs through 2025-08-31, before this period starts.* | *Show Net Sales for the latest period, through 2025-08-31* |
+| *The data begins on 2024-01-01, so the earlier period has nothing to compare with.* | *Show Net Sales for this period without the comparison* |
+
+A year-on-year or other period comparison whose window reaches today, while the data ends earlier, is answered, but the answer gives the date the data ends and says the comparison is not like-for-like: the current period is incomplete, so growth is understated.
 
 ### Rankings with ties
 
@@ -172,6 +192,14 @@ Calculated columns are named after what they hold:
 
 The same names are used in every interface language, in exports and when a follow-up refers to a column. Only rates are shown as percentages.
 
+### Charts
+
+Since 10.03 the charts in an answer are drawn by the same components as dashboards, with the same chart names. The Agent picks a chart that fits the data: a trend over months becomes a line, a result with two groupings a heat map, a single-year year-on-year result a combo chart. While it is drawn the card says *Drawing the chart...*; if it cannot be drawn, it says *This chart could not be drawn here, so the table is shown instead.*
+
+- The view selector offers the views that fit the result; **More charts** lists further chart types, without those that cannot be drawn in the conversation.
+- A map asks you to **Choose a base map** on the card. Regions that are not on the chosen map are listed (*3 of 31 regions are not on this map: …*).
+- In an application that embeds the AI Agent from another site (the SDK), answers show tables and KPI cards only.
+
 ### Pie charts
 
 When you ask for a pie chart and the result has one grouping with more than six categories, the pie shows the five largest slices and one slice **Other (N)** for the remaining N categories. A truncated or sampled result, or one with two groupings, is shown as a table. **Add to page** inserts the full pie, without the combined slice.
@@ -187,7 +215,7 @@ A cell that is infinite or undefined, for example the result of a division by ze
 
 - **Switch the view**: the view selector above a result offers the views that fit it, for example **Table**, **Bar**, **Line** or **KPI**. A follow-up such as `show it as a pie chart` also works. Either way the chart changes in seconds, from the data already fetched; nothing is queried again.
 - **Export image** saves the chart; **Export Excel** saves the table. The screen shows only the first rows of a large result, but the export takes the complete result. When a full export is not possible, the export contains the rows shown on screen and says so.
-- **Add to page**: when the Agent runs beside the dashboard editor, **Add to page** inserts the result into the page as a component. The component runs the same query the answer ran. A result that cannot be reproduced as a component shows "This result cannot be added to the page."
+- **Add to page**: when the Agent runs beside the dashboard editor, **Add to page** inserts the result into the page as it looks on the card, with the chart type you picked, at the first free spot of the current tab. Any chart type the Agent can draw can be inserted; a KPI card with several metrics may become several cards, and calculations the answer used are added to the report as calculated measures. The components run the same query the answer ran. The card then says *Added to the page.*; a result that cannot be reproduced shows "This result cannot be added to the page."
 
 ### Evidence and limits
 
@@ -200,6 +228,22 @@ A cell that is infinite or undefined, for example the result of a division by ze
 Under the progress steps, **Technical details** opens **How I read the question** (the metrics, groupings, time with its date basis, and filters the Agent used) and the **Query model**: the request the Agent sent to Datafor for this answer, loaded when you expand it. An answer that needed several requests lists them in order, with their role, for example "selects the ranked members", "current period" and "comparison period"; a request that failed is marked "did not succeed". Only the user who asked can open it. Use it to check which measures, filters and dates were really queried.
 
 **Copy** and **Export** on a **Business brief** or **Complex report** card copy or save its text as Markdown, with headings in the interface language.
+
+### Make a report from the conversation
+
+Once a conversation has two or more results that can go into a report, a bar under it says *2 results in this conversation can go into a report.* with the button **Report from this conversation**. One click lays all of them out in order on a new report and opens it in a new tab, in the dashboard editor:
+
+<div align="left"><img src="./images/ai-chat-report-from-conversation.png" alt="An answer with the monthly Net Sales line chart, the view selector Line, Column, Bar, Table and More charts, and below it the bar 2 of 2 results are in the draft. Adjust it in Datafor and save it; nothing is saved until you do., with Open report draft" width="700px" /></div>
+
+<div align="left"><img src="./images/ai-report-draft-editor.png" alt="The draft open in the dashboard editor: the title Net sales by region in 2025 and two components, Net sales by region in 2025 as a column chart and Net sales by month in 2025 as a line chart, not yet saved" width="100%" /></div>
+
+- The bar reports what went in: *4 of 5 results are in the draft. Adjust it in Datafor and save it; nothing is saved until you do.* Results that cannot run as live report components are left out and counted.
+- The report is a **draft**: it exists only in the AI Agent until you click **Save** in the editor. The file name is filled in from the draft title. Close the tab without saving and nothing is kept; the **Open report draft** link builds it again.
+- Only you can open your draft. Anyone else, or a link to a draft that was deleted, gets *This AI report draft could not be opened: it does not exist, was replaced, or you do not have access.*
+- After you save, the bar says *Saved as a report in Datafor.* and the button becomes **Open report**.
+- Each component runs its own query when the report opens, so the report shows current data, not the numbers of the conversation. Calculations the Agent made, such as a difference or a share, become calculated measures marked *AI-defined calculation*.
+
+Drafts are kept until an administrator's retention settings delete them (30 days by default, when deleting is on); see [Agent data retention](/documentation/AI-Agent/AI-Operations-and-Quotas/#_4-agent-data-retention). AI clients such as Claude build reports the same way with the `compose_report` tool; see [Connect AI Clients](/documentation/AI-Agent/Connect-AI-Clients/).
 
 ## 7. Messages about access and knowledge indexes
 
@@ -215,7 +259,7 @@ The AI Agent still says "vector index" where the console now says **knowledge in
 ## 8. Continue or review conversations
 
 - **Follow-up suggestions** under each answer are drawn from the objects and findings in that result; one click asks the next question.
-- Build on the previous answer without restating it: `only East China`, `break it down by month`, `exclude returned orders`. Follow-ups stay on the conversation's model.
+- Build on the previous answer without restating it: `only East China`, `break it down by month`, `exclude returned orders`. Follow-ups stay on the conversation's model unless it lacks what the question needs (section 2).
 - A question that fails does not break the conversation. Rephrase it and ask again.
 - A conversation reopened from **History** restores the model used at the time; failed questions show their original message.
 
@@ -232,6 +276,9 @@ The AI Agent still says "vector index" where the console now says **knowledge in
 | --- | --- |
 | No model can be selected | Confirm the user can access at least one analysis model. |
 | The answer card names the wrong model | Click `Answer with "Y" instead`, or select the model in the selector and ask again. |
+| A follow-up was answered on another model | The conversation's model lacked a field or measure the question needs (section 2). Pick the model in the selector if that is not what you meant. |
+| An empty answer says the data runs through an earlier date | The model has no data for the period you asked about. Use the offered follow-up for the latest period. |
+| **Report from this conversation** does not appear | The conversation needs at least two results that can be made into report components. |
 | The Agent keeps asking which model to use | Select the model yourself. Ask the model author to bind each metric to its primary model in Metrics Library. |
 | Model brief or suggestions do not load | Check AI Agent connectivity, LLM assignments, and the selected model's knowledge index. |
 | A query returns no data | Read the conditions on the **No matching data** card (section 6), then check source data and row-level permissions. |

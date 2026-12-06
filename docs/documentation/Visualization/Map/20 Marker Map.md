@@ -48,7 +48,8 @@ In Geographic field mode, names that could not be located are listed in edit mod
 | | **Default color** | Marker colour without a colour rule. | First colour of the report palette |
 | **Map Styles** | | **Normal**, **Gray** or **Dark** basemap style. | Normal |
 | **Controls** | **Zoom control** | Shows the +/− buttons. | On |
-| | **Auto scale** | Fits the view to the points each time the map is drawn. Turn it off to keep a fixed view. | On |
+| | **Auto scale** | On: fits the view to the points each time the map is drawn. Off: the map opens on the saved center and zoom; panning and zooming in the editor save them. | On |
+| | **Fixed view › Use current view** | Pan and zoom the map in the editor to the area readers should see, then click it: saves the current center and zoom and turns off **Auto scale**, so the report always opens on that area. | — |
 | **Tooltip** | **Show Tooltip** | Data tooltip on hover ([Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/)). | On |
 
 **Actions** has **Interactions** (Linked components), **Data refresh**, **Map Type Options** and **Events** (plot click, pre-execution, pre-fetch). Clicking a marker can [cross-filter](/documentation/Analysis/Cross-Filtering/) other components; the filter status then shows the points as "{count} location(s) on the map". The export menu offers Excel, Csv and Image.
@@ -63,7 +64,7 @@ Add **Components → Charts → Maps → GIS heat map**. It has the same locatio
 | **Heat plot** | **Radius** | Radius of each heat point, 2–50. | 8 |
 | | **Blur** | Blur intensity, 2–50. | 15 |
 | **Gradient** | **Start color**, **Color(40%)**, **Color(60%)**, **Color(80%)**, **End color** | Colour ramp from low to high density. | Blue, cyan, green, yellow, red |
-| **Controls** | **Zoom control**, **Auto scale** | As for the marker map. | On, On |
+| **Controls** | **Zoom control**, **Auto scale**, **Fixed view** | As for the marker map. The custom gradient is kept when the map is redrawn after zooming, filtering or refreshing. | On, On |
 
 The heat layer does not react to clicks and has no data tooltip, so **Actions** offers only **Data refresh**, **Map Type Options** and the pre-execution and pre-fetch **Events**. Click actions saved in older reports stay in the report but have never run.
 

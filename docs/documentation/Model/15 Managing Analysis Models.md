@@ -54,6 +54,7 @@ To upload, click **Upload**, choose the ZIP file with **Please select upload fil
 - A model whose ID already exists is replaced and keeps its current permissions.
 - Each model keeps the data source name stored in the file. If the connection has another name on this server, use **Change datasource** afterwards.
 - A model in the file that has **Apply data security** turned off is refused with "Connection MANAGE permission is required to disable data policies" unless you may manage that data source.
+- Since 10.03 a model in which one table carries several dimensions is refused, and the message lists the table and its dimensions. The modeler never builds such a model; it comes from hand-written or generated model XML. Before 10.03 only the last of those dimensions was linked to the measures: the others listed their members but showed empty measures, without an error. Give each dimension its own table, or the same table added again under another alias, and upload again.
 - Check the uploaded models' permissions with **Permissions**.
 
 ## Permission rules since 10.00

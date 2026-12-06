@@ -25,6 +25,7 @@ Parameters that a filter cannot use are greyed out, not hidden. Hover one to see
 | Filter | Parameter it needs | Reason shown otherwise |
 | --- | --- | --- |
 | Dropdown, List box, Button group, Radio/Checkbox | **List of values** or **SQL**, any type | *Any-value parameters have no source of values, so list, dropdown and button filters cannot show options; change the type to list or SQL* |
+| Dropdown, Button group | **Field** (a [field parameter](/documentation/Analysis/Field-Parameters/)) | The control lists the options' display names and takes one value. |
 | Numeric slider | **Numeric** with **Any value** | *A numeric slider can only bind an any-value parameter of number type…* |
 | Date (**Filter by → Field**) | **Date** with **Any value** | *A date component can only bind an any-value parameter of date type…* |
 

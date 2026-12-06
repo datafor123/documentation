@@ -76,6 +76,8 @@ The table holds up to 1,000 rows; beyond that only the first 1,000 are processed
 
   After the import, the editor lists what it could not use, by table row: columns it did not recognize (*These columns were not recognized and were ignored: …*), rows without a recipient (skipped when saving), values that are not allowed values of the parameter, and rows identical to an earlier one. Fix them in the table or in the file and import again.
 
+  It also reports a column name used twice (*Column … appears more than once; only the last one was read*) and cells with no column name above them (*Row …: some cells have no column name … and were not read*); remove the extra columns or add the names. A quote that is never closed (*The quote on line … is not closed*) or a file that is neither xlsx nor UTF-8 CSV (*This list cannot be read*) loads nothing. Line and row numbers refer to the file.
+
 - **Query with SQL on every run instead** runs a query on a connection at each run; its columns follow the same rules.
 
 ## Delivery

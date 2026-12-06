@@ -47,7 +47,8 @@ This page also describes the behaviour that all six column and bar charts share:
 | **Bar → Space (%)** | Gap between column groups, as a share of the category width (0–90). | 20 |
 | **Bar → Round corners** | **None**, 2px … 64px. All four corners of each column. | **None** |
 | **Data labels → Show** | Values on the columns. | Off |
-| **Data labels → Position** | **Top**, **Inside top**, **Center**, **Inside bottom**. | **Top** |
+| **Data labels → Position** | **Auto**, **Top**, **Inside top**, **Center**, **Inside bottom**. | **Top** |
+| **Data labels → Auto label contrast** | Dark or light text inside the columns to suit their colour. | On for new charts |
 | **Data labels → Font** | Size, colour, bold, italic. | – |
 | **Data labels → Display units**, **Decimal places** | Label number format, for example 1.85M. See [Display Units](/documentation/Visualization/Display-Units/). | **Auto** for new charts; **Follow measure format** in older reports |
 | **X axis → Type** | **Categorical** or **Continuous** for a date or numeric field. See [X axis type](/documentation/Visualization/X-Axis-Type-Settings/). | Depends on the field |
@@ -73,17 +74,19 @@ These rules apply to Clustered column, Stacked column, Clustered bar and Stacked
 
 ## Data labels
 
-Turn on **Style → Data labels → Show**. The **Position** options depend on the chart; the first one is the default:
+Turn on **Style → Data labels → Show**. The **Position** options depend on the chart:
 
 | Chart | Position options |
 | --- | --- |
-| Clustered column | **Top**, **Inside top**, **Center**, **Inside bottom** |
-| Stacked column, 100% stacked column | **Inside top**, **Center**, **Inside bottom** |
-| Clustered bar | **Inside left**, **Center**, **Inside right**, **Right** |
-| Stacked bar, 100% stacked bar | **Inside left**, **Center**, **Inside right** |
+| Clustered column | **Auto**, **Top** (default), **Inside top**, **Center**, **Inside bottom** |
+| Stacked column, 100% stacked column | **Inside top** (default), **Center**, **Inside bottom** |
+| Clustered bar | **Auto**, **Inside left** (default), **Center**, **Inside right**, **Right** |
+| Stacked bar, 100% stacked bar | **Inside left** (default), **Center**, **Inside right** |
+
+**Auto** (clustered charts, since 10.03) writes the label inside the end of the column or bar when it fits, and just outside the end when it does not, so short bars still show their value. A label that would leave the chart area is not drawn.
 
 - **Labels that do not fit are hidden.** A label inside a column or segment (every position except **Top** and **Right**) is not drawn when its text is wider or taller than the column. It reappears when the chart is enlarged. Use **Display units** for shorter numbers, or **Top** / **Right** to place labels outside.
-- **Automatic contrast (new charts).** Labels inside columns get dark or light text to suit the column colour, as long as the label colour in **Font** is unchanged. Pick a colour in **Font** to fix it. There is no switch for this; older reports keep their fixed colour.
+- **Auto label contrast.** With **Style → Data labels → Auto label contrast** on, labels inside columns and bars are written in dark or light text to suit the bar colour, and the **Font** colour is used only for labels outside the bars. With it off, every label uses the **Font** colour. It is on for new charts; reports saved before 10.03 look as before until you turn it on, which fixes dark labels that are hard to read on dark bars.
 - **Units per measure.** **Display units** picks one unit per measure. With a unit and **Decimal places** = **Auto**, labels get about three significant digits (1.85M, 0.97M, 0.50M).
 - Stacked column and Stacked bar add **Show total** and **Hide labels below (%)**; see [Stacked column](/documentation/Visualization/Stacked-Column-Chart/#totals-and-segment-labels).
 - 100% stacked charts show shares and have no **Display units**; see [100% stacked column](/documentation/Visualization/100-Stacked-Column-Chart/#labels-tooltips-and-copied-values).

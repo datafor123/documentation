@@ -1,7 +1,7 @@
 ---
 title: AI Operations and Quotas
 permalink: /documentation/AI-Agent/AI-Operations-and-Quotas/
-description: Review AI Agent usage and set the optional daily question quota per user, with overrides by role and user type.
+description: Review AI Agent usage, set the optional daily question quota per user, and decide how long questions, diagnostic records and report drafts are kept.
 createTime: 2026/09/01 21:50:50
 ---
 
@@ -63,3 +63,31 @@ A user who has reached the limit sees:
 _quota_ is the user's daily quota, and _time_ is the next midnight of the server, shown in the user's local time. The question is not started.
 
 Daily quotas control usage over a day; they do not cap simultaneous questions or increase processing capacity. Size analysis workers separately using [Managing High Concurrency](/documentation/AI-Agent/Managing-High-Concurrency/).
+
+## 4. Agent data retention
+
+The AI Agent keeps a record of every question it answers: the run, with sample rows of the result, and diagnostic traces. It also keeps the report drafts made by **Report from this conversation** and by AI clients. Since 10.03 the platform administrator decides how long these are kept in **Settings › AI Agent › Platform settings**.
+
+The page is shown only to the platform administrator: the administrator of the default tenant who manages tenants. It applies to the whole server, all tenants included; tenant administrators do not see it.
+
+<div align="left"><img src="./images/ai-platform-settings-retention.png" alt="Settings › AI Agent › Platform settings: Data retention with Delete expired records off, Keep run records 90, Keep diagnostic records 14, Keep report drafts 30 days, the Preview impact result and Last sweep No sweep yet" width="100%" /></div>
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Delete expired records** | Off | Turns deleting on. While it is off, nothing is deleted and the other values have no effect. |
+| **Keep run records (days)** | 90 | Questions and their results older than this are deleted, with everything recorded for them. |
+| **Keep diagnostic records (days)** | 14 | Diagnostic traces older than this are deleted. It cannot be longer than the run records. |
+| **Keep report drafts (days)** | 30 | Drafts not written to for this long are deleted, saved or not. A report saved from a draft is in Datafor and stays. |
+
+Periods are whole days from 1 to 3650; there is no "keep forever" other than leaving deleting off.
+
+1. Set the periods and click **Preview impact**: *With these periods, the first sweep would delete 1647 run records, 136599 diagnostic records and 0 report drafts.* Nothing is deleted by the preview.
+2. Turn on **Delete expired records** and save. When the change would delete records, Datafor asks first, with the counts: *Delete expired records?* … *They cannot be recovered.* Click **Save and delete**.
+3. Within a minute, without a restart, the first sweep runs; after that it runs every hour. **Last sweep** shows the time and what it deleted, or that it failed and will be retried.
+
+Each value shows where it comes from: **Set here**, **From .env** (the keys `AGENT_VNEXT_RETENTION_ENABLED`, `AGENT_VNEXT_RETENTION_RUN_DAYS`, `AGENT_VNEXT_RETENTION_TRACE_DAYS` and `AGENT_VNEXT_RETENTION_REPORT_DRAFT_DAYS` in `ai-agent/.env`), or no tag for the built-in default. A value set here wins over `.env`. **Revert to .env and defaults** removes the values set here at once.
+
+- A run that a conversation still uses for follow-ups is kept until it is no longer needed.
+- The audit log is not affected; it has its own retention under **Settings › Operations › Audit log**.
+- A conversation in **History** whose runs were deleted may no longer show its answers.
+- The sweep runs in its own process of the AI Agent, so the Agent now runs six processes; with deleting off, the process stays idle.

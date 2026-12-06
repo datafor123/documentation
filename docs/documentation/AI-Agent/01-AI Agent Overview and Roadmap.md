@@ -43,6 +43,7 @@ The Agent is not an automatic monitoring or report-writing tool, and it is not a
 | Ask questions in the portal: model selection, change breakdowns, multi-step analyses, clarifications, views, export and **Add to page** | [AI Agent](/documentation/AI-Agent/AI-Chat/) |
 | Explain the data on a dashboard or report page | [AI Insight Component](/documentation/AI-Agent/Insight-Component/) |
 | Ask Datafor from Claude Desktop, Claude Code, Codex and other MCP clients | [Connect AI Clients](/documentation/AI-Agent/Connect-AI-Clients/) |
+| Describe a dashboard in Claude or ChatGPT and get a live Datafor report | [Build Dashboards from Claude and ChatGPT](/documentation/AI-Agent/Build-Dashboards-from-AI-Clients/) |
 | Turn the AI Agent on and give users access | [How to Enable the AI Feature](/documentation/AI-Agent/AI-Feature/) |
 | Assign the LLM stages and the embedding model | [LLM Configuration](/documentation/AI-Agent/LLM-Configuration/) |
 | Build and monitor knowledge indexes | [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/) |

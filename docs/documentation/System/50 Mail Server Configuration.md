@@ -12,6 +12,7 @@ Datafor sends all its email through the SMTP server configured on the **Email** 
 - subscriptions, metric alerts and paginated report subscriptions sent by email, and the notices to their owners when a run fails (see [Understanding Subscriptions and Alerts](/documentation/Subscriptions-and-Alerts/Understanding-Subscriptions-and-Alerts/));
 - verification codes for a forgotten password;
 - verification codes for self-registration, when registration is allowed;
+- since 10.03, a notice to the administrator when someone signs up through self-registration, with the username, email and time of sign-up. It goes to the email of the tenant's administrator account, in that account's language and time zone; without an email on that account, no notice is sent;
 - the result of a data upload approval, sent to the user who uploaded the file.
 
 Without a working mail server, these emails are not sent. Only administrators can open the page.

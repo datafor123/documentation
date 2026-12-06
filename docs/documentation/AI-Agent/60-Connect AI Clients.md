@@ -17,17 +17,20 @@ To try Datafor quickly in Claude or ChatGPT, start with [Try Datafor in Claude a
 
 ## 1. What the AI client can do
 
-Once connected, the client has four Datafor tools:
+Once connected, the client has five Datafor tools:
 
 | Tool | What it does |
 | --- | --- |
 | `list_models` | Lists the analysis models you may query, with search and paging. |
-| `explore_model` | Describes one model as you may see it: its metrics, dimensions and time fields. |
-| `generate_sample_questions` | Suggests one to five questions (three by default) that the model can answer, built from its own metrics and dimensions. |
+| `explore_model` | Describes one model as you may see it: its metrics, dimensions and time fields, and the Metrics Library metrics bound to it (section `governed_metrics`: definition, unit, whether higher is better, suggested dimensions). With `values`, it lists the members of up to eight fields instead, for example the regions or channels you can see; `value_search` narrows them by text. |
 | `ask_datafor` | Asks one question in natural language and returns the result rows, the query behind them, the disclosures and an `analysis_context_id` for follow-ups. It is also used to answer a clarification. |
+| `compose_report` | Builds a Datafor report from the results of earlier `ask_datafor` calls and returns a link to open it. See [Build a report from the conversation](#build-a-report-from-the-conversation). |
+| `describe_report` | Reads the structure of a report you can open, found by name, link or path: its tabs, components, their metrics and groupings, and the current filter values. It returns no data values. |
+
+`generate_sample_questions` was removed in 10.03: clients write sample questions themselves from what `explore_model` returns.
 
 - **Same permissions as in Datafor.** A model you cannot open in Datafor is not listed, and row-level policies apply as usual.
-- **Read only.** The tools run queries and change nothing in Datafor. Building indexes, editing models and other administration are not available.
+- **Nothing changes in Datafor without you.** The tools run queries and read. `compose_report` stores a report draft that only you can open; it becomes a report only when you save it in Datafor. Building indexes, editing models and other administration are not available.
 - **No raw access.** The client gets no SQL, MDX, back-end payloads or other users' data.
 - **Answers are written by the client.** The wording therefore differs from an answer on the **AI Agent** page. If you want Datafor's own written analysis, say so; the client then asks with `detail: "insight"` (see section 5).
 
@@ -170,6 +173,23 @@ Back on **My account › Personal tokens**, the token's **Last used** time updat
 - **Row limit.** A result returns up to 200 rows by default. Ask for more and the client passes `max_rows`, up to 1000.
 - **Long analyses come back later.** If the answer is not ready within the wait time (200 seconds by default), the call returns `pending` with a `run_id`, and the client collects the answer by calling again with that `run_id` alone. The analysis keeps running in the meantime.
 - Metrics Library notes such as "draft" or "definition drift" are not returned in the default data mode.
+- **Another model may be suggested.** When a follow-up needs something the conversation's model lacks, the response lists up to three models that have it (`data.model_handoff.options`). With one, the client asks again on it; with several, it lets you pick. It should tell you which model answered and why.
+- **The data's date range is disclosed.** When a comparison reaches past the last date with data, or the period lies outside the data, a disclosure gives the date the data ends or starts. When your wording of a metric was answered with a differently named measure, a disclosure names both.
+
+### Build a report from the conversation
+
+For a worked example, what you can ask for and tips, see [Build Dashboards from Claude and ChatGPT](/documentation/AI-Agent/Build-Dashboards-from-AI-Clients/).
+
+Ask the client to turn the answers into a report, for example *Make a one-page report of these results for the regional managers*. It may first ask who reads the report and what it should focus on. It then calls `compose_report` with the `run_id`s of the results, in order of importance, and a title, and Datafor returns a link:
+
+1. Open the link (`<Site address>/plugin/datafor/api/createDo?agent_draft=rd_…`). Datafor builds the report in the dashboard editor from the draft: *Building the report from the AI results…*. Sign in first if the browser asks.
+2. Adjust it, and click **Save**. The file name is filled in from the title. Until you save, the report exists only as a draft in the AI Agent; close the tab and nothing is kept.
+3. To change a saved report, ask the client for the change in the same conversation. It calls `compose_report` again with the same draft, and the link opens your saved report with the change applied: *AI changes applied to this report: 1 updated, 1 added, 0 removed. Save the report to keep them.* Components that did not change keep your own edits, and components you added stay.
+
+- **Only results Datafor computed.** The report is built from results of your own `ask_datafor` calls in the conversation, not from numbers the client wrote. Each component runs its own governed query when the report opens, so it shows current data under the reader's permissions.
+- **What it can lay out.** KPI cards, about 40 chart types (column, line, pie, combo, waterfall, heat map, map, Sankey, gauge, bullet, box plot …), pivot, tree and plain tables, text with live values, filters, metric switches, tabs and pages, up to 24 items a page and 8 pages. A chart that does not fit its result is refused with the reason, for example *A pie shows at most 12 slices; use bar.*, and the client corrects it.
+- **Preview.** Clients that can show images can ask for a picture of the report, drawn by the render service, before you open it. In Claude Desktop the picture and an **Open in Datafor** button appear in the conversation.
+- **Drafts are private.** Only the user who created a draft can open it. Others, or a link to a deleted draft, get *This AI report draft could not be opened: it does not exist, was replaced, or you do not have access.* Saving needs your usual right to save reports in that folder.
 
 ### What a response can say
 
@@ -204,6 +224,10 @@ Back on **My account › Personal tokens**, the token's **Last used** time updat
 | `password_auth_disabled` | The client still sends user name and password headers. Switch it to a personal token (section 8.4). |
 | `421 Invalid Host header` | The server is reached under a host name that is not in `MCP_ALLOWED_HOSTS` (section 8.2). |
 | Cannot connect, or the call times out | The MCP server is not running, or the address only works on the Datafor computer. Ask your administrator. |
+| The report link opens a blank report with "This AI report draft could not be opened…" | The draft belongs to another user, was replaced by a newer call, or was deleted by the retention settings. Ask the client to build the report again. |
+| The report link points to `127.0.0.1` or a wrong host | **Settings › Site address** is not set. Set it to the address users open (see [Site Address](/documentation/System/Site-Address/)). |
+| `compose_report` reports a preview error | The draft was created; only the picture failed. "Render service is not running" or "browser unavailable" means the render service on the Datafor server needs a restart. Open the link without the picture. |
+| Claude Desktop shows no report picture | Turn the Datafor extension off and on once in **Settings › Desktop app › Extensions** after upgrading. |
 | A question about a specific store or region loses its filter or cannot be answered | The model's knowledge index is not built or out of date. See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/). |
 | The answer says Datafor cannot answer this | A capability limit, not a fault. Rephrase, or split the question. |
 
@@ -243,7 +267,7 @@ By default the MCP server listens on `127.0.0.1:38081`, so only AI clients on th
 
 ![AI clients connect to the MCP address shown on the Personal tokens page (MCP_PUBLIC_URL) with a Bearer personal token; the MCP server on 38081 checks the host against MCP_ALLOWED_HOSTS and sends ask_datafor through Tomcat's /datafor/ai to the AI Agent API on 28081](./images/ai-agent-deployment-topology.svg)
 
-Set these keys in `.env` in the AI Agent folder (`bi-server/ai-agent/.env`):
+Set these keys in `.env` in the AI Agent folder (`bi-server/ai-agent/.env`). Since 10.03 the file is created on the first start from `.env.example`, where these keys are listed commented out: remove the `#` and fill in the value. To see the value a process actually uses, read the configuration table at the start of its log in `ai-agent/logs/`; it names the source of each value and masks secrets. The keys:
 
 | Key | Default | Purpose |
 | --- | --- | --- |
@@ -270,7 +294,7 @@ Sign-in is on by default when the AI Agent is started with `app-console.bat` or 
 | Key in `ai-agent/.env` | Default | Effect |
 | --- | --- | --- |
 | `MCP_OAUTH_ENABLED` | on | `false` turns OAuth sign-in off; only clients configured with a token can connect. |
-| `DATAFOR_PUBLIC_URL` | `DATAFOR_URL` | The Datafor address users open in their browser. Users are sent there to confirm the connection, so it must be reachable from their browsers, not only from the MCP server. |
+| `DATAFOR_PUBLIC_URL` | `DATAFOR_URL` | Used only when **Settings › Site address** is empty. Since 10.03 the confirmation page and the report links of `compose_report` use the site address; set it to the Datafor address users open in their browser. It must be reachable from their browsers, not only from the MCP server. |
 
 On start, `mcp-server.log` says "MCP OAuth sign-in is on" with the public address, or "MCP OAuth sign-in is off" with the reason. On the first connection it adds whether users confirm in the Datafor console or get the paste-a-token page, and in the second case why. The apps that registered and the one-time codes are kept in the AI Agent database, so every node of a cluster can serve any step of a sign-in. No refresh token is issued: when the token expires, the app asks the user to connect again. How long that takes is the **Expiration time** of the personal-token configuration (section 8.1).
 
@@ -281,6 +305,8 @@ Restart with `app-console.bat restart` or `./app-console.sh restart` after a cha
 | Key | Default | Effect |
 | --- | --- | --- |
 | `AGENT_VNEXT_MCP_ENABLED` | `true` | `false` switches the MCP channel off. The **Personal tokens** page then shows no MCP address. |
+| `AGENT_MCP_COMPOSE_REPORT` | on | `0` (or `false`, `no`, `off`) removes `compose_report` and `describe_report`; clients can then only ask. |
+| `AGENT_MCP_REPORT_VIEW` | on | `0` turns off the report picture with **Open in Datafor** in clients that show MCP apps; `compose_report` still returns the link. |
 | `MCP_PASSWORD_SESSION_AUTH_ENABLED` | `false` | `true` also accepts the `X-Datafor-Username` / `X-Datafor-Password` headers. Off by default: a password in a client configuration file cannot be revoked on its own, and accounts that sign in through SSO have none. Use it only as a bridge for an installation that has not turned on personal tokens yet. |
 
 Restart with `app-console.bat restart` or `./app-console.sh restart` after a change.
@@ -297,11 +323,13 @@ Set them in `ai-agent/.env` and restart with `app-console.bat restart` or `./app
 ### 8.6 Prepare the models and the server
 
 - Build the knowledge index of each model users will ask about (older versions called it the vector index). Without it, questions that name specific members can lose their filter. See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
-- Assign the **Question Suggestions** stage on the **LLM** page. Without it, `generate_sample_questions` can only use the LLM configured in Datafor whose ID is set as `AGENT_DEFAULT_LLM_ID` in `ai-agent/.env`, and for users who are not administrators only with the [shared secret](/documentation/AI-Agent/Agent-Shared-Secret/). With neither, it returns no questions.
+- Set **Settings › Site address** to the address users open, so that report links from `compose_report` work outside the server. Report pictures need the render service (port 38082), the same one subscriptions use.
+- Report drafts stay in the AI Agent database until the retention settings delete them; see [Agent data retention](/documentation/AI-Agent/AI-Operations-and-Quotas/#_4-agent-data-retention).
 - Users of Claude Desktop download [datafor.mcpb](/downloads/datafor.mcpb) themselves. Where they cannot reach this site, hand them the copy that ships with the installation, `bi-server/ai-agent/claude-extension/datafor.mcpb`.
 
 ### 8.7 After upgrading
 
+- **10.03:** `generate_sample_questions` is gone and `compose_report` and `describe_report` are new; clients pick up the list on their next connection. Claude Desktop users turn the extension off and on once to get report pictures. On Linux servers upgraded from 10.02, the MCP server listens on port 38081 again without any change to `ai-agent/.env`.
 - Claude Desktop users reinstall the extension: uninstall the old version first, then install the new [datafor.mcpb](/downloads/datafor.mcpb) (also in `bi-server/ai-agent/claude-extension/` of the upgraded installation). The current version takes only the personal token; user name and password fields are gone.
 - Clients that were set up with user name and password headers stop working unless `MCP_PASSWORD_SESSION_AUTH_ENABLED=true` is set. Turn on personal tokens (section 8.1) and let users switch their clients to a token instead.
 - **10.02: idle tokens.** The 90-day rule starts from the last use already recorded, without a grace period. Personal tokens unused for 90 days or more, or never used and older than 90 days, are **Inactive** right after the upgrade; their users create new ones. Tokens issued with more than one year of validity keep their expiry date.

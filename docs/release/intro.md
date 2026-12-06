@@ -10,6 +10,7 @@ description: Release notes for every Datafor version, newest first.
 
 # Release Notes
 
+- [Datafor 10.03](/release/10.03/)
 - [Datafor 10.02](/release/10.02/)
 - [Datafor 10.01](/release/10.01/)
 - [Datafor 10.00](/release/10.00/)

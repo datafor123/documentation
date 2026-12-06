@@ -11,11 +11,11 @@ createTime: 2026/10/28 10:00:00
 
 Clicking a paginated report in the console opens it in the viewer. Set the parameters on the left, click **View**, and page through the result.
 
-![Viewer with Region and a date range in the parameter panel, the toolbar with export, print, downloads and subscriptions, and the first page filtered to 2026-01-01 – 2026-03-31](./images/viewer-overview.png)
+![Viewer with Region and a date range in the parameter panel, the toolbar with export, print, downloads, subscribe and share, and the first page filtered to 2026-01-01 – 2026-03-31](./images/viewer-overview.png)
 
 | Control | What it does |
 | --- | --- |
-| **Parameters › View** | Runs the report with the values entered. Required parameters are marked; the report does not run until they have a value. A list parameter with choices offers **Select all** and **Clear**; left empty it reads **All** and does not filter. A pair of from/to date parameters appears as one date range picker. Clearing a parameter sets it back to **All** rather than to its default. The full rules are in [How values behave in the viewer](/documentation/Paginated-Reports/Datasets-and-Parameters/#how-values-behave-in-the-viewer). |
+| **Parameters › View** | Runs the report with the values entered. Paging, export, print, **Open in new tab** and a new subscription all use the values of the last **View**; values changed in the panel afterwards count only after you click **View** again. Required parameters are marked; the report does not run until they have a value. A list parameter with choices offers **Select all** and **Clear**; left empty it reads **All** and does not filter. A pair of from/to date parameters appears as one date range picker. Clearing a parameter sets it back to **All** rather than to its default. The full rules are in [How values behave in the viewer](/documentation/Paginated-Reports/Datasets-and-Parameters/#how-values-behave-in-the-viewer). |
 | **First / Previous / Next / Last page** | Moves between pages. Pages are rendered once and cached, so paging does not query again. |
 | **Zoom** | Fit width, fit page, actual size, or a percentage; also on the floating bar at the bottom right. |
 | **Full screen** | Fills the browser window, also when the viewer is embedded in the console. |
@@ -23,10 +23,22 @@ Clicking a paginated report in the console opens it in the viewer. Set the param
 | **Print (PDF)** | Generates a PDF and opens it in a new tab for printing. |
 | **Report downloads** | Files of this report that were generated in the background. See [Report Downloads](/documentation/Paginated-Reports/Report-Downloads/). |
 | **Subscriptions** | Scheduled delivery to people, roles and channels, for users with the *manage schedules* permission. Shown only when the subscriptions and alerts plugin is installed. See [Subscriptions](/documentation/Paginated-Reports/Subscriptions/). |
-| **Copy link** | Copies the viewer URL with the parameters that differ from their defaults (cleared ones as empty values), so the recipient opens the same view. Relative date keywords that were in the address are kept as keywords. |
+| **Share** | Creates links that open the report without signing in, and lists the ones you made. See [Share links](#share-links). |
 | **Open in new tab**, **Edit** | Leave the console frame, or open the designer (needs write permission). |
 
 The parameter panel sits on the left or above the pages, as the report author chose in **Report properties › Parameter panel**. Readers can collapse it but not move it.
+
+In a window narrower than 640 pixels the toolbar keeps **Edit**, the paging buttons and the export icon, and moves print, report downloads, subscribe, share, new tab and full screen into **More**.
+
+## Share links
+
+**Share** opens **Share links**. Choose when the link expires (**Never** or **On** a date and time) and click **New link**: the link is created and copied. Anyone with it can open the report without signing in, change the parameters, page through and export, but not edit; the report runs with your permissions. Turn a link off with **Enabled** or delete it with the trash icon.
+
+![Share links dialog of a paginated report with the hint, Expires Never or On, New link, and an empty list](./images/paginated-share-dialog.png)
+
+Share links work as for dashboards; what visitors can and cannot reach is described in [Share Link](/documentation/Embedded/Share-link/#what-visitors-can-do). They need the Datafor plugin and the paginated report plugin from 10.03 or later.
+
+To send a link to people who can sign in, copy the viewer address from **Open in new tab** instead; see [Viewer URL parameters](#viewer-url-parameters).
 
 ## How pages are cut
 
@@ -94,7 +106,7 @@ Exports and prints run as background tasks. Anything that finishes within a few 
 
 ## Viewer URL parameters
 
-The viewer address is `…/datafor/api/repos/<path with ":" instead of "/">/viewer`, for example `/datafor/api/repos/:public:Docs:Regional Sales Statement.pagereport/viewer`. **Copy link** produces it for you. These query parameters can be added:
+The viewer address is `…/datafor/api/repos/<path with ":" instead of "/">/viewer`, for example `/datafor/api/repos/:public:Docs:Regional Sales Statement.pagereport/viewer`. **Open in new tab** shows it in the address bar. These query parameters can be added:
 
 | Parameter | Values | Effect |
 | --- | --- | --- |

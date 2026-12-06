@@ -9,7 +9,7 @@ createTime: 2026/10/10 23:50:00
 
 This page shows how to ask about your Datafor data from Claude or ChatGPT in about ten minutes: which apps work, how to set each one up, and which questions to try first. Each question runs in Datafor as a governed query under your own account, so the AI app sees only the models and rows you can see in Datafor.
 
-For every client, setting and administrator option, see the full reference [Connect AI Clients (MCP)](/documentation/AI-Agent/Connect-AI-Clients/).
+For every client, setting and administrator option, see the full reference [Connect AI Clients (MCP)](/documentation/AI-Agent/Connect-AI-Clients/). Once connected, you can also have the app [build a dashboard](/documentation/AI-Agent/Build-Dashboards-from-AI-Clients/) for you.
 
 This page applies to Datafor 10.00 and later.
 
@@ -136,7 +136,7 @@ On chatgpt.com, Datafor is added as an app in **developer mode**. This is availa
 
 1. A workspace admin turns on developer mode in the workspace settings, under **Permissions & Roles › Connected Data**. On Enterprise and Edu, admins can allow it for selected members, who then turn it on in their own **Apps** settings.
 2. In the settings, open **Apps** and click **Create**. Enter the name `Datafor`, `<MCP address>` as the MCP server URL, and choose **OAuth** as the authentication.
-3. Click **Scan Tools**. A Datafor page opens; sign in to Datafor if it asks, check that the page names ChatGPT and shows your account, and click **Allow**. When the scan has listed the four Datafor tools, click **Create**.
+3. Click **Scan Tools**. A Datafor page opens; sign in to Datafor if it asks, check that the page names ChatGPT and shows your account, and click **Allow**. When the scan has listed the five Datafor tools, click **Create**.
 4. The app is now a draft, marked **Dev** in your own settings. To offer it to the workspace, an admin publishes it from **Workspace settings › Apps**. Every member then connects it and pastes their own token, so each one queries Datafor with their own permissions.
 
 ChatGPT keeps the token Datafor created for it until it expires and then asks you to connect again: click **Allow** once more. When Datafor's tools change after an upgrade, an admin clicks **Refresh** on the app so ChatGPT picks up the new list.
@@ -150,10 +150,11 @@ Ask these in order in a new conversation. Mentioning "Datafor" helps the app cho
 3. **Ask a business question:** "Use Datafor: _a metric_ by _a dimension_ for _a period_, for example last quarter."
 4. **Follow up:** "Now break that down by month." The app continues the earlier analysis; you do not need to repeat the whole question.
 5. **Ask for Datafor's own analysis:** "Ask Datafor for its written insight on that result." This takes longer, up to about three minutes.
+6. **Make a report:** "Put these results into a Datafor report for the sales team." The app returns a link; open it, adjust the report in Datafor and click **Save**. Until you save, nothing is stored in your folders. See [Build Dashboards from Claude and ChatGPT](/documentation/AI-Agent/Build-Dashboards-from-AI-Clients/).
 
 When the first question returns your models, the connection works. On **My account › Personal tokens**, the token's **Last used** time updates.
 
-If the app asks permission before it uses a Datafor tool, allow it. The tools only read: they run queries and change nothing in Datafor.
+If the app asks permission before it uses a Datafor tool, allow it. The tools run queries and read; the only one that stores anything is the report tool, which keeps a draft that only you can open until you save it in Datafor.
 
 ### What to expect
 
