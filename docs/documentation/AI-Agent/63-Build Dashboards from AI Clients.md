@@ -73,7 +73,7 @@ Ask in your own words; the app translates the request into the page description 
 | You can ask for | For example |
 | --- | --- |
 | **Layout** | "KPIs across the top, the trend full width, region and category side by side." The page is a 24-column grid; items you do not place go below. "Fit it on one screen" fits the whole page into the window. |
-| **KPI cards** | "Highlight net sales", which fills that card with the accent. "Compare with last year", when the same result has the previous-period column. |
+| **KPI cards** | "Highlight net sales in dark blue", which gives that card its own background. "Compare with last year", when the same result has the previous-period column. |
 | **Chart types** | Column, bar, line, area, combo, stacked and 100% stacked, pie, donut, funnel, waterfall, scatter, heat map, treemap, sunburst, Sankey, radar, gauge, bullet, box plot, calendar, word cloud, filled and bubble maps, KPI trend cards, and pivot, plain, tree and parent-child tables. A chart that does not fit the result is refused with the reason, for example a pie with more than 12 slices, and the app picks another. |
 | **A metric switch** | "Buttons to switch between net sales, gross profit and orders" (2 to 8 metrics, as buttons or a dropdown). |
 | **Click to filter** | "Clicking a region filters the other charts." Clicks and filters work within one analysis model. |
