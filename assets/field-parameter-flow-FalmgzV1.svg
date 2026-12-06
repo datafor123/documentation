@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">How a field parameter switches the field of a chart</title>
+  <desc id="desc">A dropdown bound to the field parameter Breakdown shows its options Region, Channel and Category. The reader picks Category, which becomes the parameter's value. The chart's X-axis holds Parameter: Breakdown; before the query runs, the parameter is replaced by the field behind the chosen option, Product › Category, so the chart is grouped by category. Sorting, formats and subtotals are stored for each field separately.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="760" height="380" fill="#FFFFFF"/>
+
+  <!-- 1 Reader control -->
+  <rect x="10" y="10" width="200" height="300" rx="12" fill="#FFF6E5" stroke="#F2C98A" stroke-width="1.5"/>
+  <text x="26" y="38" font-size="16" font-weight="700" fill="#9A5B00">1  Reader picks</text>
+  <text x="26" y="62" font-size="13" fill="#5B6472">Dropdown or button group</text>
+  <text x="26" y="80" font-size="13" fill="#5B6472">bound to the parameter</text>
+  <rect x="26" y="98" width="168" height="30" rx="6" fill="#FFFFFF" stroke="#C9CED6"/>
+  <text x="38" y="118" font-size="14" fill="#5B6472">Show by</text>
+  <text x="104" y="118" font-size="14" font-weight="700" fill="#2B2B3A">Category ▾</text>
+  <rect x="26" y="140" width="168" height="96" rx="6" fill="#FFFFFF" stroke="#C9CED6"/>
+  <text x="40" y="164" font-size="14" fill="#2B2B3A">Region</text>
+  <text x="40" y="192" font-size="14" fill="#2B2B3A">Channel</text>
+  <rect x="30" y="204" width="160" height="26" rx="4" fill="#E6F0FF"/>
+  <text x="40" y="222" font-size="14" font-weight="700" fill="#1F5FBF">Category</text>
+  <text x="26" y="266" font-size="13" fill="#5B6472">Shows the display names,</text>
+  <text x="26" y="284" font-size="13" fill="#5B6472">takes one value</text>
+
+  <path d="M212,160 L262,160" stroke="#3B4252" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 2 Parameter -->
+  <rect x="266" y="10" width="236" height="300" rx="12" fill="#EEF4FB" stroke="#A9C3E8" stroke-width="1.5"/>
+  <text x="282" y="38" font-size="16" font-weight="700" fill="#1F4E8C">2  Field parameter</text>
+  <text x="282" y="62" font-size="14" fill="#2B2B3A"><tspan font-weight="700">Breakdown</tspan>  (Suggested values: Field)</text>
+  <text x="282" y="92" font-size="12" font-weight="700" fill="#5B6472">OPTION</text>
+  <text x="372" y="92" font-size="12" font-weight="700" fill="#5B6472">MODEL FIELD</text>
+  <rect x="278" y="100" width="212" height="30" rx="5" fill="#FFFFFF" stroke="#C9D8EE"/>
+  <text x="288" y="120" font-size="13" fill="#2B2B3A">Region</text>
+  <text x="372" y="120" font-size="13" fill="#5B6472">Store › Region</text>
+  <rect x="278" y="136" width="212" height="30" rx="5" fill="#FFFFFF" stroke="#C9D8EE"/>
+  <text x="288" y="156" font-size="13" fill="#2B2B3A">Channel</text>
+  <text x="372" y="156" font-size="13" fill="#5B6472">Order › Channel</text>
+  <rect x="278" y="172" width="212" height="30" rx="5" fill="#FFFFFF" stroke="#1F5FBF" stroke-width="1.6"/>
+  <text x="288" y="192" font-size="13" font-weight="700" fill="#1F5FBF">Category</text>
+  <text x="372" y="192" font-size="13" font-weight="700" fill="#1F5FBF">Product › Category</text>
+  <text x="282" y="232" font-size="13" fill="#5B6472">Value = the picked option</text>
+  <text x="282" y="252" font-size="13" fill="#5B6472">Default = Region (when the</text>
+  <text x="282" y="270" font-size="13" fill="#5B6472">report opens)</text>
+
+  <path d="M504,160 L554,160" stroke="#3B4252" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 3 Component -->
+  <rect x="558" y="10" width="192" height="300" rx="12" fill="#EEF7F2" stroke="#9FD0B4" stroke-width="1.5"/>
+  <text x="574" y="38" font-size="16" font-weight="700" fill="#1E6B45">3  Chart</text>
+  <text x="574" y="62" font-size="13" fill="#5B6472">X-axis box:</text>
+  <rect x="574" y="72" width="160" height="28" rx="5" fill="#FFFFFF" stroke="#9FD0B4"/>
+  <text x="584" y="91" font-size="13" fill="#2B2B3A">Parameter: Breakdown</text>
+  <text x="574" y="122" font-size="13" fill="#5B6472">Query is grouped by</text>
+  <text x="574" y="140" font-size="13" font-weight="700" fill="#1E6B45">Product › Category</text>
+  <line x1="580" y1="282" x2="734" y2="282" stroke="#9AA3AF"/>
+  <rect x="588" y="226" width="20" height="56" fill="#1F8A70"/>
+  <rect x="616" y="168" width="20" height="114" fill="#1F8A70"/>
+  <rect x="644" y="214" width="20" height="68" fill="#1F8A70"/>
+  <rect x="672" y="212" width="20" height="70" fill="#1F8A70"/>
+  <rect x="700" y="250" width="20" height="32" fill="#1F8A70"/>
+  <text x="574" y="300" font-size="12" fill="#5B6472">one bar per category</text>
+
+  <!-- footer note -->
+  <rect x="10" y="324" width="740" height="46" rx="10" fill="#F5F6F8" stroke="#DADDE3"/>
+  <text x="26" y="345" font-size="13" fill="#2B2B3A">Sorting, number formats and subtotals are saved for each field: set them once per option,</text>
+  <text x="26" y="363" font-size="13" fill="#2B2B3A">and switching back to a field finds them as you left them.</text>
+</svg>

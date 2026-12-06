@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">How a dashboard gets from a conversation in Claude or ChatGPT into Datafor</title>
+  <desc id="desc">You describe the dashboard in the AI app. The app asks Datafor one question per chart; each question runs as a governed query under your permissions and returns rows and disclosures. The app then designs the page with compose_report, Datafor stores it as a draft only you can open, and the render service returns a picture to the conversation. You ask for changes, which replace the same draft. The link opens the draft in the dashboard editor, where you adjust it and save it as a report that runs its own queries every time it opens.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="540" fill="#FFFFFF"/>
+
+  <!-- Lane A: the AI app -->
+  <rect x="10" y="10" width="740" height="180" rx="12" fill="#EEF4FF" stroke="#A9C1F5" stroke-width="1.5"/>
+  <text x="30" y="40" font-size="18" font-weight="700" fill="#1D4ED8">In Claude or ChatGPT</text>
+
+  <rect x="26" y="64" width="162" height="110" rx="8" fill="#FFFFFF" stroke="#A9C1F5"/>
+  <circle cx="46" cy="86" r="11" fill="#1D4ED8"/>
+  <text x="46" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="64" y="91" font-size="15" font-weight="700" fill="#2B2B3A">Describe it</text>
+  <text x="38" y="118" font-size="13" fill="#5B6472">Who reads it, what</text>
+  <text x="38" y="136" font-size="13" fill="#5B6472">matters most, how it</text>
+  <text x="38" y="154" font-size="13" fill="#5B6472">should look</text>
+
+  <rect x="208" y="64" width="162" height="110" rx="8" fill="#FFFFFF" stroke="#A9C1F5"/>
+  <circle cx="228" cy="86" r="11" fill="#1D4ED8"/>
+  <text x="228" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="246" y="91" font-size="15" font-weight="700" fill="#2B2B3A">Ask Datafor</text>
+  <text x="220" y="118" font-size="13" fill="#5B6472">One question for each</text>
+  <text x="220" y="136" font-size="13" fill="#5B6472">grouping and period</text>
+  <text x="220" y="154" font-size="13" font-family="Consolas,'Courier New',monospace" fill="#2B2B3A">ask_datafor</text>
+
+  <rect x="390" y="64" width="162" height="110" rx="8" fill="#FFFFFF" stroke="#A9C1F5"/>
+  <circle cx="410" cy="86" r="11" fill="#1D4ED8"/>
+  <text x="410" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="428" y="91" font-size="15" font-weight="700" fill="#2B2B3A">Design the page</text>
+  <text x="402" y="118" font-size="13" fill="#5B6472">Layout, charts,</text>
+  <text x="402" y="136" font-size="13" fill="#5B6472">switches, click links</text>
+  <text x="402" y="154" font-size="13" font-family="Consolas,'Courier New',monospace" fill="#2B2B3A">compose_report</text>
+
+  <rect x="572" y="64" width="162" height="110" rx="8" fill="#FFFFFF" stroke="#A9C1F5"/>
+  <circle cx="592" cy="86" r="11" fill="#1D4ED8"/>
+  <text x="592" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="610" y="91" font-size="15" font-weight="700" fill="#2B2B3A">Review it</text>
+  <text x="584" y="118" font-size="13" fill="#5B6472">Preview in the chat;</text>
+  <text x="584" y="136" font-size="13" fill="#5B6472">ask for changes until</text>
+  <text x="584" y="154" font-size="13" fill="#5B6472">it is right</text>
+
+  <!-- A1 -> A2 -> A3 -> A4 -->
+  <line x1="188" y1="119" x2="206" y2="119" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="370" y1="119" x2="388" y2="119" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="552" y1="119" x2="570" y2="119" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- revision loop A4 -> A3 -->
+  <path d="M653,64 C653,42 471,42 471,62" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="562" y="40" text-anchor="middle" font-size="12" fill="#1D4ED8">a change replaces the same draft</text>
+
+  <!-- Lane B: Datafor -->
+  <rect x="10" y="205" width="740" height="151" rx="12" fill="#E8F6F3" stroke="#9ED3C7" stroke-width="1.5"/>
+  <text x="30" y="232" font-size="18" font-weight="700" fill="#0F766E">In Datafor</text>
+
+  <rect x="26" y="246" width="162" height="96" rx="8" fill="#FFFFFF" stroke="#9ED3C7"/>
+  <text x="38" y="270" font-size="15" font-weight="700" fill="#2B2B3A">Your permissions</text>
+  <text x="38" y="294" font-size="13" fill="#5B6472">The models, rows and</text>
+  <text x="38" y="312" font-size="13" fill="#5B6472">metric definitions</text>
+  <text x="38" y="330" font-size="13" fill="#5B6472">you can see</text>
+
+  <rect x="208" y="246" width="162" height="96" rx="8" fill="#FFFFFF" stroke="#9ED3C7"/>
+  <text x="220" y="270" font-size="15" font-weight="700" fill="#2B2B3A">Governed query</text>
+  <text x="220" y="294" font-size="13" fill="#5B6472">Rows and disclosures;</text>
+  <text x="220" y="312" font-size="13" fill="#5B6472">the AI app gets no</text>
+  <text x="220" y="330" font-size="13" fill="#5B6472">SQL or database access</text>
+
+  <rect x="390" y="246" width="162" height="96" rx="8" fill="#FFFFFF" stroke="#9ED3C7"/>
+  <text x="402" y="270" font-size="15" font-weight="700" fill="#2B2B3A">Report draft</text>
+  <text x="402" y="294" font-size="13" fill="#5B6472">Only you can open it;</text>
+  <text x="402" y="312" font-size="13" fill="#5B6472">nothing in your folders</text>
+  <text x="402" y="330" font-size="13" fill="#5B6472">until you save</text>
+
+  <rect x="572" y="246" width="162" height="96" rx="8" fill="#FFFFFF" stroke="#9ED3C7"/>
+  <text x="584" y="270" font-size="15" font-weight="700" fill="#2B2B3A">Render service</text>
+  <text x="584" y="294" font-size="13" fill="#5B6472">Draws the draft with</text>
+  <text x="584" y="312" font-size="13" fill="#5B6472">real data, one picture</text>
+  <text x="584" y="330" font-size="13" fill="#5B6472">per page</text>
+
+  <line x1="188" y1="294" x2="206" y2="294" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="552" y1="294" x2="570" y2="294" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- between lanes A and B -->
+  <line x1="270" y1="174" x2="270" y2="244" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="264" y="226" text-anchor="end" font-size="12" fill="#3B4252">question</text>
+  <line x1="316" y1="244" x2="316" y2="176" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="322" y="226" font-size="12" fill="#3B4252">rows</text>
+  <line x1="471" y1="174" x2="471" y2="244" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="477" y="226" font-size="12" fill="#3B4252">page spec + run ids</text>
+  <line x1="653" y1="244" x2="653" y2="176" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="659" y="226" font-size="12" fill="#3B4252">picture</text>
+
+  <!-- draft -> editor -->
+  <path d="M471,342 L471,380 L107,380 L107,434" fill="none" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="290" y="374" text-anchor="middle" font-size="12" fill="#3B4252">you open the link (Open in Datafor)</text>
+
+  <!-- Lane C: the editor -->
+  <rect x="10" y="396" width="740" height="132" rx="12" fill="#FFF6E5" stroke="#F2C98A" stroke-width="1.5"/>
+  <text x="730" y="422" text-anchor="end" font-size="18" font-weight="700" fill="#9A5B00">In the dashboard editor</text>
+
+  <rect x="26" y="436" width="162" height="78" rx="8" fill="#FFFFFF" stroke="#F2C98A"/>
+  <text x="38" y="460" font-size="15" font-weight="700" fill="#2B2B3A">Build</text>
+  <text x="38" y="482" font-size="13" fill="#5B6472">The page is built from</text>
+  <text x="38" y="500" font-size="13" fill="#5B6472">the draft, unsaved</text>
+
+  <rect x="208" y="436" width="162" height="78" rx="8" fill="#FFFFFF" stroke="#F2C98A"/>
+  <text x="220" y="460" font-size="15" font-weight="700" fill="#2B2B3A">Adjust</text>
+  <text x="220" y="482" font-size="13" fill="#5B6472">Anything the editor</text>
+  <text x="220" y="500" font-size="13" fill="#5B6472">can do</text>
+
+  <rect x="390" y="436" width="162" height="78" rx="8" fill="#FFFFFF" stroke="#F2C98A"/>
+  <text x="402" y="460" font-size="15" font-weight="700" fill="#2B2B3A">Save</text>
+  <text x="402" y="482" font-size="13" fill="#5B6472">A normal report in</text>
+  <text x="402" y="500" font-size="13" fill="#5B6472">your folder</text>
+
+  <rect x="572" y="436" width="162" height="78" rx="8" fill="#FFFFFF" stroke="#F2C98A"/>
+  <text x="584" y="460" font-size="15" font-weight="700" fill="#2B2B3A">Live report</text>
+  <text x="584" y="482" font-size="13" fill="#5B6472">Queries on every open,</text>
+  <text x="584" y="500" font-size="13" fill="#5B6472">readers' permissions</text>
+
+  <line x1="188" y1="475" x2="206" y2="475" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="370" y1="475" x2="388" y2="475" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="552" y1="475" x2="570" y2="475" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>
