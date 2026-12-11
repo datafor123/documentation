@@ -40,7 +40,7 @@ On an installation upgraded from before 10.02 there is no samples folder, so Hom
 | --- | --- |
 | **Home** | Start a task or resume recent work |
 | **AI Agent** | Ask questions about your data in plain language. Shown when AI is enabled; users without AI permission see *Please contact your administrator to enable AI for this user*. See [AI Agent](/documentation/AI-Agent/AI-Chat/). |
-| **Content › Personal**, **Public** | Your own folders and the shared folders you may open. **New** creates a folder, a dashboard **Report** or a [Paginated Report](/documentation/Paginated-Reports/Understanding-Paginated-Reports/); it is offered only in folders you can write to. |
+| **Content › Personal**, **Public** | Your own folders and the shared folders you may open. **New** creates a folder, a dashboard **Report**, a [Wallboard](/documentation/Visualization/Wallboard/) or a [Paginated Report](/documentation/Paginated-Reports/Understanding-Paginated-Reports/); it is offered only in folders you can write to. |
 | **Content › Favorites**, **Recent** | Items you starred, items you opened recently |
 | **Content › Trash** | Deleted items you can restore |
 | **Data › Data sources** | Database connections and uploaded files |

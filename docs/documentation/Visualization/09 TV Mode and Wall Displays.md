@@ -7,7 +7,7 @@ createTime: 2026/12/11 10:30:00
 
 # TV Mode and Wall Displays
 
-TV mode is for a report that stays on a TV, a wall screen or a control-room monitor. The report fills the screen, the toolbar and component menus are hidden, and nobody has to touch the screen to keep it running. Any dashboard can be shown this way, and the report needs no special setting.
+TV mode is for a report that stays on a TV, a wall screen or a control-room monitor. The report fills the screen, the toolbar and component menus are hidden, and nobody has to touch the screen to keep it running. Any dashboard can be shown this way, and the report needs no special setting. To build a report for a wall screen, with dark styles, a clock and content that plays by itself, see [Building a Wallboard](/documentation/Visualization/Wallboard/).
 
 ## Enter and exit
 
@@ -57,7 +57,7 @@ Before reloading, the page checks that the server answers. If it does not, the c
 
 ## Set up the display
 
-1. Create a [share link](/documentation/Embedded/Share-link/) for the report: **Read-only**, an **Expires** setting that suits the display, and **Open in TV mode** ticked. A share link needs no sign-in, so the display keeps working after the server restarts or a sign-in session ends.
+1. Create a [share link](/documentation/Embedded/Share-link/) for the report: **Read-only**, an **Expires** setting that suits the display, and **Open in TV mode** ticked (it is ticked already for a [wallboard](/documentation/Visualization/Wallboard/)). A share link needs no sign-in, so the display keeps working after the server restarts or a sign-in session ends.
 
    Everything opened through a share link runs as the user who created it. For a screen in a public place, create the link from an account that can see only what the screen shows.
 
@@ -76,4 +76,4 @@ Before reloading, the page checks that the server answers. If it does not, the c
 
 4. Turn off sleep and the screen saver on the display's computer.
 
-Related: [Page Settings](/documentation/Visualization/Size-Display/) · [Share Link](/documentation/Embedded/Share-link/) · [Tabs](/documentation/Visualization/Multi-Tabbed-Page/)
+Related: [Building a Wallboard](/documentation/Visualization/Wallboard/) · [Page Settings](/documentation/Visualization/Size-Display/) · [Share Link](/documentation/Embedded/Share-link/) · [Tabs](/documentation/Visualization/Multi-Tabbed-Page/)

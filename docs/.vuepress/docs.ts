@@ -138,6 +138,10 @@ export const documentationNote = defineNoteConfig({
 					link: "/documentation/Visualization/12 手机布局视图.md",
 				},
 				{
+					text: "Building a Wallboard",
+					link: "/documentation/Visualization/09 Building a Wallboard.md",
+				},
+				{
 					text: "TV Mode and Wall Displays",
 					link: "/documentation/Visualization/09 TV Mode and Wall Displays.md",
 				},
