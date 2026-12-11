@@ -86,7 +86,7 @@ Return to **Assignments**. All 16 rows must be assigned before **Save** is enabl
 | --- | --- | --- |
 | Workflow Routing | `workflow.routing` | Choosing the governed workflow for the request. |
 | Model Resolution | `model.resolution` | Choosing the analysis model for a request that names none, from the user's visible models and the Metrics Library bindings (**Auto-select model** in the AI Agent, and MCP calls without a model). |
-| Semantic Binding | `semantic.binding` | Checking business meaning against model implementation. |
+| Semantic Binding | `semantic.binding` | Checking business meaning against model implementation: the Metrics Library drift check, the **business questionnaire** in the modeler and **AI-drafted calculated measures**. Assign a stronger reasoning model here; the built-in OpenAI template uses GPT-5.6 Sol with medium reasoning. The answer path does not use this stage. |
 | Semantic Draft | `semantic.draft` | Producing the semantic query draft. |
 | Analysis Strategy | `analysis.strategy` | Planning a bounded multi-step investigation. |
 | Investigation Step Query | `analysis.investigation_step_query` | Generating the governed query for one investigation step. |
