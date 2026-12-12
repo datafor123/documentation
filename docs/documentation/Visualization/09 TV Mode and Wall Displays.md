@@ -13,7 +13,7 @@ TV mode is for a report that stays on a TV, a wall screen or a control-room moni
 
 | To | Do this |
 | --- | --- |
-| Enter from the report | Click **TV mode** on the report toolbar. The browser also switches to full screen. |
+| Enter from the report | Open the report on a page of its own, for example with **Open** next to it under **Recent work** on the Home page, or from a share link. Then click **TV mode** on the report toolbar. The browser also switches to full screen. A report opened inside the console has no **TV mode** button, because the console's menus would stay on screen. |
 | Open a link in TV mode | Add `__kiosk=true` to the report's URL, or tick **Open in TV mode** when you create a [share link](/documentation/Embedded/Share-link/#create-a-share-link). |
 | Exit | Press **Esc**, or move the pointer to the top edge of the screen and click **Exit TV mode**. On a touch screen, tap the top edge. If you entered with the button, leaving full screen also leaves TV mode. |
 
