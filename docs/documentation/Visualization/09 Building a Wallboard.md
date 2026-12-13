@@ -1,45 +1,25 @@
 ---
 title: Building a Wallboard
 permalink: /documentation/Visualization/Wallboard/
-description: Create a wallboard report with dark defaults, make tabs, tooltips and lists play by themselves, and add a clock and a scrolling list.
+description: Set up a report for a wall screen, make tabs, tooltips and lists play by themselves, and add a clock and a scrolling list.
 createTime: 2026/12/11 18:00:00
 ---
 
 # Building a Wallboard
 
-A wallboard is a report made for a large screen that nobody touches. It is dark, sized for the screen, refreshes its data and moves through its content by itself. This page covers building one; [TV Mode and Wall Displays](/documentation/Visualization/TV-Mode/) covers showing it on the screen.
+A wallboard is a report made for a large screen that nobody touches. It is sized for the screen, refreshes its data and moves through its content by itself. Any report can be one; there is no separate report type. This page covers building one; [TV Mode and Wall Displays](/documentation/Visualization/TV-Mode/) covers showing it on the screen.
 
-## Create a wallboard
+## Set up the page
 
-In **Content**, open the folder where the wallboard should live and choose **New › Wallboard**. The editor opens with these page settings:
+Create a report as usual, click an empty part of the canvas and set these page settings. See [Page Settings](/documentation/Visualization/Size-Display/).
 
-| Setting | Value |
-| --- | --- |
-| **Page size** | Full HD 1920×1080 |
-| **Display mode** | Fit to page |
-| **Page background** | Dark blue, `#0E1726` |
-| **Auto page refresh** | On, every 60 seconds |
-| **Color scheme** | Classic, whose colors all stand out on the dark background |
-| **Report purpose** | Wallboard |
+| Setting | Suggested value | Why |
+| --- | --- | --- |
+| **Page size** | Full HD 1920×1080, or the resolution of the screen | Text and charts are laid out at the size they are shown. |
+| **Display mode** | Fit to page | The whole page fills the screen without scroll bars. |
+| **Auto page refresh** | On, every 60 seconds | The figures stay current without anyone reloading the page. |
 
-All of them can be changed like in any other report. See [Page Settings](/documentation/Visualization/Size-Display/).
-
-### Turn an existing report into a wallboard
-
-1. Click an empty part of the canvas and open the page's **Settings** tab.
-2. Set **Report purpose** to **Wallboard**.
-3. When asked whether to apply the wallboard defaults, click **Apply** to set the page size, display mode, background and page refresh from the table above in one step. **Undo** takes them all back. Click **Don't apply** to keep the page as it is.
-
-The report is a wallboard either way. The color scheme is not changed and components already on the page keep their styles. Set **Report purpose** back to **Standard** to turn the wallboard behavior off; nothing on the page changes.
-
-## What a wallboard does differently
-
-- **New components are dark.** A component you add from the palette, by dropping a field on the canvas, or by switching the chart type starts with light text, subdued grid and axis lines and a transparent background. Tables use the **Dark** [table style](/documentation/Visualization/Table-Styles/), filters get dark input boxes, maps get a dark base map, and Measure cards use brighter increase and decrease colors. Font sizes and everything else stay at the component's defaults, and any of it can be changed as usual.
-- **The Wallboard section comes first** in the component palette and is open: **Clock** and **Scroll list**.
-- **The Playback group is expanded** on the **Actions** tab of components that can play.
-- **Share links open in TV mode.** **Open in TV mode** is ticked when you create a [share link](/documentation/Embedded/Share-link/).
-
-Pasted components and components inserted by AI keep the style they came with. Use the **Format painter** to copy the style of a dark component onto them. The list that drops down from a **Dropdown** filter stays white.
+When you [create the share link](/documentation/Embedded/Share-link/) for the screen, tick **Open in TV mode**.
 
 ## Make it play by itself
 
