@@ -15,7 +15,7 @@ This page is for administrators. **Settings › Notifications › Subscriptions 
 
 ### Status line
 
-When everything works, it reads **Services are running normally**; **Details** shows the **Render service** (queue and 95th-percentile render time), **Temporary links** and **Scheduler**. A failing item is listed on its own in red with what to do, for example *The scheduler is not running: scheduled subscriptions and alerts will not run. Check pentaho.log and restart the server.*
+When everything works, it reads **Services are running normally**; **Details** shows the **Render service** (queue and 95th-percentile render time), **Temporary links** and **Scheduler**. A failing item is listed on its own in red with what to do, for example *The scheduler is not running: scheduled subscriptions and alerts will not run. Check datafor.log and restart the server.*
 
 **AI brief budget (today)** and **Attribution budget (today)** show today's use, such as *3 / 200*; they turn orange at 80% and red when used up, and read **Off** when the budget is 0.
 

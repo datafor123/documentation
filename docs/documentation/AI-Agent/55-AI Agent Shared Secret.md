@@ -29,7 +29,7 @@ Signs that the secret is missing or does not match:
 
 - Administrators can use these features, other users get model errors.
 - The AI Agent logs in `ai-agent/logs` contain `get_llm_config_by_id: Datafor withheld the api_key of LLM <id>`. The same line also appears when the LLM configuration in Datafor simply has no API key.
-- The Datafor log `tomcat/logs/pentaho.log` contains `AI service secret is not configured`. Datafor logs this once per start, the first time it finds no value in any of the places listed in section 2. A value that differs from the AI Agent's produces no Datafor warning.
+- The Datafor log `tomcat/logs/datafor.log` (`pentaho.log` in earlier versions) contains `AI service secret is not configured`. Datafor logs this once per start, the first time it finds no value in any of the places listed in section 2. A value that differs from the AI Agent's produces no Datafor warning.
 
 ## 2. Where each side finds the value
 
@@ -130,6 +130,6 @@ An `<agent-secret>` element left in `settings.xml` is ignored; you can delete it
 | --- | --- |
 | Administrators are fine, other users get model errors, and the AI Agent log has `Datafor withheld the api_key` | Compare the values as in section 5. Common causes: a Datafor environment variable or JVM option left over from an earlier setup overrides the files; `.env` and `instance-secrets.env` differ; Datafor runs under an account that cannot read `instance-secrets.env`. If the values match, check that the LLM configuration in Datafor has an API key. |
 | Other users started failing right after the upgrade to 10.01 (split deployment) | The value was in `settings.xml`, which 10.01 no longer reads. Set it as an environment variable (section 4) and restart Datafor. |
-| `tomcat/logs/pentaho.log` has `AI service secret is not configured` | Datafor found no value. Co-located: check that `bi-server/ai-agent/instance-secrets.env` exists (start the AI Agent once with its launcher) and that the Datafor account can read it. Split: section 4. |
+| `tomcat/logs/datafor.log` has `AI service secret is not configured` | Datafor found no value. Co-located: check that `bi-server/ai-agent/instance-secrets.env` exists (start the AI Agent once with its launcher) and that the Datafor account can read it. Split: section 4. |
 
 For the AI Agent connection settings of a separately installed AI Agent, see [How to Enable the AI Feature](/documentation/AI-Agent/AI-Feature/).
