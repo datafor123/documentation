@@ -110,7 +110,8 @@ new Datafor.Visualizer(options)
 | `initialFilterValues` | Object | | Opening values of filter components. See [initialFilterValues](#initialfiltervalues). |
 | `filters` | String | | Initial data filters that need no filter component. See [filters / setFilter](#filters-setfilter). |
 | `onRedirectEvent` | Function | | Called when the user switches page or mode (`edit` ↔ `read`) inside the report, or when a drill-through or Action button opens another report in the **Current tab**, with the options of the target page. Create a new instance with them, as in the quick start. Always set it. See [onRedirectEvent](#onredirectevent). |
-| `onUpdatePageTitle` | Function | | Called with `(title, pathTitle)` when the report has loaded. |
+| `onUpdatePageTitle` | Function | | Called with `(title, pathTitle)` when the report has loaded. The SDK does not change the host page's `document.title`; set it here if you want the report title in the browser tab. |
+| `onAuthError` | Function | | Called with `{ status: 401 }` when the server rejects `jwt` (invalid, expired or missing). The SDK shows the reason inside the container only, once per instance; the rest of your page and its address are left alone. To recover, get a new token from your backend and create a new instance with it. |
 | `onPageContentReadyEvent` | Function | | Called with `(env, render)` before the report is drawn. If you set it, the SDK does not draw the report itself: call `render()`. Not needed for normal use. |
 
 ### onRedirectEvent
