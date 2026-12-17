@@ -25,8 +25,8 @@ Add a column by dragging a field onto the table or into **Columns** in the panel
 | **Format** | A number pattern such as `#,##0.00` or `0.0%`, or a date pattern such as `yyyy-MM-dd`. |
 | **Sort** | None, ascending or descending. Rows are sorted inside their group; several sorted columns apply in column order. |
 | **Total** | How the column is summed in subtotals and the grand total; see [Totals](#totals). |
-| **Font and color** | Font, size, bold, italic, underline, text colour and background of the detail cells. |
-| **Conditional formats** | Rules that colour this column's cells; see [Conditional formats](#conditional-formats). |
+| **Font and color** | Font, size, bold, italic, underline, text color and background of the detail cells. |
+| **Conditional formats** | Rules that color this column's cells; see [Conditional formats](#conditional-formats). |
 
 Arrows in the panel header move the column; the trash icon removes it; **Group by this column** turns it into a group. On the canvas, drag a header to reorder, drag its right edge to resize, and click the sort mark to change the sort. A column whose field is no longer in the dataset is shown in red; see [When fields disappear](/documentation/Paginated-Reports/Datasets-and-Parameters/#when-fields-disappear).
 
@@ -64,7 +64,7 @@ Use **By model** for measures that cannot be added up: averages, distinct counts
 
 ### Conditional formats
 
-Conditional formats belong to a column: select the column and click **+** next to **Conditional formats**. A rule colours the column's cells by value: choose a condition (**Less than**, **Less or equal**, **Greater than**, **Greater or equal**, **Equals**, **Not equals**, **Between**, **In**, **Contains**, **Is empty**), the value(s) and the look: text colour, background, bold, italic, with presets such as *Red text* or *Light green fill*. Rules apply to detail cells; the first matching rule wins.
+Conditional formats belong to a column: select the column and click **+** next to **Conditional formats**. A rule colors the column's cells by value: choose a condition (**Less than**, **Less or equal**, **Greater than**, **Greater or equal**, **Equals**, **Not equals**, **Between**, **In**, **Contains**, **Is empty**), the value(s) and the look: text color, background, bold, italic, with presets such as *Red text* or *Light green fill*. Rules apply to detail cells; the first matching rule wins.
 
 ## Parent-child table
 
@@ -91,6 +91,8 @@ The quickest way is the wizard's **Parent-child** layout (see [Creating a Pagina
 
 Both ID fields are compared by value. In a model, use levels without a separate display name for them and add the name as its own column; a level that shows display names returns the names, not the codes. When rows cannot be placed under their parent, a note above the canvas and under the parent field says so, for example *17 rows have parents (A1, A2, L1…) that are not in the data and are placed at the top level*.
 
+Each node ID may occur once. When the dataset has several rows with the same ID, only the first is used, and the note says so: *3 rows repeat a node ID already used (1001, 1002, 2001). Only the first row is kept; the repeats are not shown or counted in totals*. The usual cause is a dataset at a finer grain than the tree, for example balances per account and month. Group the dataset to one row per ID, or add a filter, such as a period parameter, that leaves one row per ID.
+
 <br clear="all" />
 
 ### Columns and totals
@@ -105,7 +107,7 @@ The first column is indented by level; other columns are not. A column's **Total
 
 A ratio column, such as a change in percent, therefore needs **None** and a value for each row in the data. A text placeholder such as `{=Sum(amount)}` adds up every row of the dataset, so do not use it for a figure the table already totals.
 
-Parent rows use the **Group header row** style of the [table style](#table-style), total rows the **Subtotal** style and the top-level total the **Total** style, so templates and accent colours apply as usual.
+Parent rows use the **Group header row** style of the [table style](#table-style), total rows the **Subtotal** style and the top-level total the **Total** style, so templates and accent colors apply as usual.
 
 ### When parents have no data: the structure dataset
 
@@ -160,17 +162,17 @@ Things to know:
 
 ## Table style
 
-The **Style** tab gives tables and crosstabs the same look system as the dashboard pivot table: a **template**, an **accent** colour and a **density**, followed by the individual style items.
+The **Style** tab gives tables and crosstabs the same look system as the dashboard pivot table: a **template**, an **accent** color and a **density**, followed by the individual style items.
 
 ![Style tab with the template picker open: Classic, Minimal, Banded rows, Bold header, Bold header banded, Contrast bands, Grid, Three-line and None](./images/designer-table-style-templates.png)
 
 - **Templates:** Classic, Minimal, Banded rows, Bold header, Bold header banded, Contrast bands, Grid, Three-line, None. New reports start with **Minimal**.
-- **Accent:** eight presets (navy, blue, teal, green, amber, red, violet, graphite) or a custom colour. Classic, Three-line and None ignore it.
+- **Accent:** eight presets (navy, blue, teal, green, amber, red, violet, graphite) or a custom color. Classic, Three-line and None ignore it.
 - **Density:** Compact, Standard or Spacious, which set the row height (5, 6 or 7.5 mm).
-- The sections below (**Grid**, **Header**, **Body**, **Group header row** or **Row headers**, **Subtotal**, **Total**) show the values the template produces. Change any of them: grid line width and colour, direction (all, horizontal only, vertical only, none), top and bottom rules, odd and even row fills, header background, font size, colour, bold, italic and alignment, the dividers under the header and above the total, row height and padding. A changed item shows ↺ to return to the template value; **Reset to template style** clears all of them.
+- The sections below (**Grid**, **Header**, **Body**, **Group header row** or **Row headers**, **Subtotal**, **Total**) show the values the template produces. Change any of them: grid line width and color, direction (all, horizontal only, vertical only, none), top and bottom rules, odd and even row fills, header background, font size, color, bold, italic and alignment, the dividers under the header and above the total, row height and padding. A changed item shows ↺ to return to the template value; **Reset to template style** clears all of them.
 - Report-level defaults for template, accent and density are set in **Report properties › Table style**; a block inherits them unless it chooses its own.
 
-Templates affect colours, lines and row height only. Column widths, alignment, number formats, fonts and conditional formats are kept when you switch templates. The same look is written to the formatted Excel export.
+Templates affect colors, lines and row height only. Column widths, alignment, number formats, fonts and conditional formats are kept when you switch templates. The same look is written to the formatted Excel export.
 
 ## Related topics
 

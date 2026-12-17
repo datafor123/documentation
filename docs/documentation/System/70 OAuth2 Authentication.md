@@ -41,7 +41,16 @@ Select the **OAuth 2.0** card ("Sign in at the identity provider, then return").
 - To switch OAuth 2.0 off, turn off **Enable** and click **Save**. With **Enable** off, Datafor saves without checking the required fields.
 - If **Create users on first sign-in** is cleared when you save, **Default user type** and **Default role** are cleared as well.
 
-## 3. Troubleshooting
+## 3. Sign-in button on the Datafor sign-in page
+
+Users who open the sign-in page can also start an OAuth 2.0 sign-in from a button below the form, which opens `/datafor/oauth2`. The button is labeled for Google and appears only when both of these hold:
+
+- OAuth 2.0 is enabled for the tenant of the sign-in page. A tenant without its own OAuth 2.0 setup does not show it.
+- **Google sign-in** is on, and **Single sign-on** is not turned off, under **Settings › General › Branding › Sign-in page**. **Google sign-in** is off unless an administrator turned it on; see [Branding](/documentation/Console/Branding/#sign-in-page).
+
+Turn the button on only when your provider is Google, since it carries the Google logo. With other providers, send users to `https://your-server/datafor/oauth2` directly.
+
+## 4. Troubleshooting
 
 | Problem | Likely cause | What to do |
 | --- | --- | --- |

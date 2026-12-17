@@ -11,7 +11,7 @@ Use word size to give a quick impression of category weight, such as frequently 
 
 ## Map words and weights
 
-1. In **Components → Charts → Other**, add **Word cloud** and select an **Analysis model** in **Data**.
+1. In **Components › Charts › Other**, add **Word cloud** and choose a model at the top of the **Analysis model** pane.
 2. Put a short text category in **Word** and a non-negative weight in **Measure**, for example Topic and Mention Count.
 3. Apply **Filters** to the relevant period or population.
 4. Hover a few words, or check a companion table, to confirm their values before styling.
@@ -22,7 +22,7 @@ The Word field must already contain the categories you want to show. Binding a p
 
 ## Fit the cloud
 
-All in **Style → Words**.
+All in **Style › Words**.
 
 | Setting | Effect | Default |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Word size scales between **Min font** and **Max font** over the positive values.
 - The same data always gives the same layout, and each word keeps its direction when the chart redraws or filters change.
 - Clicking a word to cross-filter only dims the other words; the cloud is not laid out again.
 - Resizing the component lays the words out again, centred in the new size.
-- Colours are per member. With **Consistent member colors** on, a word has the same colour as that member in other charts; otherwise each member still keeps a stable colour. See [Colors](/documentation/Visualization/Colors/).
+- Colors are per member. With **Consistent member colors** on, a word has the same color as that member in other charts; otherwise each member still keeps a stable color. See [Colors](/documentation/Visualization/Colors/).
 - The hover tooltip has no **Show Tooltip** switch and no **Tooltips** fields, and values use the measure's format (no display units).
 
 ## Missing or unreadable words

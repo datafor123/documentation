@@ -13,11 +13,11 @@ A **Tree table** puts the levels of a hierarchy into one indented column that re
 
 ## Build a tree table
 
-1. In **Components → Charts → Tables**, click **Tree table**, then click the canvas.
-2. On **Data**, choose the **Analysis model**.
+1. In **Components › Charts › Tables**, click **Tree table**, then click the canvas.
+2. Choose a model at the top of the **Analysis model** pane.
 3. Add the levels to **Hierarchy fields**, from the broadest to the most detailed, for example *Category L1*, *Category L2*, *Product*.
 4. Add measures or other fields to **Fields**.
-5. Set **Style → Content → Default expand level** to choose how many levels are open when the report loads.
+5. Set **Style › Content › Default expand level** to choose how many levels are open when the report loads.
 
 The tree column header lists the levels, such as *Category L1 / Category L2 / Product*.
 

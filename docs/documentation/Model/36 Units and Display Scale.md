@@ -34,8 +34,8 @@ Before 10.03 a three- or four-section format made every component using the meas
 You need permission to edit and save the analysis model.
 
 1. Open **Models** in the console and open your model.
-2. In **Analysis model → Measures**, expand the measure group and select a measure, such as **Net Sales**. You can also configure a calculated measure.
-3. In **Business semantics → Unit**, search for the unit and select the matching option. For an amount already expressed in US dollars, search for **USD** and select **US Dollar**.
+2. In **Analysis model › Measures**, expand the measure group and select a measure, such as **Net Sales**. You can also configure a calculated measure.
+3. In **Business semantics › Unit**, search for the unit and select the matching option. For an amount already expressed in US dollars, search for **USD** and select **US Dollar**.
 4. In **Core**, check **Data Format**, then choose **Display scale** directly below it.
 5. Click **Save**. Open or reload a report that uses the model to check the result.
 
@@ -95,16 +95,16 @@ The **USD** text in the card titles was added to identify the currency. Setting 
 To show the full amount on a measure card:
 
 1. Select the card and open **Data**.
-2. On the assigned measure, click **More (⋮) → Format**.
-3. Select **Numeric type**.
+2. On the assigned measure, click **More (⋮) › Format**.
+3. Select **Number**.
 4. Set **Unit** to **None** and **Decimal places** to **2**. Turn on **Thousands separator** for easier reading.
 5. Click **OK**, then save the report.
 
-![Report Format dialog with Numeric type, two decimal places, Unit None, and Thousands separator enabled](./images/units-report-format-en.png)
+![Format dialog for Net Sales on a measure card: Number, Unit Auto, 1 decimal place, prefix $, preview $11.1M](../Visualization/images/data-format-dialog.png)
 
-**Unit in this report dialog means the display magnitude.** It is separate from the model's business unit, such as USD or orders.
+**Unit in this dialog means the display magnitude.** It is separate from the model's business unit, such as USD or orders.
 
-To remove the report override, reopen **Format**, select **Default**, and click **OK**. The model default can then apply again. The dialog may show **Default** while the rendered value uses the model's **M** scale.
+The dialog opens with the format in effect, so it shows the model's scale until you change it. Clicking **OK** without changes saves nothing. To remove the report override, reopen **Format**, click **Restore default**, then **OK**; the model default applies again.
 
 ### Check charts with a shared axis
 
@@ -114,7 +114,7 @@ Use separate components for measures with different meanings, or configure their
 
 ### Component display units
 
-Charts, measure cards and gauges also have **Display units** in their Style tab. They work on top of the model scale:
+Data labels, axes, reference-line labels, gauge ticks and map color bands have **Display units** on the Style tab. They work on top of the model scale:
 
 | Component Display units | Result with model scale **M** |
 | --- | --- |
@@ -122,7 +122,7 @@ Charts, measure cards and gauges also have **Display units** in their Style tab.
 | **Auto** | Keeps the model's **M**. Without a model scale, Auto picks K, M or B from the size of the values. |
 | **Thousands (K)**, **Millions (M)**, **Billions (B)**, **None** | Replaces the model scale on this component. |
 
-See [Display Units and Decimal Places](/documentation/Visualization/Display-Units/).
+The values of measure cards and gauges have no Style-tab display units: set their unit in **Format** as above. See [Display Units and Decimal Places](/documentation/Visualization/Display-Units/).
 
 ## Format percentages correctly
 
@@ -144,7 +144,7 @@ Older models may contain combined text such as **million USD**. The modeler can 
 
 ## Use units in Metrics Library and AI
 
-**Metrics Library → New metric** and the metric editor use the same unit picker. Metrics Library has a **Unit** field but no separate **Display scale** field; configure report defaults on the model measure.
+**Metrics Library › New metric** and the metric editor use the same unit picker. Metrics Library has a **Unit** field but no separate **Display scale** field; configure report defaults on the model measure.
 
 For standard units, JSON exports retain the code. CSV exports include **Unit** for the code and **Unit (display)** for the localized label. On import, a supplied code takes precedence over a display label. Custom and legacy combined units can remain text, so review them when exchanging definitions.
 

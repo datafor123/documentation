@@ -11,7 +11,7 @@ Show how a sequence of signed changes builds a running total. Use it for a reven
 
 ## Bind additive changes
 
-1. Add **Components → Charts → Column & bar → Waterfall** (a new waterfall is 400 × 300 px) and select an **Analysis model** in **Data**.
+1. Add **Components › Charts › Column & bar › Waterfall** (a new waterfall is 400 × 300 px) and choose a model at the top of the **Analysis model** pane.
 2. Put the ordered step dimension in **Field** and the signed amount in **Measure**.
 3. Sort the Field by process step or time: hover the field, click **⋮** and use **Sort**. Values accumulate in member order.
 4. Set **Filters** to a consistent period and scope.
@@ -28,19 +28,19 @@ With **Show items with no data** on the Field, a member without a value draws no
 
 | Option (Style) | Effect | Default |
 | --- | --- | --- |
-| **Bar → Space (%)** | Gap between bars, as a percentage of the category width. | 20 |
-| **Bar → Round corners** | Rounds the bar corners. | |
-| **Bar → Connector lines** | Thin lines from the end of each step to the start of the next. They skip empty members. | Off |
-| **Accumulated value → Show accumulated value** | Adds a total bar at the end. | Off |
-| **Accumulated value → Label** | Name of the total bar. | *Total* |
-| **Accumulated value → Accumulated value color** | Color of the total bar. | #096DD9 |
-| **Data colors → Positive color**, **Negative color** | Colors of increases and decreases. | Palette colors 1 and 2 |
-| **Legend → Show** | Lists *Increase*, *Decrease* and the total (named by **Label**), only the types present in the chart. Items cannot be clicked to hide bars. | Off |
-| **Data labels → Show**, **Font** | Value labels on the bars. | On |
-| **Data labels → Position** | **Top**, **Inside top**, **Center** or **Inside bottom**. With **Top**, a decrease is labelled at its lower end so it does not run into the previous label. | Top |
-| **Data labels → Compact numbers** | K, M, B or T, chosen from the largest value in the chart. Percentages are not converted; the tooltip keeps the full value. | Off |
-| **Data labels → Auto label contrast** | For labels inside bars, dark or light text by contrast with the bar, with an outline in the bar color. | On for new waterfalls; off in reports from earlier versions |
-| **Tooltip → Show Tooltip** | Hover tooltip; see below. | On |
+| **Bar › Space (%)** | Gap between bars, as a percentage of the category width. | 20 |
+| **Bar › Round corners** | Rounds the bar corners. | |
+| **Bar › Connector lines** | Thin lines from the end of each step to the start of the next. They skip empty members. | Off |
+| **Accumulated value › Show accumulated value** | Adds a total bar at the end. | Off |
+| **Accumulated value › Label** | Name of the total bar. | *Total* |
+| **Accumulated value › Accumulated value color** | Color of the total bar. | #096DD9 |
+| **Data colors › Positive color**, **Negative color** | Colors of increases and decreases. | Palette colors 1 and 2 |
+| **Legend › Show** | Lists *Increase*, *Decrease* and the total (named by **Label**), only the types present in the chart. Items cannot be clicked to hide bars. | Off |
+| **Data labels › Show**, **Font** | Value labels on the bars. | On |
+| **Data labels › Position** | **Top**, **Inside top**, **Center** or **Inside bottom**. With **Top**, a decrease is labelled at its lower end so it does not run into the previous label. | Top |
+| **Data labels › Compact numbers** | K, M, B or T, chosen from the largest value in the chart. Percentages are not converted; the tooltip keeps the full value. | Off |
+| **Data labels › Auto label contrast** | For labels inside bars, dark or light text by contrast with the bar, with an outline in the bar color. | On for new waterfalls; off in reports from earlier versions |
+| **Tooltip › Show Tooltip** | Hover tooltip; see below. | On |
 
 The waterfall has no **Display units** setting; use **Compact numbers**. Labels on the highest bars are not cut off at the top.
 

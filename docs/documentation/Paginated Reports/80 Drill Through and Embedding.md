@@ -11,7 +11,7 @@ createTime: 2026/10/28 10:00:00
 
 A dashboard shows the trend; a click on a bar opens the paginated statement for that bar. This is the ordinary [drill through](/documentation/Analysis/Drill-through/) of a dashboard component with a paginated report as the target.
 
-1. In the dashboard editor select the component, hover the measure in **Data** and choose **⋮ → Drill through**, then turn on **Enable drill-through**.
+1. In the dashboard editor select the component, hover the measure in **Data** and choose **⋮ › Drill through**, then turn on **Enable drill-through**.
 2. Under **Drill-through to** pick **Report** and choose the paginated report in the tree. Dashboard reports and paginated reports are listed together; the paginated ones carry the paginated report icon.
 3. The right column changes to **Paginated report parameters**. For each dashboard field you want to pass, select the report parameter that should receive it. Fields and parameters with the same name are mapped for you. A report without parameters shows *This paginated report has no parameters*; it still opens, unfiltered.
 4. Choose the **Opening method**: **Current tab**, **New tab**, **Tooltip** or **Pop-up** (with width and ratio). All four work for paginated reports.

@@ -17,8 +17,8 @@ If your hierarchy is stored as separate level columns (category, subcategory, pr
 
 ## Build a parent-child table
 
-1. In **Components → Charts → Tables**, click **Parent-child table**, then click the canvas.
-2. On **Data**, choose the **Analysis model** and fill the fields. **Parent**, **Child** and **Caption** take one dimension each; the table stays empty until all three are filled.
+1. In **Components › Charts › Tables**, click **Parent-child table**, then click the canvas.
+2. Choose a model at the top of the **Analysis model** pane and fill the fields on the **Data** tab. **Parent**, **Child** and **Caption** take one dimension each; the table stays empty until all three are filled.
 
 | Field | Put here | Example |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ If your hierarchy is stored as separate level columns (category, subcategory, pr
 | **Caption** | The text shown in the tree column | `emp_name` |
 | **Fields** | Measures and other attributes shown as columns | `title`, `sales_amount` |
 
-3. Optional: set **Style → Content → Expand levels** to choose how much of the tree is open when the report loads.
+3. Optional: set **Style › Content › Expand levels** to choose how much of the tree is open when the report loads.
 
 Readers open and close branches with the arrow in front of each name.
 
@@ -48,7 +48,7 @@ Use `month` as a filter, not in **Fields**. See [Fields with several values per 
 ## How values are shown
 
 - **A parent row shows its own record.** The table does not add up the values of the rows below it. Gary Johnson, a regional director, shows 91,226.95: his own sales, not those of the 24 people in his branch. The CEO shows 0.00 because her own rows hold 0.
-- **Grand total** (**Style → Grand total**, off by default) is the total of all data under the current filters, calculated by the server. In the example it is 61,165,015.87, although the top-level row shows 0.00.
+- **Grand total** (**Style › Grand total**, off by default) is the total of all data under the current filters, calculated by the server. In the example it is 61,165,015.87, although the top-level row shows 0.00.
 - Measures are aggregated per record over the current filters: without a filter, each employee's row is the sum of their 12 months.
 - Rows under the same parent are listed in order of their **Child** ID (E1016, E1026, E1029 … under the CEO). There is no sort option, and clicking a column header does not sort.
 - The same name can appear in several rows. Records are told apart by their **Child** ID, so the two employees called John Smith are two separate rows.
@@ -68,7 +68,7 @@ Each field in **Fields** must have one value per record, as `title` and `city` d
 
 ## Expand levels
 
-**Style → Content → Expand levels** counts the levels below the top-level rows that are open when the report loads:
+**Style › Content › Expand levels** counts the levels below the top-level rows that are open when the report loads:
 
 ![Style → Content group of a parent-child table with Expand levels set to 2 and Indent 25](./images/parent-child-expand-levels.png)
 
@@ -85,7 +85,7 @@ Each field in **Fields** must have one value per record, as `title` and `city` d
 
 ## Clicking a row
 
-Clicking a name or a measure cell filters the components set in **Actions → Interactions → Linked components** to that one record. Clicking Gary Johnson's sales filters a monthly sales table to his own monthly sales, not to his branch. Click the cell again to clear the filter. Clicking a dimension column from **Fields**, such as `title`, does not filter. See [Cross-Filtering](/documentation/Analysis/Cross-Filtering/).
+Clicking a name or a measure cell filters the components set in **Actions › Interactions › Linked components** to that one record. Clicking Gary Johnson's sales filters a monthly sales table to his own monthly sales, not to his branch. Click the cell again to clear the filter. Clicking a dimension column from **Fields**, such as `title`, does not filter. See [Cross-Filtering](/documentation/Analysis/Cross-Filtering/).
 
 ## Style and field options
 
@@ -100,20 +100,20 @@ Clicking a name or a measure cell filters the components set in **Actions → In
 
 Sorting, aggregation, **Empty values as** and drill-through are not available.
 
-## Colours, data bars and icons
+## Colors, data bars and icons
 
 Since 10.03, measures in **Fields** take the same cell elements as on a Table: **Font color**, **Background color**, **Data bars** and **Icons**, set up in the same dialogs. See [Conditional Formatting](/documentation/Visualization/Conditional-Colors/).
 
 - Every row is compared with every other row of the column, at any depth, open or closed. Because a parent row shows its own record, not its branch total, a regional director's bar sits on the same scale as a sales representative's, and the longest bar is the record with the highest value, wherever it is in the tree.
 - The range (lowest and highest value) is taken from all rows the table loaded, so a filter that narrows the tree also rescales the bars and gradients.
-- Rules with **Scope › Whole row** colour the whole row of a matching record, including the tree column.
+- Rules with **Scope › Whole row** color the whole row of a matching record, including the tree column.
 - The **Grand total** row only takes rules whose **Apply to** includes totals (**Values and totals** or **Totals only**).
-- Hovering over a row does not cover a conditional background, and a selected row keeps the selection colour.
+- Hovering over a row does not cover a conditional background, and a selected row keeps the selection color.
 
 ## Data, export and limits
 
 - The table loads all its rows at once, without paging, and builds the tree in the browser. For a large hierarchy, add filters so that only the part you need is loaded.
 - **Data preview** (component **⋮**) lists the query rows flat: one row per record, with the **Parent**, **Child** and **Caption** fields as the first columns.
-- **Export as Excel** and **Export as csv** (component **⋮ → Export**) also write the flat query rows, not the indented tree. See [Export](/documentation/Visualization/Export/).
+- **Export as Excel** and **Export as csv** (component **⋮ › Export**) also write the flat query rows, not the indented tree. See [Export](/documentation/Visualization/Export/).
 
 Related: [Tree table](/documentation/Visualization/Hierarchy-Table/) · [Table](/documentation/Visualization/Table/) · [Cross-Filtering](/documentation/Analysis/Cross-Filtering/)

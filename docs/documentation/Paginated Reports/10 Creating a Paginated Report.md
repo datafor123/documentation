@@ -82,13 +82,13 @@ With nothing selected, the property panel shows the report:
 | **Report language** | The language of the words the report engine writes into the report: the filter summary, *All*, subtotal and total labels, the no-data message, Yes/No, the *–* between dates, the **Level** column of flat exports. **Follow the interface language** (default) uses the language of whoever views the report, and for a subscription the language saved with it; pick a language to print an English report in English for everyone. The viewer's toolbar and parameter panel always follow the interface language. |
 | **Parameter panel** | **Left** or **Top** in the viewer. Readers can collapse it but not move it. |
 | **Paper**, **Orientation**, **Margins (mm)** | A3, A4, A5, B5, Letter, Legal or **Custom** width and height. The **Usable width** under the margins is the space your columns must fit in. |
-| **Table style** | Template, accent colour and density that tables and crosstabs inherit; see [Tables and Crosstabs](/documentation/Paginated-Reports/Tables-and-Crosstabs/#table-style). |
+| **Table style** | Template, accent color and density that tables and crosstabs inherit; see [Tables and Crosstabs](/documentation/Paginated-Reports/Tables-and-Crosstabs/#table-style). |
 
 <br clear="all" />
 
 ## Save, validate, preview
 
-- **Save** writes the file to its path. The first save of a new report, and **Save as**, open the save dialog: pick **Personal** or **Public**, a folder, and a file name. Saving over an existing name asks for confirmation.
+- **Save** writes the file to its path. The first save of a new report, and **Save as**, open the save dialog: pick **Personal** or **Public**, a folder, and a file name. Saving over an existing name asks for confirmation. Every save records you as the last editor, shown in the **Modified by** column of the console's file lists, as for dashboards.
 - Every save validates the report. **Errors** (a column wider than the page, a missing field, a bad expression) stop the save and are listed at the bottom with **Locate**, which selects the offending element. **Warnings** (a dataset nothing uses, a header element that does not line up with a column edge) let the save go through. The toolbar shows *No errors*, *No errors, n warnings* or *n errors* at all times.
 - **Preview** renders the report with the real engine, including parameters, page breaks and totals, without leaving the designer; it works before the first save too. **Design** returns to editing. **Report downloads** in the preview lists only this report's files and is greyed out until the report has been saved once.
 - **Open viewer** opens the saved report in the viewer in a new tab.

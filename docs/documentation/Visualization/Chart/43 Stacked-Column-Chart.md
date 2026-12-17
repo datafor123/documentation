@@ -11,7 +11,7 @@ Columns or bars whose segments add up to the category total. Read the overall he
 
 ## Column or bar
 
-Both are in **Components → Charts → Column & bar** and work the same way apart from the orientation. Use the bar when category names are long or there are many categories.
+Both are in **Components › Charts › Column & bar** and work the same way apart from the orientation. Use the bar when category names are long or there are many categories.
 
 | | **Stacked column** | **Stacked bar** |
 | --- | --- | --- |
@@ -20,20 +20,21 @@ Both are in **Components → Charts → Column & bar** and work the same way apa
 | Data label **Position** | **Inside top** (default), **Center**, **Inside bottom** | **Inside left** (default), **Center**, **Inside right** |
 | **Show total** | At the top of each column | At the right end of each bar |
 | **Round corners** | Top of a positive stack, bottom of a negative one | Right end of a positive stack, left end of a negative one |
-| Bar-only settings | – | **Bar → Space (%)** (5–90, default 50), **Bar → Right margin**, **Y axis → Label width** (40–800 px, default 50 px) |
+| Bar-only settings | – | **Bar › Bar spacing (%)** (5–90, default 50), **Bar › Right margin**, **Y axis › Label width** (40–800 px, default 50 px) |
 
 ![Stacked bar in Preview: Net Sales by Region split by Category L1, with segment labels and the total at the right end of each bar](../images/current/stacked-bar-preview.jpg)
 
 ## Build a sales breakdown
 
-1. In **Components → Charts → Column & bar**, click **Stacked column** or **Stacked bar**, then click the canvas. A new chart is 400 × 300 px.
-2. In **Data**, choose an **Analysis model** and fill the field groups. Click **Back** after each selection.
+1. In **Components › Charts › Column & bar**, click **Stacked column** or **Stacked bar**, then click the canvas. A new chart is 400 × 300 px.
+2. Choose a model at the top of the **Analysis model** pane. Drag fields into the boxes on the **Data** tab, or click **+** under a box and pick a field.
 3. Set **Filters** to a defined period, such as Year = 2025. Keep months in chronological order and include the year when comparing several years.
 
-| Field group | Example | Purpose |
+| Box | Example | Purpose |
 | --- | --- | --- |
 | **X-axis** (column) or **Y-axis** (bar) | Month | One column or bar per member. |
 | **Legend** | Region | One segment per member. |
+| **Small multiples** | Store Type | Optional. One small stacked chart per member, all on the same scale. See [Small multiples](/documentation/Visualization/Small-Multiples/). |
 | **Measures** | Net Sales | The amount that is stacked. |
 | **Tooltips** | Order Count | Extra values in the tooltip; not drawn. |
 
@@ -41,7 +42,7 @@ Use either one measure split by a **Legend** field, or several measures that are
 
 ## Totals and segment labels
 
-Open **Style → Data labels** and turn on **Show**:
+Open **Style › Data labels** and turn on **Show**:
 
 | Option | Effect | Default |
 | --- | --- | --- |
@@ -56,7 +57,7 @@ Open **Style → Data labels** and turn on **Show**:
 - Totals use the measure format with the label's **Display units** and **Decimal places**. With a unit and **Auto** decimals, labels and totals share about three significant digits (1.85M, 0.97M, 0.50M).
 - No total is shown when the stacked measures have different formats, for example an amount and a percentage.
 - Series hidden in the legend are left out of totals and shares.
-- Space is kept above the columns, or to the right of the bars, so the longest total is not cut off. On the bar, a value typed into **Bar → Right margin** replaces this automatic space, so a long total can then be clipped; clear the box to return to automatic. **0** removes the margin.
+- Space is kept above the columns, or to the right of the bars, so the longest total is not cut off. On the bar, a value typed into **Bar › Right margin** replaces this automatic space, so a long total can then be clipped; clear the box to return to automatic. **0** removes the margin.
 - An **Average** reference line label can overlap a total label; move the line label or turn off **Show total**.
 
 Inside labels that do not fit their segment are hidden; see [Data labels](/documentation/Visualization/Clustered-Column-Chart/#data-labels).
@@ -65,10 +66,10 @@ Inside labels that do not fit their segment are hidden; see [Data labels](/docum
 
 - **Mixed signs.** The value axis includes 0 and covers, per category, the sum of the positive segments on one side of 0 and the sum of the negative segments on the other. With +100, +80 and −50 in one column the axis reaches 180, not the net 130, so no stack is cut off. The column height or bar length is then not the total: read the total label, which shows the net value, and inspect both sides of zero.
 - **Percentage measures.** A measure formatted as a percentage gets a percentage axis whose ticks match the tooltips (for example 0%–300%).
-- **Round corners** (**Style → Bar**) rounds only the outer end of each stack; inner segments stay square. If the outermost series is hidden in the legend, the segment below it is not rounded.
+- **Round corners** (**Style › Bar**) rounds only the outer end of each stack; inner segments stay square. If the outermost series is hidden in the legend, the segment below it is not rounded.
 - **Hiding a series** in the legend rescales the axis and recalculates totals and the **Hide labels below (%)** shares.
-- In **Analytics**, statistic lines default to **Calculate over → Category totals** on stacked charts; see [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
-- On the bar, category names longer than **Y axis → Label width** are cut off; increase the width.
+- In **Analytics**, statistic lines default to **Calculate over › Category totals** on stacked charts; see [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
+- On the bar, category names longer than **Y axis › Label width** are cut off; increase the width.
 
 Fixed axis bounds, **Scale**, tooltips and switching between column and bar work as on the [Clustered column](/documentation/Visualization/Clustered-Column-Chart/#value-axis).
 
@@ -76,7 +77,7 @@ Fixed axis bounds, **Scale**, tooltips and switching between column and bar work
 - Axes now start at 0 and cover the positive and negative sums, so some axes change when the report is opened.
 - Percentage axes were 100 times too small (0%–3% while the tooltip showed 54%); they now match the values.
 - Labels inside segments that do not fit are now hidden.
-- Stacked bar: **X axis → Scale** now takes effect, and **Right margin** = 0 removes the margin.
+- Stacked bar: **X axis › Scale** now takes effect, and **Right margin** = 0 removes the margin.
 :::
 
 Related: [Clustered column](/documentation/Visualization/Clustered-Column-Chart/) · [Clustered bar](/documentation/Visualization/Clustered-Bar-Chart/) · [100% stacked column and bar](/documentation/Visualization/100-Stacked-Column-Chart/) · [Display Units](/documentation/Visualization/Display-Units/) · [Component filters](/documentation/Analysis/Component-Level-Filtering/)

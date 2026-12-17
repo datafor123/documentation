@@ -10,7 +10,7 @@ description: Get the lineage graph that links connections, models and report pag
 createTime: 2026/09/01 22:03:26
 ---
 
-Returns the lineage graph of connections, models and pages (report files): which model reads from which connection, which page uses which model, and which page links to which other page. It is the data behind [Viewing an Item's Lineage](/documentation/Lineage/Viewing-an-Items-Lineage/) and [The Lineage Page](/documentation/Lineage/Lineage-Page/).
+Returns the lineage graph of connections, models and pages (report files): which model reads from which connection, which page uses which model, and which page links to which other page. It is the data behind [Viewing an Item's Lineage](/documentation/Lineage/Viewing-an-Items-Lineage/) and the [Lineage Check](/documentation/Lineage/Lineage-Check/).
 
 | | |
 | --- | --- |

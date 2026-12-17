@@ -91,17 +91,26 @@ Check-in confirms the installation's authorization. A **lease** is the validity 
 | Common mode | How to check in | Default lease |
 | --- | --- | --- |
 | **Check-in required** | The server tries automatically every 24 hours. Manual check-in is also available. | 30 days |
-| **Offline check-in** | An administrator checks in manually. The server does not contact the portal automatically. | 180 days |
+| **Offline manual check-in** | An administrator checks in manually. The server does not contact the portal automatically. | 180 days |
 
 Follow the mode, lease deadline and grace period shown on the License page. An installation that requires check-in becomes restricted after its lease and any grace period end.
 
 ### Server check-in
 
-For automatic check-in, allow outbound HTTPS access to the portal address shown on the License page. Click **Check in now** and confirm that the last successful check-in and lease deadline have updated. No inbound port is needed for license check-in.
+For automatic check-in, allow outbound HTTPS access to the portal address shown on the License page. Click **Check in now** and confirm that **Last check-in** and **Lease until** have updated. No inbound port is needed for license check-in.
+
+When the last online check-in failed, the status reads **Valid (attention needed)** with *The latest online check-in failed*, and the license details show **Last error**. Two common causes are explained in plain words, with **Details** to show the server's original message for support:
+
+<div align="left"><img src="./images/license-last-error.png" alt="License details: Check-in mode Check-in required, Last check-in, Lease until, and Last error explaining that the license portal's security certificate could not be verified, with Details" width="778px" /></div>
+
+- *This server can't reach the license portal.* DNS, firewall or proxy settings keep the server from the portal. Fix the network path, or check in manually.
+- *Couldn't verify the license portal's security certificate.* The server usually sits behind a proxy that inspects HTTPS traffic, or its Java trust store is out of date. Add the proxy's root certificate to the Java trust store of the Datafor server, or check in manually.
+
+Other errors, such as a refusal by the portal, are shown as the portal returned them.
 
 ### Through an administrator's browser
 
-If the server cannot reach the portal but your computer can, expand the manual check-in controls and click **Check in through this browser**. Confirm success and the updated lease deadline. The manual controls are already expanded in Offline check-in mode.
+If the server cannot reach the portal but your computer can, click **Server cannot reach the portal? Check in manually** and then **Check in via this browser**. Confirm success and the updated lease deadline. If your browser cannot reach the portal either, Datafor says so; use a check-in code instead. The manual controls are already expanded in **Offline manual check-in** mode.
 
 ### Through another device with internet access
 
@@ -112,7 +121,7 @@ If the server cannot reach the portal but your computer can, expand the manual c
 
 A check-in code is valid for 30 days. After generating another code, use only the latest code and its response. Generate a fresh code after replacing the license as well.
 
-Manual check-in does not change the license's mode or lease length. For ongoing offline use, ask Datafor to configure Offline check-in and arrange for an administrator to renew the lease before each deadline.
+Manual check-in does not change the license's mode or lease length. For ongoing offline use, ask Datafor to configure **Offline manual check-in** and arrange for an administrator to renew the lease before each deadline.
 
 License check-in sends deployment and authorization details and usage counts. It does not upload report content or query results.
 
@@ -131,6 +140,8 @@ Older servers that have not been upgraded cannot use V2 files. Plan the software
 | License or lease expired | Check both deadlines. Renew the license or complete check-in as appropriate. |
 | User seat limit exceeded | Deactivate excess accounts or increase capacity. Include administrators in the Creator count. |
 | License bound to another deployment, or machine mismatch | Verify that you selected the correct file. Send the current machine code and recent migration or hardware changes to support. |
+| **Last error**: the server can't reach the license portal | Check DNS, firewall and proxy settings of the server, or check in manually (section 6). |
+| **Last error**: couldn't verify the portal's security certificate | Add the root certificate of your HTTPS-inspecting proxy to the server's Java trust store, or check in manually. |
 | Check-in conflict | Send the page message and recent deployment changes to support. |
 | Older license revision | Download the latest file for that license. |
 | Invalid file, signature error or product mismatch | Download the correct file again without editing it. Contact support if it is still rejected. |

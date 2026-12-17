@@ -106,8 +106,8 @@ A grant on a model is not usable without Read on its data source, and a report g
 
 | Where you granted | The notice lists grantees without Read on |
 | --- | --- |
-| A model's **Access setting** in the **Models** list, or **Users** / **Roles** → **Model permissions** | The model's data source |
-| A report's or folder's **Permissions** in the content list, or **Users** / **Roles** → **File permissions** | The models and data sources those reports use |
+| A model's **Access setting** in the **Models** list, or **Users** / **Roles** › **Model permissions** | The model's data source |
+| A report's or folder's **Permissions** in the content list, or **Users** / **Roles** › **File permissions** | The models and data sources those reports use |
 
 Each entry is headed **Model** or **Data source** with the item's name and lists the users and roles concerned. Grant their Read in the **Models** and **Data sources** lists, then click **Got it**. The notice is a hint only; it changes no permissions.
 
@@ -227,7 +227,7 @@ Share links can use the sharer's data permissions; do not assume they enforce pe
 2. **Resolve identity.** Check the User Type and all Business Roles under **Users**. Check for Administrator/SuperUser, resource ownership, and a different identity used by sharing or embedding. After membership or User Type changes, sign out and back in before retesting; do not rely on an old session.
 3. **Check capabilities and ACLs.** Inspect the resource's **Permissions**, inheritance source, direct entries, role grants, and User Type grants. For create/move failures, inspect the relevant folders. For a delete failure, look for an entry that grants Delete or Full control; Edit is not enough. A role's details page alone is not a complete calculation for a multi-role user.
 4. **Check the data path.** Identify the actual datasource, schema, physical tables/views, and model's **Apply data security** setting. A policy on one datasource does not protect another connection to the same database.
-5. **Run Data Security → Test access.** Select the actual user as **Simulated subject**, then the schema and tables. Check **Resolved subject**, **Row access**, **Effective condition**, **Field visibility**, and **Policies in effect**. Saved drafts and unsaved edits do not participate.
+5. **Run Data Security › Test access.** Select the actual user as **Simulated subject**, then the schema and tables. Check **Resolved subject**, **Row access**, **Effective condition**, **Field visibility**, and **Policies in effect**. Saved drafts and unsaved edits do not participate.
 6. **Explain unexpected access using all policies.** For excess rows, look for missing coverage, additional matching roles, or Return all rows. For a visible sensitive field, check the OLS visibility mode and full resolved role list. For a missing field, inspect every policy that actually excludes it.
 7. **Verify the real workflow.** Preview data is a sample of up to 50 rows, not full sign-in impersonation or an ACL test. Run the report as the ordinary user, including prohibited rows/fields and editable report filters. Test the actual integration if applicable.
 

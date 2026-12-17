@@ -11,7 +11,7 @@ createTime: 2026/10/06 20:53:56
 
 ## Set the address
 
-1. In **Components → Assists**, click **Web page**, then click the canvas.
+1. In **Components › Assists**, click **Web page**, then click the canvas.
 2. On **Data**, set the address in one of three ways:
    - **Custom Hyperlink**: type the URL.
    - **From repository**: pick a file or report from the repository.
@@ -34,7 +34,7 @@ The page reloads when parameters or filters in the address change. Only `http`, 
 
 ## Actions
 
-**Visibility**, and **Events → Pre-change**, a script that can change the address before the page loads.
+**Visibility**, and **Events › Pre-change**, a script that can change the address before the page loads.
 
 ## If the page stays blank
 

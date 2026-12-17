@@ -64,6 +64,6 @@ To switch the *field* a chart is grouped by instead, use a [field parameter](/do
 
 ## Create the measure
 
-Create a report-level measure with **New measure → New measure** in the component's Measures picker; **Insert parameter** adds a `ParamRef()` for the parameter you pick. See [Calculated Measures](/documentation/Analysis/Calculated-Measures/) for the steps and [What-if Analysis](/documentation/Analysis/What-if-Analysis/) for a complete example with a slider. A name that does not match a parameter gives *Unknown parameter* when the component queries.
+Create a report-level measure with **New measure › New measure** in the component's Measures picker; **Insert parameter** adds a `ParamRef()` for the parameter you pick. See [Calculated Measures](/documentation/Analysis/Calculated-Measures/) for the steps and [What-if Analysis](/documentation/Analysis/What-if-Analysis/) for a complete example with a slider. A name that does not match a parameter gives *Unknown parameter* when the component queries.
 
 Related: [Creating Parameters](/documentation/Analysis/Creating-Parameters/) · [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/)

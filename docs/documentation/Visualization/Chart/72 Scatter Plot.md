@@ -11,7 +11,7 @@ Compare two numeric measures to find clusters, unusual observations and possible
 
 ## Build sales versus margin
 
-1. In **Components → Charts → Distribution & correlation**, add **Scatter** and select an **Analysis model** in **Data**.
+1. In **Components › Charts › Distribution & correlation**, add **Scatter** and choose a model at the top of the **Analysis model** pane.
 2. Map the fields below, then set a common period in **Filters**.
 
 | Slot | Example | Purpose |
@@ -20,8 +20,8 @@ Compare two numeric measures to find clusters, unusual observations and possible
 | **X Axis** | Net Sales | Horizontal position. |
 | **Y Axis** | Gross Margin Rate | Vertical position. |
 | **Size** | Optional order count | Bubble size as a third measure. |
-| **Legend** | Optional Region | Separates groups of points by colour. Not drillable. |
-| **Color** | Optional field | Colours the points by this field; set the colour of each value in the field's menu. |
+| **Legend** | Optional Region | Separates groups of points by color. Not drillable. |
+| **Color** | Optional field | Colors the points by this field; set the color of each value in the field's menu. |
 | **Tooltips** | Optional context | Extra values shown when hovering a point. |
 | **Time axis** | Optional date field | Lets a page **Date** filter that filters by time axis filter this chart; see [Date](/documentation/Visualization/Datepicker/). |
 
@@ -31,7 +31,7 @@ Use a store identifier that tells apart stores with the same name. Without the i
 
 ![Scatter Data tab: Store in Marker, Region in Legend, Net Sales in X Axis, Gross Margin Rate in Y Axis and Order Count in Size](../images/current/scatter-data.png)
 
-![Scatter in Preview: one bubble per store, Net Sales against Gross Margin Rate, sized by Order Count and coloured by Region](../images/current/scatter-store-margin.jpg)
+![Scatter in Preview: one bubble per store, Net Sales against Gross Margin Rate, sized by Order Count and colored by Region](../images/current/scatter-store-margin.jpg)
 
 The default title lists the X and Y measures but not the Size measure, for example *Net Sales, Gross Margin Rate by Store, Region*. A new Scatter is placed at 400 × 300 px.
 
@@ -41,16 +41,16 @@ All in the **Style** tab.
 
 | Setting | Effect | Default |
 | --- | --- | --- |
-| **Data labels → Show**, **Font** | Shows each point's Marker name. Labels are placed where they cover no other bubble and stay inside the plot. | Off |
-| **Bubble → Size type** | How the Size measure maps to bubble size: **Linear**, **Square** or **Logarithmic**. | Linear |
-| **Bubble → Size** | Overall bubble scale, 2–90%. | 10% |
-| **Bubble → Show bubble dimension** | Note in the top-right corner naming the Size measure, for example *Bubble size: Orders*. | On |
+| **Data labels › Show**, **Font** | Shows each point's Marker name. Labels are placed where they cover no other bubble and stay inside the plot. | Off |
+| **Bubble › Size type** | How the Size measure maps to bubble size: **Linear**, **Square** or **Logarithmic**. | Linear |
+| **Bubble › Size** | Overall bubble scale, 2–90%. | 10% |
+| **Bubble › Show bubble dimension** | Note in the top-right corner naming the Size measure, for example *Bubble size: Orders*. | On |
 | **X axis**, **Y axis** | Labels, names and bounds of the two value axes. The automatic range follows the data and does not have to include 0. | — |
 | **Gridlines** | X and Y gridlines and their style. | On |
-| **Zoom slider → Zoom** | Zoom into a dense area. | Off |
-| **Tooltip → Show Tooltip** | Turns the hover tooltip on or off. | On |
+| **Zoom slider › Zoom** | Zoom into a dense area. | Off |
+| **Tooltip › Show Tooltip** | Turns the hover tooltip on or off. | On |
 
-Point colours follow the same rules as other charts: the **Color** field and its colours, member colours kept consistent across the page, and a palette set on the chart itself before the page palette; see [Colors and Color Schemes](/documentation/Visualization/Colors/). The measure menu has no series colour for Scatter, because X, Y and Size are axes rather than series. Reports made before 10.02 drew points only from the page palette in legend order, so their colours can change when you open them now.
+Point colors follow the same rules as other charts: the **Color** field and its colors, member colors kept consistent across the page, and a palette set on the chart itself before the page palette; see [Colors and Color Schemes](/documentation/Visualization/Colors/). The measure menu has no series color for Scatter, because X, Y and Size are axes rather than series. Reports made before 10.02 drew points only from the page palette in legend order, so their colors can change when you open them now.
 
 Scatter has no Display units setting; format the axes with the measure's **Format**. In the **Analytics** tab you can add lines (fixed or statistic; a statistic of the X measure gives a vertical line), bands and one **Diagonal** (y = x). See [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
 

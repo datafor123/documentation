@@ -11,7 +11,7 @@ Show the contribution of categories as rectangles. Rectangle area represents the
 
 ## Build a category breakdown
 
-1. Add **Components → Charts → Proportion → Treemap** (a new treemap is 400 × 300 px), then choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Proportion › Treemap** (a new treemap is 400 × 300 px), then choose a model at the top of the **Analysis model** pane.
 2. Put a broad category, such as Product Category, in **Series**.
 3. Put the next level, such as Product, in **Detail**. Start with fewer members before adding a dense level.
 4. Put Net Sales in **Measure**. Add optional **Color** and **Tooltips** fields only when they help explain the rectangles.
@@ -23,12 +23,12 @@ You can drag a field between **Series** and **Detail**; dropping it on a filled 
 
 | Option (Style) | Effect | Default |
 | --- | --- | --- |
-| **Series → Font** | Font of the parent (series) labels. | 12 px |
-| **Data labels → Label** | **None**, **Name** or **Name and value** on each block. Parent blocks show the name only. | Name and value for new treemaps; Name in reports from earlier versions |
-| **Data labels → Display units**, **Decimal places** | Unit and decimals of the values in the labels; see [Display units and decimal places](/documentation/Visualization/Display-Units/). | Auto for new treemaps; Follow measure format in reports from earlier versions |
-| **Data labels → Color by parent** | Child blocks use shades of their parent's color, from darker to lighter, so you can see which group they belong to. Off: each block takes the next palette color. | On for new treemaps; off in reports from earlier versions |
-| **Data labels → Font** | Font of the block labels. | 10 px, white |
-| **Tooltip → Show Tooltip** | Hover tooltip with the exact value; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
+| **Series › Font** | Font of the parent (series) labels. | 12 px |
+| **Data labels › Label** | **None**, **Name** or **Name and value** on each block. Parent blocks show the name only. | Name and value for new treemaps; Name in reports from earlier versions |
+| **Data labels › Display units**, **Decimal places** | Unit and decimals of the values in the labels; see [Display units and decimal places](/documentation/Visualization/Display-Units/). | Auto for new treemaps; Follow measure format in reports from earlier versions |
+| **Data labels › Color by parent** | Child blocks use shades of their parent's color, from darker to lighter, so you can see which group they belong to. Off: each block takes the next palette color. | On for new treemaps; off in reports from earlier versions |
+| **Data labels › Font** | Font of the block labels. | 10 px, white |
+| **Tooltip › Show Tooltip** | Hover tooltip with the exact value; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
 
 ![Treemap in Preview: Category L1 in Series and Category L2 in Detail, Name and value labels, Color by parent on](../images/current/treemap-category.jpg)
 

@@ -13,8 +13,8 @@ A **Pivot table** shows measures at the intersection of row fields and column fi
 
 ## Build a pivot table
 
-1. In **Components → Charts → Tables**, click **Pivot table**, then click the canvas.
-2. On **Data**, choose the **Analysis model**.
+1. In **Components › Charts › Tables**, click **Pivot table**, then click the canvas.
+2. Choose a model at the top of the **Analysis model** pane.
 3. Add fields to **Rows**, **Columns** and **Measures**. Example: *Region* and *Channel Type* in Rows, *Net Sales* and *Order Count* in Measures.
 4. Drag a field between **Rows** and **Columns** to pivot it.
 
@@ -22,7 +22,7 @@ Start with one row field and one column field, check the numbers, then add detai
 
 ## Subtotals and grand total
 
-**Subtotals** are set per row or column field: hover the field, click **⋮ → Show total**.
+**Subtotals** are set per row or column field: hover the field, click **⋮ › Show total**.
 
 | Field | Dialog | Default name |
 | --- | --- | --- |
@@ -35,13 +35,13 @@ Type a **Total name** to replace the default.
 
 Then, on **Style**:
 
-- **Sub total → Subtotal at**: **Top** or **Bottom** of each group, plus background and font.
-- **Grand total → Grand total** turns the overall total row on; **Caption** defaults to *Grand total*.
+- **Sub total › Subtotal at**: **Top** or **Bottom** of each group, plus background and font.
+- **Grand total › Grand total** turns the overall total row on; **Caption** defaults to *Grand total*.
 
 Clicking a subtotal or total cell does not filter other components. Row numbers skip subtotal and total rows.
 
 ::: tip Two different "Show total" items
-On a **row or column field**, **Show total** adds a subtotal. On a **measure**, **Show total → Hidden** leaves that measure blank in all subtotal and total rows, which is useful for measures that must not be added up.
+On a **row or column field**, **Show total** adds a subtotal. On a **measure**, **Show total › Hidden** leaves that measure blank in all subtotal and total rows, which is useful for measures that must not be added up.
 :::
 
 ## Layout

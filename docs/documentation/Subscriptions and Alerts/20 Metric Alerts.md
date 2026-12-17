@@ -63,12 +63,14 @@ When the field's values are not recognizable as dates (month names without a yea
 | **Outside range** | The value is outside a range | Lower and upper bound |
 | **vs. previous *month*** (the label follows the grain) | Change against the period before | **changes by over**, **drops by over** or **rises by over**, and a percentage |
 | **vs same period last year** | Change against the same period one year earlier | As above |
-| **No new data for** | The latest date with data is more than N days before today | Days |
+| **No new data for** | The latest data is more than N days old | Days |
 | **Unusual movement** | The value is far from the mean of the last 14 periods | **Sensitivity**: low, medium or high (3, 2.5 or 2 standard deviations) |
 
 **Add condition** adds another one (up to 5); with two or more, choose **All conditions are met** or **Any condition is met**.
 
 A change condition needs a comparison value. When the comparison period has no data or is 0, the condition is treated as not met and the run says *No data for the comparison period*. Comparing a period in progress with a complete one, for example *This year (to date)* against last year, compares part of a year with a whole year; set the period to the last complete one for a fair comparison.
+
+**No new data for** counts from the last day of the latest period that has data, at the alert's time grain: the last day of that week, month, quarter or year, or today if the period is still running. With monthly data whose latest month is November, on 13 December the data is 13 days old (before 11.0.0 it counted from 1 November, 42 days); while the current month has data, the condition is not met. Set N to how long after a period ends its data may still be missing.
 
 As soon as the condition is complete, the editor runs it against current data and shows the result under the conditions: *Now 2,051,342.07 (2026) · With current data: would trigger* or *would not trigger*. Nothing is saved or sent by this check.
 
@@ -114,6 +116,8 @@ Changing the measure, the filters or the conditions of a saved alert resets its 
 | In alarm | Yes | **Still in alarm** | Only with **Keep reminding**, once the interval has passed (otherwise recorded as **Cooldown**) |
 | In alarm | No | **Recovered** | If **Notify on recovery** is on |
 | Normal | No | **Normal** | No |
+
+The reminder interval is measured from the start of the run that last sent a message, and a run that comes up to a tenth of the interval early, at most 15 minutes, still counts. A daily alert with **Keep reminding** every 24 hours therefore reminds every day even when a run starts a minute earlier than the day before, and an hourly alert with a 1-hour reminder has 6 minutes of slack. Choose an interval that is a multiple of the check frequency: a 3-hour reminder on a daily check still reminds once a day.
 
 A silenced alert is still evaluated and its state still changes; messages are held back until the silence ends, and runs show **Silenced**.
 

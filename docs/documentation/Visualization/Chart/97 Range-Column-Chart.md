@@ -11,7 +11,7 @@ Show a lower and upper value for each category. A column spans the interval betw
 
 ## Build a range comparison
 
-1. Add **Components → Charts → Column & bar → Range column** (a new range column is 400 × 300 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Column & bar › Range column** (a new range column is 400 × 300 px) and choose a model at the top of the **Analysis model** pane.
 2. Put the category, such as Product, in **Category field**.
 3. Put the lower-bound measure in **Minimum value** and the upper-bound measure in **Maximum value**.
 4. Set **Filters** to a common period and population. Add optional **Tooltips** fields for context.
@@ -36,12 +36,12 @@ If a range is reversed or absent, inspect the source values and measure definiti
 
 | Option (Style) | Effect | Default |
 | --- | --- | --- |
-| **Bar → Bar width** | Width of the column in pixels, 1–40. | 20 px for new range columns; 1.5 px in reports from earlier versions |
-| **Bar → Cap width** | Width of the end caps relative to the bar width, 0–500% in steps of 50. 0 makes the caps as wide as the column. | 0% for new range columns; 200% in reports from earlier versions |
-| **Data labels → Show**, **Font** | Labels at both ends of each column. | On |
+| **Bar › Bar width** | Width of the column in pixels, 1–40. | 20 px for new range columns; 1.5 px in reports from earlier versions |
+| **Bar › Cap width** | Width of the end caps relative to the bar width, 0–500% in steps of 50. 0 makes the caps as wide as the column. | 0% for new range columns; 200% in reports from earlier versions |
+| **Data labels › Show**, **Font** | Labels at both ends of each column. | On |
 | **X axis**, **Y axis** | Category labels; value scale, units and axis name. | |
-| **Zoom slider → Zoom** | Adds a slider to zoom the axis range. | Off |
-| **Tooltip → Show Tooltip** | Hover tooltip with both endpoint values; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
+| **Zoom slider › Zoom** | Adds a slider to zoom the axis range. | Off |
+| **Tooltip › Show Tooltip** | Hover tooltip with both endpoint values; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
 
 A narrow **Bar width** with wide caps draws an error-bar style line; a wide bar with **Cap width** 0 draws a plain floating column. When a low label would overlap the category names near the bottom of the axis, it is placed to the right of the endpoint.
 

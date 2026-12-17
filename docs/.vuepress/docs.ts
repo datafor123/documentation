@@ -42,7 +42,7 @@ export const documentationNote = defineNoteConfig({
 				{ text: "Managing Analysis Models", link: "/documentation/Model/Managing-Analysis-Models/" },
 				{ text: "Creating an Analysis Model", link: "/documentation/Model/Creating-an-Analysis-Model/" },
 				{ text: "Working with Tables and the Canvas", link: "/documentation/Model/Working-with-Tables-and-the-Canvas/" },
-				{ text: "Creating SQL Views", link: "/documentation/Model/Creating-SQL-Views/" },
+				{ text: "Query Editor", link: "/documentation/Model/Query-Editor/" },
 				{ text: "Establishing Table Relationships", link: "/documentation/Model/Establishing-Table-Relationships/" },
 				{ text: "Advanced Relationship Modeling", link: "/documentation/Model/Advanced-Relationship-Modeling/" },
 				{ text: "Tidy Model into a Star Schema", link: "/documentation/Model/Tidy-Model-into-a-Star-Schema/" },
@@ -53,6 +53,7 @@ export const documentationNote = defineNoteConfig({
 				{ text: "Units and Display Scale", link: "/documentation/Model/Units-and-Display-Scale/" },
 				{ text: "Use Aggregation Tables", link: "/documentation/Model/Use-Aggregation-Tables/" },
 				{ text: "Business Semantics for AI", link: "/documentation/Model/Business-Semantics-for-AI/" },
+				{ text: "Business Questionnaire", link: "/documentation/Model/Business-Questionnaire/" },
 				{ text: "Model Diagnostics", link: "/documentation/Model/Model-Diagnostics/" },
 			],
 		},
@@ -68,7 +69,7 @@ export const documentationNote = defineNoteConfig({
 			prefix: "/documentation/Lineage/",
 			items: [
 				{ text: "Understanding Lineage", link: "/documentation/Lineage/Understanding-Lineage/" },
-				{ text: "The Lineage Page", link: "/documentation/Lineage/Lineage-Page/" },
+				{ text: "Lineage Check", link: "/documentation/Lineage/Lineage-Check/" },
 				{ text: "Viewing an Item's Lineage", link: "/documentation/Lineage/Viewing-an-Items-Lineage/" },
 				{ text: "Usage and Impact Analysis", link: "/documentation/Lineage/Usage-and-Impact-Analysis/" },
 			],
@@ -125,6 +126,7 @@ export const documentationNote = defineNoteConfig({
 					collapsed: true,
 					items: [
 						{ text: "Display Units and Decimal Places", link: "/documentation/Visualization/30 Display Units and Decimal Places.md" },
+						{ text: "Report Themes", link: "/documentation/Visualization/31 Report Themes.md" },
 						{ text: "Colors and Color Schemes", link: "/documentation/Visualization/32 Colors and Color Schemes.md" },
 						{ text: "Conditional Formatting", link: "/documentation/Visualization/110 条件颜色设置.md" },
 						{ text: "Tooltips", link: "/documentation/Visualization/40_图表组件的工具提示.md" },

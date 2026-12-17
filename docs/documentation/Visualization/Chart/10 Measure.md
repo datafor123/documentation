@@ -1,7 +1,7 @@
 ---
 title: Measure card
 permalink: /documentation/Visualization/Measure/
-description: Show one key number with up to two comparisons, favorable or unfavorable colouring by measure direction, display units and a placeholder for blank values.
+description: Show one key number with up to two comparisons, favorable or unfavorable coloring by measure direction, a number format for each value and a placeholder for blank values.
 createTime: 2026/09/01 22:03:26
 ---
 
@@ -11,7 +11,7 @@ Display one aggregated result prominently, with up to two comparisons. Use it fo
 
 ## Build an actual-versus-target card
 
-1. Add **Components → Charts → Cards & KPI → Measure card** (a new card is 260 × 160 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Cards & KPI › Measure card** (a new card is 260 × 160 px) and choose a model at the top of the **Analysis model** pane.
 2. Put Net Sales in **Measure**.
 3. Optionally put Sales Target in **Comparison #1** and a prior-year sales measure in **Comparison #2**.
 4. Set **Filters** to the intended period and population.
@@ -30,52 +30,52 @@ Comparisons come only from the measures in the comparison slots. A measure in Co
 
 ## Choose what each comparison shows
 
-Open **Style → Comparison #1 settings** or **Comparison #2 settings**:
+Open **Style › Comparison #1** or **Comparison #2**:
 
 | Option | Effect | Default |
 | --- | --- | --- |
 | **Show name** | Shows the comparison measure's caption after the value. | On |
 | **Value type** | **Value**: the reference value. **Change**: main value − reference. **Growth%**: (main value − reference) ÷ \|reference\|. | **Growth%** |
-| **Display units**, **Decimal places** | Format of the comparison number. **Growth%** uses only **Decimal places**. | Same as **Main value** |
 | **Font**, **Align** | Text style and horizontal alignment. | – |
 
 **Growth%** divides by the absolute reference, so a negative reference keeps the sign meaningful: −50 against −100 is +50%. When the reference is 0, no growth rate is shown.
 
 ![Measure card in Preview: Net Sales for Nov 2025 with a green +28.27% Growth% against the Previous Month comparison](../images/current/measure-card-growth.jpg)
 
-## Format the main value
+## Format the numbers
 
-| Option (Style → **Main value**) | Effect | Default |
-| --- | --- | --- |
-| **Font** | Size, colour, bold, italic. | 28 px |
-| **Align** | Horizontal alignment. | Left |
-| **Display units** | Unit for the number, for example 5.09M. | **Auto** for new cards, **Follow measure format** in older reports |
-| **Decimal places** | **Auto** or 0–4. | **Auto** |
+Unit, decimals, prefix and suffix are set in the data format dialog, not on the Style tab. In **Data**, click ⋮ on the measure in **Measure** and choose **Format**. A new card starts with unit **Auto** and 2 decimal places, so 11,086,000 shows as *$11.09M* when the model format has a $ prefix.
 
-A comparison whose **Display units** and **Decimal places** were never set uses the main value's settings, so a main value of 5.09M is not followed by −1,193,942.21. Once you set either one for a comparison (even to **Follow measure format**), its own setting applies. Percentages are never scaled, and the hover tooltip still shows the full formatted value. See [Display units and decimal places](/documentation/Visualization/Display-Units/).
+![Format dialog for Net Sales: Number, Unit Auto, 1 decimal place, prefix $, preview $11.1M](../images/data-format-dialog.png)
+
+Each comparison has its own **Format** on its field in **Comparison #1** or **Comparison #2**. A comparison without its own format is written like the main value, so a main value of 5.09M is not followed by −1,193,942.21. **Change** is written in the comparison's format when it has one. **Growth%** always uses a percentage format. The hover tooltip shows the full value. See [Data format](/documentation/Visualization/Display-Units/#data-format).
+
+**Style › Main value** sets only the **Font** (28 px by default) and **Align** (left) of the main value.
+
+A card from an earlier version keeps the display units and decimals it had on its Style tab; the **Format** dialog opens with them filled in.
 
 ## Set favorable direction
 
-In **Style → Comparison color**:
+In **Style › Comparison color**:
 
 | Option | Effect | Default |
 | --- | --- | --- |
 | **Comparison direction** | **Higher is better** (sales), **Lower is better** (cost, response time, defect rate), **Follow measure**, **Neutral** (no judgement). | **Follow measure** for new cards, **Higher is better** in older reports |
-| **Favorable change color** | Colour of a favorable change. | Green |
-| **Unfavorable change color** | Colour of an unfavorable change. | Red |
+| **Favorable change color** | Color of a favorable change. | Green |
+| **Unfavorable change color** | Color of an unfavorable change. | Red |
 
-- The arrow shows the numeric direction; the colour shows whether that change is favorable. A downward arrow is green for a lower-is-better metric.
+- The arrow shows the numeric direction; the color shows whether that change is favorable. A downward arrow is green for a lower-is-better metric.
 - **Follow measure** uses the measure's **Direction** in the model (see [Measures](/documentation/Model/Measures-and-Calculated-Measures/)). A measure without a direction is treated as **Higher is better**.
 - Equal values are grey with no arrow. **Neutral** shows grey with an arrow.
-- If the status colour looks wrong, check **Comparison direction** and the measure's **Direction** in the model before swapping the colours.
+- If the status color looks wrong, check **Comparison direction** and the measure's **Direction** in the model before swapping the colors.
 
-## Layout, colour rules and empty values
+## Layout, color rules and empty values
 
 | Setting | Effect |
 | --- | --- |
-| **Layout → Layout** | **Default**, **Right** (comparisons beside the main value) or **Bottom** (comparisons side by side below it). In **Right** and **Bottom**, a comparison name that does not fit wraps to the next line; numbers stay on one line. |
-| **Data colors → Color** | Colour rules for the main value, including a value of 0. The rules have no value/percent switch because the card has a single value. See [Conditional colors](/documentation/Visualization/Conditional-Colors/). |
-| **Empty data → Show blank main value as** | Text shown when the main value is blank, such as — or 0, also when the query returns no rows. The card is then drawn with this text and blank comparisons instead of the empty-data message. Leave it empty to show the message. It is the same setting as **Empty values as** in the measure's field menu. |
+| **Layout › Layout** | **Default**, **Right** (comparisons beside the main value) or **Bottom** (comparisons side by side below it). In **Right** and **Bottom**, a comparison name that does not fit wraps to the next line; numbers stay on one line. |
+| **Data colors › Color** | Color rules for the main value, including a value of 0. The rules have no value/percent switch because the card has a single value. See [Conditional colors](/documentation/Visualization/Conditional-Colors/). |
+| **Empty data › Blank value as** | Text shown when the main value is blank, such as — or 0, also when the query returns no rows. The card is then drawn with this text and blank comparisons instead of the empty-data message. Leave it empty to show the message. It is the same setting as **Empty values as** in the measure's field menu. |
 
 The other **Empty data** options are described in [Empty data and errors](/documentation/Visualization/Empty-Data-and-Errors/).
 

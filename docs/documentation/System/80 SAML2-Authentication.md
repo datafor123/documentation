@@ -34,7 +34,7 @@ Select the **SAML 2.0** card ("Sign in through a SAML identity provider"). Field
 | Service provider (SP) | **SP entity ID** * | Entity ID of Datafor as registered at the IdP, e.g. `bi`. | Must match the IdP configuration. |
 | Service provider (SP) | **Allowed clock skew** * | Tolerated time difference between Datafor and the IdP, in minutes, e.g. `2`. | |
 | Service provider (SP) | **Message lifetime** * | How long a SAML message is accepted, in seconds, e.g. `300`. | Protects against replayed messages. |
-| User attribute mapping | **Username attribute** * | Assertion attribute that holds the username, e.g. `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`. | |
+| User attribute mapping | **Username attribute** * | Assertion attribute that holds the username, e.g. `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`. | Read from any attribute statement, as `xs:string` or untyped text. |
 | User attribute mapping | **Email attribute** | Attribute that holds the email address, e.g. `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress`. | |
 | User attribute mapping | **Name attribute** | Attribute that holds the full name, e.g. `http://schemas.microsoft.com/identity/claims/displayname`. | |
 | URL management | **Paths that skip single sign-on** | Paths that never go through single sign-on. | One path per line, or separated by commas. |

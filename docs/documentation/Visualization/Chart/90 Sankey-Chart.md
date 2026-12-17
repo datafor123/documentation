@@ -11,7 +11,7 @@ Show how a quantity flows between categories. Link width represents the measure 
 
 ## Prepare source, target and weight
 
-1. Add **Components → Charts → Flow & breakdown → Sankey** (a new Sankey is 480 × 320 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Flow & breakdown › Sankey** (a new Sankey is 480 × 320 px) and choose a model at the top of the **Analysis model** pane.
 2. Put the origin dimension in **Source**, the destination dimension in **Target**, and the flow quantity in **Measure**. Each group takes one field.
 3. Set **Filters** to the required population and period.
 4. Inspect a source-target table with the same measure before relying on the diagram.
@@ -30,10 +30,10 @@ Do not use percentages with different denominators as if they were additive flow
 
 | Option (Style) | Effect | Default |
 | --- | --- | --- |
-| **Data labels → Show** | Node names. | On |
-| **Data labels → Font** | Font of the node names. | |
-| **Data labels → Display units**, **Decimal places** | Unit and decimals of the values; see [Display units and decimal places](/documentation/Visualization/Display-Units/). | Auto for new Sankeys; Follow measure format in reports from earlier versions |
-| **Tooltip → Show Tooltip** | Hover tooltip with the exact value; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
+| **Data labels › Show** | Node names. | On |
+| **Data labels › Font** | Font of the node names. | |
+| **Data labels › Display units**, **Decimal places** | Unit and decimals of the values; see [Display units and decimal places](/documentation/Visualization/Display-Units/). | Auto for new Sankeys; Follow measure format in reports from earlier versions |
+| **Tooltip › Show Tooltip** | Hover tooltip with the exact value; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
 
 There are no settings for node width, node gap, orientation or link colors, and nodes are not reordered to reduce crossings. Give the chart enough width for the stages and enough height for the node count. Filter low-value paths or focus on one part of the process when labels and links overlap.
 

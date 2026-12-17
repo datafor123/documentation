@@ -11,7 +11,7 @@ A dynamic value is a placeholder in double braces that the report replaces when 
 
 ## Insert one
 
-In Text and Shape, use **Style → Content (or Text) → Insert dynamic value**; in Rich text, the toolbar's **Insert dynamic value**. Or type the placeholder.
+In Text and Shape, use **Style › Content (or Text) › Insert dynamic value**; in Rich text, the toolbar's **Insert dynamic value**. Or type the placeholder.
 
 ![Insert dynamic value in a Text component](./images/text-dynamic-values.png)
 

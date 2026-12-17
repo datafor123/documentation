@@ -85,7 +85,7 @@ The **Scroll list** shows a ranking or a list that scrolls up on its own, for ex
 | **Tooltips** | Optional. More fields shown when the pointer rests on a row. |
 | **Color** | Optional. Colors the progress bars, for example with conditional formatting. |
 
-**Style → List**
+**Style › List**
 
 | Setting | Default | What it does |
 | --- | --- | --- |

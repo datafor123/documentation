@@ -11,8 +11,8 @@ Display a dimension value as text, such as the selected region, store or product
 
 ## Show the selected region
 
-1. Add **Components → Charts → Cards & KPI → Dimension field** to the canvas. A new one is 200 × 100 px with its title hidden.
-2. Select an **Analysis model** in **Data** and put Region in **Field**.
+1. Add **Components › Charts › Cards & KPI › Dimension field** to the canvas. A new one is 200 × 100 px with its title hidden.
+2. Choose a model at the top of the **Analysis model** pane and put Region in **Field**.
 3. Set **Filters** to a single region for a fixed context label, or configure the report's filter interaction so the component receives the intended selection.
 4. Inspect the result with one, several and no matching members before styling.
 
@@ -41,10 +41,10 @@ Hovering the text shows the listed names. Names are shown as plain text, even if
 
 | Option | Effect | Default |
 | --- | --- | --- |
-| **Title → Show** | Shows a caption such as *Selected region* above the value. | Off for new components, on in older reports |
-| **Main value → Font** | Size, colour, bold, italic of the value. | 28 px |
-| **Main value → Align** | Horizontal alignment. | Left |
-| **Main value → Text wrap** | Wraps long names onto several lines. | On |
+| **Title › Show** | Shows a caption such as *Selected region* above the value. | Off for new components, on in older reports |
+| **Main value › Font** | Size, color, bold, italic of the value. | 28 px |
+| **Main value › Align** | Horizontal alignment. | Left |
+| **Main value › Text wrap** | Wraps long names onto several lines. | On |
 | **Empty data** | Message when no row matches. | Page setting |
 
 Give long product or store names enough width. Do not design the report as though a single value is guaranteed unless the filters enforce that. Avoid a specific region name as the empty-data text, because it could imply that a filter is active when no data matches.
@@ -53,4 +53,4 @@ Give long product or store names enough width. Do not design the report as thoug
 
 A label that changes while the related charts stay unchanged misleads readers: when you change the controlling filter, both the text and the charts must update, so check the interactions for every target component.
 
-If the component shows several values or ends with "…", narrow its filters or the controlling selection to one member. If it shows an unexpected value, check the model, exact field and filter subscriptions. For a fixed heading or a sentence assembled with dynamic values, use **Assists → Text** instead.
+If the component shows several values or ends with "…", narrow its filters or the controlling selection to one member. If it shows an unexpected value, check the model, exact field and filter subscriptions. For a fixed heading or a sentence assembled with dynamic values, use **Assists › Text** instead.

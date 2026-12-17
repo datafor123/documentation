@@ -1,13 +1,13 @@
 ---
 title: Table Styles
 permalink: /documentation/Visualization/Table-Styles/
-description: Give a Table, Pivot table, Tree table or Parent-child table a complete look with one template, an accent colour and a density.
+description: Give a Table, Pivot table, Tree table or Parent-child table a complete look with one template, an accent color and a density.
 createTime: 2026/10/09 14:00:00
 ---
 
 # Table Styles
 
-A table style sets the header, banding, grid lines, subtotal and total colours and row height of a table in one step. It is available on **Table**, **Pivot table**, **Tree table** and **Parent-child table**, in **Style → Table style**.
+A table style sets the header, banding, grid lines, subtotal and total colors and row height of a table in one step. It is available on **Table**, **Pivot table**, **Tree table** and **Parent-child table**, in **Style › Table style**.
 
 ![Table style group: template, Accent and Density](./images/table-style-group.png)
 
@@ -30,13 +30,13 @@ Click the template button to open the gallery.
 | Dark | **Dark**, **Dark accent** | Dark component background with light text. |
 | Other | **None** | Transparent, bold header only. |
 
-**Accent** colours the template: **Auto** uses the first colour of the report's colour scheme, or pick one of eight presets or **Custom color**. Classic, Three-line and None have no accent. On solid accent fills the text switches between white and dark so it stays readable.
+**Accent** colors the template: **Auto** uses the first color of the report's color scheme, or pick one of eight presets or **Custom color**. Classic, Three-line and None have no accent. On solid accent fills the text switches between white and dark so it stays readable.
 
 **Density** sets the row height: **Compact**, **Standard** or **Spacious** (22, 28 or 36 px for most templates).
 
 ## Templates and your own settings
 
-- A setting you change on the table, such as the header font colour, overrides the template. The control shows **↺** after its label; click it to go back to the template value.
+- A setting you change on the table, such as the header font color, overrides the template. The control shows **↺** after its label; click it to go back to the template value.
 - Changing the template keeps the settings you changed.
 - **Reset to template style** clears all appearance changes. Conditional formatting, column widths and alignment are kept.
 - Templates never change font size, font family, column widths, alignment or conditional formatting.

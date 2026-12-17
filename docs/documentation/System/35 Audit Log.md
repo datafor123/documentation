@@ -39,7 +39,7 @@ The full list, by group:
 | Group | Operations |
 | --- | --- |
 | **Authentication** | Log in, Log out, Failed login |
-| **Users & roles** | Create user, Edit user, Delete user, Import users, Reset password, Change own password, Create role, Delete role |
+| **Users & roles** | Create user, Edit user, Delete user, Hand over private content, Import users, Reset password, Change own password, Create role, Delete role |
 | **Reports** | Open report, Create report, Edit report, Delete report, Copy report, Move report, Restore report, Permanently delete report |
 | **Sharing** | Open share, Create share, Edit share, Delete share |
 | **Folders** | Create folder, Edit folder, Delete folder, Copy folder, Move folder, Restore folder, Permanently delete folder |
@@ -63,6 +63,8 @@ The last three groups appear only when their plugins are installed.
 Every record has the time, the user (login name and display name), the operation, the object (type, name, path and ID), the result with the failure reason, the duration, the IP address and the source: **Web** for the browser, **Token** for calls signed in with a token, **System** for work the server did on its own. The details add the browser's user agent, the session, the server node, and operation-specific values.
 
 Operations that change settings keep the old and new value of each field: **Edit user** (including roles, user type and whether the account is enabled), **Change access permissions** (one row per user or role whose permission changed, plus owner and inheritance), **Edit system settings**, **Edit audit settings**. Passwords, tokens and verification codes are never stored; a changed password shows only that it changed.
+
+**Delete user** and **Hand over private content** record what happened to the user's private files: whether they were handed over or deleted, the recipient, the number of files and the folder they were moved to, for example `/home/admin/From demo3`. See [Deleting users](/documentation/System/Users/#_9-deleting-users-and-handing-over-their-private-content).
 
 ### Behavior worth knowing
 

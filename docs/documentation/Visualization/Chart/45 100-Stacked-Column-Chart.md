@@ -11,24 +11,24 @@ Columns or bars normalised to a whole: each segment is a share of its category t
 
 ## Column or bar
 
-Both are in **Components → Charts → Column & bar** and work the same way apart from the orientation. Use the bar for categories with long names.
+Both are in **Components › Charts › Column & bar** and work the same way apart from the orientation. Use the bar for categories with long names.
 
 | | **100% stacked column** | **100% stacked bar** |
 | --- | --- | --- |
 | Category field group | **X-axis** | **Y-axis** |
 | Data label **Position** | **Inside top** (default), **Center**, **Inside bottom** | **Inside left** (default), **Center**, **Inside right** |
-| Value axis | **Y axis**, fixed 0–100% | **X axis**, fixed 0–100%; **X axis → Show axis name** shows its title (the measure name), on for new charts, off in older reports |
-| Bar-only settings | – | **Bar → Right margin** (empty = automatic, **0** = no margin), **Y axis → Label width** (40–800 px, default 50 px) |
+| Value axis | **Y axis**, fixed 0–100% | **X axis**, fixed 0–100%; **X axis › Show axis name** shows its title (the measure name), on for new charts, off in older reports |
+| Bar-only settings | – | **Bar › Right margin** (empty = automatic, **0** = no margin), **Y axis › Label width** (40–800 px, default 50 px) |
 
-**Bar → Space (%)** (default 20) and **Round corners** (default **None**) are available on both.
+**Bar › Bar spacing (%)** (default 20) and **Round corners** (default **None**) are available on both.
 
 ## Build a sales-mix chart
 
-1. In **Components → Charts → Column & bar**, click **100% stacked column** or **100% stacked bar**, then click the canvas. A new chart is 400 × 300 px.
-2. In **Data**, choose an **Analysis model** and fill the field groups. Click **Back** after each selection.
+1. In **Components › Charts › Column & bar**, click **100% stacked column** or **100% stacked bar**, then click the canvas. A new chart is 400 × 300 px.
+2. Choose a model at the top of the **Analysis model** pane. Drag fields into the boxes on the **Data** tab, or click **+** under a box and pick a field.
 3. Set **Filters** to a defined period, such as Year = 2025. Keep months in chronological order and include the year when comparing several years.
 
-| Field group | Example | Purpose |
+| Box | Example | Purpose |
 | --- | --- | --- |
 | **X-axis** (column) or **Y-axis** (bar) | Month | One column or bar per member. |
 | **Legend** | Region | One segment per member. |
@@ -43,18 +43,18 @@ Read each segment as a share of its category: 30 out of 100 and 300 out of 1,000
 
 | Option | Effect | Default |
 | --- | --- | --- |
-| **Data labels → Show** | Labels on the segments. | Off |
-| **Data labels → Content** | **Percent** (share of the column or bar) or **Value** (the measure value). | **Percent** |
-| **Data labels → Position** | See [Column or bar](#column-or-bar). | **Inside top** / **Inside left** |
-| **Data labels → Font** | Size, colour, bold, italic. | – |
-| **Tooltip → Show Tooltip** | Turns the data tooltip on or off. | On |
+| **Data labels › Show** | Labels on the segments. | Off |
+| **Data labels › Content** | **Percent** (share of the column or bar) or **Value** (the measure value). | **Percent** |
+| **Data labels › Position** | See [Column or bar](#column-or-bar). | **Inside top** / **Inside left** |
+| **Data labels › Font** | Size, color, bold, italic. | – |
+| **Tooltip › Show Tooltip** | Turns the data tooltip on or off. | On |
 
 ![100% stacked column in Preview: Category L1 share of Net Sales in each Region, with Percent labels](../images/current/percent-stacked-column-labels.jpg)
 
 - There is no **Display units**, **Decimal places**, **Show total** or **Hide labels below (%)**. Format raw values through the measure's **Format**.
 - The tooltip shows the share followed by the value, for example *34.5% (334,626.13)*.
-- Right-click → **Copy value** copies what the label shows: the share by default, the value when **Content** is **Value**.
-- Labels inside segments that do not fit are hidden; new charts choose dark or light label text by segment colour. See [Data labels](/documentation/Visualization/Clustered-Column-Chart/#data-labels).
+- Right-click › **Copy value** copies what the label shows: the share by default, the value when **Content** is **Value**.
+- Labels inside segments that do not fit are hidden; new charts choose dark or light label text by segment color. See [Data labels](/documentation/Visualization/Clustered-Column-Chart/#data-labels).
 
 ## Negative values and zeros
 
@@ -67,7 +67,7 @@ Read each segment as a share of its category: 30 out of 100 and 300 out of 1,000
 
 - The value axis is fixed at 0–100% (extended past 0 for negative values) and has no minimum or maximum inputs.
 - Hiding a series in the legend does not renormalise the others: the remaining segments keep their share of all series and no longer fill the column or bar. Show all series to compare full columns.
-- **Round corners** (**Style → Bar**) rounds only the outer end of each stack.
+- **Round corners** (**Style › Bar**) rounds only the outer end of each stack.
 - **Analytics** offers fixed lines (0–100) and bands, but no statistic lines; see [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
 - Switching between the column and the bar keeps axis and label settings on the matching axis; see [Switch between column and bar charts](/documentation/Visualization/Clustered-Column-Chart/#switch-between-column-and-bar-charts).
 

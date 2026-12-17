@@ -1,7 +1,7 @@
 ---
 title: Measures and Calculated Measures
 permalink: /documentation/Model/Measures-and-Calculated-Measures/
-description: Configure Measures, create calculated and quick measures, and change or remove Measures without breaking reports.
+description: Configure Measures, create calculated and quick measures, let AI draft and check a formula from one sentence, and change or remove Measures without breaking reports.
 createTime: 2026/09/03 21:51:09
 ---
 
@@ -28,13 +28,13 @@ Select a Measure in the **Analysis model** tree and configure its properties.
 | **Aliases** | Other terms users or AI may use for the same measure. |
 | **Unit** | Currency, percentage, quantity, duration, or another business unit. Stored as a language-neutral code and shown in each user's language. |
 | **Display scale** | Default magnitude (K, M, B; 万, 亿) in which reports show the measure. See [Units and Display Scale](/documentation/Model/Units-and-Display-Scale/). |
-| **Direction** | **Higher is better**, **Lower is better**, or **Neutral**. Besides guiding the Agent, it colours comparisons on **Measure card** and **KPI trend card** when the card's **Comparison direction** is **Follow measure**: with **Lower is better** a decrease uses the favorable colour, with **Neutral** changes are grey. |
+| **Direction** | **Higher is better**, **Lower is better**, or **Neutral**. Besides guiding the Agent, it colors comparisons on **Measure card** and **KPI trend card** when the card's **Comparison direction** is **Follow measure**: with **Lower is better** a decrease uses the favorable color, with **Neutral** changes are grey. |
 | **Default time field** | Date context the Agent should use for this Measure. |
 | **Recommended dimensions** | Dimensions normally used to analyze the measure. |
 
 Available aggregation types include Sum, Average, Min, Max, Count, Distinct Count, population or sample standard deviation, and population or sample variance. Choose the method from the business meaning: for example, a unit price usually needs Average rather than Sum.
 
-Median is not offered in the modeler, because several databases cannot compute it. Report authors can still choose it for one component field with **More → Aggregation → Median** in the report designer; see [Aggregation for Measures](/documentation/Analysis/Aggregation-for-Measures/).
+Median is not offered in the modeler, because several databases cannot compute it. Report authors can still choose it for one component field with **More › Aggregation › Median** in the report designer; see [Aggregation for Measures](/documentation/Analysis/Aggregation-for-Measures/).
 
 ### Default format of new measures
 
@@ -73,6 +73,27 @@ Reference a model Measure with syntax such as:
 
 An unknown Measure reference produces a diagnostic warning.
 
+## Let AI draft the formula
+
+When AI is available to you, the **New measure** dialog starts with a box above the fields. Say in one sentence what to compute, in business words, and press Enter or click **Generate**. Name the condition too, such as "completed orders only"; the draft turns it into a filter on the right members.
+
+![New measure dialog with the request Gross margin rate: sales minus cost, divided by sales, completed orders only; the generated Caption, Format 0.00% and IIF formula; What it computes; and Check on the data with Sales, Cost and the new measure by Category and a Total row](./images/analysis-model-ai-draft-measure.png)
+
+AI reads the model's measures and the members it needs (*Reading members…*), drafts the formula, and has the engine check it (*Validating…*). If the engine refuses the draft, AI revises it once. The draft fills in:
+
+- **Caption** (when editing an existing measure, the caption stays) and **Format**, such as `0.00%` for a rate;
+- **Formula**, laid out over several lines. A division usually gets a guard that returns an empty value when the denominator is empty or zero;
+- **What it computes**: the definition in plain words;
+- **Check on the data**: the new measure next to the measures it uses, by one level of the model, with a **Total** row. Compare a few figures with what you expect before you click **Add**.
+
+Read the formula before you add it, as you would for one written by a colleague. The figures in **Check on the data** are computed with the generated formula; after you edit the formula they no longer match it, and the dialog says so. A formula with a parameter, or one computed along the rows of a report, is not computed in the dialog.
+
+When you add the measure without changing the formula, **What it computes** becomes the measure's **Description**, so the AI Agent and report authors read the same definition.
+
+To change an existing calculated measure, open it and say what to change, such as "only paid orders". If the model already has a measure that computes the same thing, AI says so (*The model already has “Gross Margin Rate”. Use it instead of creating another.*) and drafts nothing; one definition per figure keeps answers consistent.
+
+If the engine still refuses the revised draft, it stays in the formula box for you to fix, or you can say it another way and generate again.
+
 ## Use a quick measure
 
 Quick measures generate formulas for common patterns. Current template groups include:
@@ -100,6 +121,7 @@ Always review [Model Diagnostics](/documentation/Model/Model-Diagnostics/) after
 
 ## Related topics
 
+- [Business Questionnaire](/documentation/Model/Business-Questionnaire/)
 - [Business Semantics for AI](/documentation/Model/Business-Semantics-for-AI/)
 - [Units and Display Scale](/documentation/Model/Units-and-Display-Scale/)
 - [Time Semantics and Default Time Settings](/documentation/Model/Time-Dimensions-and-Time-Intelligence/)

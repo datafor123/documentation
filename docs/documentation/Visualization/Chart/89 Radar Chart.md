@@ -11,7 +11,7 @@ Compare profiles across a small set of dimensions arranged around a circle. Use 
 
 ## Build a comparison profile
 
-1. Add **Components → Charts → Other → Radar** (a new radar is 400 × 300 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Other › Radar** (a new radar is 400 × 300 px) and choose a model at the top of the **Analysis model** pane.
 2. Put the dimension naming the criteria in **Radial axes**. Each member becomes a spoke.
 3. Put the score or other comparable value in **Measures**.
 4. Use **Legend** to separate the entities you want to compare, such as Store or Team. Alternatively, compare compatible measures; check the available bindings after adding them.
@@ -25,14 +25,14 @@ Do not put currency, headcount and percentage values on a shared profile without
 
 | Option (Style) | Effect | Default |
 | --- | --- | --- |
-| **Position → Horizontal**, **Vertical** | Position of the radar's center in the component, in percent. | 50%, 50% |
-| **Plot area → Diameter** | Diameter as a percentage (10–100) of the component's shorter side. Leave room for the axis labels. | 75% for new radars; 60% in reports from earlier versions |
-| **Plot area → Fill color** | Fills the polygons. | Off |
-| **Axis labels → Show** | Shows the category names at the end of each spoke. | On |
-| **Axis labels → Value scale** | Shows value ticks on the top axis. | On for new radars; off in reports from earlier versions |
-| **Axis labels → Font** | Font of the category names. | 12 px |
+| **Position › Horizontal**, **Vertical** | Position of the radar's center in the component, in percent. | 50%, 50% |
+| **Plot area › Diameter** | Diameter as a percentage (10–100) of the component's shorter side. Leave room for the axis labels. | 75% for new radars; 60% in reports from earlier versions |
+| **Plot area › Fill color** | Fills the polygons. | Off |
+| **Axis labels › Show** | Shows the category names at the end of each spoke. | On |
+| **Axis labels › Value scale** | Shows value ticks on the top axis. | On for new radars; off in reports from earlier versions |
+| **Axis labels › Font** | Font of the category names. | 12 px |
 | **Legend** | Show, font, pagination and position; see [Legends](/documentation/Visualization/Legends/). Legend markers are dots. | |
-| **Tooltip → Show Tooltip** | Hover tooltip, in the same style as other charts; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
+| **Tooltip › Show Tooltip** | Hover tooltip, in the same style as other charts; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
 
 **Value scale** labels only the top axis, which is the first category in the data. All axes share one range, split into 4 divisions on whole numbers, so the labels apply to every spoke. The unit (K, M or B) is chosen from the tick interval and the maximum. The minimum at the center is not labelled.
 

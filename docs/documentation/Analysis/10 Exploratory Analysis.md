@@ -32,7 +32,7 @@ The menu is available on charts in the report and in the editor, not on GIS maps
 
 In a **table** or **pivot table**, right-click a cell and choose **View details**. The details are those of the cell's row and column members: right-clicking the *Furniture* × *2025* cell of a pivot table with Category on rows and Year on columns lists Furniture in 2025, broken down to the most detailed level of both hierarchies. Total and subtotal cells and the *Others* row of a row limit do not offer it.
 
-The switch is **Actions → Interactions → View details**. Since 10.03 it is on for new charts, tables and pivot tables; components created earlier keep their setting, so turn it on where readers need it, and off on components whose details readers should not browse. The rows are aggregated at the most detailed model level, not raw fact rows; data permissions apply; the table stops at the page's **Max query records**.
+The switch is **Actions › Interactions › View details**. Since 10.03 it is on for new charts, tables and pivot tables; components created earlier keep their setting, so turn it on where readers need it, and off on components whose details readers should not browse. The rows are aggregated at the most detailed model level, not raw fact rows; data permissions apply; the table stops at the page's **Max query records**.
 
 ## The component toolbar
 
@@ -47,7 +47,7 @@ Point to a component (tap on a touch screen) to show its toolbar:
 
 ![Conditions applied to a component](../Visualization/Filters/images/conditions-popover.png)
 
-Authors set when the toolbar appears in **Style → Toolbar → Display mode**: **Show on hover** (default), **Always visible** or **Hidden**.
+Authors set when the toolbar appears in **Style › Toolbar › Display mode**: **Show on hover** (default), **Always visible** or **Hidden**.
 
 ## Choose the right tool
 

@@ -25,7 +25,7 @@ Open **Settings › Access & Integration › Single sign-on**. Each method has a
 
 Each card shows the method's status: **On** (enabled), **Off** (configured but not enabled), **Not set up** (the method's address field is empty: **LDAP URL**, **Authorization endpoint**, **IdP SSO URL** or **CAS server URL**) or **Unknown** (the status could not be read). Select a card to show that method's settings below the cards. If the current method has unsaved changes, Datafor asks you to save or discard them first; the cards refresh after each save.
 
-Each method has its own **Enable** switch. While it is off, the fields are greyed out.
+Each method has its own **Enable** switch. While it is off, the fields are greyed out. In a multi-tenant installation each tenant has its own settings on this page.
 
 <div align="left"><img src="./images/settings-sso.png" alt="Single sign-on page with the LDAP, OAuth 2.0, SAML 2.0 and CAS cards, each showing Not set up, and the LDAP settings below" width="80%" /></div>
 
@@ -46,9 +46,9 @@ OAuth 2.0, SAML 2.0 and CAS send the browser to the identity provider and back. 
 3. **The user signs in at the provider**, which then sends the browser back to Datafor.
 4. **Datafor checks the result and reads the user name.**
    - OAuth 2.0: Datafor exchanges the code for an access token at the **Token endpoint**, calls the **UserInfo endpoint** with it, and reads the user name with **Username JSONPath**.
-   - SAML 2.0: Datafor checks the response's signature with the **IdP signing certificate** and reads the **Username attribute**.
-   - CAS: Datafor validates the ticket at the **CAS server URL** (CAS 2.0 protocol) and takes the user name CAS returns.
-5. **Datafor finds the Datafor user with that login name.** A user who is not active in Datafor is not signed in. A user who does not exist is created when **Create users on first sign-in** is selected (see [New users](#new-users)); otherwise the user is not signed in.
+   - SAML 2.0: Datafor checks the response's signature with the **IdP signing certificate** and reads the **Username attribute**. Attributes are read from every attribute statement of the assertion, whether the provider sends them as `xs:string` or as untyped text.
+   - CAS: Datafor validates the ticket at the **CAS server URL** (CAS 2.0 protocol) and takes the user name CAS returns. The service address is the requested address exactly as the browser sent it, minus `ticket`, so report links with encoded characters in the query string, such as `%20` or `%2F`, are validated against the same address they were issued for.
+5. **Datafor finds the Datafor user with that login name** in the tenant whose address the sign-in started from, and the session gets that tenant's user type, roles and permissions. A user who is not active in Datafor is not signed in. A user who does not exist is created when **Create users on first sign-in** is selected (see [New users](#new-users)); otherwise the user is not signed in.
 6. **Datafor creates a session** and opens the page the user originally requested.
 
 If more than one of OAuth 2.0, SAML 2.0 and CAS is on, CAS is tried first, then OAuth 2.0, then SAML 2.0. Turn on only one of them.

@@ -13,7 +13,7 @@ An Analysis Model is the semantic layer between a data source and Datafor report
 
 | Object | Purpose |
 | --- | --- |
-| **Table** | A source table or database view, or a model-defined SQL View. |
+| **Table** | A source table or database view, or a query defined in the model with the [Query Editor](/documentation/Model/Query-Editor/). |
 | **Relationship** | Defines how two tables are joined and the cardinality of each side. |
 | **Dimension** | Groups descriptive attributes used to filter, group, and drill into data. |
 | **Attribute** | A business-facing field such as Store, Product, Status, or Order Date. |
@@ -25,11 +25,11 @@ An Analysis Model is the semantic layer between a data source and Datafor report
 
 ## Modeler workspace
 
-<div align="left"><img src="./images/analysis-model-designer-overview.png" alt="Modeler showing the Data panel, model canvas, Analysis model tree, Attributes panel, and the diagnostics bar" width="100%" /></div>
+<div align="left"><img src="./images/analysis-model-designer-overview.png" alt="Modeler with the model Lakeview Plaza Stores: toolbar with the New query tooltip, Data panel with three tables, the canvas with dim_date, fact_shop_month and dim_shop, the Analysis model tree with Date, Store and Operations, the Attributes panel, and the diagnostics bar" width="100%" /></div>
 
 | Area | Use it to |
 | --- | --- |
-| **Toolbar** | Refresh connection metadata, undo or redo model edits, open **Data security setting** (gear), create a SQL View, and save the model. |
+| **Toolbar** | Refresh connection metadata, undo or redo model edits, open **Data security setting** (gear), open the Query Editor with **New query**, and save the model. |
 | **Data panel** | Select a datasource and schema, search tables, preview data, and add tables to the model. |
 | **Canvas** | Inspect tables, arrange the model, and create or edit relationships. |
 | **Analysis model** | Manage Dimensions, Attributes, Hierarchies, Measures, and calculated measures. |
@@ -53,7 +53,7 @@ Diagnostics detect many structural and semantic problems, but they cannot prove 
 - [Managing Analysis Models](/documentation/Model/Managing-Analysis-Models/)
 - [Creating an Analysis Model](/documentation/Model/Creating-an-Analysis-Model/)
 - [Working with Tables and the Canvas](/documentation/Model/Working-with-Tables-and-the-Canvas/)
-- [Creating SQL Views](/documentation/Model/Creating-SQL-Views/)
+- [Query Editor](/documentation/Model/Query-Editor/)
 - [Establishing Table Relationships](/documentation/Model/Establishing-Table-Relationships/)
 - [Advanced Relationship Modeling](/documentation/Model/Advanced-Relationship-Modeling/)
 - [Tidy Model into a Star Schema](/documentation/Model/Tidy-Model-into-a-Star-Schema/)

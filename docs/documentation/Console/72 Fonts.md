@@ -15,8 +15,8 @@ Fonts are set at four places. The interface font and report fonts are independen
 | Font | Where | Applies to |
 | --- | --- | --- |
 | Interface font | **Settings › General › Branding › Basics › Interface font** | Console and editor text only |
-| Default for new reports | **Settings › General › System configuration → Report default font** | Reports created afterwards, stored on their first save |
-| Report default font | Report editor → **Page → Style → Report default font** | Every element of that report without a font of its own, including tooltips |
+| Default for new reports | **Settings › General › System configuration › Report default font** | Reports created afterwards, stored on their first save |
+| Report default font | Report editor → **Page › Style › Report default font** | Every element of that report without a font of its own, including tooltips |
 | Element font | A component's **Style** → any **Font** control | One title, label, legend, axis or cell style |
 
 Datafor does not ship font files. A font is used only when it is installed on the viewer's computer; otherwise the next font of the built-in fallback list is used, ending with the system sans-serif and Chinese fonts. The same report can look slightly different on Windows and macOS.
@@ -32,7 +32,7 @@ The list depends on the interface language: Simplified Chinese, Traditional Chin
 
 ## Default font of new reports
 
-In **Settings › General › System configuration → Reports → Report default font**, choose a font or **System default**. New reports store it on their first save; changing it later does not affect existing reports. See [System Configuration](/documentation/System/System-Configuration/).
+In **Settings › General › System configuration › Reports › Report default font**, choose a font or **System default**. New reports store it on their first save; changing it later does not affect existing reports. See [System Configuration](/documentation/System/System-Configuration/).
 
 ## Report default font
 

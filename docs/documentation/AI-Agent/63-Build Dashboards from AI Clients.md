@@ -7,7 +7,7 @@ createTime: 2026/12/06 12:00:00
 
 # Build Dashboards from Claude and ChatGPT
 
-Since 10.03, you can describe a dashboard in Claude, ChatGPT or another AI app connected to Datafor and get a Datafor report back. Say who it is for and what it should show. The app asks Datafor the questions, lays out the page and shows you a picture of it in the conversation. You ask for changes in plain words. When it looks right, you open it in Datafor, adjust anything you like and save it.
+You can describe a dashboard in Claude, ChatGPT or another AI app connected to Datafor and get a Datafor report back. Say who it is for and what it should show. The app asks Datafor the questions, lays out the page and shows you a picture of it in the conversation. You ask for changes in plain words. When it looks right, you open it in Datafor, adjust anything you like and save it.
 
 The result is an ordinary Datafor report, not a picture or a copy of numbers:
 
@@ -81,7 +81,8 @@ Ask in your own words; the app translates the request into the page description 
 | **Text with live numbers** | "A sentence at the top with total sales and the best region." Numbers and names in text are taken from results and recomputed when the report runs, so they follow the data and the filters. |
 | **Calculations** | "Add each region's share of the total", "show the growth against the previous month". Datafor recomputes them whenever the report runs; with a dry run the app can show you their values first. |
 | **Number display** | Sorting, value labels, units ("in millions"), reference lines (a value or the average), colors by rule on a pivot table ("negative growth in red with a down arrow"). |
-| **Look** | An accent color and palette, colors for specific members ("West always blue"), fonts and sizes, card background, borders and corners, page background, a logo or another picture you give the app. |
+| **Theme** | One of the report themes by name or description: Simple, Business, Teal, Warm, Muted, Dark, Tech Blue or Graphite ("use the dark theme", "navy title bands like our business reports"). A new report gets Simple unless you ask; a change to a saved report keeps its theme. To match an existing report, name it ("in the theme of our Monthly Store Review"): the app can read a report's theme. |
+| **Look** | An accent color and palette on top of the theme, colors for specific members ("West always blue"), fonts and sizes, card background, borders and corners, page background, a logo or another picture you give the app. |
 | **Several pages** | "One page for the overview, one per region." Up to 8 pages of up to 24 items, with section headings; a filter placed above the pages applies to all of them. |
 
 To check a larger page before anything is created, ask *Show me the plan first*. The app then does a dry run: Datafor returns what each item will draw and the value of every calculation, and nothing is stored.
@@ -105,7 +106,7 @@ The app can read the structure of a report you can open and build a new one like
 
 > Find our *Monthly Store Review* report in Datafor and build the same page for the Northeast region in 2025.
 
-It looks the report up by name, link or folder and gets its tabs, components, metrics, groupings and filter values, but not its data. It then asks Datafor the questions the new page needs and builds a new draft. The existing report is never changed.
+It looks the report up by name, link or folder and gets its tabs, components, metrics, groupings, filter values and theme, but not its data. It then asks Datafor the questions the new page needs and builds a new draft. The existing report is never changed.
 
 ## 5. Tips
 

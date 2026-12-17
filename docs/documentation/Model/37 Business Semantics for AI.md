@@ -1,7 +1,7 @@
 ---
 title: Business Semantics for AI
 permalink: /documentation/Model/Business-Semantics-for-AI/
-description: Describe dimensions, attributes and measures in business language, set semantic roles, units, default dates and ratio formulas, and bind measures to Metrics Library, so that the AI Agent maps questions to the right fields.
+description: Describe dimensions, attributes and measures in business language, set semantic roles, units, default dates, records excluded by default and ratio formulas, and bind measures to Metrics Library, so that the AI Agent maps questions to the right fields.
 createTime: 2026/09/03 21:51:10
 ---
 
@@ -12,6 +12,8 @@ Business semantics make technical model objects understandable to report authors
 Select an object in the **Analysis model** tree or on the canvas and edit it in the **Attributes** panel on the right. The panel is grouped into **Core**, **Business semantics**, **Advanced** (attributes only) and **Metric governance** (measures only). Besides the caption, the AI Agent reads **Semantic role** and **Data Format** in **Core**, and the **Business semantics** and **Metric governance** groups.
 
 The metadata does not have to be perfect, but it has to be readable and written in business language. When a particular phrasing does not work, fix the description or aliases first; you rarely need to restructure the model.
+
+To find out what is missing, let AI ask: the [Business Questionnaire](/documentation/Model/Business-Questionnaire/) reads the model, asks about the conventions it cannot see in the data, and fills in most of the fields below from your answers.
 
 ## Configure the model
 
@@ -106,6 +108,7 @@ For each user-visible Measure or calculated measure, set a precise Caption and D
 | **Direction** | Business semantics | **Higher is better**, **Lower is better** or **Neutral**: whether a change is described as good or bad. Set **Lower is better** for costs and return rates. |
 | **Default time field** | Business semantics | The date that "this year" is read against for this measure; see below. |
 | **Recommended dimensions** | Business semantics | One to three Dimensions users most often split this measure by. When a question asks for a breakdown without naming the axis, the Agent groups by these first; it also breaks down a change ("why did sales fall?") by them, and the suggested questions on the model's start page use them. A Dimension the user names always wins, and no grouping is added to a question that did not ask for one. |
+| **Excluded by default** | Business semantics | Records the Agent leaves out of this measure unless a question is about them, such as *Store Sales / Status is Cancelled, Test*. It is set only through the [Business Questionnaire](/documentation/Model/Business-Questionnaire/); the × next to an entry removes it. Calculated measures do not have it. |
 
 <div align="left"><img src="./images/analysis-model-net-sales-business-semantics.png" alt="Measure Business semantics showing description, aliases, unit, direction, default time field, recommended dimensions and the collapsed Metric governance group" width="250px" /></div>
 
@@ -168,11 +171,13 @@ Before users start asking the AI Agent about a model:
 3. Define Measure units and directions.
 4. Set the model's Default time dimension when most Measures follow the same date, and give each Measure that follows a different date its own Default time field; the Agent reads the Measure's field first and the model's Dimension when the Measure declares none.
 5. Resolve semantic-completeness hints in Diagnostics.
+6. Answer the [Business Questionnaire](/documentation/Model/Business-Questionnaire/), at least the questions under **Business conventions**.
 
 Saving the model builds or updates its AI knowledge index in the background while **Auto-build knowledge index** is on (the default, at the top of **Settings › AI Agent › Knowledge indexes**). Administrators can also start it from the model's **Prep data for AI** action on the Models page, and follow its progress under **Settings › AI Agent › Knowledge indexes**.
 
 ## Related topics
 
+- [Business Questionnaire](/documentation/Model/Business-Questionnaire/)
 - [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/)
 - [Measures and Calculated Measures](/documentation/Model/Measures-and-Calculated-Measures/)
 - [Units and Display Scale](/documentation/Model/Units-and-Display-Scale/)

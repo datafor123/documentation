@@ -1,7 +1,7 @@
 ---
 title: Table
 permalink: /documentation/Visualization/Table/
-description: Build a table of dimensions and measures, set its columns, totals and layout, and highlight values with colours, data bars and icons.
+description: Build a table of dimensions and measures, set its columns, totals and layout, and highlight values with colors, data bars and icons.
 createTime: 2026/09/01 22:03:26
 ---
 
@@ -13,8 +13,8 @@ A **Table** shows the fields in **Fields** as columns, with one row for each com
 
 ## Build a table
 
-1. In **Components → Charts → Tables**, click **Table**, then click the canvas. A new table is 480 × 300 px.
-2. On **Data**, choose the **Analysis model**.
+1. In **Components › Charts › Tables**, click **Table**, then click the canvas. A new table is 480 × 300 px.
+2. Choose a model at the top of the **Analysis model** pane.
 3. Add fields to **Fields** in the order the columns should appear, for example *Region, Net Sales, Gross Margin Rate, Order Count*. Dimensions and measures can be mixed.
 4. Add **Filters** if the table should show only part of the data.
 
@@ -48,14 +48,14 @@ The **Style** tab starts with **Table style**, which sets the whole look in one 
 
 | Group | Main settings |
 | --- | --- |
-| **Grid** | **Grid line direction** (All, Horizontal only, Vertical only, None), **Top and bottom rules**, odd and even row background, hover colour, **Row height**, **Column size**, **Fit columns to width** |
+| **Grid** | **Grid line direction** (All, Horizontal only, Vertical only, None), **Top and bottom rules**, odd and even row background, hover color, **Row height**, **Column size**, **Fit columns to width** |
 | **Header** | **Headers alignment**, background, font, **Header divider**, **Text wrap** |
 | **Content** | Font, **Text wrap**, **Column alignment**, **Row number**, **Freeze columns** |
 | **Grand total** | **Grand total** on or off, **Caption** (default *Grand total*), background, font, **Total divider** |
 | **Empty data** | The message shown when the query returns no rows |
 | **Tooltip** | **Show full text on hover**: shows the complete cell text when it is cut off |
 
-Layout behaviour worth knowing:
+Layout behavior worth knowing:
 
 - **Fit columns to width** (on for new tables) widens the columns you have not resized so the table fills the component. Columns you dragged keep their width. Tables wider than the component are not changed.
 - **Freeze columns** (0–20) keeps the first columns in place when readers scroll sideways. If the number is larger than the columns that can be frozen, or the component is too narrow, fewer columns are frozen.

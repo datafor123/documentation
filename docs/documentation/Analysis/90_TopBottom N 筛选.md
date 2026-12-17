@@ -12,7 +12,7 @@ createTime: 2026/09/01 22:03:26
 ## Set a row limit
 
 1. Select the component and open **Data**.
-2. Hover the dimension (for example *Province*) and choose **⋮ → Row limit**. You can also set it on a measure; the **Sort measure** then defaults to that measure.
+2. Hover the dimension (for example *Province*) and choose **⋮ › Row limit**. You can also set it on a measure; the **Sort measure** then defaults to that measure.
 3. Turn on **Enable row limit**.
 4. Choose **Type** (**Top N** or **Bottom N**), the **Sort measure** and the **Row limit**, for example 5.
 5. To keep the rest, turn on **Group the rest as "Others"** and, if you like, change **Name for "Others"** (up to 50 characters).

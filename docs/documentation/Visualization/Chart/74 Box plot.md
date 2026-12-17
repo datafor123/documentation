@@ -11,7 +11,7 @@ Compare the spread of a measure across observations, optionally separated into g
 
 ## Choose the observation first
 
-1. In **Components → Charts → Distribution & correlation**, add **Box plot** and select an **Analysis model** in **Data**.
+1. In **Components › Charts › Distribution & correlation**, add **Box plot** and choose a model at the top of the **Analysis model** pane.
 2. Bind **Sample** to Product, **Group** to Region and **Measure** to Net Sales.
 3. Set **Filters**, such as Year = 2025. Each product contributes its sales in the region for that period as one observation.
 4. Add supporting fields to **Tooltips** if needed. Omit **Group** for a single box.
@@ -37,7 +37,7 @@ A new box plot is placed at 400 × 300 px, with **Display units** set to **Auto*
 
 The box spans the lower to the upper quartile, covering the middle half of the observations; the line inside marks the median. Quartiles use linear interpolation (the method of Excel's QUARTILE.INC). Empty samples are ignored. A group with fewer than **5** samples is drawn as points only, and its tooltip says *Fewer than 5 samples; shown as points only*.
 
-Open **Style → Box → Whiskers**:
+Open **Style › Box › Whiskers**:
 
 | Rule | Whiskers end at | Outliers |
 | --- | --- | --- |
@@ -56,14 +56,14 @@ All in the **Style** tab.
 
 | Setting | Effect | Default |
 | --- | --- | --- |
-| **Box → Orientation** | **Vertical** or **Horizontal** boxes. In horizontal mode **Y-axis min value** and **Y-axis max value** set the horizontal value axis. | Vertical |
-| **Box → Box color**, **Border color** | Fill, and the colour of the box outline, median line and whiskers. Fixed colours, not the page palette. | Light blue, blue |
-| **Box → Border width** | 1–4 px. | 1.5 px |
-| **Box → Box width** | Share of each group's slot, 10–90%. | 50% |
-| **Box → Show mean** | Marks the mean with a diamond. | Off |
-| **Outliers → Show outliers** | Draws samples beyond the whiskers as points. Hiding them does not change the statistics. | On |
-| **Outliers → Outlier size**, **Outlier color** | 3–14 px; colour of the points. | 6 px, red |
-| **Outliers → Display units**, **Decimal places** | Format of every number in the tooltips: box statistics, outliers and points of small groups. See [Display Units and Decimal Places](/documentation/Visualization/Display-Units/). | Auto for new charts |
+| **Box › Orientation** | **Vertical** or **Horizontal** boxes. In horizontal mode **Y-axis min value** and **Y-axis max value** set the horizontal value axis. | Vertical |
+| **Box › Box color**, **Border color** | Fill, and the color of the box outline, median line and whiskers. Fixed colors, not the page palette. | Light blue, blue |
+| **Box › Border width** | 1–4 px. | 1.5 px |
+| **Box › Box width** | Share of each group's slot, 10–90%. | 50% |
+| **Box › Show mean** | Marks the mean with a diamond. | Off |
+| **Outliers › Show outliers** | Draws samples beyond the whiskers as points. Hiding them does not change the statistics. | On |
+| **Outliers › Outlier size**, **Outlier color** | 3–14 px; color of the points. | 6 px, red |
+| **Outliers › Display units**, **Decimal places** | Format of every number in the tooltips: box statistics, outliers and points of small groups. See [Display Units and Decimal Places](/documentation/Visualization/Display-Units/). | Auto for new charts |
 
 In the **Analytics** tab you can add fixed lines and bands; statistic lines are not available. See [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
 

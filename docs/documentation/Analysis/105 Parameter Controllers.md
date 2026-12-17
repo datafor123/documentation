@@ -12,7 +12,7 @@ Any list filter, the Numeric slider and the Date component can set a parameter i
 ## Bind a filter
 
 1. Create the parameter (see [Creating Parameters](/documentation/Analysis/Creating-Parameters/)), or create it from the filter in step 3.
-2. Add the filter and choose **Data → Data source → Parameter**.
+2. Add the filter and choose **Data › Data source › Parameter**.
 3. Select the parameter in the list. The list shows **Report parameters** and **Global parameters**; **+ New parameter** at the end opens the parameter dialog with a matching type.
 4. Save, preview and change the value. Check the formula, title or text that uses the parameter.
 
@@ -27,7 +27,7 @@ Parameters that a filter cannot use are greyed out, not hidden. Hover one to see
 | Dropdown, List box, Button group, Radio/Checkbox | **List of values** or **SQL**, any type | *Any-value parameters have no source of values, so list, dropdown and button filters cannot show options; change the type to list or SQL* |
 | Dropdown, Button group | **Field** (a [field parameter](/documentation/Analysis/Field-Parameters/)) | The control lists the options' display names and takes one value. |
 | Numeric slider | **Numeric** with **Any value** | *A numeric slider can only bind an any-value parameter of number type…* |
-| Date (**Filter by → Field**) | **Date** with **Any value** | *A date component can only bind an any-value parameter of date type…* |
+| Date (**Filter by › Field**) | **Date** with **Any value** | *A date component can only bind an any-value parameter of date type…* |
 
 Hierarchy table filter, Search and Paginate cannot bind parameters. System variables are not listed: they are read-only.
 
@@ -41,13 +41,13 @@ Hierarchy table filter, Search and Paginate cannot bind parameters. System varia
 - When nothing is selected, the parameter's default is used.
 - If the parameter is deleted, the filter shows *Parameter … no longer exists. Pick another parameter on the Data tab*.
 
-Switching back to **Data source → Model field** restores the field box and keeps the analysis model; you choose the field again.
+Switching back to **Data source › Model field** restores the field box and keeps the analysis model; you choose the field again.
 
 For a worked example, a Numeric slider bound to a *GrowthRate* parameter that drives a scenario measure, see [What-if Analysis](/documentation/Analysis/What-if-Analysis/); the slider's own range and step settings are in [Numeric Slider](/documentation/Visualization/Number-Range-Filter/#drive-a-parameter).
 
 ## Write a Date component's value to a parameter
 
-A Date component that filters by a field can also copy its value into a parameter: **Actions → Interactions → Write to parameter**. A single date is written as `YYYY-MM-DD`, a range as `["start","end"]`, so the parameter must be a date or text parameter.
+A Date component that filters by a field can also copy its value into a parameter: **Actions › Interactions › Write to parameter**. A single date is written as `YYYY-MM-DD`, a range as `["start","end"]`, so the parameter must be a date or text parameter.
 
 ## Troubleshooting
 

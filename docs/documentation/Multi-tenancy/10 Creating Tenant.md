@@ -1,7 +1,7 @@
 ---
 title: Multi-tenancy
 permalink: /documentation/Multi-tenancy/Multi-tenancy/
-description: For the platform administrator. Create tenants with their admin password, seat and AI user limits and end date, reset a tenant administrator's password, repair permissions, disable and delete tenants, and know what a tenant administrator can and cannot change.
+description: For the platform administrator. Create tenants with their admin password, seat and AI user limits and end date, allow a tenant to keep file data in its own PostgreSQL, reset a tenant administrator's password, repair permissions, disable and delete tenants, and know what a tenant administrator can and cannot change.
 createTime: 2026/09/01 22:03:26
 ---
 
@@ -20,6 +20,7 @@ This page is for the **platform administrator**: the `superadmin` account, the o
 | [Site address](/documentation/System/Site-Address/) | One value for the whole server | Not shown; the server's value is used |
 | [Time zone](/documentation/System/System-Configuration/#time-zone) | **Platform time zone**, the default of every tenant | Its own **System time zone**, or **Same as platform** |
 | Query engine, license, backup, JDBC drivers | Yes | Not shown |
+| Where the tenant's file datasets are stored | Allows or forbids the tenant's own PostgreSQL | Chooses it under **System configuration › File data** when allowed |
 | Users, roles, content, data sources, embed tokens, CORS and trusted domains, AI services, subscriptions and alerts settings | For the default tenant | For its own tenant |
 
 Settings that a tenant keeps for itself are not shared: a tenant needs its own [AI service](/documentation/AI-Agent/LLM-Configuration/) and its own embed token configurations. An embed token configuration created in the default tenant signs in to the default tenant only.
@@ -105,9 +106,31 @@ Only the tenant's `admin` account is reset; its roles, email and open sessions a
 
 The tenant's change history: `add` (created), `enabled` and `disabled`, `plan`, `quota`, `expireDay`, `title`, `email`, `password` (admin password reset; the password itself is not logged) and `repairAcl`. **Search** filters it.
 
+### File data storage
+
+The rows of a tenant's [file datasets](/documentation/Datasource/File-Dataset/) are stored in Datafor's built-in database, together with those of all other tenants, and they are part of Datafor backups. A tenant that wants its uploaded data in a database of its own can keep it in its own PostgreSQL. The platform administrator allows this per tenant; the tenant administrator then sets it up.
+
+**On the tenant details page.** The **File data storage** card has the switch **Allow this tenant to store file data in its own PostgreSQL**, off for new tenants. It is not offered for the default tenant. Once the tenant has set up its database, the card shows where its data is: *Currently stored in db.acme.example:5432 / acme_files, outside Datafor backups.*
+
+Turning the switch off for a tenant that uses its own database asks *Stop allowing this tenant to use its own database?*. After **Turn off**, new file datasets of the tenant go to the built-in database again. Datasets already in the tenant's database stay there and keep working, and the tenant administrator can still change the account and password for that database.
+
+**In the tenant.** The tenant administrator opens **Settings › System configuration**. The **File data** section has the row **File data storage** (*New file datasets are stored here.*) with the current place, **Datafor built-in database** or the tenant's database and account, and **Change**.
+
+1. Click **Change**, choose **Our own PostgreSQL**, and enter **Host**, **Port** (5432 by default), **Database**, **User name** and **Password**. Add JDBC **Connection parameters**, such as `sslmode`, with **Add parameter**.
+2. Click **Save**. Datafor first tests the database: it creates a temporary schema, creates a table in it, writes, reads, adds a column and drops everything again. The account therefore needs the right to create schemas in that database. If a step fails, nothing is saved and the dialog names the step, for example *Not saved: the “Create schema” step failed*, with the database's message below. The steps are **Connect to the database**, **Identify the database (PostgreSQL only)**, **Create schema**, **Create table**, **Write**, **Read**, **Add column** and **Remove the temporary schema**. The database that holds the Datafor repository is refused: *The Datafor repository cannot be used. Use a separate database and account.*
+3. If the tenant already has file datasets, Datafor asks *Change storage?*: the existing datasets stay where they are, and their refreshes and appended files are still written there. Only new datasets go to the new place.
+
+Each dataset in the tenant's database is a schema named after the dataset. Under the current place, each other place that still holds datasets is listed with their number, such as *db.acme.example:5432 / acme_files: 4 datasets still stored here*, and **Change account and password**. A new account or password applies to all datasets stored there, and it is tested in the same way before it is saved. The same steps bring the tenant back to the built-in database: **Change** › **Datafor built-in database**.
+
+What the tenant takes on with its own database:
+
+- *This data is not in Datafor backups. Back it up yourselves.* Restoring a Datafor backup does not bring this data back.
+- Deleting the tenant does not delete the data in its own database; the delete dialog says so.
+- Deleting a dataset drops its schema there. If the schema cannot be dropped, for example because other objects in that database depend on it, it stays and a warning names it.
+
 ## Repair permissions
 
-Tenants created by Datafor versions before 10.02 got the permissions of template0's files pointing at the default tenant's roles. Their Readers and Creators then cannot see the template's models and connections: model lists come back empty, paginated reports on the sample connection are refused, and Lineage shows no models.
+Tenants created by Datafor versions before 10.02 got the permissions of template0's files pointing at the default tenant's roles. Their Readers and Creators then cannot see the template's models and connections: model lists come back empty, paginated reports on the sample connection are refused, and lineage shows no models.
 
 Run **Repair permissions** from the row menu on each tenant created before the upgrade, and on template0:
 

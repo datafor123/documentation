@@ -7,19 +7,19 @@ createTime: 2026/09/01 22:03:26
 
 # Linking and Cascading Filters
 
-A filter affects only the components checked under **Actions → Interactions → Linked components**. Other filters on the page can follow it too, so that their lists show only the values that are still available (cascading).
+A filter affects only the components checked under **Actions › Interactions › Linked components**. Other filters on the page can follow it too, so that their lists show only the values that are still available (cascading).
 
 ![Dropdown Interactions: Cascade other filters and Linked components](./images/dropdown-actions.png)
 
 ## Link a filter to components
 
-1. Select the filter and open **Actions → Interactions**.
+1. Select the filter and open **Actions › Interactions**.
 2. Open **Linked components** and check the targets. The badge shows how many are linked, for example **2 linked**.
 3. Preview the report, change the filter and check each target.
 
 Components you add to the page later are linked to every filter automatically, also to filters whose list you edited or that cascade; uncheck them where a filter should not apply. (Before 10.01, a component added after **Linked components** or **Cascade other filters** was changed was left out, so check older reports.)
 
-A component on another analysis model can be linked when that model has the filtered field. Leave a headline KPI unlinked if it must always show the unfiltered total.
+A component on another analysis model can be linked when that model has a level with the same caption, for example **City** in both models; the selected members are matched by display name. See [Cross-Model Analysis](/documentation/Analysis/Cross-Model/). Leave a headline KPI unlinked if it must always show the unfiltered total.
 
 The Date component uses **Filter all components** instead of a manual list by default; see [Date](/documentation/Visualization/Datepicker/).
 
@@ -61,13 +61,14 @@ A relative period with no member in the data, such as last month before that mon
 
 | Symptom | Check |
 | --- | --- |
-| A chart does not change. | The chart is not in the filter's Linked components, or its model lacks the field. |
+| A chart does not change. | The chart is not in the filter's Linked components, or its model has no level with the same caption. |
+| A value is missing from every filter list. | A [page filter](/documentation/Visualization/Size-Display/#page-filters) leaves it out; filter lists only offer values within the page filters. |
 | A chart shows *No data under the current filters*. | Hover the chart and open **Conditions** to see every condition applied; the combination may have no rows, or a relative default may point to a period with no data yet. |
 | A summary changes unexpectedly. | Remove it from the filter's Linked components. |
 | A downstream filter lost its selection. | The value no longer exists under the upstream selection. |
 | A value is shown in red with a strikethrough. | It is not in the current data, but still applied. See [Values that are no longer in the data](#values-that-are-no-longer-in-the-data). |
 | A member cannot be found by scrolling. | The list stops at 1,000 members. Type in the search box, or add an upstream filter. |
-| Changing a filter does not refresh the charts until a button is clicked. | The page has a [Filter button](/documentation/Visualization/Filter-Button/) with **Action → Apply**. |
+| Changing a filter does not refresh the charts until a button is clicked. | The page has a [Filter button](/documentation/Visualization/Filter-Button/) with **Action › Apply**. |
 | A parameter is greyed out in a filter's parameter list. | Hover it for the reason; see [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/#which-parameters-a-filter-can-use). |
 
 ![The Conditions list of a chart: Region, Channel Type and Day](./images/conditions-popover.png)

@@ -16,7 +16,7 @@ Clicking a paginated report in the console opens it in the viewer. Set the param
 | Control | What it does |
 | --- | --- |
 | **Parameters › View** | Runs the report with the values entered. Paging, export, print, **Open in new tab** and a new subscription all use the values of the last **View**; values changed in the panel afterwards count only after you click **View** again. Required parameters are marked; the report does not run until they have a value. A list parameter with choices offers **Select all** and **Clear**; left empty it reads **All** and does not filter. A pair of from/to date parameters appears as one date range picker. Clearing a parameter sets it back to **All** rather than to its default. The full rules are in [How values behave in the viewer](/documentation/Paginated-Reports/Datasets-and-Parameters/#how-values-behave-in-the-viewer). |
-| **First / Previous / Next / Last page** | Moves between pages. Pages are rendered once and cached, so paging does not query again. |
+| **First / Previous / Next / Last page** | Moves between pages. Each new page opens at its top. Pages are rendered once and cached, so paging does not query again. |
 | **Zoom** | Fit width, fit page, actual size, or a percentage; also on the floating bar at the bottom right. |
 | **Full screen** | Fills the browser window, also when the viewer is embedded in the console. |
 | **Export** | Downloads the report. See [Export formats](#export-formats). |
@@ -83,7 +83,7 @@ Rules of the formatted Excel export:
 - The header band is written at the top of each sheet and frozen. A table without groups also freezes its column header row.
 - The footer band goes into Excel's page footer, so it prints on every page; page numbers become Excel page numbers.
 - A group with **Page break after group** becomes one sheet per group, named after the group value. The grand total stays on the last sheet. With **Restart page numbers for each group**, PDF and print restart at page 1 for every group.
-- Columns in the table-type outputs (Excel, Word) are cut wherever an element starts: every table column edge and the left edge of every header or footer element. An element that starts in the middle of a column adds a narrow extra column with merged cells on every row. The designer places header and footer elements on column edges for you; if you position one by hand, validation warns you.
+- Without such a group, the sheet is named after the report; **Excel (flat)** names its sheet after the report as well. Excel's rules for sheet names apply: `: \ / ? * [ ]` and a leading or trailing `'` become `_`, and names are cut to 31 characters, so *Q1/Q2 Review* becomes *Q1_Q2 Review*.- Columns in the table-type outputs (Excel, Word) are cut wherever an element starts: every table column edge and the left edge of every header or footer element. An element that starts in the middle of a column adds a narrow extra column with merged cells on every row. The designer places header and footer elements on column edges for you; if you position one by hand, validation warns you.
 
 Which format to choose:
 

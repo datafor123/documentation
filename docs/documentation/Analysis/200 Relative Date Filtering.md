@@ -13,9 +13,9 @@ You can use relative periods in three places:
 
 | Where | Setting | Use it for |
 | --- | --- | --- |
-| **Date** component | **Default value → Relative** | A date range or period that readers can still change. |
-| **Dropdown**, **List box**, **Button group**, **Radio/Checkbox** on a year, quarter, month, week or day field | **Default value → Relative** | Preselecting the current, previous or latest period in a member list. |
-| [Component filter](/documentation/Analysis/Component-Level-Filtering/#relative-dates) | **Data → Filters → +**, then **Filter type → Relative** | A fixed rule on one chart, such as *the last 12 months*, counted from today or from the period chosen in a Date component. See [Relative component filters](#relative-component-filters). |
+| **Date** component | **Default value › Relative** | A date range or period that readers can still change. |
+| **Dropdown**, **List box**, **Button group**, **Radio/Checkbox** on a year, quarter, month, week or day field | **Default value › Relative** | Preselecting the current, previous or latest period in a member list. |
+| [Component filter](/documentation/Analysis/Component-Level-Filtering/#relative-dates) | **Data › Filters › +**, then **Filter type › Relative** | A fixed rule on one chart, such as *the last 12 months*, counted from today or from the period chosen in a Date component. See [Relative component filters](#relative-component-filters). |
 
 ## Presets
 
@@ -43,7 +43,7 @@ At the end of every relative list, **Custom…** builds a rule from parts:
 - **Number and unit**: 1–9999 days, weeks, months, quarters or years, never finer than the field.
 - **Rolling** (exactly N units back from today) or **Calendar** (whole units); not offered for days, which always count back from today. For **This**: **To date** or **Whole period**.
 - **Include today** / **Exclude today** (or the current week, month… for calendar units).
-- **More → Shift back**: move the whole range back, for example *the last 7 days, one year ago*.
+- **More › Shift back**: move the whole range back, for example *the last 7 days, one year ago*.
 
 ![A custom rule: Last 7 days, Include today, Shift back 1 year](../Visualization/Filters/images/date-custom-shift-back.png)
 
@@ -57,7 +57,7 @@ Examples:
 
 ## Relative component filters
 
-A **Relative** component filter (**Data → Filters → +**, then **Filter type → Relative**) keeps a period counted from a reference: today, or the period chosen in a **Date** component on the same page. Choose a **Relative time condition** (**is in the last**, **is in this**, **is in the next**), a number and a unit, then click **Apply**.
+A **Relative** component filter (**Data › Filters › +**, then **Filter type › Relative**) keeps a period counted from a reference: today, or the period chosen in a **Date** component on the same page. Choose a **Relative time condition** (**is in the last**, **is in this**, **is in the next**), a number and a unit, then click **Apply**.
 
 ### Reference time
 
@@ -100,10 +100,17 @@ With **(Current time)** on 30 October 2026:
 | Last 3 calendar months, Include current period | 1 August – 30 October |
 
 - A Date component at **Month** granularity with August selected and a **Day** range Date set to 1–31 August give the same results.
+- The units offered depend on the field and never go below it. A year, quarter, month, week or day field offers days and longer units; hours, minutes and seconds are not offered, because the field cannot narrow below a whole day. An hour field offers hours and longer (the default unit is hours), a minute field minutes and longer (default minutes). A date-time field offers every unit.
 - Month ends are counted from the day itself, as in the presets: *Next 1 month* from 29 January 2024 is 30 January – 29 February.
 - The number of units is at least 1.
 
 ![Last 3 calendar months with Include current period](./images/relative-filter-include-current-period.png)
+
+### Hours and minutes
+
+On a time hierarchy that goes down to hours or minutes, a relative component filter on the hour or minute level keeps a moving window such as *the last 6 hours* or *the last 30 minutes*. With **(Current time)** the reference is the current hour or minute: at 14:20, *is in the last 6 hours* covers 08:00–13:59, and with **Include reference time** 09:00–14:59. The filter is sent to the database as a range on the timestamp column, so the column's index is used.
+
+A Date component at **Day** granularity also filters components whose time axis is an hour or minute level: picking 16 December keeps the hours of that day. See [Filter by time axis](/documentation/Visualization/Datepicker/#filter-by-time-axis).
 
 ## Things to check
 
@@ -111,6 +118,7 @@ With **(Current time)** on 30 October 2026:
 - **Weeks** start on the day set in **Settings › General › System configuration › Modeling › First day of the week**.
 - **Older reports**: *Last 7 Days* and the other *Last N* presets cover one day less than before 10.00, and *Last Year*, *Last Month*, *Last Quarter*, *This Year to Last Month* and *Year to Date* were corrected for edge cases.
 - **Older relative component filters** may return a slightly different period: *Include reference time* now covers exactly N units (one day fewer than before); a calendar unit is no longer moved by an include setting that was hidden for calendar units; a count of 0 counts as 1; and *last N hours* relative to the current time ends at the current hour instead of at midnight.
+- **Hour units on day fields** saved in older reports still run, but they filter whole days, as they always did. Change them to days.
 - **Time zones**: fixed dates of a Date component are saved as calendar dates, so readers in other time zones see the same dates. Dates in reports saved earlier are converted when the report opens; save the report once to store them in the new format.
 - **URL values win**: a default passed in the URL replaces the relative default on the first load.
 - **List filters** and single-period **Date** components that filter by a field also offer **Latest period**, the most recent period that has data. It does not move with today's date; see [Latest period in list filters](/documentation/Visualization/List-Box/#latest-period) and [in the Date component](/documentation/Visualization/Datepicker/#latest-period).

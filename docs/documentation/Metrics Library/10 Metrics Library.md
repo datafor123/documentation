@@ -23,7 +23,7 @@ Open **Data > Metrics Library**.
 
 <div align="left"><img src="./images/metrics-library-overview-bound.png" alt="Metrics Library listing the Retail Chain Operations sample metrics with status, model references and the All, Certified, Draft and No model references filters" width="100%" /></div>
 
-Search by business name, Metric ID, or synonym. Use **Certified**, **Draft**, **No model references**, **From model** (shown when metrics were generated from a model), and the owner filter to narrow the table. The whole library is listed on one page.
+Search by business name, Metric ID, synonym, or the name of a model field bound to the metric: typing `Net Sales` also finds a metric whose binding is the measure **Net Sales** although the metric is called *Revenue after returns*. The model's own name is not searched. Use **Certified**, **Draft**, **No model references**, **From model** (shown when metrics were generated from a model), and the owner filter to narrow the table. The whole library is listed on one page.
 
 The indicators answer different questions:
 
@@ -36,7 +36,7 @@ The indicators answer different questions:
 
 A metric can be Certified and still have no model reference. It can also be Certified and bound while its implementation comparison needs attention.
 
-The example below shows **Net Sales** as Certified and bound to the **Retail Chain Operations** model, with the comparison result **Matches definition**.
+The example below shows **Net Sales** as Certified and bound to the **Retail Chain Operations** model, with the comparison result **Matches definition**. Each binding in the detail has a button to run the comparison from here: **Compare** while the binding has never been compared, **Compare again** after a comparison. The detail shows **Higher is better** or **Lower is better** only when a direction is set; a metric whose direction is **Not specified** shows neither.
 
 <div align="left"><img src="./images/net-sales-metric-detail-bound.png" alt="Certified Net Sales metric with its definition, synonyms and a Retail Chain Operations binding that matches the definition" width="480px" /></div>
 
@@ -96,7 +96,7 @@ Editing a substantive field (**Business definition**, **Calculation relation**, 
 When a model already has the measures, generate their metrics in one step instead of typing each one. Everything is copied from the model; nothing is written by AI.
 
 1. Open the dialog in either way:
-   - **Data › Metrics Library → Generate from a model**, select the analysis model and click **Open in the modeler**;
+   - **Data › Metrics Library › Generate from a model**, select the analysis model and click **Open in the modeler**;
    - or in the modeler, open the **Metric bindings** tab at the bottom and click **Generate metrics from this model** (shown while the model has measures that are not bound).
 2. In **Generate metrics from this model**, select the measures to register. Calculated measures and the measures their formulas use are selected by default; measures already bound are listed as *Already bound*.
 3. For each row check the **Action** (**Create a metric**, or **Bind to existing** when a library metric has exactly the same name or synonym), the **Metric name and ID**, the **Calculation** read from the formula (**Base**, **Ratio**, **Difference**, **Custom formula**), the **Business definition** and **Unit · direction**. Empty fields show *To be filled in*.

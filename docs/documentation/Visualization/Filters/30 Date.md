@@ -15,7 +15,7 @@ The **Date** component filters by a single period or a date range. It replaces t
 
 | Setting | Options | Notes |
 | --- | --- | --- |
-| **Data source** | **Model field**, **Parameter** | Parameter writes the date into a parameter instead of filtering. Only with **Filter by → Field**. |
+| **Data source** | **Model field**, **Parameter** | Parameter writes the date into a parameter instead of filtering. Only with **Filter by › Field**. |
 | **Filter by** | **Field**, **Time axis** | *Field*: pick an **Analysis model** and a **Time field**. *Time axis*: pick a **Granularity** (Day, Week, Month, Quarter, Year) and filter every component through its **Time axis** field. |
 | **Select** | **Single period**, **Range** | One day, week, month… or a start and end. |
 | **Display format** | Formats of the chosen granularity | Shown as an example in your language. Time-of-day formats are not offered. |
@@ -27,16 +27,18 @@ Until a time field is chosen, the component shows **Choose a date field** in edi
 
 ## Filter by time axis
 
-With **Filter by → Time axis**, the Date component is not tied to one model field. It filters each component through that component's own **Time axis** field (**Data → Time axis**), so one Date can filter charts built on different date fields, such as Sales Date and Purchase Date, or on different time levels.
+With **Filter by › Time axis**, the Date component is not tied to one model field. It filters each component through that component's own **Time axis** field (**Data › Time axis**), so one Date can filter charts built on different date fields, such as Sales Date and Purchase Date, or on different time levels.
 
-The selected period is applied to each time axis at its own level, provided that level is as detailed as the Date's **Granularity** or more. For example, with **Granularity → Year** and 1998 selected:
+The selected period is applied to each time axis at its own level, provided that level is as detailed as the Date's **Granularity** or more. For example, with **Granularity › Year** and 1998 selected:
 
 | Component's time axis | Condition applied |
 | --- | --- |
 | Sales Month | January 1998 to December 1998 |
 | Purchase Year | 1998 |
 
-A less detailed time axis is not filtered: with **Granularity → Month**, a component whose time axis is a Year field is listed greyed in [Interactions](#interactions) as *Time axis less detailed than the date – not filtered yet*.
+Hour and minute levels count as more detailed than days: with **Granularity › Day** and 16 December selected, a chart whose time axis is an hour level shows the 24 hours of that day. The condition is sent to the database as a range on the timestamp column.
+
+A less detailed time axis is not filtered: with **Granularity › Month**, a component whose time axis is a Year field is listed greyed in [Interactions](#interactions) as *Time axis less detailed than the date – not filtered yet*.
 
 ## Default values
 
@@ -51,20 +53,20 @@ A less detailed time axis is not filtered: with **Granularity → Month**, a com
 
 ### Latest period
 
-With **Filter by → Field** and **Select → Single period**, the **Current period** group also offers **Latest period**: the most recent period that has data, rather than the period that contains today. Use it when data arrives late, for example monthly loads: *This Month* is empty until the month's data is loaded, while *Latest period* always lands on data.
+With **Filter by › Field** and **Select › Single period**, the **Current period** group also offers **Latest period**: the most recent period that has data, rather than the period that contains today. Use it when data arrives late, for example monthly loads: *This Month* is empty until the month's data is loaded, while *Latest period* always lands on data.
 
 ![Latest period in the relative list of a single-period Date, next to Today](./images/date-latest-period.png)
 
 - A period has data when the model's fact tables hold at least one row for it. Periods that the date table holds in advance, such as months up to the end of the year, are skipped. When the model has several fact tables, a row in any of them counts.
 - It is looked up each time the report opens, before the charts load, so they are filtered by it from the start, and again on **Refresh**. Its entry in the list shows the period found the last time.
-- It is not offered with **Filter by → Time axis** or for a **Range**. Switching to either replaces it with that mode's default.
+- It is not offered with **Filter by › Time axis** or for a **Range**. Switching to either replaces it with that mode's default.
 - A date passed in the report URL wins over it, as with other defaults.
 
 The same rule is used by [list filters](/documentation/Visualization/List-Box/#latest-period).
 
 ### Custom rules
 
-**Custom…** at the end of the relative list builds a rule from a direction (**Last**, **Next**, **This**, or **Current**, **Back**, **Ahead** for a single period), a number and unit, **Rolling** or **Calendar**, **Include today** or **Exclude today**, and **More → Shift back**. See [Custom rules](/documentation/Analysis/Relative-Date-Filtering/#custom-rules) for each part and examples.
+**Custom…** at the end of the relative list builds a rule from a direction (**Last**, **Next**, **This**, or **Current**, **Back**, **Ahead** for a single period), a number and unit, **Rolling** or **Calendar**, **Include today** or **Exclude today**, and **More › Shift back**. See [Custom rules](/documentation/Analysis/Relative-Date-Filtering/#custom-rules) for each part and examples.
 
 ## Use the Date as a reference
 
@@ -76,12 +78,12 @@ A chart's **Relative** component filter can count from the period chosen in a Da
 
 - **Filter all components** (on by default) filters every component that can be filtered by the date, including components added later. Turn it off and check components in **Subscriber** to choose them yourself.
 - Components that cannot be filtered yet are listed greyed, for example *No time axis – not filtered yet* or *Time axis less detailed than the date – not filtered yet*. You can still check them.
-- With **Filter by → Field**, components that use another model can be filtered too; they are listed separately.
+- With **Filter by › Field**, components that use another model can be filtered too; they are listed separately.
 - **Write to parameter** also writes the selected date to a report or global parameter: `YYYY-MM-DD` for a single date, `["start","end"]` for a range. The list shows date parameters first, then text parameters; global parameters are marked *(global)*. Numeric parameters are listed but cannot be chosen, because they cannot hold a date.
 
 ## Bind the Date component to a parameter
 
-With **Data source → Parameter** and a **Date** parameter with **Any value**, the component sets the parameter instead of filtering. See [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/).
+With **Data source › Parameter** and a **Date** parameter with **Any value**, the component sets the parameter instead of filtering. See [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/).
 
 ## Style
 

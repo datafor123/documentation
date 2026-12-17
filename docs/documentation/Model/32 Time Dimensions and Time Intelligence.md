@@ -37,7 +37,24 @@ For each time Attribute, select the matching **Semantic role**:
 
 A caption such as “Year” does not make an Attribute time-aware; assign the Semantic role.
 
-You can also set the time level from the model tree: open the Attribute's **Actions** menu and choose **Convert type → Date → Year**, **Quarter**, **Month**, **Week**, **Day**, or **Datetime**. **Convert type → String** or **Number** turns a time Attribute back into a non-time Attribute.
+You can also set the time level from the model tree: right-click the Attribute, or open its **⋯** menu, and choose **Convert type › Date › Year**, **Quarter**, **Month**, **Week**, **Day**, **Hour**, **Minute** or **Datetime**. **Convert type › String** or **Number** turns a time Attribute back into a non-time Attribute.
+
+<div align="left"><img src="./images/time-convert-type-hour-minute.png" alt="Model tree menu of the date-time Attribute call_time: Convert type › Date open with Year, Quarter, Month, Week, Day, Hour, Minute and Datetime, Datetime ticked" width="505px" /></div>
+
+### Hour and minute levels
+
+A date-time Attribute (a single column of a timestamp type) gets a date hierarchy in reports: **Year → Month → Day → value** with **Datetime**. To analyze by hour or minute, convert it to:
+
+- **Hour**: the hierarchy becomes **Year → Month → Day → Hour → value**.
+- **Minute**: the hierarchy becomes **Year → Month → Day → Hour → Minute → value**.
+
+The extra levels are named after the Attribute, for example *call_time(Hour)*, and group the values with `yyyy-MM-dd HH` and `yyyy-MM-dd HH:mm`. They do not appear in the model tree as separate fields. **Hour** and **Minute** are offered only for date-time Attributes on one column; Date and text columns do not have them. If the column holds text such as `2026-09-01 08:01:23.510`, convert it to a timestamp first, for example with a custom column `CAST([job_time] AS TIMESTAMP)` in the [Query Editor](/documentation/Model/Query-Editor/).
+
+If reports already use the Attribute, changing between **Datetime**, **Hour** and **Minute** first asks *Change the time granularity of "…"?* and lists those reports: charts that use a removed Hour or Minute level then report a missing field, and filters saved on individual timestamps must be picked again. Years, months and days are not affected. **OK** applies the change, and Ctrl+Z undoes it. When no report uses the Attribute, the change applies without asking.
+
+### Time-only columns
+
+A column of a time-of-day type (a database `TIME`, without a date) becomes an Attribute of the time-of-day level with the **Source column format** `HH:mm:ss` when you add the table. It has no Year, Month or Day levels.
 
 ### Source column format
 
@@ -53,8 +70,12 @@ Every time Attribute needs a **Source column format** (in the Attribute's **Adva
 | `2005-27` (week 27) | Week | `yyyy-ww` |
 | `20050615` | Day | `yyyyMMdd` |
 | `2005-06-15` | Day | `yyyy-MM-dd` |
+| `2005-06-15 14:30:05.250` | Datetime, Hour or Minute | `yyyy-MM-dd HH:mm:ss.SSS` |
+| `14:30:05` | Time of day | `HH:mm:ss` |
 
 If a time Attribute has no format when you save, the model shows “The … in dimension … has no date format”. You can still choose **Continue to save**, but set the format so that time functions and relative dates resolve correctly.
+
+A date-time column needs a format with the time of day in it. If the format of such an Attribute has no hours, for example `yyyy-MM-dd`, **Model diagnostics** warns: “Date format "yyyy-MM-dd" of attribute "…" has no time of day, but the field holds date-time values, so time formats set in reports won't apply. Change the date format to …”, with the format to use. Converting a date-time Attribute with **Convert type** sets a format that keeps the time of day.
 
 Week levels must use the same first day of the week as **Settings › General › System configuration › First day of the week**; otherwise “this week” can resolve to the wrong member.
 

@@ -134,7 +134,7 @@ Without `onRedirectEvent`, a drill-through replaces the report in the same conta
 | `setFilter(filters)` | Filters the data and re-queries all components. Pass `null` to clear. |
 | `refreshData()` | Re-queries all components. |
 | `resize()` | Lays the report out again. Call it after the container changes size without a window resize, for example when a side panel opens. |
-| `saveBeforeLeave()` | Saves an edit-mode report that has unsaved changes. Returns a `Promise<boolean>`: `true` if there was nothing to save or the save succeeded, `false` if it could not save (for example a new report that was never saved, no write permission, or an error). Use it in SPA route guards. |
+| `saveBeforeLeave()` | Saves an edit-mode report that has unsaved changes, for SPA route guards. A report that was never saved gets the same naming dialog as **Save** on the toolbar; the report is saved without leaving the page, and your guard decides where to go. Returns a `Promise`: `true` if there was nothing to save or the save succeeded, `null` if the user cancelled the naming dialog, `false` if saving failed (no write permission, an error). |
 | `isPageNotSaved()` | In edit mode with unsaved changes, returns the unsaved-changes warning text; otherwise `""`. |
 | `getPageKeyInfo()` | Returns `{ path, pageId, mode, mobile, locale }`. |
 | `destroy()` | Removes the report and releases the instance. |
@@ -242,10 +242,10 @@ In Vue, React and other single-page apps, load the SDK with static tags in the a
     })
   })
 
-  // Save unsaved edits before leaving the route; stay if saving failed
+  // Save unsaved edits before leaving the route; stay if saving failed or the user cancelled
   onBeforeRouteLeave(async () => {
     if (visualizer && visualizer.isPageNotSaved()) {
-      return await visualizer.saveBeforeLeave()
+      return (await visualizer.saveBeforeLeave()) === true
     }
   })
 

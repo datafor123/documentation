@@ -1,7 +1,7 @@
 ---
 title: System Configuration
 permalink: /documentation/System/System-Configuration/
-description: The platform and tenant time zones, tenant-wide defaults for reports and models, query and refresh limits, the first day of the week and the samples folder shown on Home.
+description: The platform and tenant time zones, tenant-wide defaults for reports and models such as the default report theme, query and refresh limits, the first day of the week, the samples folder shown on Home, and where file data is stored.
 createTime: 2026/10/09 17:30:00
 ---
 
@@ -41,16 +41,21 @@ Some settings only seed **new** reports or models; others apply to **all** repor
 | Group | Setting | Default | Applies to |
 | --- | --- | --- | --- |
 | **Reports** | **Report default font** | System default | New reports. Independent of the interface font. |
+| | **Default report theme**: Classic, Simple, Business, Teal, Warm, Muted, Dark, Tech Blue, Graphite | Classic | New reports. The theme sets the page background, palette and component styles; see [Page Settings](/documentation/Visualization/Size-Display/). |
 | | **Default color scheme**: Default, Classic, Color-blind friendly, Pastel, Paired, Dark | Default | New reports |
 | | **Default tooltip style**: Dark, Light | Dark | New reports |
 | | **Empty data message**: **Show** and **Text** (up to 100 characters) | Show on, text empty | All reports and components without their own empty-data setting, after they are reopened. Empty text shows *No data* in each viewer's language. |
 | **Modeling** | **Default measure format**: **Number** (`#,##0`, `#,##0.0`, `#,##0.00`) and **Percentage** (`0%`, `0.0%`, `#,##0.00%`) | `#,##0.00` and `#,##0.00%` | New measures, after reopening the modeler. **Number** is used for new measures and calculated measures; **Percentage** only for a calculated measure created from a Metrics Library metric whose unit is %. |
 | | **Default model cache expiration** (seconds, 0 = never) | 0 | New models, after reopening the modeler |
 | | **First day of the week**: Monday, Sunday | Monday | All reports after reopening: "this week", "last week", date pickers, calendar chart. Match the model's week definition. |
-| **Queries and refresh** | **Default chart query row limit** (100–200,000 rows) | 5,000 | All reports after reopening, unless the page sets its own **Max query records** |
+| **Queries and refresh** | **Default chart query row limit** (100–200,000 rows) | 20,000 | All reports after reopening, unless the page sets its own **Max query records** |
 | | **Minimum auto-refresh interval** (1–86,400 s) | 2 | All reports, including shared and embedded ones: shorter refresh intervals run at this value |
 
-New reports store the font, color scheme and tooltip style on their first **Save** or **Save as**; changing them here later does not change those reports. The empty data message is not stored in reports: it is read when a report opens. New reports also start with the table style **Minimal**, which is not configurable here.
+<div align="left"><img src="./images/settings-sysconfig-report-theme.png" alt="Default report theme set to Classic, with the list Classic, Simple, Business, Teal, Warm, Muted, Dark and Tech Blue open, and Applies to new reports. Existing reports retain their own settings" width="790px" /></div>
+
+New reports store the font, theme, color scheme and tooltip style on their first **Save** or **Save as**; changing them here later does not change those reports. Reports created before 11.0.0 use the **Classic** theme and look as before.
+
+**Default chart query row limit** caps the rows a chart fetches. A chart with more data points than the limit is not drawn and asks the reader to add a filter. The limit protects the browser, not the database: the query sent to the database is the same. Until 11.0.0 the default was 5,000, so charts with 5,000 to 20,000 points that used to ask for a filter now draw. A report whose page sets its own **Max query records** keeps that value. The empty data message is not stored in reports: it is read when a report opens. New reports also start with the table style **Minimal**, which is not configurable here.
 
 Query timeout and concurrency are on the [Query engine](/documentation/System/Query-Engine/) page, linked from **Queries and refresh** for administrators of the default tenant; tenant administrators cannot change them. Reports wait for a query for the engine's query timeout plus 10 seconds.
 
@@ -63,6 +68,10 @@ The **Auto-build knowledge index** switch, here until 10.02, is now at the top o
 **Samples folder** is the folder whose reports Home lists under **Sample reports**: the five most recently modified reports placed directly in it, and **View all** opens it. The default is **Public › Samples**; the picker offers only folders under **Public**, and saving checks that the folder exists. The change shows after users refresh Home. How the list and the covers are made is described in [Sample reports](/documentation/Console/Quick-Tour-of-the-Console/#sample-reports).
 
 The folder's permissions are yours to set: everyone who can read a report in it sees it on Home, together with its cover. Give readers read-only access so that a reader who opens a sample and saves it does not change it for everyone.
+
+## File data
+
+The **File data** section appears only when the platform administrator allows the tenant to store uploaded file data in its own PostgreSQL. **File data storage** then says where new file datasets are stored, the Datafor built-in database or the tenant's database, and **Change** switches it. Data in the tenant's own database is not part of Datafor backups. See [File Datasets](/documentation/Datasource/File-Dataset/).
 
 ## Working on the page
 

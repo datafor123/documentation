@@ -33,7 +33,7 @@ The model selector sits at the top of the composer. Its first item, **Auto-selec
 
 <div align="left"><img src="./images/ai-composer-auto-select.png" alt="Composer with Auto-select model in the model selector and the placeholder Ask directly; the analysis model is chosen from your question" width="690px" /></div>
 
-To fix the model yourself, click a model card on the welcome screen or pick the model in the selector. The placeholder then reads "Ask a question related to the *model* model", and Datafor displays a model brief, the number of available metrics and analysis dimensions, suggested questions under **You can ask**, and a link to the complete metric list.
+To fix the model yourself, click a model card on the welcome screen or pick the model in the selector. The selector has a search box: type part of the name and press Enter to take the first match. The placeholder then reads "Ask a question related to the *model* model", and Datafor displays a model brief, the number of metrics and analysis dimensions, suggested questions under **You can ask**, and a link to the metric list. Dimensions are counted by name, so a *Store* dimension with three levels counts once. The link reads **All *N* metrics** when it lists every metric of the model, which it does up to 64; a larger model shows ***N* metrics** and lists the first 64.
 
 The list has four places: Common Questions configured by an administrator come first, and the Agent generates the rest. **Regenerate** replaces the generated questions with a new batch. Generated questions are shared per model and interface language for seven days, so a regenerated batch is what other users of the model see too. The button is hidden when configured questions fill all four places.
 
@@ -81,7 +81,7 @@ The next line lists the alternatives: `Also bound in: Y` when the metric is boun
 
 ### Follow-ups and switching models
 
-Once a model is settled, the next questions in the conversation are follow-ups on that model. Since 10.03, when a follow-up needs a field or measure that model does not have, the Agent looks in the other models you can see:
+Once a model is settled, the next questions in the conversation are follow-ups on that model. When a follow-up needs a field or measure that model does not have, the Agent looks in the other models you can see:
 
 | Situation | What happens |
 | --- | --- |
@@ -122,6 +122,12 @@ The answer is governed by the analysis model named in the answer card or the sel
 ### Time phrases
 
 Vague time phrases still work: "recently" is read as the last 30 days and "the last few days" as the last 7 days. The answer states the date range it used, and one sentence is enough to correct it. A phrase that gives no usable range, such as "a while ago", makes the Agent ask.
+
+"By week" needs a week level or a week-start column in the model. On a model whose date hierarchy has only years, quarters, months and days, the Agent says that weekly grouping is not available instead of returning daily rows; ask by day or by month, or ask the model author for a week column.
+
+### Thresholds
+
+Conditions on a measure, such as `stores with sales >= 150` or `products with a return rate above 5%`, filter the result by value. The number does not have to occur in the data.
 
 ### Progress and stopping
 
@@ -194,9 +200,10 @@ The same names are used in every interface language, in exports and when a follo
 
 ### Charts
 
-Since 10.03 the charts in an answer are drawn by the same components as dashboards, with the same chart names. The Agent picks a chart that fits the data: a trend over months becomes a line, a result with two groupings a heat map, a single-year year-on-year result a combo chart. While it is drawn the card says *Drawing the chart...*; if it cannot be drawn, it says *This chart could not be drawn here, so the table is shown instead.*
+The charts in an answer are drawn by the same components as dashboards, with the same chart names. The Agent picks a chart that fits the data: a trend over months becomes a line, a result with two groupings a heat map, a single-year year-on-year result a combo chart. While it is drawn the card says *Drawing the chart...*; if it cannot be drawn, it says *This chart could not be drawn here, so the table is shown instead.*
 
 - The view selector offers the views that fit the result; **More charts** lists further chart types, without those that cannot be drawn in the conversation.
+- Members get colors in the order they appear in the result, so the slices of a pie or the series of a line chart never share a color until the palette runs out.
 - A map asks you to **Choose a base map** on the card. Regions that are not on the chosen map are listed (*3 of 31 regions are not on this map: …*).
 - In an application that embeds the AI Agent from another site (the SDK), answers show tables and KPI cards only.
 
@@ -214,12 +221,16 @@ A cell that is infinite or undefined, for example the result of a division by ze
 ### Views, export and Add to page
 
 - **Switch the view**: the view selector above a result offers the views that fit it, for example **Table**, **Bar**, **Line** or **KPI**. A follow-up such as `show it as a pie chart` also works. Either way the chart changes in seconds, from the data already fetched; nothing is queried again.
-- **Export image** saves the chart; **Export Excel** saves the table. The screen shows only the first rows of a large result, but the export takes the complete result. When a full export is not possible, the export contains the rows shown on screen and says so.
-- **Add to page**: when the Agent runs beside the dashboard editor, **Add to page** inserts the result into the page as it looks on the card, with the chart type you picked, at the first free spot of the current tab. Any chart type the Agent can draw can be inserted; a KPI card with several metrics may become several cards, and calculations the answer used are added to the report as calculated measures. The components run the same query the answer ran. The card then says *Added to the page.*; a result that cannot be reproduced shows "This result cannot be added to the page."
+- **Table** shows every column of the result. When the columns do not fit the card, the table scrolls sideways.
+
+  <div align="left"><img src="./images/ai-result-table-all-columns.png" alt="Result card in Table view with 5 rows and seven columns: Region, Net Sales, Gross Margin Amount, Gross Margin Rate, Order Count, Sales Quantity and Average Order Value, with the view selector Column, Bar, Table and More charts and the export button" width="700px" /></div>
+
+- **Export image** saves the chart; **Export Excel** saves the table. The screen shows only the first rows of a large result, but the export takes the complete result. When a full export is not possible, the export contains the rows shown on screen and says so. In the workbook, measure columns are numbers you can sum and chart, and dimension columns are text, so codes such as `011` keep their leading zero.
+- **Add to page**: when the Agent runs beside the dashboard editor, **Add to page** inserts the result into the page with the chart type you picked, styled by the page's theme, at the first free spot of the current tab. Any chart type the Agent can draw can be inserted; a KPI card with several metrics may become several cards, and calculations the answer used are added to the report as calculated measures. The components run the same query the answer ran. The card then says *Added to the page.*; a result that cannot be reproduced shows "This result cannot be added to the page."
 
 ### Evidence and limits
 
-- Conclusions cite their evidence: hover over or click a citation to reach the exact figure it refers to.
+- In the **Insight** text, figures taken from the result and the names of the fields they belong to are bold. Each figure is checked against the result before the answer is shown; a statement that fails the check is dropped, and the answer then says *Part of this analysis could not be verified and was left out. What is shown here was verified against the result.*
 - A **Limitations** box lists what limits the answer, for example a time range that was not given and was taken from the available data, a result that was cut to keep it manageable, or context hidden by your permissions.
 - An answer that reuses the data of the previous question instead of running a new query says "These figures reuse the data fetched for your previous question; no new query was run."
 
@@ -238,7 +249,7 @@ Once a conversation has two or more results that can go into a report, a bar und
 <div align="left"><img src="./images/ai-report-draft-editor.png" alt="The draft open in the dashboard editor: the title Net sales by region in 2025 and two components, Net sales by region in 2025 as a column chart and Net sales by month in 2025 as a line chart, not yet saved" width="100%" /></div>
 
 - The bar reports what went in: *4 of 5 results are in the draft. Adjust it in Datafor and save it; nothing is saved until you do.* Results that cannot run as live report components are left out and counted.
-- The report is a **draft**: it exists only in the AI Agent until you click **Save** in the editor. The file name is filled in from the draft title. Close the tab without saving and nothing is kept; the **Open report draft** link builds it again.
+- The report is a **draft**: it exists only in the AI Agent until you click **Save** in the editor. The draft title, which also fills in the file name, is the conversation's name if you renamed it, otherwise the question behind the first result in the draft. Close the tab without saving and nothing is kept; the **Open report draft** link builds it again.
 - Only you can open your draft. Anyone else, or a link to a draft that was deleted, gets *This AI report draft could not be opened: it does not exist, was replaced, or you do not have access.*
 - After you save, the bar says *Saved as a report in Datafor.* and the button becomes **Open report**.
 - Each component runs its own query when the report opens, so the report shows current data, not the numbers of the conversation. Calculations the Agent made, such as a difference or a share, become calculated measures marked *AI-defined calculation*.
@@ -262,6 +273,7 @@ The AI Agent still says "vector index" where the console now says **knowledge in
 - Build on the previous answer without restating it: `only East China`, `break it down by month`, `exclude returned orders`. Follow-ups stay on the conversation's model unless it lacks what the question needs (section 2).
 - A question that fails does not break the conversation. Rephrase it and ask again.
 - A conversation reopened from **History** restores the model used at the time; failed questions show their original message.
+- A conversation is named after its first question. To give it another name, open **More actions** on its row in **History** and choose **Rename**; the name stays when you ask further questions.
 
 ## 9. Related administration
 

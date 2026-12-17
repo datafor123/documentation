@@ -1,7 +1,7 @@
 ---
 title: Gauge
 permalink: /documentation/Visualization/Gauge/
-description: Show a value on a scale with an optional target; how the range is chosen, how the target is drawn, and the display-unit, tick and tooltip options.
+description: Show a value on a scale with an optional target; how the range is chosen, how the target is drawn, and the number format, tick and tooltip options.
 createTime: 2026/10/06 20:51:07
 ---
 
@@ -11,7 +11,7 @@ Show a value against a scale and an optional target. A gauge is useful when the 
 
 ## Build a performance gauge
 
-1. Add **Components → Charts → Cards & KPI → Gauge** (a new gauge is 320 × 240 px) and select an **Analysis model** in **Data**.
+1. Add **Components › Charts › Cards & KPI › Gauge** (a new gauge is 320 × 240 px) and choose a model at the top of the **Analysis model** pane.
 2. Bind **Measure** to the actual metric.
 3. Define the scale and target, either with measures or with fixed numbers (see below).
 4. Add **Series** only when you need one gauge per category, for example Region.
@@ -29,12 +29,12 @@ A target and a scale maximum are different concepts: a target can be 80 while th
 
 ## Set the scale and target
 
-Fixed numbers go in the **Style** tab: **Scale axis → Minimum value** and **Maximum value**, and **Target value → Target**. Each value is taken from the first available source:
+Fixed numbers go in the **Style** tab: **Scale axis › Minimum value** and **Maximum value**, and **Target value › Target**. Each value is taken from the first available source:
 
 | Value | 1st | 2nd | 3rd |
 | --- | --- | --- | --- |
-| Minimum, maximum (each end separately) | Measure in **Data** | Number in **Style → Scale axis** | Automatic |
-| Target | Measure in **Data → Target** | Number in **Style → Target value → Target** | None |
+| Minimum, maximum (each end separately) | Measure in **Data** | Number in **Style › Scale axis** | Automatic |
+| Target | Measure in **Data › Target** | Number in **Style › Target value › Target** | None |
 
 You can fix one end and leave the other automatic. Range ends are rounded: to two decimals when the span is below 1, to one decimal below 5, otherwise to whole numbers. A saved 0 stays 0.
 
@@ -55,7 +55,7 @@ Because targets are included, the target always lands on the arc. Without a targ
 
 ## How the target is drawn
 
-- A short line crosses the arc at the target, in the colour of **Target value → Target value color**.
+- A short line crosses the arc at the target, in the color set by **Target value › Font**.
 - The target value is written just outside the arc at the target's angle. If there is not enough room, all gauges shrink by up to 15%; if that is still not enough, the label moves inside the arc.
 - A target outside the range is drawn at the end of the arc as a faded line, and its label gets › (above the maximum) or ‹ (below the minimum).
 
@@ -67,14 +67,20 @@ Because targets are included, the target always lands on the arc. Without a targ
 
 | Style group | Options | Defaults |
 | --- | --- | --- |
-| **Theme** | **Default theme**, **Basic theme**, **Theme A**. The Default theme semicircle is centred vertically in each gauge's area. | **Default theme** |
-| **Position** | **Horizontal** and **Vertical** offset (−30 to 50%), **Size** (90–300%). | 0, 0, 100% |
-| **Series** | **Show** the series name, **Font**. | – |
-| **Measure value** | **Show**, **Pointer color**, **Font**, **Display units**, **Decimal places**. | – |
-| **Target value** | **Target** (fixed number), **Target value color** (font and marker colour), **Display units**, **Decimal places**. | – |
-| **Scale axis** | **Minimum value**, **Maximum value**, **Axis color**, **Tick marks**, **Minor tick marks**, **Tick mark label**, **Font**, **Display units**, **Decimal places**. | **Tick marks** and **Minor tick marks** off; **Tick mark label** on for new gauges, off in older reports |
+| **Theme** | **Default theme**, **Basic theme**, **Theme A**. The Default theme semicircle is centred vertically in each gauge's area. This is the gauge's drawing style, separate from the [report theme](/documentation/Visualization/Report-Themes/). | **Default theme** |
+| **Position and size** | **Horizontal** and **Vertical** offset (−30 to 50%), **Scale** (90–300%). | 0, 0, 100% |
+| **Series name** | **Show** the series name, **Font**. | – |
+| **Measure value** | **Show**, **Pointer color**, **Font**. | – |
+| **Target value** | **Target** (fixed number), **Font** (also the color of the target line). | – |
+| **Scale axis** | **Minimum value**, **Maximum value**, **Axis color**, **Major tick marks**, **Minor tick marks**, **Tick labels**, **Font**, **Display units**, **Decimal places**. | **Major tick marks** and **Minor tick marks** off; **Tick labels** on for new gauges, off in older reports |
 
-**Display units** and **Decimal places** in the three groups format the centre value, the target (label and tooltip) and the tick labels. New gauges start with **Display units = Auto** in all three; gauges in older reports keep **Follow measure format**. **Decimal places** is **Auto** or 0–4. With **Auto**, a unit already set in the measure format is kept; otherwise all gauges in the component share one unit chosen from the largest value, and the target and ticks share one unit chosen from the range. Percentages are never scaled. See [Display units and decimal places](/documentation/Visualization/Display-Units/).
+### Number format
+
+The centre value and the target are formatted in the data format dialog: in **Data**, click ⋮ on the measure in **Measure** (or **Target**) and choose **Format**. New gauges start with unit **Auto** and 2 decimal places, so 11,086,000 shows as *11.09M*; with **Auto** all gauges in the component share one unit chosen from the largest value. A typed target in **Style** is written in the value's format. See [Data format](/documentation/Visualization/Display-Units/#data-format).
+
+**Scale axis › Display units** and **Decimal places** format only the tick labels. With **Auto** the ticks share one unit chosen from the range, or keep the unit of the data format when it has one. Percentages are never scaled.
+
+A gauge from an earlier version keeps the display units and decimals it had on its Style tab; the **Format** dialog opens with them filled in.
 
 Tick labels on a percentage measure read 20%, 40%… When neighbouring tick labels would overlap at the current size, the scale uses fewer segments (10, then 5, 4, 2 or 1). Labels can still touch the centre value, or a target label that was moved inside the arc, in very small gauges.
 

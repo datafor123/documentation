@@ -38,6 +38,7 @@ Diagnostics can report:
 - Isolated tables or disconnected Dimensions and Measure Groups.
 - Relationship cycles in single-fact components. Components with multiple Measure Group tables are exempt from this cycle warning, so inspect each fact-to-Dimension route manually.
 - Missing business descriptions or incomplete time settings.
+- A date attribute whose date format has no time of day while its column holds date-time values, a **Warning** under **Missing content**: *Date format "yyyy-MM-dd" of attribute "Order Time" has no time of day, but the field holds date-time values, so time formats set in reports won't apply. Change the date format to yyyy-MM-dd HH:mm:ss.SSS.* The member keys then carry hours, minutes and seconds that the format cannot read, so a report that formats the field as `HH:mm` or by hour shows the raw values. Set the attribute's date format as the message says. The check needs the column type, so it is skipped while the table's metadata is not loaded.
 - Missing, stale, drifting, or duplicate enterprise metric bindings.
 
 ## Diagnostics during Save

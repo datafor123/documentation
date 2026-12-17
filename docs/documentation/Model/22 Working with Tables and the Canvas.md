@@ -1,7 +1,7 @@
 ---
 title: Working with Tables and the Canvas
 permalink: /documentation/Model/Working-with-Tables-and-the-Canvas/
-description: Add, locate and preview source tables in the modeler, use the table menu, and navigate the model canvas.
+description: Add, locate and preview source tables in the modeler, use the table menu, search the model tree, and navigate the model canvas.
 createTime: 2026/09/03 21:51:06
 ---
 
@@ -17,9 +17,9 @@ The Data panel controls which source objects enter the model. The canvas shows t
 
 If the database has comments on the columns, adding a table writes each comment into the **Description** of the attribute or measure created from the column, where the AI Agent reads it (see [Business Semantics for AI](/documentation/Model/Business-Semantics-for-AI/)). The same happens when you make a column an attribute or a measure from the canvas. Point to a field of a table on the canvas to see its comment. Comments that only repeat the column name are left out, long ones are cut at 500 characters, and existing attributes and measures are not changed.
 
-The **Schema** list shows how the model uses each schema. Schemas the model already has tables from come first under **Used in this model**, each with its table count (*3 tables*; a table added twice under two aliases counts once); the rest follow under **Other schemas**. The bottom line sums it up, for example *This model: 2 schema(s), 5 table(s)*, with a separate line for SQL views, which belong to no schema, and for tables that are not in this data source. Use it to see at a glance whether a model mixes schemas.
+The **Schema** list shows how the model uses each schema. Schemas the model already has tables from come first under **Used in this model**, each with the number of its tables the model uses (*3 used*; a table added twice under two aliases counts once); the rest follow under **Other schemas**. The selected schema shows the same count in the box. A table built in the [Query Editor](/documentation/Model/Query-Editor/) counts for the schema of its source table. The bottom line sums it up, for example *This model: 2 schema(s), 5 table(s)*, with a separate line for SQL views written as SQL, which belong to no schema, and for tables that are not in this data source. Use it to see at a glance whether a model mixes schemas.
 
-![The Schema list of a model on foodmart: Used in this model with foodmart 4 tables, Other schemas information_schema, pg_catalog and public, and the line This model: 1 schema(s), 4 table(s)](./images/modeler-schema-list.png)
+![The Schema list of a model on SampleData: Used in this model with public 1 used, Other schemas information_schema and pg_catalog, and the line This model: 1 schema(s), 1 table(s)](./images/modeler-schema-list.png)
 
 ### Changing the data source
 
@@ -35,7 +35,14 @@ A check mark means the table is already in the model. A count such as **×2** me
 
 ## Preview source data
 
-Click the preview control in the Data panel, or select **Preview data** from a table menu. The preview displays the first 50 rows available to the current user.
+Point to a table in the Data panel and click its **Preview data** button, or select **Preview data** in a table's **⋯** menu on the canvas. The preview opens in a panel docked below the canvas, so the model stays in view. It shows the first 50 rows the current user may see; the header gives the table name, *First 50 rows* (or the row count of a smaller table) and the number of columns.
+
+<div align="left"><img src="./images/modeler-data-preview-pane.png" alt="Preview data of PRODUCTS docked below the canvas: header PRODUCTS First 50 rows · 9 columns, and columns BUYPRICE, MSRP, PRODUCTCODE, PRODUCTDESCRIPTION, PRODUCTLINE and PRODUCTNAME with their type icons; the PRODUCTS entry in the Data panel has its preview button pressed" width="100%" /></div>
+
+- Previewing another table replaces the one in the panel. Clicking the Data panel button of the table already shown closes the panel; so do the **×** button and Esc.
+- Drag the bar at the top edge (**Drag to resize**) to change the height. The modeler remembers the height in this browser.
+- The column headers stay in view while you scroll, with each column's type icon. Empty database values show as `null`, so you can tell them from empty text.
+- For a table built in the Query Editor, the panel shows the result of its steps, and **Edit query** in the header opens the [Query Editor](/documentation/Model/Query-Editor/).
 
 Use the preview to verify:
 
@@ -45,7 +52,7 @@ Use the preview to verify:
 
 ## Use the table menu
 
-<div align="left"><img src="./images/analysis-model-table-menu.png" alt="Table menu with semantic, preview, calculated column, clone, join, schema, and delete actions" width="100%" /></div>
+<div align="left"><img src="./images/analysis-model-table-menu.png" alt="Menu of the table vllm_traffic_log_v1 on the canvas: Manage aggregations, Edit query, Preview data, Clone, Rename alias, Change schema and Delete" width="395px" /></div>
 
 Depending on the selected table, the menu can include:
 
@@ -53,8 +60,10 @@ Depending on the selected table, the menu can include:
 | --- | --- |
 | **Add as dimension** | Generates a Dimension from the table when one does not exist. |
 | **Add as measure group** | Generates Measures from eligible numeric fields and adds Fact Count. |
-| **Preview data** | Opens a sample of the source rows. |
-| **New column** | Creates a row-level calculated column with a datasource SQL expression. |
+| **Manage aggregations** | Sets up aggregation tables for the table. See [Use Aggregation Tables](/documentation/Model/Use-Aggregation-Tables/). |
+| **Edit query** | Opens the table in the [Query Editor](/documentation/Model/Query-Editor/) to filter, reshape, combine or add columns. Not shown to users who may not run SQL on the connection. |
+| **Preview data** | Opens the first 50 rows in the docked preview panel. |
+| **Edit** | On a table with a **SQL** badge: opens the Query Editor for a table built with steps, or the **Edit SQL View** dialog for a SQL view written as SQL. |
 | **Clone** | Adds another model instance of the same source table with a different alias. |
 | **Rename alias** | Changes the model alias without renaming the source table. An empty alias or one that another table already uses is refused under the input (*Enter an alias*, *Alias exists*); spaces at either end are trimmed. |
 | **Join to** | Starts a relationship with another table. |
@@ -65,9 +74,9 @@ Changing schema takes effect without a confirmation dialog and does not verify t
 
 Deleting a table, from its menu or with the Delete key on the canvas, opens a **Delete table?** confirmation that lists what will be removed: the table and the number of relationships, Dimensions, and Measure Groups built on it. Below that, the reports and metrics that use the table are filled in once the check returns (see [Usage and Impact Analysis](/documentation/Lineage/Usage-and-Impact-Analysis/#impact-lists-before-you-delete-or-change-something)). Press Ctrl+Z to undo the deletion. Review calculated measures and enterprise metric bindings after deletion: Undo restores the editor state, but it does not restore changes already written to the external Metrics Library registry.
 
-## Create or edit a SQL View
+## Prepare data with the Query Editor
 
-Click **SQL** in the toolbar, enter a **View Name** and a `SELECT` statement, click **Run** to see the fields and sample rows, then **OK** to add the view with a generated dimension and measure group. To change it, select **Edit** in the view's **⋯** menu: the view is updated in place and keeps its relationships and measures, and columns that the new SQL drops but the model still uses are listed before anything changes. See [Creating SQL Views](/documentation/Model/Creating-SQL-Views/).
+**New query** in the toolbar opens the Query Editor on a source table; **Edit query** in a table's menu opens it on a table that is already in the model. Steps such as filtering rows, changing types, merging another table or grouping turn into one SQL query, and **Close & apply** puts the result on the canvas with a **SQL** badge. Editing the query later keeps the table's relationships and measures. See [Query Editor](/documentation/Model/Query-Editor/).
 
 ## Select tables and fields on the canvas
 
@@ -80,6 +89,12 @@ Clicking on the canvas selects the model objects built on what you click, and th
 | A table or field that is not modeled | A read-only **Table properties** or **Field properties** pane with the **Table alias** and **Field**, and the note "This table is not modeled as a dimension or measure group." or "This field is not modeled as a dimension attribute or measure." An unmodeled field also highlights its table's objects in the model tree. |
 
 Key columns show a grey **PK** badge after the field name ("Primary key (defined in the database)"). A darker line marks the end of a composite key.
+
+## Search the model tree
+
+The **Search** box above **Dimensions** and **Measures** filters the model tree. It matches the caption, the internal name, the source column name and the table name, so you find an attribute by its column even after renaming its caption, and a table name lists every dimension and measure group built on that table. Matches are highlighted and their branches expanded.
+
+<div align="left"><img src="./images/modeler-model-tree-search.png" alt="Analysis model tree searched for productline: the dimension daily_product_line_sales expanded to the highlighted PRODUCTLINE attribute, and the Measures list empty" width="255px" /></div>
 
 ## Navigate a large canvas
 
@@ -109,7 +124,7 @@ See [Tidy Model into a Star Schema](/documentation/Model/Tidy-Model-into-a-Star-
 ## Related topics
 
 - [Creating an Analysis Model](/documentation/Model/Creating-an-Analysis-Model/)
-- [Creating SQL Views](/documentation/Model/Creating-SQL-Views/)
+- [Query Editor](/documentation/Model/Query-Editor/)
 - [Establishing Table Relationships](/documentation/Model/Establishing-Table-Relationships/)
 - [Advanced Relationship Modeling](/documentation/Model/Advanced-Relationship-Modeling/)
 - [Tidy Model into a Star Schema](/documentation/Model/Tidy-Model-into-a-Star-Schema/)

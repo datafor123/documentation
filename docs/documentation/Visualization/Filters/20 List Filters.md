@@ -1,7 +1,7 @@
 ---
 title: Dropdown, List Box, Button Group and Radio/Checkbox
 permalink: /documentation/Visualization/List-Box/
-description: Configure the four list filters, their default values (including relative periods on time fields), search, cascading and the Value changed action.
+description: Configure the four list filters, their default values (including relative periods on time fields), excluding the selected members, search, cascading and the Value changed action.
 createTime: 2026/09/01 22:03:26
 ---
 
@@ -18,14 +18,14 @@ The four list filters show the members of one field and filter their linked comp
 
 ## Set up the data
 
-1. Add the filter from **Components → Filters**.
-2. In **Data**, keep **Data source → Model field**, check the **Analysis model** and choose the **Field**.
+1. Add the filter from **Components › Filters**.
+2. In **Data**, keep **Data source › Model field**, check the **Analysis model** and choose the **Field**.
 3. Choose the **Default value** (below), and whether readers can pick several values (**Multiple selection**) and an **All** item (**Show 'All'**).
-4. In **Actions → Interactions**, check the components under **Linked components**. The badge shows how many are linked, for example **2 linked**.
+4. In **Actions › Interactions**, check the components under **Linked components**. The badge shows how many are linked, for example **2 linked**.
 
 ![Dropdown Data settings bound to Region](./images/dropdown-data.png)
 
-To make the filter set a parameter instead of filtering by a field, choose **Data source → Parameter**. See [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/).
+To make the filter set a parameter instead of filtering by a field, choose **Data source › Parameter**. See [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/).
 
 ## Default value
 
@@ -71,10 +71,17 @@ If the computed period has no member in the data, it is still applied and shown 
 - **Multiple selection** on: ticking every member collapses to **All** when **Show 'All'** is on.
 - Members are sorted numerically where they are numbers, so months read 1, 2 … 12 rather than 1, 10, 11, 12, 2.
 - Date-time members are shown without the `00:00:00.0` part.
+- A member whose name is empty is shown as **(Blank)** and can be selected like any other.
+
+## Exclude selected
+
+On a **Dropdown** or **List box**, **Data › Exclude selected** turns the selection around: the selected members are removed from the linked components and everything else is kept. Use it for "all stores except the outlets" or to take test data out of a report. With nothing selected, or **All**, nothing is excluded. The filter looks the same as an ordinary one, so say in its title what it does, for example *Regions to leave out*. Turning the setting on or off on a filter that already has a selection re-queries the linked components.
+
+![A Region dropdown with Exclude selected: Midwest and South are ticked, and the Net sales by region chart shows only Northeast and West](./images/dropdown-exclude-selected.png)
 
 ## Search and long lists
 
-Dropdown and List box can show a search box (**Style → Search**). The list loads at most 1,000 members; typing searches all of them on the server. See [Long member lists](/documentation/Visualization/Filter-Subscriptions/#long-member-lists).
+Dropdown and List box can show a search box (**Style › Search**). The list loads at most 1,000 members; typing searches all of them on the server, and a member found this way keeps its display name in the box after you select it, also when it is not among the first 1,000. See [Long member lists](/documentation/Visualization/Filter-Subscriptions/#long-member-lists).
 
 In a single-select Dropdown, opening the list puts the selected member's name in the search box, fully selected: type to replace it, or click into it to edit part of the name. The full list stays visible until you type.
 
@@ -86,8 +93,8 @@ In a List box, the search filters as you type (it waits while an input method is
 
 | Setting | Where | What it does |
 | --- | --- | --- |
-| **Linked components** | Actions → Interactions | The components this filter filters. |
-| **Cascade other filters** | Actions → Interactions | One switch that adds every other filter on the same model to Linked components (loops and parameter-bound filters are skipped). See [Linking and Cascading Filters](/documentation/Visualization/Filter-Subscriptions/). |
+| **Linked components** | Actions › Interactions | The components this filter filters. |
+| **Cascade other filters** | Actions › Interactions | One switch that adds every other filter on the same model to Linked components (loops and parameter-bound filters are skipped). See [Linking and Cascading Filters](/documentation/Visualization/Filter-Subscriptions/). |
 | **Value changed** | Actions (Dropdown, List box) | A script function `changedEvent(value, old)` that runs after the selection changes. An empty array means All. |
 
 ![Dropdown Interactions with Cascade other filters and Linked components](./images/dropdown-actions.png)
@@ -99,7 +106,7 @@ In a List box, the search filters as you type (it waits while an input method is
 - **Content alignment** and **Control size** keep the box at a fixed height when you resize the component.
 
 **List box**
-- **Style → List box → Selected background color** (default transparent) and **Selected text color**.
+- **Style › List box › Selected background color** (default transparent) and **Selected text color**.
 - Keyboard: the list is one Tab stop; the arrow keys, Home and End move the focus; rows that are not loaded yet are loaded as you move.
 - On open, the list scrolls to the selected value, for example a relative default of *Yesterday* far down a day list.
 

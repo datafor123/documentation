@@ -11,7 +11,7 @@ Explore one measure by splitting it across dimensions. Use it to investigate whe
 
 ## Configure the analysis
 
-1. Add **Components → Charts → Flow & breakdown → Decomposition tree** (a new tree is 600 × 320 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Flow & breakdown › Decomposition tree** (a new tree is 600 × 320 px) and choose a model at the top of the **Analysis model** pane.
 2. Put Net Sales in **Analyze**.
 3. Add Region, Store and Product Category to **Explain by**. These are the dimensions users can choose when expanding nodes.
 4. Set **Filters** to the population and period to investigate. Add **Color**, **Tooltips**, or **Icon** only when useful for node context.
@@ -56,7 +56,7 @@ Which components are filtered is set in **Actions**; see [Cross-filtering](/docu
 
 ## Use Smart split deliberately
 
-With **Style → Analysis settings → Smart split** on (default), the **+** menu also offers **High value** and **Low value**: the tree evaluates the unused **Explain by** dimensions, splits by the one whose member scores highest (or lowest) and selects that member. The recommendation is deterministic; no LLM is used. **Comparison mode** sets how members are scored and appears only while Smart split is on.
+With **Style › Analysis settings › Smart split** on (default), the **+** menu also offers **High value** and **Low value**: the tree evaluates the unused **Explain by** dimensions, splits by the one whose member scores highest (or lowest) and selects that member. The recommendation is deterministic; no LLM is used. **Comparison mode** sets how members are scored and appears only while Smart split is on.
 
 | **Comparison mode** | How it compares candidates |
 | --- | --- |
@@ -73,7 +73,7 @@ A relative recommendation need not have the largest absolute sales. A high/low r
 
 ## Set a meaningful bar scale
 
-In **Style → Data bars → Scale to**:
+In **Style › Data bars › Scale to**:
 
 - **Level maximum** compares peers within a level.
 - **Parent value** compares children with their parent.

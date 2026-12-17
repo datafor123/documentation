@@ -30,7 +30,7 @@ Datafor is a business intelligence platform: connect databases, describe them on
 | Agree on metric definitions | [Understanding Metrics Library](/documentation/Metrics-Library/Understanding-Metrics-Library/) |
 | Choose and build charts and tables | [Choose and build a chart](/documentation/Visualization/Choose-a-Chart/), [Table](/documentation/Visualization/Table/) |
 | Let readers filter | [Filters](/documentation/Visualization/Filters/) |
-| Format numbers, colours and tooltips | [Display Units](/documentation/Visualization/Display-Units/), [Colors](/documentation/Visualization/Colors/), [Conditional Formatting](/documentation/Visualization/Conditional-Colors/) |
+| Format numbers, colors and tooltips | [Display Units](/documentation/Visualization/Display-Units/), [Colors](/documentation/Visualization/Colors/), [Conditional Formatting](/documentation/Visualization/Conditional-Colors/) |
 | Explore: drill, cross-filter, view details | [Exploratory Analysis](/documentation/Analysis/Exploratory-Analysis/) |
 | Ask questions in plain language | [AI Agent](/documentation/AI-Agent/AI-Chat/) |
 | Export or share | [Export](/documentation/Visualization/Export/), [Share Link](/documentation/Embedded/Share-link/) |

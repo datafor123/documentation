@@ -11,9 +11,9 @@ Columns and lines on the same categories, each with its own value axis. Use it f
 
 ## Build sales and margin by region
 
-1. In **Components → Charts → Line & area**, click **Combo**, then click the canvas. A new chart is 400 × 300 px.
-2. Select it, open **Data**, and choose an **Analysis model**.
-3. Click **+** in each field group, choose a field, then click **Back**:
+1. In **Components › Charts › Line & area**, click **Combo**, then click the canvas. A new chart is 400 × 300 px.
+2. Choose a model at the top of the **Analysis model** pane.
+3. Fill the field boxes on the **Data** tab: drag fields from the **Analysis model** pane, or click **+** under a box and pick a field:
 
 | Field group | Example | Result |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The example has separate sales and percentage axes. East China has the largest s
 
 ## Configure the two axes
 
-Open **Style → Y axis**.
+Open **Style › Y axis**.
 
 | Setting | Effect | Default |
 | --- | --- | --- |
@@ -60,24 +60,24 @@ Enter bounds in the measure's stored units. For a rate stored as a decimal, **0.
 
 ## Control the columns, lines and labels
 
-| Group → option | Effect | Default |
+| Group › option | Effect | Default |
 | --- | --- | --- |
-| **Column type → Stacked** | Stacks the column measures; lines are not stacked. The column axis then covers the per-category sums of positive and negative values. | Off |
-| **Column type → Space (%)**, **Round corners** | Gap between columns; with **Stacked**, only the outer end of each stack is rounded. | 20, **None** |
-| **Line → Line width**, **Symbol size**, **Line type** | Line appearance: **Straight**, **Smooth** or **Step**. | 2, 1, **Straight** |
-| **Data labels → Show** | Values on columns and points. | Off |
-| **Data labels → Data labels on** | **All**, **Columns** or **Lines**: which measures show labels. | **All** |
-| **Data labels → Display units**, **Decimal places** | Label number format; one unit per measure, so a quantity of 35 next to sales of 2.5M is written readably. See [Display Units](/documentation/Visualization/Display-Units/). | **Auto** for new charts |
+| **Column type › Stacked** | Stacks the column measures; lines are not stacked. The column axis then covers the per-category sums of positive and negative values. | Off |
+| **Column type › Space (%)**, **Round corners** | Gap between columns; with **Stacked**, only the outer end of each stack is rounded. | 20, **None** |
+| **Line › Line width**, **Marker size**, **Line type** | Line appearance: **Straight**, **Smooth** or **Step**. | 2, 1, **Straight** |
+| **Data labels › Show** | Values on columns and points. | Off |
+| **Data labels › Data labels on** | **All**, **Columns** or **Lines**: which measures show labels. | **All** |
+| **Data labels › Display units**, **Decimal places** | Label number format; one unit per measure, so a quantity of 35 next to sales of 2.5M is written readably. See [Display Units](/documentation/Visualization/Display-Units/). | **Auto** for new charts |
 
 - Labels of negative columns are placed at the negative end of the column, not at the zero line.
 - Stack only additive parts of the same total. Combo has no **Show total**.
-- Use visible points (**Symbol size**) when there are few categories; avoid **Smooth** if it would imply unobserved values.
+- Use visible points (**Marker size**) when there are few categories; avoid **Smooth** if it would imply unobserved values.
 - An **Analytics** reference line has an **Axis** choice: **Bar axis** or **Line axis**. A sales target belongs to the bar axis; a margin target belongs to the line axis. See [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
 
 ## Zoom, tooltip and clicks
 
-- **Zoom slider → Zoom** with **Zoom direction** **Both**, **Horizontal only** or **Vertical only** (new charts: **Horizontal only**; older reports: **Both**). A horizontal slider appears only on a continuous (date or numeric) X axis: with a categorical X axis such as Region, **Horizontal only** shows nothing; **Both** or **Vertical only** add sliders for the value axes.
-- The tooltip also appears in the blank space between and above columns, for the category under the pointer. Rows without a value show "-", or the text set in the measure's **Empty values as**. **Style → Tooltip** has only **Show Tooltip**.
+- **Zoom slider › Zoom** with **Zoom direction** **Both**, **Horizontal only** or **Vertical only** (new charts: **Horizontal only**; older reports: **Both**). A horizontal slider appears only on a continuous (date or numeric) X axis: with a categorical X axis such as Region, **Horizontal only** shows nothing; **Both** or **Vertical only** add sliders for the value axes.
+- The tooltip also appears in the blank space between and above columns, for the category under the pointer. Rows without a value show "-", or the text set in the measure's **Empty values as**. **Style › Tooltip** has only **Show Tooltip**.
 - Clicking a line point, or within 8 px of it, cross-filters, drills, jumps or opens the data point menu for that point. During cross-filtering, lines are dimmed too and the selected point stays opaque.
 
 ## Common symptoms
@@ -89,7 +89,7 @@ Enter bounds in the measure's stored units. For a rate stored as a decimal, **0.
 | A measure is drawn in the wrong form | Drag it to **Column measures** or **Line measures**. |
 | Percentage is 100 times too large | Check whether the source stores 0.42 or 42 and whether its measure format is a percentage. |
 | No zoom slider | The X axis is categorical and **Zoom direction** is **Horizontal only**. |
-| Color field group is missing | With several measures it is not available; each measure gets its own colour. |
+| Color field group is missing | With several measures it is not available; each measure gets its own color. |
 
 ::: details Opening reports made before 10.00
 - Column axes now include 0 unless the old **Align Column Zeros** was saved off; zero lines of the two axes may now be aligned.

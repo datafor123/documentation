@@ -29,7 +29,7 @@ A model dataset reads an **analysis model** through the same engine as dashboard
 
 A model dataset's **Filters** table (dataset dialog, or the filter button next to the dataset) holds conditions on hierarchy levels:
 
-| Filter | Value | Behaviour |
+| Filter | Value | Behavior |
 | --- | --- | --- |
 | **Is one of** | Fixed member names, or a parameter | Keeps the members listed. Member names must match exactly. Works on text and number levels alike. |
 | **Date range** | From and To, each a date or a parameter | Keeps the days between the two, inclusive; one end may be empty. |
@@ -75,6 +75,10 @@ Rules that validation enforces when you save:
 Wrap a condition in `[[ … ]]` to drop it when any parameter inside has no value. Without the brackets an empty `#{}` parameter binds `NULL`, and `region in (NULL)` returns no rows.
 
 A list parameter is bound with the type of its choice field: when the choices come from an integer column, `in (#{storeIds})` compares integers. The designer runs a choices dataset in the background once to learn its field types if you never ran it yourself.
+
+**Databases.** SQL datasets are tested on PostgreSQL (and Greenplum), MySQL, SQL Server, Oracle and ClickHouse. Date and date-time parameters bind as dates on all of them, so `order_date >= #{startDate}` needs no cast. A trailing semicolon is removed before the query runs, and on a SQL Server connection names in square brackets such as `[Order Date]` are accepted. Values a driver returns in a type of its own (arrays, tuples) arrive as text.
+
+**Dates in results.** **Run**, the sample rows on the canvas and choice lists show dates as `yyyy-MM-dd` and date-times as `yyyy-MM-dd HH:mm:ss` (with `.SSS` when the value has milliseconds). In the report, a date column without a **Format** prints the same way; give the column a date pattern such as `dd.MM.yyyy` or `MMM yyyy` to print it differently. A date dimension of a crosstab prints as `yyyy-MM-dd`, or with the time when any of its values has one. Dates stay dates: sorting, comparisons and Excel date cells work on the value, not on the text.
 
 **Permissions.** Writing SQL is a privileged action:
 
@@ -133,6 +137,8 @@ Date and date-time parameters can default to a date that is calculated each time
 | `firstDayOfYear`, `lastDayOfYear`, `firstDayOfLastYear`, `lastDayOfLastYear` | This year and last year |
 
 Weeks start on Monday. For a date-time parameter, `today` is the current moment, `lastDayOf…` ends at 23:59:59 and the others start at 00:00. The keywords also work in a URL (`p_startDate=firstDayOfLastMonth`) and in subscriptions, which recalculate them on every run; this is how a daily, weekly or monthly report always covers the right period.
+
+"Today" is the date in your tenant's [time zone](/documentation/System/System-Configuration/#time-zone), not the server's or the reader's. Preview, viewer, export and subscriptions therefore agree: a reader in New York who opens a report of a tenant set to Asia/Shanghai at 10 p.m. gets the next day as `today`.
 
 ### How values behave in the viewer
 

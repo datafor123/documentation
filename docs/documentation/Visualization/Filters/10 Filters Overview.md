@@ -13,7 +13,7 @@ Filter components let readers change what a report shows. A filter either **filt
 
 ## Choose a filter
 
-All filters are in **Components → Filters**.
+All filters are in **Components › Filters**.
 
 ![The Filters section of the component palette](./images/filters-palette.png)
 
@@ -24,7 +24,7 @@ All filters are in **Components → Filters**.
 | **Button group** | A few values shown as buttons, such as Online / Offline. | Yes |
 | **Radio/Checkbox** | A few values as radio buttons or check boxes. | Yes |
 | **Hierarchy table filter** | Selecting members in a hierarchy, such as Category › Subcategory › Product. | No |
-| **Date** | A single period or a date range, fixed or relative. | Yes, with **Filter by → Field** |
+| **Date** | A single period or a date range, fixed or relative. | Yes, with **Filter by › Field** |
 | **Numeric slider** | A range of a numeric field, or a numeric what-if input. | Yes |
 | **Paginate** | Stepping through members one at a time with arrows. | No |
 | **Search** | Typing a keyword to match member names. | No |
@@ -34,24 +34,26 @@ Older reports can still contain the separate parameter controllers, range filter
 
 ## Model field or parameter
 
-Every list filter, the Date component and the Numeric slider start with **Data → Data source**: **Model field** or **Parameter**.
+Every list filter, the Date component and the Numeric slider start with **Data › Data source**: **Model field** or **Parameter**.
 
 ![A filter either creates a filter condition for linked components or sets a parameter value](./images/filter-data-source.svg)
 
-- **Model field** filters the components listed under **Actions → Interactions → Linked components**. The filter adds a condition to their queries.
+- **Model field** filters the components listed under **Actions › Interactions › Linked components**. The filter adds a condition to their queries.
 - **Parameter** writes the selection into a report or global parameter. It adds no filter condition; only components whose query, title or text uses the parameter re-query. See [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/).
+
+A condition that readers must not change, such as *Country is Germany* for a country page, does not need a filter component: set it as a [page filter](/documentation/Visualization/Size-Display/#page-filters). Filter components then list only the members within it.
 
 ## Add a filter
 
-1. In **Components → Filters**, click a tile and then click the canvas, or double-click the tile to place the filter at the next free position. A new filter uses the analysis model you used last on the page.
-2. In **Data**, keep **Data source → Model field**, then choose the **Field** (or **Time field** for Date).
+1. In **Components › Filters**, click a tile and then click the canvas, or double-click the tile to place the filter at the next free position. A new filter uses the analysis model you used last on the page.
+2. In **Data**, keep **Data source › Model field**, then choose the **Field** (or **Time field** for Date).
 3. Set the **Default value**, **Multiple selection** and **Show 'All'** (list filters).
-4. In **Actions → Interactions**, check the targets under **Linked components**. Turn on **Cascade other filters** if the other filters on the same model should show only the values that remain available.
+4. In **Actions › Interactions**, check the targets under **Linked components**. Turn on **Cascade other filters** if the other filters on the same model should show only the values that remain available.
 5. Click **Preview** and test a selection, an empty result and the way back to the full data.
 
 ## Default values
 
-| Default value | Available in | Behaviour |
+| Default value | Available in | Behavior |
 | --- | --- | --- |
 | **Fixed** | List filters, Hierarchy table filter, Paginate, Date | The members or dates you pick. Pick nothing to start with All. |
 | **Relative** | List filters, Date | On a year, quarter, month, week or day field: a period such as *Last Month*, computed from the viewer's current date every time the report opens (see [Relative Date Filtering](/documentation/Analysis/Relative-Date-Filtering/)), or **Latest period**, the most recent period that has data. On other fields: the **First** or **Last** member. |
@@ -69,7 +71,7 @@ When a filter ends up with no selection, for example because a cascading filter 
 | **×** | Inside a Dropdown | Clears the selection. |
 | **Refresh** | Report toolbar | Restores every filter to its opening value and clears links and drill-downs. |
 | **Reset filters** / **Clear filters** / **Apply** | [Filter button](/documentation/Visualization/Filter-Button/) | Resets or clears all filters, or applies several changes at once. |
-| **Conditions** | Chart toolbar (funnel icon with a count) | Lists the link, filter and passed-in conditions applied to that chart. |
+| **Conditions** | Chart toolbar (funnel icon with a count) | Lists every condition applied to that chart, grouped by where it comes from. |
 
 ![The filter toolbar with Clear selections](./images/filter-toolbar-clear.png)
 
@@ -83,8 +85,8 @@ When a chart does not react, is empty, or a value shows in red, use [Diagnose an
 
 ## Layout
 
-- **Style → Title → Position**: **Top** or **Left**, on Dropdown, Button group, Radio/Checkbox, Search, Date and Paginate. List box, Hierarchy table filter and Numeric slider always show the title on top. A left title takes at most half the width and shows an ellipsis when it is longer.
-- Dropdown and Date have an input box of fixed height (from the font size) that no longer stretches with the component. **Style → Content → Content alignment** (Top / Middle / Bottom) places it in a taller component, and **Control size** (Compact / Standard / Spacious) sets its padding. In the editor these components cannot be made shorter than the input box.
+- **Style › Title › Position**: **Top** or **Left**, on Dropdown, Button group, Radio/Checkbox, Search, Date and Paginate. List box, Hierarchy table filter and Numeric slider always show the title on top. A left title takes at most half the width and shows an ellipsis when it is longer.
+- Dropdown and Date have an input box of fixed height (from the font size) that no longer stretches with the component. **Style › Content › Content alignment** (Top / Middle / Bottom) places it in a taller component, and **Control size** (Compact / Standard / Spacious) sets its padding. In the editor these components cannot be made shorter than the input box.
 - New filters start with the title on top and Content alignment **Top**. Filters from reports made before 10.00 keep a left title, and their box stays where the text was: Middle for a single-selection Dropdown and for Date, Top for a multiple-selection Dropdown.
 - New filters get a size that fits their type, for example Dropdown 240×60, Date 320×48, List box 200×240 and Filter button 120×40.
 

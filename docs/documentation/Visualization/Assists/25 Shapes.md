@@ -26,15 +26,15 @@ createTime: 2026/10/06 20:53:56
 
 ### Common shapes
 
-Add a shape with **Components → Assists → Shape** and a click on the canvas, then:
+Add a shape with **Components › Assists › Shape** and a click on the canvas, then:
 
 | Shape | Steps |
 | --- | --- |
-| Line or arrow | Add **Line** from the palette, or set **Type → Line**, **Arrow** or **Double arrow** (the **Divider** preset gives a thin grey line), then a **Direction**. Resize the component to change the length and angle. |
-| Connector with two bends | **Type → Elbow connector** or **Elbow arrow**; see [Connectors](#connectors). |
-| One box linked to a row of boxes | **Type → Fork connector**; see [Connectors](#connectors). |
-| Circle or ellipse | **Type → Ellipse**. Give the component the same width and height for a circle. |
-| Panel or card | **Type → Rectangle** or **Rounded rectangle**, or the **Card background** or **Title block** preset. Put it behind the charts with **Move layer → Move to bottom** in the toolbar or the right-click menu. |
+| Line or arrow | Add **Line** from the palette, or set **Type › Line**, **Arrow** or **Double arrow** (the **Divider** preset gives a thin grey line), then a **Direction**. Resize the component to change the length and angle. |
+| Connector with two bends | **Type › Elbow connector** or **Elbow arrow**; see [Connectors](#connectors). |
+| One box linked to a row of boxes | **Type › Fork connector**; see [Connectors](#connectors). |
+| Circle or ellipse | **Type › Ellipse**. Give the component the same width and height for a circle. |
+| Panel or card | **Type › Rectangle** or **Rounded rectangle**, or the **Card background** or **Title block** preset. Put it behind the charts with **Move layer › Move to bottom** in the toolbar or the right-click menu. |
 
 ## Connectors
 
@@ -70,7 +70,7 @@ Children that are not evenly spaced need several straight lines or elbow connect
 
 Type a **Text** to show inside the shape; it wraps inside the shape. Set **Font**, **Align**, **Vertical alignment** and **Padding**. **Insert dynamic value** adds a value such as `{{filter.Region}}` at the end of the text. See [Dynamic Values](/documentation/Visualization/Dynamic-Values/).
 
-**Style → Effects** has **Opacity** and **Hover effect**.
+**Style › Effects** has **Opacity** and **Hover effect**.
 
 ## Actions
 
@@ -82,6 +82,6 @@ See [Click Actions and Visibility](/documentation/Visualization/Click-Actions-an
 
 ## Convert old shapes
 
-Rectangle, Line and Ellipse components from earlier versions still work. Select one and click **Style → Shape → Convert to shape → Convert** to replace it with a Shape that keeps its position, size, style, click action and visibility.
+Rectangle, Line and Ellipse components from earlier versions still work. Select one and click **Style › Shape › Convert to shape › Convert** to replace it with a Shape that keeps its position, size, style, click action and visibility.
 
 Related: [Assist Components](/documentation/Visualization/Assist-Components/)

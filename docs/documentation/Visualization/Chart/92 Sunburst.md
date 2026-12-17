@@ -11,7 +11,7 @@ Show a hierarchy as concentric rings. Inner segments represent broader groups; o
 
 ## Build a hierarchy view
 
-1. Add **Components → Charts → Proportion → Sunburst** (a new sunburst is 400 × 300 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Proportion › Sunburst** (a new sunburst is 400 × 300 px) and choose a model at the top of the **Analysis model** pane.
 2. Add the hierarchy dimensions to **Axis** in parent-to-child order. For example, use Product Category, Product Subcategory, then Product.
 3. Put Net Sales in **Measure** and set a period in **Filters**.
 4. Start with two levels. Add another only if the outer ring still has enough room for useful labels.
@@ -22,14 +22,14 @@ Choose fields that form a meaningful hierarchy in your model. Two unrelated dime
 
 | Option (Style) | Effect | Default |
 | --- | --- | --- |
-| **Position → Horizontal**, **Vertical** | Position of the center in the component, in percent. | 50%, 50% |
-| **Plot area → Diameter** | Size of the chart, 50–100%. Leave space around the perimeter for labels. | 95% |
-| **Plot area → Hole diameter** | Size of the hollow in the center, 0–30%. 0 means no hole. | 0% |
-| **Data labels → Show labels** | Segment labels. | On |
-| **Data labels → Font** | Font of the labels. | |
-| **Data labels → Color by parent** | Child segments use shades of their parent's color, from darker to lighter, so each branch reads as one group. Off: each segment takes the next palette color. | On for new sunbursts; off in reports from earlier versions |
-| **Data labels → Trailing label** | Places the labels of the outermost ring outside the chart; allow enough padding. | Off |
-| **Tooltip → Show Tooltip** | Hover tooltip; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
+| **Position › Horizontal**, **Vertical** | Position of the center in the component, in percent. | 50%, 50% |
+| **Plot area › Diameter** | Size of the chart, 50–100%. Leave space around the perimeter for labels. | 95% |
+| **Plot area › Hole diameter** | Size of the hollow in the center, 0–30%. 0 means no hole. | 0% |
+| **Data labels › Show labels** | Segment labels. | On |
+| **Data labels › Font** | Font of the labels. | |
+| **Data labels › Color by parent** | Child segments use shades of their parent's color, from darker to lighter, so each branch reads as one group. Off: each segment takes the next palette color. | On for new sunbursts; off in reports from earlier versions |
+| **Data labels › Trailing label** | Places the labels of the outermost ring outside the chart; allow enough padding. | Off |
+| **Tooltip › Show Tooltip** | Hover tooltip; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | On |
 
 ![Sunburst in Preview: Category L1 in the inner ring and Category L2 in the outer ring, Color by parent on](../images/current/sunburst-category.jpg)
 

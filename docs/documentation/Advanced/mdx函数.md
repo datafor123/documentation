@@ -80,7 +80,7 @@ For period comparisons in reports, prefer Datafor's `FilteredParallelPeriod` and
 
 ## Datafor Functions
 
-Datafor's query engine adds its own functions to standard MDX. [Quick calculated measures](/documentation/Analysis/Quick-Calculated-Measures/) generate most of them, and you can also write them in a [calculated measure](/documentation/Analysis/Calculated-Measures/) yourself. The behaviour below applies to Datafor 10.00 and later.
+Datafor's query engine adds its own functions to standard MDX. [Quick calculated measures](/documentation/Analysis/Quick-Calculated-Measures/) generate most of them, and you can also write them in a [calculated measure](/documentation/Analysis/Calculated-Measures/) yourself. The behavior below applies to Datafor 10.00 and later.
 
 ### Calculations along the rows
 

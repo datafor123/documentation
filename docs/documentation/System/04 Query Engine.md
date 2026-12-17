@@ -22,7 +22,7 @@ createTime: 2026/10/09 17:30:00
 
 Changes are counted in a bar at the bottom (a value set back to its saved value does not count), with **Discard** and **Save**. **More › Reset to default** at the top of the page returns every engine setting to its factory value, including settings this page does not show; **Save** applies it.
 
-A report page can lower the rows per component with **Page → Settings → Performance → Max query records**; the default for that is in [System Configuration](/documentation/System/System-Configuration/).
+A report page can lower the rows per component with **Page › Settings › Performance › Max query records**; the default for that is in [System Configuration](/documentation/System/System-Configuration/).
 
 ## SQL statements of the engine
 

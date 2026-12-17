@@ -17,7 +17,7 @@ A component that has nothing to draw says why, in grey text in the middle of the
 | *No data under the current link conditions* | A click on another chart (cross-filtering) leaves no rows. |
 | *No data* (or your own text) | The query returns no rows without any condition. |
 
-The message has no buttons. Point to the component: its toolbar appears as usual, and **Conditions** lists every condition applied, with **Clear** for each link and **Clear all links**. If **Style → Toolbar → Display mode** is **Hidden** (the default for cards), the component has no toolbar and readers cannot open the list; set it to **Show on hover** to let them.
+The message has no buttons. Point to the component: its toolbar appears as usual, and **Conditions** lists every condition applied, with **Clear** for each link and **Clear all links**. If **Style › Toolbar › Display mode** is **Hidden** (the default for cards), the component has no toolbar and readers cannot open the list; set it to **Show on hover** to let them.
 
 ![Empty result with the toolbar and its Conditions button on hover](./images/conditions-empty.png)
 
@@ -27,8 +27,8 @@ Some charts have their own empty state: a pie whose values are all 0 shows a gre
 
 | Level | Where | Applies to |
 | --- | --- | --- |
-| Component | Style → **Empty data** | This component |
-| Page | Page → Style → **Empty data** | Components that have no setting of their own |
+| Component | Style › **Empty data** | This component |
+| Page | Page › Style › **Empty data** | Components that have no setting of their own |
 | System | Settings › General › System configuration › Reports › **Empty data message** | Every report and component without its own setting, from the next time the report opens |
 
 ![Page Empty data settings](./images/page-empty-data.png)
@@ -37,9 +37,9 @@ Some charts have their own empty state: a pie whose values are all 0 shows a gre
 - **Empty data text**: leave empty to use the system text, which the box shows as its placeholder, or *No data* in the reader's language when the system has none. Once the system has a text, a report can show *No data* again only by typing it.
 
 Reports saved between 10.00 and 10.02 while the system message was customised carry that text in the report itself and keep it; clear the page's **Empty data text** to follow the system setting again.
-- **Font**: size and colour of the message.
+- **Font**: size and color of the message.
 
-A Measure card can show a placeholder instead: Style → Empty data → **Show blank main value as**.
+A Measure card can show a placeholder instead: Style › Empty data › **Blank value as**.
 
 ## Errors
 
@@ -55,7 +55,13 @@ A Measure card can show a placeholder instead: Style → Empty data → **Show b
 
 ## Truncated results
 
-When a query returns more rows than the page's **Max query records** (Page → Settings → Performance, default 5,000), the component shows the first rows and a warning icon in its bottom-right corner: *Showing the first {shown} of {total} rows*. Add a filter or a row limit, or raise the limit.
+When a query returns more rows than the page's **Max query records** (Page › Settings › Performance, 20,000 by default), the component draws the first rows and shows a warning icon in its bottom-right corner. Point to the icon to read *Showing the first {shown} of {total} rows*. Authors also see what to do: add a filter or a row limit, or raise **Max query records** in the [page settings](/documentation/Visualization/Size-Display/#row-limit). Readers are told to add a filter.
+
+![Line chart cut off at 1,000 rows, with the warning icon and its message](./images/truncated-results-notice.png)
+
+The rows are taken in query order, so a cut-off time series ends early, as in the chart above, which stops in September 2024.
+
+A chart can still refuse to draw when it has more data points than the limit, because a row can produce several points. A chart with two or more measures draws one point per measure per row, so 15,000 rows with two measures make 30,000 points. Line and column charts count only points that have a value; gaps filled in for missing legend and category combinations do not count. Such a chart shows *The data points ({count}) exceed the limit. Please add a filter or raise "Max query records" in the page settings.*
 
 ## Which setting do I need?
 

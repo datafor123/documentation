@@ -11,9 +11,9 @@ An **Action button** is a button that does one thing when clicked: open a report
 
 ## Add a button
 
-1. In **Components → Assists**, click **Action button**, then click the canvas. A new button is 120 × 36 px with the text *Button*.
-2. On **Style → Content**, set the **Button text**, font and an optional icon.
-3. On **Actions → Click action**, choose the action and fill its settings.
+1. In **Components › Assists**, click **Action button**, then click the canvas. A new button is 120 × 36 px with the text *Button*.
+2. On **Style › Content**, set the **Button text**, font and an optional icon.
+3. On **Actions › Click action**, choose the action and fill its settings.
 4. Click the button to try it, also in the editor: report pages and links open in a new tab there; **Reset filters** and **Clear filters** work in Preview or when viewing the report.
 
 ![Style → Content of an Action button](./images/button-content.png)
@@ -23,7 +23,7 @@ An **Action button** is a button that does one thing when clicked: open a report
 | Group | Settings |
 | --- | --- |
 | **Content** | **Button text** with **Insert dynamic value** (`{{filter.Region}}`, `{{param.Year}}`, `{{date}}`, `{{user.name}}`, see [Dynamic Values](/documentation/Visualization/Dynamic-Values/)), **Font**, **Show icon**, **Icon** (from the icon library), **Icon position** (Left, Right, Top, Bottom), **Icon size** |
-| **Appearance** | **Style type**: **Fill**, **Outline**, **Text** or **Image**. **Main color** is the fill, or the text and border of Outline and Text buttons; new buttons take the first colour of the report palette. With **Auto colors** on, the hover, pressed and disabled colours are derived from it. Turn it off to set **Background**, **Text color** and **Border** for each **State**: Default, Hover, Pressed, Disabled. The Image type adds **Button image** (file, fit, opacity), **Show text** and **Text offset X/Y**. |
+| **Appearance** | **Style type**: **Fill**, **Outline**, **Text** or **Image**. **Main color** is the fill, or the text and border of Outline and Text buttons; new buttons take the first color of the report palette. With **Auto colors** on, the hover, pressed and disabled colors are derived from it. Turn it off to set **Background**, **Text color** and **Border** for each **State**: Default, Hover, Pressed, Disabled. The Image type adds **Button image** (file, fit, opacity), **Show text** and **Text offset X/Y**. |
 | **Effects** | Background, border, corner radius, shadow, Opacity, Hover effect |
 
 ## Actions
@@ -41,7 +41,7 @@ Details of each action and rule: [Click Actions and Visibility](/documentation/V
 
 ## Pass filters to the target report
 
-**Go to report → Jump settings** opens the target report page with the current selections of the page's filters and the report parameters:
+**Go to report › Jump settings** opens the target report page with the current selections of the page's filters and the report parameters:
 
 - **Pass filters by matching field names** (on by default): every filter on the page is passed to the field with the same name in the target report, so a target that uses the same analysis model needs no mapping. For another model, pick the **target field** for each **page filter** in the table, or choose **Do not pass**.
 - **Pass report parameters** (on by default): the current values of the report parameters go to the parameters with the same names in the target report.
@@ -50,4 +50,4 @@ Details of each action and rule: [Click Actions and Visibility](/documentation/V
 
 ## Data button (legacy)
 
-Buttons that were bound to an analysis model field in earlier versions keep working as **Data button (legacy)**: the button text shows the first value of the field, the value can be mapped to an image and is passed to the target report through the field's drill-through settings. The legacy button is no longer in the palette. A legacy button without data binding can be switched to the new component with **Style → Content → Convert to Action button**; its style and actions are kept. To show a value from the model on a clickable tile, use a **Dimension card** (Charts → Cards & KPI) with drill-through instead.
+Buttons that were bound to an analysis model field in earlier versions keep working as **Data button (legacy)**: the button text shows the first value of the field, the value can be mapped to an image and is passed to the target report through the field's drill-through settings. The legacy button is no longer in the palette. A legacy button without data binding can be switched to the new component with **Style › Content › Convert to Action button**; its style and actions are kept. To show a value from the model on a clickable tile, use a **Dimension card** (Charts → Cards & KPI) with drill-through instead.

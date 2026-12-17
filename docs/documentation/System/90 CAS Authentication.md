@@ -27,7 +27,7 @@ Select the **CAS** card ("Sign in through a CAS server"). Fields marked * are re
 
 ## 2. Allow Datafor at the CAS server
 
-CAS only issues tickets to services it knows. Add Datafor to the CAS server's service registry with a pattern that matches the address users open Datafor with, e.g. `^https?://your-server(:28080)?/datafor/.*`. If Datafor is not registered, the CAS login page refuses the request as an unauthorized service.
+CAS only issues tickets to services it knows. Add Datafor to the CAS server's service registry with a pattern that matches the address users open Datafor with, e.g. `^https?://your-server(:28080)?/datafor/.*`. If Datafor is not registered, the CAS login page refuses the request as an unauthorized service. Datafor sends the requested address as the service, without the `ticket` parameter and with its query string exactly as the browser sent it, so the pattern must allow query strings.
 
 ## 3. Save and test
 

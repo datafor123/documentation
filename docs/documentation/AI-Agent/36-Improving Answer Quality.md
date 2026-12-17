@@ -16,7 +16,7 @@ The Agent does not guess table structures and does not invent definitions from g
 | Source | Who maintains it | Where | What it decides |
 | --- | --- | --- | --- |
 | **Business semantics of the analysis model** | Model authors | Modeler → **Attributes** panel | Whether a user's wording maps to a field; how time, units, percentages, and "higher is better" are understood |
-| **Metrics Library** | Metric owners | Console → **Data → Metrics Library** | What a business term means, which measure computes it, which model answers a question that names no model, and whether the number must carry a caveat |
+| **Metrics Library** | Metric owners | Console → **Data › Metrics Library** | What a business term means, which measure computes it, which model answers a question that names no model, and whether the number must carry a caveat |
 | **Knowledge index** (called vector index before 10.00) | Built automatically when a model is saved; administrators monitor it | **Settings › AI Agent › Knowledge indexes**; **Prep data for AI** on the model | Whether business terms and member values ("East Region", "Completed") are recognized |
 
 Plus **the question itself**. The model-author and metric-owner sections each end with "How to confirm it worked", so you can verify a change yourself.
@@ -69,6 +69,8 @@ Work in the modeler's **Attributes** panel. Each item links to the full descript
 
 Use the **Model diagnostics** tab at the bottom of the canvas as a checklist for missing descriptions (category **Semantic completeness**). See [Model Diagnostics](/documentation/Model/Model-Diagnostics/).
 
+The **Business questionnaire** tab next to it covers what only the business can answer: which object a common word means, the default date, which records are left out by default (the measure property **Excluded by default**), units, whether higher is better and the usual breakdowns. The AI reads the model and asks; each answer is written into the model. Run it once on a new model and again with **Check for new questions** after larger changes. See [Business Semantics for AI](/documentation/Model/Business-Semantics-for-AI/).
+
 ### 2.2 Compare definitions
 
 After binding and saving, click **Compare definition** in the measure's **Definition consistency** row, or **Compare all** on the **Metric bindings** tab. Unresolved **Possible drift** and **Needs comparison** states show up in users' answers as they are (§1.2): a warning the user can see is better than a possibly wrong number that looks authoritative. The statuses, and what to do about each, are in [Review definition consistency](/documentation/Metrics-Library/Metrics-Library/#_5-review-definition-consistency).
@@ -79,7 +81,7 @@ Once the model is saved, the Agent sees the new metadata immediately. The **know
 
 - A caption-only rename does not update the index.
 - When the switch is off, run **Prep data for AI** for the model after changing descriptions, aliases, fields, or hierarchies.
-- After switching the embedding model, click **Rebuild index** for every model's index.
+- After switching the embedding model, every index shows **Invalid**; click **Rebuild index** for each.
 
 See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
 
@@ -87,7 +89,7 @@ See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
 
 1. Ask again with the exact wording that failed before, and check that it now maps to the right field.
 2. Ask a question that names only a value, not a field ("East Region sales last month"), and check that "East Region" landed on the right field. Fields with many members rely on sample values; a recognized value also means the index is healthy.
-3. Ask "sales this year" and check under **Technical details** → **How I read the question** that the date basis is the field you set as the default; for a measure without one, check that the date comes from the model's **Default time dimension**.
+3. Ask "sales this year" and check under **Technical details** › **How I read the question** that the date basis is the field you set as the default; for a measure without one, check that the date comes from the model's **Default time dimension**.
 4. Ask for a ratio ("gross margin rate by category") and check that it is shown as a percentage.
 5. Ask for a breakdown without naming the axis ("how is sales split?") and check that the grouping is one of the measure's recommended dimensions.
 6. Ask for a ratio compared with last year ("gross margin rate this year versus last year") and check that the answer gives the comparison without a partial note.
@@ -96,7 +98,7 @@ See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
 
 ## 3. If you own metric definitions
 
-Metrics Library is the Agent's authority on **what a business term means**; the analysis model is its authority on **what exists and how it is computed**. A binding connects the two. Work in **Data → Metrics Library**; each item links to [Metrics Library](/documentation/Metrics-Library/Metrics-Library/).
+Metrics Library is the Agent's authority on **what a business term means**; the analysis model is its authority on **what exists and how it is computed**. A binding connects the two. Work in **Data › Metrics Library**; each item links to [Metrics Library](/documentation/Metrics-Library/Metrics-Library/).
 
 ### 3.1 Checklist
 
@@ -125,7 +127,7 @@ Metrics Library changes reach the Agent within about a minute; no index rebuild 
 
 Without an index the Agent still answers, but noticeably worse: recognition of business terms, near-synonyms, and member values drops sharply, and the chat page shows **Vector index is temporarily unavailable** at the top (the AI Agent still uses the old term). Indexes are built or updated automatically when models are saved, as long as **Auto-build knowledge index** at the top of **Settings › AI Agent › Knowledge indexes** stays on (the default). Your part is to watch **Settings › AI Agent › Knowledge indexes** for failed builds, to run **Prep data for AI** for models that have no index yet, and to add a refresh schedule where member values change often. Details: [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
 
-One reminder: **after changing the embedding model, click Rebuild index for every index.** The old index was built with the old model and cannot be used with the new one.
+One reminder: **after changing the embedding model, click Rebuild index for every index.** The old index was built with the old model and cannot be used with the new one; the list marks it **Invalid** and says why.
 
 ---
 
@@ -157,7 +159,7 @@ One reminder: **after changing the embedding model, click Rebuild index for ever
 
 When a new analysis model is being onboarded and you want the Agent to be useful from day one, do the following in order:
 
-1. **Model author**: write a definition-style description and aliases for every measure; assign time semantic roles to date attributes; write ratio measures as numerator / denominator and give them a percentage format; set a default time field on measures when the model has several dates; save the model.
+1. **Model author**: write a definition-style description and aliases for every measure; assign time semantic roles to date attributes; write ratio measures as numerator / denominator and give them a percentage format; set a default time field on measures when the model has several dates; answer the **Business questionnaire**; save the model.
 2. **Administrator**: check on **Knowledge indexes** that the save built the model's index (run **Prep data for AI** if **Auto-build knowledge index** is off).
 3. **Business users**: ask ten real questions and note every wording that did not map.
 4. **Model author**: add those wordings as aliases and save the model again.

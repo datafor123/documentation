@@ -7,7 +7,7 @@ createTime: 2026/10/09 14:00:00
 
 # Filter Button
 
-A **Filter button** acts on all filters of the page at once. Choose what it does in **Style → Button → Action**:
+A **Filter button** acts on all filters of the page at once. Choose what it does in **Style › Button › Action**:
 
 | Action | Default text | Effect |
 | --- | --- | --- |
@@ -21,9 +21,9 @@ The button also has **Button text**, **Font**, **Background color**, **Border co
 
 ## Apply-on-demand mode
 
-Put a Filter button with **Action → Apply** on the page when queries are expensive or readers usually change several filters together.
+Put a Filter button with **Action › Apply** on the page when queries are expensive or readers usually change several filters together.
 
-1. Add **Components → Filters → Filter button** and set **Action → Apply**.
+1. Add **Components › Filters › Filter button** and set **Action › Apply**.
 2. Save and open the report.
 3. Change one or more filters. The charts do not refresh yet; each changed filter shows an orange clock badge, and the button becomes active: *Filters have changed. Click to update the visuals*.
 4. Click **Apply**. Each affected component queries once.

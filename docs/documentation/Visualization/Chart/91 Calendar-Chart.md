@@ -11,18 +11,18 @@ Show a daily measure on a calendar to reveal weekday patterns, busy periods and 
 
 ## Bind daily data
 
-1. Add **Components → Charts → Distribution & correlation → Calendar chart** (a new calendar is 800 × 260 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Distribution & correlation › Calendar chart** (a new calendar is 800 × 260 px) and choose a model at the top of the **Analysis model** pane.
 2. Put a day-level date field in **Date** and the daily metric in **Measure**.
 3. Set **Filters** to the period you want to display. Add supporting values to **Tooltips** if needed.
 4. Leave **Color** empty when you want the color to represent the measure.
 
 **Date** lists only day-level fields that have a date format in the model. Month-level and second-level fields are not offered. If the model has no such field, the picker shows *There is no valid date field in the analysis model*. When several fields have the same name, the list adds the hierarchy, for example *Day › Day* and *Date hierarchy › Day*. Multiple records for one day follow the measure's aggregation. Check that the date field and any timezone handling in the source match the business day.
 
-![Calendar chart in Preview: daily Net Sales for 2025 with Color by value and the colour scale from the lowest to the highest day](../images/current/calendar-daily-sales.jpg)
+![Calendar chart in Preview: daily Net Sales for 2025 with Color by value and the color scale from the lowest to the highest day](../images/current/calendar-daily-sales.jpg)
 
 ## Layout and range
 
-All in **Style → Plot area**:
+All in **Style › Plot area**:
 
 | Option | Effect | Default |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ When a **Color** field is bound, its colors are used and **Color by value** has 
 
 A day with the value 0 is a colored cell. A day without a value, because the query returns nothing for it or returns null, shows the cell background. Check whether the model returns zero for a day and whether filters excluded it before interpreting a blank weekend as a drop.
 
-The tooltip shows the date with its weekday, for example *2025-03-26 Wed*, and the value. A day without a value shows *‹date› ‹weekday›* and *‹measure› No data*. **Style → Tooltip → Show Tooltip** (default on) turns tooltips off.
+The tooltip shows the date with its weekday, for example *2025-03-26 Wed*, and the value. A day without a value shows *‹date› ‹weekday›* and *‹measure› No data*. **Style › Tooltip › Show Tooltip** (default on) turns tooltips off.
 
 Clicking a day filters the other components on the page; the selected day gets a dark 2 px outline until the selection is cleared. See [Cross-filtering](/documentation/Analysis/Cross-Filtering/).
 

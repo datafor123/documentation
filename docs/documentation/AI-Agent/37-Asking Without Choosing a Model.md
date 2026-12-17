@@ -96,7 +96,7 @@ For metric owners and model authors. Every item here changes which model answers
    - **Effective grain** on a binding states the grain the value is valid at, when that is genuinely restricted;
    - **Applicable dimensions** on the metric names the dimension concepts it is meaningful on.
 
-   Without these, every user is asked each time, which is the correct behaviour when nothing separates the models.
+   Without these, every user is asked each time, which is the correct behavior when nothing separates the models.
 7. **Certify and compare.** Binding quality never makes the Agent choose on its own, but a draft, drifted or out-of-date binding adds governance notes to every answer that uses it. See [Review definition consistency](/documentation/Metrics-Library/Metrics-Library/#_5-review-definition-consistency).
 
 Changes to the library reach the Agent within about a minute. They do not require rebuilding any knowledge index.

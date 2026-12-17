@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="360" viewBox="0 0 700 360" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Query Editor: applied steps become one SQL query, and its result becomes a model table</title>
+  <desc id="desc">Left: the applied steps of the example, from top to bottom Source ORDERFACT, Remove columns, Changed type, Filter rows, Merge queries and Group by. Middle: Datafor compiles them into one SQL query that runs on the source database; each step wraps the one before it, so FROM ORDERFACT is innermost, then SELECT of the kept columns, the CAST of ORDERNUMBER, WHERE STATUS NOT IN, LEFT JOIN PRODUCTS, and GROUP BY ORDERDATE, PRODUCTLINE outermost. Right: Close and apply adds the result to the model as the table daily_product_line_sales with the columns ORDERDATE, PRODUCTLINE, Orders, Sales and Units, a Dimension with five Attributes and a Measure Group with Fact Count, Orders, Sales and Units.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="700" height="360" fill="#FFFFFF"/>
+
+  <!-- Left: applied steps -->
+  <rect x="10" y="10" width="200" height="340" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="26" y="42" font-size="18" font-weight="700" fill="#4C74E0">Applied steps</text>
+  <text x="26" y="63" font-size="13" fill="#5B6472">What you click</text>
+  <g font-size="13" fill="#2B2B3A">
+    <rect x="26" y="80" width="168" height="34" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+    <text x="38" y="102">Source · <tspan font-weight="700">ORDERFACT</tspan></text>
+    <rect x="26" y="122" width="168" height="34" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+    <text x="38" y="144">Remove columns</text>
+    <rect x="26" y="164" width="168" height="34" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+    <text x="38" y="186">Changed type</text>
+    <rect x="26" y="206" width="168" height="34" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+    <text x="38" y="228">Filter rows</text>
+    <rect x="26" y="248" width="168" height="34" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+    <text x="38" y="270">Merge queries</text>
+    <rect x="26" y="290" width="168" height="34" rx="6" fill="#FFFFFF" stroke="#4C74E0" stroke-width="1.5"/>
+    <text x="38" y="312">Group by</text>
+  </g>
+
+  <line x1="213" y1="200" x2="237" y2="200" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Middle: one nested SQL query -->
+  <rect x="240" y="10" width="220" height="340" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="256" y="42" font-size="18" font-weight="700" fill="#4C74E0">One SQL query</text>
+  <text x="256" y="63" font-size="13" fill="#5B6472">Each step wraps the one before</text>
+  <g font-family="Consolas,'Courier New',monospace" font-size="10.5" fill="#2B2B3A">
+    <rect x="250" y="76" width="200" height="252" rx="6" fill="#FFFFFF" stroke="#4C74E0" stroke-width="1.5"/>
+    <text x="258" y="92">GROUP BY ORDERDATE, PRODUCTLINE</text>
+    <rect x="258" y="100" width="184" height="220" rx="5" fill="#F7F9FE" stroke="#C3D1F5"/>
+    <text x="266" y="116">LEFT JOIN PRODUCTS</text>
+    <rect x="266" y="124" width="168" height="188" rx="5" fill="#FFFFFF" stroke="#C3D1F5"/>
+    <text x="274" y="140">WHERE STATUS NOT IN (…)</text>
+    <rect x="274" y="148" width="152" height="156" rx="5" fill="#F7F9FE" stroke="#C3D1F5"/>
+    <text x="282" y="164">CAST(ORDERNUMBER …)</text>
+    <rect x="282" y="172" width="136" height="124" rx="5" fill="#FFFFFF" stroke="#C3D1F5"/>
+    <text x="290" y="188">SELECT 7 columns</text>
+    <rect x="290" y="196" width="120" height="92" rx="5" fill="#F7F9FE" stroke="#C3D1F5"/>
+    <text x="298" y="246" font-weight="700">FROM ORDERFACT</text>
+  </g>
+  <text x="350" y="344" font-size="12" text-anchor="middle" fill="#5B6472">Runs on the source database</text>
+
+  <line x1="463" y1="200" x2="487" y2="200" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Right: model table -->
+  <rect x="490" y="10" width="200" height="340" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="506" y="42" font-size="18" font-weight="700" fill="#4C74E0">Model table</text>
+  <text x="506" y="63" font-size="13" fill="#5B6472">After Close &amp; apply</text>
+  <rect x="506" y="80" width="168" height="140" rx="6" fill="#FFFFFF" stroke="#4C74E0" stroke-width="1.5"/>
+  <text x="516" y="100" font-size="11" font-weight="700" fill="#4C74E0">SQL</text>
+  <text x="540" y="100" font-size="11" font-weight="700" fill="#2B2B3A">daily_product_line_sales</text>
+  <line x1="506" y1="108" x2="674" y2="108" stroke="#C3D1F5"/>
+  <g font-size="12" fill="#2B2B3A">
+    <text x="516" y="128">ORDERDATE</text>
+    <text x="516" y="149">PRODUCTLINE</text>
+    <text x="516" y="170">Orders</text>
+    <text x="516" y="191">Sales</text>
+    <text x="516" y="212">Units</text>
+  </g>
+  <g font-size="12.5" fill="#2B2B3A">
+    <text x="506" y="250" font-weight="700">Dimension</text>
+    <text x="506" y="268" fill="#5B6472">5 Attributes</text>
+    <text x="506" y="296" font-weight="700">Measure Group</text>
+    <text x="506" y="314" fill="#5B6472">Fact Count, Orders,</text>
+    <text x="506" y="331" fill="#5B6472">Sales, Units</text>
+  </g>
+</svg>

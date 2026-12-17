@@ -5,6 +5,10 @@ export const releaseNote = defineNoteConfig({
 	link: "/release",
 	sidebar: [
 		{
+			text: "2026-12 Version 11.0.0",
+			link: "/release/v11.0.0.md",
+		},
+		{
 			text: "2026-12 Version 10.03",
 			link: "/release/v10.03.md",
 		},

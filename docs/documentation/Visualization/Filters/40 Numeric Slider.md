@@ -7,7 +7,7 @@ createTime: 2026/09/01 22:03:26
 
 # Numeric Slider
 
-**Numeric slider** has two jobs, chosen in **Data → Data source**:
+**Numeric slider** has two jobs, chosen in **Data › Data source**:
 
 | Data source | Job | Handles | Filters linked components |
 | --- | --- | --- | --- |
@@ -16,20 +16,20 @@ createTime: 2026/09/01 22:03:26
 
 ## Filter by a numeric field
 
-1. Add **Components → Filters → Numeric slider**.
-2. In **Data**, keep **Data source → Model field**, choose the **Analysis model** and a **Numeric field**.
-3. In **Style → Options → Style**, choose **Range**, **Less than or equal** or **Greater than or equal**.
-4. In **Actions → Interactions**, check the **Linked components**.
+1. Add **Components › Filters › Numeric slider**.
+2. In **Data**, keep **Data source › Model field**, choose the **Analysis model** and a **Numeric field**.
+3. In **Style › Options › Style**, choose **Range**, **Less than or equal** or **Greater than or equal**.
+4. In **Actions › Interactions**, check the **Linked components**.
 
 The **Numeric field** list contains only dimension fields that the model defines as numeric (quantitative). Measures such as amounts cannot be range-filtered here; the list says **Empty** when the model has no such field. To filter by a measure value, use a [component filter](/documentation/Analysis/Component-Level-Filtering/) with a condition instead.
 
 **Less than or equal** and **Greater than or equal** filter by the chosen end only. Values beyond the data range seen when you set the filter, for example larger orders loaded later, are included.
 
-The step is derived from the data range, and the input boxes show thousands separators. **Clear selections** in the toolbar returns to the full range.
+The step is derived from the data range, and the input boxes show thousands separators. Readers can drag the handles or type a value; a typed value applies when they press Enter or leave the box. **Clear selections** in the toolbar returns to the full range.
 
 ## Drive a parameter
 
-Choose **Data source → Parameter** and a **Numeric** parameter with **Any value**, for example `GrowthRate` with default `0.1`; binding rules are in [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/). Then set **Minimum value**, **Maximum value** and **Step**, for example `-0.2`, `0.2` and `0.01`.
+Choose **Data source › Parameter** and a **Numeric** parameter with **Any value**, for example `GrowthRate` with default `0.1`; binding rules are in [Bind Filters to Parameters](/documentation/Analysis/Parameter-Controllers/). Then set **Minimum value**, **Maximum value** and **Step**, for example `-0.2`, `0.2` and `0.01`.
 
 ![Numeric slider bound to the report parameter GrowthRate with Minimum -0.2, Maximum 0.2 and Step 0.01](./images/numeric-slider-growthrate.png)
 

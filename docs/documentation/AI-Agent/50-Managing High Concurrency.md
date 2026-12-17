@@ -76,6 +76,8 @@ The supplied `start` action brings missing processes up to the configured count.
 
 Packaged components can appear as a parent and child with the same executable name. Two matching processes in Task Manager do not necessarily mean two workers; use the launcher's instance count and fresh replica logs.
 
+On Windows each packaged process unpacks its program files (about 90 MB) into a folder of its own under `ai-agent\tmp\`, for example `ai-agent\tmp\mcp-server`. The launcher empties these folders on stop and again before start, so more workers need more disk space only while they run. Older versions unpacked into the Windows TEMP folder of the service account and left `_MEI…` folders there after every restart; those folders can be deleted.
+
 **To roll back:** restore the previous valid value in `.env` and any startup-environment override, then run the same restart command and repeat verification.
 
 ## 2. Understand what more workers change

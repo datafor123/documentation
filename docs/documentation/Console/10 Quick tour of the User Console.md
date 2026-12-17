@@ -9,7 +9,7 @@ createTime: 2026/09/01 22:03:26
 
 The console is where you find reports, ask the AI Agent, and manage data, models and the server. What you see depends on your permissions.
 
-![Console Home: the navigation grouped into Content, Data and System, the four shortcuts, Recent work, and Sample reports with five report covers and View all](./images/console-home-1002.jpg)
+![Console Home: the navigation with Home, AI Agent and the Content, Data and System groups, the shortcuts Create report, Connect data, Create model and Ask AI, Recent work with name, location, last opened, favorite and open-in-new-tab buttons, and the first Sample reports covers](./images/console-home.png)
 
 ## Home
 
@@ -46,15 +46,18 @@ On an installation upgraded from before 10.02 there is no samples folder, so Hom
 | **Data › Data sources** | Database connections and uploaded files |
 | **Data › Models** | Analysis models: fields, relationships, measures |
 | **Data › Metrics library** | Agreed definitions of business metrics. See [Metrics Library](/documentation/Metrics-Library/Metrics-Library/). |
-| **Data › Lineage** | Which reports use which models and data sources, broken links and unused models. Shown to users who can create content. See [The Lineage Page](/documentation/Lineage/Lineage-Page/). |
 | **System › Tools** | Parameters, data dictionary, GeoJSON maps and other tools |
 | **System › Users** | Users, roles and their permissions |
 | **System › Settings** | Server administration. See [Settings Overview](/documentation/System/Settings-Overview/). |
 
-The ☰ button at the top left collapses the navigation to icons. The search box at the top finds reports, models and folders by name. **?** at the top right opens help, and the avatar opens [My Account](/documentation/Console/My-Account/).
+There is no Lineage entry in the navigation. To see what a report, model or data source uses and what uses it, open its actions menu › **View item lineage**; administrators find broken references and unused models under **Settings › Operations › Lineage check**. See [Understanding Lineage](/documentation/Lineage/Understanding-Lineage/).
+
+The button at the left of the top bar hides and shows the navigation. While you edit a report or a model, the navigation is hidden to give the editor the width; the same button brings it back for the moment, and the next editor opens without it again. The search box at the top finds reports, models and folders by name. **?** at the top right opens help, and the avatar opens [My Account](/documentation/Console/My-Account/).
 
 ## Find a report
 
-Open a folder and click a report to view it; click **Edit** in the report to change it. Use the breadcrumb to go up and the search box at the top to find a report, model or folder by name. When several items share a name, check the path.
+Open a folder and click a report to view it; click **Edit** in the report to change it. Use the breadcrumb to go up and the search box at the top to find a report, model or folder by name. When several items share a name, check the path. The browser tab shows the name of the open report, so several reports in several tabs can be told apart.
+
+In a folder list, ticking rows offers actions for all of them. Typing a new search term clears the ticks, so a bulk delete or download never touches rows you can no longer see; a search without hits says *No results match “…”*. **Personal** has no **Modified by** column, because only you can change the files there; **Public** and other shared folders show who saved each file last. A copied file lists the person who made the copy, not the author of the original.
 
 Deleting a report needs the **Delete** or **Full control** permission on it; **Edit** alone is not enough. See [Permission Evaluation Overview](/documentation/System/Permission-Evaluation-Overview/).

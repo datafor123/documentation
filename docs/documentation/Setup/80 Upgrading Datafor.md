@@ -1,7 +1,7 @@
 ---
 title: Upgrading Datafor
 permalink: /documentation/Setup/Upgrading-Datafor/
-description: Back up, apply an update package, reapply the settings it overwrites, finish the 10.00 steps and check the result.
+description: Back up, apply an update package, reapply the settings it overwrites, finish the steps of each release you skip, and check the result.
 createTime: 2026/10/10 10:00:00
 ---
 
@@ -11,7 +11,7 @@ An existing installation is upgraded in place with an update package, a `.jar` f
 
 ## 1. Before you upgrade
 
-1. **Read the upgrade notes** of the release, for example [10.02 Upgrade notes](/release/10.02/#upgrade-notes). They list behavior changes and steps that apply only to that release.
+1. **Read the upgrade notes** of the release, for example [11.0.0 Upgrade notes](/release/11.0.0/#upgrade-notes). They list behavior changes and steps that apply only to that release.
 2. **Create a backup** with **Content and settings** selected and download it to another computer (see [Backup and Restore](/documentation/System/backup/)). If the repository runs on your own PostgreSQL server ([Repository Separation](/documentation/Setup/Repository-Separation-Deployment-Guide/)), back up those databases with your own tools as well.
 3. **Copy two AI Agent files** to a safe place: `bi-server/ai-agent/instance-secrets.env` and `bi-server/ai-agent/.env`. No Datafor backup contains them. `instance-secrets.env` holds the key that encrypts the LLM API keys stored in the database; without it a restored system cannot read them. `.env` holds your AI Agent settings, such as `DATABASE_URL`, the `MCP_*` keys and `AI_AGENT_DISPATCH_WORKERS`.
 4. **Write down what you changed in the files the package replaces** (section 3): the Java heap in the start script, database connections, passwords and ports in `server.xml`, and any other file under `pentaho-solutions/system` you edited by hand.
@@ -70,9 +70,9 @@ See [Deploying Datafor Using Docker](/documentation/Setup/Deploying-Datafor-Usin
 
 ## 3. Reapply your own settings
 
-The package replaces `start-server.*`, `set-env.*` and `tomcat/conf/server.xml` in full, and it can replace configuration files under `pentaho-solutions/system` as well, such as `pentaho.xml`, `applicationContext-spring-security*.xml`, the plugins' `settings.xml` files and `datafor/mondrian.properties`. Check every file you changed by hand.
+The package replaces files in full; it does not merge your changes into them. Among them are the scripts `start-server.*`, `set-env.*`, `import-export.*` and `encr.*`, `tomcat/conf/server.xml`, `tomcat/webapps/datafor/WEB-INF/web.xml`, everything in `tomcat/webapps/datafor/WEB-INF/classes/` (including `log4j2.xml`), and files under `pentaho-solutions/system` such as `pentaho.xml`, `applicationContext-spring-security*.xml`, and the plugin folders with their `settings.xml` files and `datafor/mondrian.properties`. Check every file you changed by hand.
 
-The replaced files are kept in `bi-server/update/backup<time stamp>/`, in the same folder structure as in `bi-server`. `change-list.md` in that folder lists the configuration files whose content changed.
+The replaced files are kept in `bi-server/update/backup<time stamp>/`, in the same folder structure as in `bi-server`. `change-list.md` in that folder lists the configuration files whose content changed. On Linux, `start-server.sh` and `stop-server.sh` are replaced without a copy in that folder: keep your own copy if you changed them.
 
 | What you may have changed | File | After the upgrade |
 | --- | --- | --- |
@@ -84,9 +84,21 @@ The replaced files are kept in `bi-server/update/backup<time stamp>/`, in the sa
 
 Stop Datafor, copy your values into the new files rather than copying the old files back (a new file can contain new entries), and start Datafor again.
 
-## 4. Steps for 10.03
+## 4. Steps for 11.0.0
 
-When you upgrade to 10.03, also do the following. If you come from an earlier version, do the steps for 10.02 (section 5), 10.01 (section 6) and 10.00 (section 7) as well. The full list of changes is in the [10.03 Upgrade notes](/release/10.03/#upgrade-notes).
+When you upgrade to 11.0.0, also do the following. If you come from an earlier version, do the steps for 10.03 (section 5), 10.02 (section 6), 10.01 (section 7) and 10.00 (section 8) as well. The full list of changes is in the [11.0.0 Upgrade notes](/release/11.0.0/#upgrade-notes).
+
+- **Install all plugins from 11.0.0 together.** The Datafor plugin, the modeler plugin (`datafor-modeler`) and the paginated report plugin (`datafor-pagereport`) must all be from 11.0.0. A plugin from an earlier version next to 11.0.0 ones is not supported; install every component of the update package in one go.
+- **Server log.** The main log is now `tomcat/logs/datafor.log`, with one file per day named `datafor.log.yyyy-MM-dd`. The name comes from `WEB-INF/classes/log4j2.xml`, which the package replaces. Point monitoring, log collection and cleanup jobs that read `pentaho.log` at the new name. Old `pentaho.log` files are left where they are; delete them when you no longer need them.
+- **Replaced files.** `tomcat/conf/server.xml`, `pentaho-solutions/system/applicationContext-spring-security.xml`, `tomcat/webapps/datafor/WEB-INF/web.xml`, `tomcat/webapps/datafor/WEB-INF/classes/log4j2.xml` and the `import-export`, `encr` and `set-env` scripts are replaced. If you changed any of them, copy your changes from the backup folder into the new files (section 3). A `log4j2.xml` of your own that still writes `pentaho.log` would bring the old name back.
+- **Old portal.** An upgraded server keeps the old user console: `/datafor/Home` still opens it. After signing in, users land on the Datafor console. New installations do not contain the old portal, and `/Home` opens the console there.
+- **Lineage.** The **Data › Lineage** page is gone. Administrators find reports with broken references and unused models under **Settings › Operations › Lineage check**, and everyone opens **View item lineage** from the actions menu of a report, model or data source. See [Lineage Check](/documentation/Lineage/Lineage-Check/).
+- **AI model for Semantic Binding.** The business questionnaire and AI-drafted calculated measures run on the **Semantic Binding** stage. Upgrading keeps your assignments: in **AI Agent › LLM › Assignments**, set **Semantic Binding** to a stronger reasoning profile, for example the one **Workflow Routing** uses, and click **Save**.
+- **AI Agent on Windows.** The AI Agent's start scripts changed; if you edited them, copy your changes into the new ones. Folders named `_MEI*` that older versions left in the Windows TEMP folder can be deleted.
+
+## 5. Steps for 10.03
+
+When you upgrade to 10.03, also do the following. If you come from an earlier version, do the steps for 10.02 (section 6), 10.01 (section 7) and 10.00 (section 8) as well. The full list of changes is in the [10.03 Upgrade notes](/release/10.03/#upgrade-notes).
 
 - **Platform patch jar.** The update package backs up and removes `WEB-INF/lib/datafor-pba-patch.jar`, `soap-2.3.jar` and `tomcat/lib/hsqldb-2.3.2.jar`, and installs new `pentaho-platform-*` jars. If you copy files by hand instead, delete `datafor-pba-patch.jar` yourself: left in place, it conflicts with the new jars.
 - **Start scripts.** `start-server.sh`, `start-server.bat` and `service.bat` are replaced; they now write a GC log to `tomcat/logs/gc.log` (5 files of 20 MB) and a heap dump (`tomcat/logs/java_pid*.hprof`) on the first out-of-memory error. If you changed these scripts, for example the memory options or `-Ddatafor.agent.secret`, copy your changes into the new files instead of restoring the old ones (section 3).
@@ -103,9 +115,9 @@ When you upgrade to 10.03, also do the following. If you come from an earlier ve
 - **AI Agent data retention.** Run records, diagnostic records and report drafts are still kept indefinitely after the upgrade. To delete old ones, the platform administrator turns on **Delete expired records** in **Settings › AI Agent › Platform settings**; see [Agent data retention](/documentation/AI-Agent/AI-Operations-and-Quotas/#_4-agent-data-retention). Retention values you had in `ai-agent/.env` keep working and are shown as **From .env**.
 - **AI clients.** `generate_sample_questions` is removed and `compose_report` and `describe_report` are added. Claude Desktop users turn the Datafor extension off and on once; see [After upgrading](/documentation/AI-Agent/Connect-AI-Clients/#_8-7-after-upgrading).
 
-## 5. Steps for 10.02
+## 6. Steps for 10.02
 
-When you upgrade to 10.02, also do the following. If you come from an earlier version, do the steps for 10.01 (section 6) and 10.00 (section 7) as well. The full list of changes is in the [10.02 Upgrade notes](/release/10.02/#upgrade-notes).
+When you upgrade to 10.02, also do the following. If you come from an earlier version, do the steps for 10.01 (section 7) and 10.00 (section 8) as well. The full list of changes is in the [10.02 Upgrade notes](/release/10.02/#upgrade-notes).
 
 - **Install the new plugins with the others.** Subscriptions and alerts (`datafor-notify`) and IM platforms (`datafor-im`) are new; the audit log (`datafor-audit`) is rebuilt. Paginated report subscriptions send nothing without `datafor-notify`.
 - **Render service.** If the AI Agent you upgrade has no render service yet, copy the `ai-agent-render` program, its start scripts, `render-runtime-*.properties` and the whole `browsers` folder from the new package. Without them, subscriptions go out without screenshots and PDF. On Linux, install its libraries and fonts before you apply the package (step 1 of the Linux steps in section 2).
@@ -121,20 +133,20 @@ When you upgrade to 10.02, also do the following. If you come from an earlier ve
 - **Branding.** If you use branding, open **Settings › General › Branding**: settings still on the old version's defaults are marked, and **Review and update** moves them to the current look and to the brand color. Fill in **Product name**, **Documentation address** and **Support email** if they should not say Datafor. In a multi-tenant installation, tenants without branding of their own now show the default tenant's; see [Branding › Tenants](/documentation/Console/Branding/#tenants).
 - **Home sample reports.** Home keeps the samples it showed before. To get the 10.02 samples, import the sample package: see [Importing the Sample Reports](/documentation/Setup/Importing-the-Sample-Reports/). To list your own reports instead, create a folder under **Public** with read-only access for readers and choose it in **Settings › General › System configuration › Home page**; dashboard covers need the render service. See [Sample reports](/documentation/Console/Quick-Tour-of-the-Console/#sample-reports).
 
-## 6. Steps for 10.01
+## 7. Steps for 10.01
 
-When you upgrade to 10.01, also do the following. If you come from a version before 10.00, do the steps for 10.00 (section 7) as well. The full list of changes is in the [10.01 Upgrade notes](/release/10.01/#upgrade-notes).
+When you upgrade to 10.01, also do the following. If you come from a version before 10.00, do the steps for 10.00 (section 8) as well. The full list of changes is in the [10.01 Upgrade notes](/release/10.01/#upgrade-notes).
 
 - **Install the modeler plugin and the AI Agent together.** 10.01 moves the AI Agent shared secret out of the modeler's `settings.xml`, and a 10.00 modeler with a 10.01 AI Agent (or the other way round) loses it.
 - **AI Agent on another server.** If you set `<agent-secret>` in `settings.xml` by hand, 10.01 ignores it: set the same value as the `DATAFOR_AGENT_SECRET` environment variable of the Datafor server and restart Datafor. A co-located AI Agent needs nothing. See [Upgrading from 10.00](/documentation/AI-Agent/Agent-Shared-Secret/#_7-upgrading-from-10-00).
-- **Rebuild lineage data.** Sign in as an administrator, open **Data › Lineage** and run **Rebuild lineage data** once, so that reports saved before the upgrade appear in usage lists and in the impact lists of delete and change confirmations. See [The Lineage Page](/documentation/Lineage/Lineage-Page/#rebuild-lineage-data).
+- **Rebuild lineage data.** Sign in as an administrator and run **Rebuild lineage data** once, so that reports saved before the upgrade appear in usage lists and in the impact lists of delete and change confirmations. In 11.0.0 it is under **Settings › Operations › Lineage check › More (⋯)**. See [Rebuild lineage data](/documentation/Lineage/Lineage-Check/#rebuild-lineage-data).
 - **Paginated reports** are a separate plugin (`datafor-pagereport`). Install it with the other components if you want **New › Paginated report**.
 - **Reports with relative component filters.** A filter with **Include reference time** now covers exactly N units, one day less than before. Open the reports whose numbers are checked against other systems and compare. See [Relative component filters](/documentation/Analysis/Relative-Date-Filtering/#relative-component-filters).
 - **Date components with fixed default dates** that were saved in another time zone open on the author's dates now. Save such a report once to store the dates in the new format.
 - **List filters on a time field that defaulted to Last** now default to **Latest period**: the most recent period that has data, no longer the last member of the date table. Check reports that relied on the old behavior to show a future month.
 - **Action buttons bound to a model field** keep working as **Data button (legacy)**. Nothing to do; see [Action button](/documentation/Visualization/Action-Button/#data-button-legacy) if you want to convert them.
 
-## 7. Steps for 10.00
+## 8. Steps for 10.00
 
 When you upgrade to 10.00, also do the following. The full list of changes is in the [10.00 Upgrade notes](/release/10.00/#upgrade-notes).
 
@@ -147,9 +159,9 @@ When you upgrade to 10.00, also do the following. The full list of changes is in
 - **Permissions.** Deleting content needs **Delete** or **Full control**, and publishing a model or changing its data source needs Read on the data source. Check that users you disabled are still disabled. See [Managing Analysis Models](/documentation/Model/Managing-Analysis-Models/).
 - **Conversations.** A follow-up in a conversation started before the upgrade may not continue a hierarchy from the earlier turn; start **New Chat**.
 
-## 8. Check the upgrade
+## 9. Check the upgrade
 
-1. Check the server log (`tomcat/logs/catalina.out` on Linux, the server console on Windows) for errors during the update and start.
+1. Check the output of the update (`tomcat/logs/catalina.out` on Linux, the server console on Windows) and the server log `tomcat/logs/datafor.log` (`pentaho.log` before 11.0.0) for errors during the update and start.
 2. Sign in as an administrator. Open a few reports and models and check that they show data. If your content is missing and only the sample content appears, Datafor is connected to the built-in database: reapply `server.xml` (section 3).
 3. Run `curl -i http://127.0.0.1:28081/ai/health` on the server. `HTTP/1.1 200` means the AI Agent is ready; a `503` body names the cause. Run `curl http://127.0.0.1:38082/health` for the render service; it answers `"ok":true`. Then send yourself a test of a dashboard subscription (**Subscribe › Send me a test**) and check that it has a screenshot.
 4. Open **AI Agent › LLM** and check that **Assignments** shows **16/16 assigned**.

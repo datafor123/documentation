@@ -11,10 +11,10 @@ Show values across process stages, such as leads, qualified leads, proposals and
 
 ## Bind the stages
 
-1. Add **Components → Charts → Flow & breakdown → Funnel** (a new funnel is 400 × 300 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Flow & breakdown › Funnel** (a new funnel is 400 × 300 px) and choose a model at the top of the **Analysis model** pane.
 2. Put the stage dimension in **Field** and the stage count or amount in **Measures**, for example Opportunity Count.
 3. Apply **Filters** for a consistent cohort and period. Confirm that each stage represents the same population moving through the process.
-4. Put the stages in business order with **Stage order → Adjust**: drag a row or use the arrows, then confirm.
+4. Put the stages in business order with **Stage order › Adjust**: drag a row or use the arrows, then confirm.
 
 | Stages come from | Bind | Notes |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ The **Stage order** dialog lists the stages in their current order. **Not in cur
 
 ## Choose arrangement before interpreting percentages
 
-Under **Style → Plot area → Arrangement**:
+Under **Style › Plot area › Arrangement**:
 
 | Arrangement | Result |
 | --- | --- |
@@ -49,7 +49,7 @@ This settings example ranks regional sales and uses **No percentages**. Regions 
 
 ## Configure stage percentages
 
-**Style → Plot area → Stage percentages** controls whether ratios are calculated:
+**Style › Plot area › Stage percentages** controls whether ratios are calculated:
 
 | Option | Effect |
 | --- | --- |
@@ -57,7 +57,7 @@ This settings example ranks regional sales and uses **No percentages**. Regions 
 | **Always calculate** | Skips the check. Use only after confirming that the stages are comparable. |
 | **No percentages** | For stages that are not comparable, such as a ranked-value display. |
 
-Percentages always appear in the tooltip. To show them on the chart, tick **vs previous** or **vs first** in **Style → Data labels → Label contents**. **vs previous** compares with the preceding stage; **vs first** compares with the starting stage. Stages of 1,000, 600 and 300 give 50% from the second to the third stage, but 30% from the first to the third: the denominators differ. The first stage has no "vs previous" line.
+Percentages always appear in the tooltip. To show them on the chart, tick **vs previous** or **vs first** in **Style › Data labels › Label contents**. **vs previous** compares with the preceding stage; **vs first** compares with the starting stage. Stages of 1,000, 600 and 300 give 50% from the second to the third stage, but 30% from the first to the third: the denominators differ. The first stage has no "vs previous" line.
 
 When a percentage cannot be calculated, the tooltip shows "—" with the reason, for example *The base stage is 0*, *Negative values cannot form a percentage* or *Percentages are turned off*. Do not read an unavailable percentage as 0%. If conversion exceeds 100%, check cohort definitions, repeated entities, stage order and date filters before assuming a product error.
 
@@ -71,13 +71,13 @@ When a percentage cannot be calculated, the tooltip shows "—" with the reason,
 | **Label contents** | Any of **Name**, **Value**, **vs previous**, **vs first**; at least one. | Name + Value for new funnels; Name, Value and vs first in reports from earlier versions |
 | **Display units**, **Decimal places** | Unit and decimals of the values; see [Display units and decimal places](/documentation/Visualization/Display-Units/). | Auto for new funnels; Follow measure format in reports from earlier versions |
 
-Labels get the space they need on their side, and the funnel keeps at least 40% of the width. A label that still does not fit is truncated, with the full text in the tooltip; labels that overlap are hidden. With **Position → Center** and the default font colour, labels switch to white text with an outline for contrast.
+Labels get the space they need on their side, and the funnel keeps at least 40% of the width. A label that still does not fit is truncated, with the full text in the tooltip; labels that overlap are hidden. With **Position › Center** and the default font color, labels switch to white text with an outline for contrast.
 
-**Style → Tooltip → Show Tooltip** (default on) turns the hover tooltip off; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/).
+**Style › Tooltip › Show Tooltip** (default on) turns the hover tooltip off; see [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/).
 
 ::: details Opening reports made before 10.00
-- Labels are dark grey instead of the stage colour. Set **Font** colour to restore a colour.
-- **Stage percentages → Auto** hides the ratios when the stages are averages or percentages, or use different currencies or units. Choose **Always calculate** to show them anyway.
+- Labels are dark grey instead of the stage color. Set **Font** color to restore a color.
+- **Stage percentages › Auto** hides the ratios when the stages are averages or percentages, or use different currencies or units. Choose **Always calculate** to show them anyway.
 - Stage colors no longer change when you switch the arrangement.
 - The first stage no longer shows "vs previous: —".
 :::

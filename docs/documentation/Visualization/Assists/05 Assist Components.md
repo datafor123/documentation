@@ -26,9 +26,9 @@ Assist components add titles, explanations, decoration and navigation to a repor
 
 ## What they share
 
-- **Style → Effects**: background (**Solid** or **Gradient** with start colour, end colour and angle), border, corner radius, shadow, **Padding**, **Opacity** (of the content, not the background) and **Hover effect** (**None**, **Lighten**, **Raise (shadow)**). Shapes have Opacity and Hover effect only; the Action button and Tabs have their own style settings.
-- **Actions → Click action** (Image, Icon and Shape): go to a report, open a link, switch a tab, reset or clear filters and more. Text and Rich text have no click action; in Rich text, insert a link instead. See [Click Actions and Visibility](/documentation/Visualization/Click-Actions-and-Visibility/).
-- **Actions → Visibility**: show the component always, never in the report, or only for some parameter values, users or roles.
+- **Style › Effects**: background (**Solid** or **Gradient** with start color, end color and angle), border, corner radius, shadow, **Padding**, **Opacity** (of the content, not the background) and **Hover effect** (**None**, **Lighten**, **Raise (shadow)**). Shapes have Opacity and Hover effect only; the Action button and Tabs have their own style settings.
+- **Actions › Click action** (Image, Icon and Shape): go to a report, open a link, switch a tab, reset or clear filters and more. Text and Rich text have no click action; in Rich text, insert a link instead. See [Click Actions and Visibility](/documentation/Visualization/Click-Actions-and-Visibility/).
+- **Actions › Visibility**: show the component always, never in the report, or only for some parameter values, users or roles.
 - **Dynamic values** such as `{{param.Region}}` or `{{date}}` in Text, Shape text, Rich text, Image URLs and Web page addresses. See [Dynamic Values](/documentation/Visualization/Dynamic-Values/).
 
 ## Names in earlier versions
@@ -44,4 +44,4 @@ Assist components add titles, explanations, decoration and navigation to a repor
 | Insight | **AI insight** |
 | Image (in Charts) | **Dynamic image** (Charts → Other) |
 
-Old Rectangle, Line, Ellipse, SVG and Data button components in existing reports still work. They are no longer in the palette (the **Line** entry now creates a Shape); a Rectangle, Line or Ellipse can be converted with **Style → Shape → Convert to shape**, and a Data button without data binding with **Style → Content → Convert to Action button**.
+Old Rectangle, Line, Ellipse, SVG and Data button components in existing reports still work. They are no longer in the palette (the **Line** entry now creates a Shape); a Rectangle, Line or Ellipse can be converted with **Style › Shape › Convert to shape**, and a Data button without data binding with **Style › Content › Convert to Action button**.

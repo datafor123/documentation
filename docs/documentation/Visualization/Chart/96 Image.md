@@ -7,11 +7,11 @@ createTime: 2026/09/01 22:03:26
 
 # Dynamic image
 
-Display images whose references come from the analysis model—for example, a product image that changes with the selected product. For a fixed logo or illustration, use **Assists → Image**.
+Display images whose references come from the analysis model—for example, a product image that changes with the selected product. For a fixed logo or illustration, use **Assists › Image**.
 
 ## Bind image and name
 
-1. Add **Components → Charts → Other → Dynamic image** (240 × 160 px) and choose an **Analysis model** in **Data**.
+1. Add **Components › Charts › Other › Dynamic image** (240 × 160 px) and choose a model at the top of the **Analysis model** pane.
 2. Put the field containing the image in **Image field**. It accepts an image URL (`https://…`, `//…` or a path on the Datafor server) or a Base64-encoded image written as a data URI, such as `data:image/png;base64,iVBORw0…`.
 3. Put the identifying text, such as Product Name, in **Name**.
 4. Set **Filters** to the intended result, or configure a report filter to control the component.
@@ -21,7 +21,7 @@ Use references accessible to the people viewing the report. A path that works on
 
 ## Configure presentation
 
-**Style → Settings** has two options:
+**Style › Settings** has two options:
 
 | Option | Choices | Default |
 | --- | --- | --- |
