@@ -7,7 +7,7 @@ createTime: 2026/09/01 21:50:46
 
 # AI Insight Component
 
-**AI insight** is a button on the report page. A click sends the data that the page, a tab or selected components have already loaded to the AI Agent, which writes an overview and the key insights in the **AI insight** window. Versions before 11.0.0 titled that window *Dashboard Data Analysis*.
+**AI insight** is a button on the report page. A click sends the data that the page, a tab or selected components have already loaded to the AI Agent, which writes an overview and the key insights in the **AI insight** window. Versions before 11.00 titled that window *Dashboard Data Analysis*.
 
 ## Add it
 

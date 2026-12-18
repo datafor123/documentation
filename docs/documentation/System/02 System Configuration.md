@@ -53,9 +53,9 @@ Some settings only seed **new** reports or models; others apply to **all** repor
 
 <div align="left"><img src="./images/settings-sysconfig-report-theme.png" alt="Default report theme set to Classic, with the list Classic, Simple, Business, Teal, Warm, Muted, Dark and Tech Blue open, and Applies to new reports. Existing reports retain their own settings" width="790px" /></div>
 
-New reports store the font, theme, color scheme and tooltip style on their first **Save** or **Save as**; changing them here later does not change those reports. Reports created before 11.0.0 use the **Classic** theme and look as before.
+New reports store the font, theme, color scheme and tooltip style on their first **Save** or **Save as**; changing them here later does not change those reports. Reports created before 11.00 use the **Classic** theme and look as before.
 
-**Default chart query row limit** caps the rows a chart fetches. A chart with more data points than the limit is not drawn and asks the reader to add a filter. The limit protects the browser, not the database: the query sent to the database is the same. Until 11.0.0 the default was 5,000, so charts with 5,000 to 20,000 points that used to ask for a filter now draw. A report whose page sets its own **Max query records** keeps that value. The empty data message is not stored in reports: it is read when a report opens. New reports also start with the table style **Minimal**, which is not configurable here.
+**Default chart query row limit** caps the rows a chart fetches. A chart with more data points than the limit is not drawn and asks the reader to add a filter. The limit protects the browser, not the database: the query sent to the database is the same. Until 11.00 the default was 5,000, so charts with 5,000 to 20,000 points that used to ask for a filter now draw. A report whose page sets its own **Max query records** keeps that value. The empty data message is not stored in reports: it is read when a report opens. New reports also start with the table style **Minimal**, which is not configurable here.
 
 Query timeout and concurrency are on the [Query engine](/documentation/System/Query-Engine/) page, linked from **Queries and refresh** for administrators of the default tenant; tenant administrators cannot change them. Reports wait for a query for the engine's query timeout plus 10 seconds.
 

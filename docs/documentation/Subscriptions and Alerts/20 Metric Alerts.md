@@ -70,7 +70,7 @@ When the field's values are not recognizable as dates (month names without a yea
 
 A change condition needs a comparison value. When the comparison period has no data or is 0, the condition is treated as not met and the run says *No data for the comparison period*. Comparing a period in progress with a complete one, for example *This year (to date)* against last year, compares part of a year with a whole year; set the period to the last complete one for a fair comparison.
 
-**No new data for** counts from the last day of the latest period that has data, at the alert's time grain: the last day of that week, month, quarter or year, or today if the period is still running. With monthly data whose latest month is November, on 13 December the data is 13 days old (before 11.0.0 it counted from 1 November, 42 days); while the current month has data, the condition is not met. Set N to how long after a period ends its data may still be missing.
+**No new data for** counts from the last day of the latest period that has data, at the alert's time grain: the last day of that week, month, quarter or year, or today if the period is still running. With monthly data whose latest month is November, on 13 December the data is 13 days old (before 11.00 it counted from 1 November, 42 days); while the current month has data, the condition is not met. Set N to how long after a period ends its data may still be missing.
 
 As soon as the condition is complete, the editor runs it against current data and shows the result under the conditions: *Now 2,051,342.07 (2026) · With current data: would trigger* or *would not trigger*. Nothing is saved or sent by this check.
 

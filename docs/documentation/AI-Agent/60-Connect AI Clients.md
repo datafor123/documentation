@@ -330,7 +330,7 @@ Set them in `ai-agent/.env` and restart with `app-console.bat restart` or `./app
 
 ### 8.7 After upgrading
 
-- **11.0.0:** `compose_report` no longer accepts `theme.mode` (light or dark); a call that sends it is refused with a spec error, and the client corrects it with `theme.preset` (for example `dark`). Clients pick up the new tool description on their next connection.
+- **11.00:** `compose_report` no longer accepts `theme.mode` (light or dark); a call that sends it is refused with a spec error, and the client corrects it with `theme.preset` (for example `dark`). Clients pick up the new tool description on their next connection.
 - **10.03:** `generate_sample_questions` is gone and `compose_report` and `describe_report` are new; clients pick up the list on their next connection. Claude Desktop users turn the extension off and on once to get report pictures. On Linux servers upgraded from 10.02, the MCP server listens on port 38081 again without any change to `ai-agent/.env`.
 - Claude Desktop users reinstall the extension: uninstall the old version first, then install the new [datafor.mcpb](/downloads/datafor.mcpb) (also in `bi-server/ai-agent/claude-extension/` of the upgraded installation). The current version takes only the personal token; user name and password fields are gone.
 - Clients that were set up with user name and password headers stop working unless `MCP_PASSWORD_SESSION_AUTH_ENABLED=true` is set. Turn on personal tokens (section 8.1) and let users switch their clients to a token instead.

@@ -13,7 +13,7 @@ Lineage is the record of which objects depend on which: a report queries analysi
 - **Settings › Operations › Lineage check** lists, for administrators, the reports whose references are broken, the models no report uses and the metrics bound to deleted models. See [Lineage Check](/documentation/Lineage/Lineage-Check/).
 - **Impact lists** in the confirmation of every delete or change that can break reports: which reports use this measure, and what stops working if you remove this table. See [Usage and Impact Analysis](/documentation/Lineage/Usage-and-Impact-Analysis/).
 
-Since 11.0.0 there is no **Lineage** page in the main navigation; its lists moved to the lineage check, and its graph is opened from the side panel.
+Since 11.00 there is no **Lineage** page in the main navigation; its lists moved to the lineage check, and its graph is opened from the side panel.
 
 ## What is recorded
 

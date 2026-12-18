@@ -199,7 +199,7 @@ Datafor refuses SQL that calls blocked server-side functions such as `dblink`, `
 
 ## SQL views from earlier versions
 
-Since 11.0.0 the toolbar has **New query** instead of **SQL**, and SQL views are no longer created as such. SQL views in existing models keep working and still show the **SQL** badge:
+Since 11.00 the toolbar has **New query** instead of **SQL**, and SQL views are no longer created as such. SQL views in existing models keep working and still show the **SQL** badge:
 
 - **Edit query** opens the view in the Query Editor with its SQL as the **Source**, so you can add steps on top of it.
 - **Edit** opens the earlier **Edit SQL View** dialog: change the **View Name** or the **SQL Expression**, click **Run** to see the fields and sample rows, and click **OK**. Columns that the new SQL drops but the model still uses are listed as in [Apply the query to the model](#apply-the-query-to-the-model).

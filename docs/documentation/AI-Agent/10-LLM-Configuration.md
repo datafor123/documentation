@@ -103,7 +103,7 @@ Return to **Assignments**. All 16 rows must be assigned before **Save** is enabl
 | Failure Explanation | `workflow.failure_explanation` | Wording a failure that the workflow has already decided. |
 | Embedding Model | `retrieval_embedding` | Vector search, metadata retrieval, and semantic matching. |
 
-::: tip Semantic Binding after an upgrade to 11.0.0
+::: tip Semantic Binding after an upgrade to 11.00
 The business questionnaire and AI-drafted calculated measures need a model that reasons well. Upgrading does not change existing assignments, and older OpenAI template setups have GPT-5.6 Luna with low reasoning on **Semantic Binding**. Set the row to the profile that **Workflow Routing** uses in the OpenAI template (GPT-5.6 Sol, medium reasoning) or another strong reasoning profile, and click **Save**. The drift check moves to that model too.
 :::
 
