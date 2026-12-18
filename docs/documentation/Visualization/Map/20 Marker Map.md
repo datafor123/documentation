@@ -35,10 +35,10 @@ Several thousand markers are fine; markers are not clustered, so close points ov
 | --- | --- | --- |
 | **Region outlines** | The region borders of a map from the map toolbox, chosen under **Map**. Each place is put at the center of its region. | Nothing online. The place names must match the regions of the map. |
 | **OpenStreetMap** | Streets and terrain from openstreetmap.org. | Internet access from the browser. |
-| **OpenFreeMap** | A light vector map, dark for the **Dark** map style. | Internet access from the browser. |
+| **OpenFreeMap** | A light vector map, dark for the **Dark** map style and dark blue for **Navy**. | Internet access from the browser. |
 | **Tianditu** | The official map of China. Its labels are in Chinese. | A Tianditu key. |
 | **Google** | Google road map. | A Google API key with the Map Tiles API. |
-| **Mapbox** | Mapbox Streets, Light or Dark depending on the map style. | A Mapbox access token. |
+| **Mapbox** | Mapbox Streets, Light, Dark or Navigation Night depending on the map style. | A Mapbox access token. |
 
 Tianditu, Google and Mapbox are listed only after an administrator has entered their key under **Settings › Data › Maps** ([Map Settings](/documentation/Visualization/GIS-Map-Settings/)). Place names on an online basemap are located through the geocoder of the basemap that is drawn; OpenFreeMap uses the OpenStreetMap geocoder.
 
@@ -66,7 +66,7 @@ With **Region outlines** the map is drawn in the browser from a GeoJSON map in t
 - **Map** on the **Data** tab lists the maps of the toolbox, including sub-maps such as *World/United States*. Type to search.
 - A place is found by region name, then by administrative code, then by the region's aliases, the same way as on the [Filled map](/documentation/Visualization/GeoJSON-Filled-Map/#how-region-values-are-matched). Its marker sits at the region center set in the toolbox, or at the center of the region's largest part when none is set.
 - Names that match no region are not drawn. In the editor they are listed as *Places that could not be located ({count}): {list}*. Fix the spelling, add an alias in the toolbox or choose a map that fits the data.
-- **Style › Map style** has two settings for the outlines: **Region color** fills the regions (leave the default to follow the light or dark map style), and **Show region name** writes the region names on the map.
+- **Style › Map style** has two settings for the outlines: **Region color** fills the regions (leave the default to follow the map style), and **Show region name** writes the region names on the map.
 - On the China map, the South China Sea islands are drawn in a framed inset at the bottom right.
 
 ### Drill down to a region's map
@@ -125,7 +125,7 @@ For geocoding messages on online basemaps, see [Map Settings](/documentation/Vis
 | | **Default color** | Color of all markers when no Category is bound, and of markers without a Category member. | First color of the report palette |
 | | **Marker image** | An SVG or PNG drawn for every marker instead of a circle. An SVG takes the marker color, a PNG is shown as it is. A Category member with its own icon uses that icon. | None |
 | | **Ripple animation** | Rings spread out from each marker. Hidden while a Marker image is set; not played with more than 300 markers or when any marker uses an icon. | Off |
-| **Map style** | **Map style** | **Normal**, **Gray** or **Dark**. Region outlines, OpenFreeMap and Mapbox switch to their own light or dark style; the other basemaps are tinted. | Normal |
+| **Map style** | **Map style** | **Normal**, **Gray**, **Dark** or **Navy**. **Navy** suits dashboards with a dark blue background. Region outlines, OpenFreeMap and Mapbox switch to their own light, dark or dark blue style; the other basemaps are tinted. | Normal |
 | | **Region color**, **Show region name** | Region outlines only, see [Region outlines](#region-outlines). | Follows the map style; Off |
 | **Controls** | **Zoom buttons** | The + and − buttons at the top left. | On |
 | | **Auto scale** | On: fits the view to the markers each time the map is drawn. Off: the map opens on the saved center and zoom; panning and zooming in the editor save them. | On |
