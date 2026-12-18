@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="360" viewBox="0 0 700 360" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Small multiples: one chart per member on a shared scale</title>
+  <desc id="desc">Left: one line chart with six regions as six overlapping lines, which is hard to follow. Right: the same data as six small line charts in a 3 by 2 grid, one per region, each titled with the region. All six use the same value axis from 0 to 80; value labels are shown only in the left column and month labels only in the bottom row, so each region's trend can be read on its own and compared with the others.</desc>
+  <rect width="700" height="360" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="270" height="340" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="28" y="40" font-size="18" font-weight="700" fill="#4C74E0">One chart</text>
+  <text x="28" y="61" font-size="14" fill="#5B6472">Six regions, six lines</text>
+  <rect x="28" y="78" width="234" height="230" fill="#FFFFFF" stroke="#D5DCEA"/>
+  <line x1="52" x2="250" y1="290.0" y2="290.0" stroke="#EEF0F4"/>
+  <text x="47" y="294.0" font-size="11" text-anchor="end" fill="#8A94A6">0</text>
+  <line x1="52" x2="250" y1="240.0" y2="240.0" stroke="#EEF0F4"/>
+  <text x="47" y="244.0" font-size="11" text-anchor="end" fill="#8A94A6">20</text>
+  <line x1="52" x2="250" y1="190.0" y2="190.0" stroke="#EEF0F4"/>
+  <text x="47" y="194.0" font-size="11" text-anchor="end" fill="#8A94A6">40</text>
+  <line x1="52" x2="250" y1="140.0" y2="140.0" stroke="#EEF0F4"/>
+  <text x="47" y="144.0" font-size="11" text-anchor="end" fill="#8A94A6">60</text>
+  <line x1="52" x2="250" y1="90.0" y2="90.0" stroke="#EEF0F4"/>
+  <text x="47" y="94.0" font-size="11" text-anchor="end" fill="#8A94A6">80</text>
+  <polyline fill="none" stroke="#4C74E0" stroke-width="2" points="56.0,190.0 73.3,185.0 90.5,177.5 107.8,172.5 125.1,165.0 142.4,160.0 159.6,152.5 176.9,147.5 194.2,145.0 211.5,140.0 228.7,132.5 246.0,125.0"/>
+  <polyline fill="none" stroke="#E0884C" stroke-width="2" points="56.0,152.5 73.3,155.0 90.5,160.0 107.8,165.0 125.1,167.5 142.4,172.5 159.6,175.0 176.9,180.0 194.2,182.5 211.5,185.0 228.7,190.0 246.0,192.5"/>
+  <polyline fill="none" stroke="#3BA17C" stroke-width="2" points="56.0,215.0 73.3,210.0 90.5,195.0 107.8,177.5 125.1,160.0 142.4,145.0 159.6,140.0 176.9,150.0 194.2,170.0 211.5,190.0 228.7,205.0 246.0,212.5"/>
+  <polyline fill="none" stroke="#9B6BD3" stroke-width="2" points="56.0,170.0 73.3,167.5 90.5,172.5 107.8,165.0 125.1,170.0 142.4,162.5 159.6,167.5 176.9,160.0 194.2,165.0 211.5,157.5 228.7,162.5 246.0,155.0"/>
+  <polyline fill="none" stroke="#D64545" stroke-width="2" points="56.0,240.0 73.3,235.0 90.5,230.0 107.8,227.5 125.1,222.5 142.4,215.0 159.6,207.5 176.9,197.5 194.2,185.0 211.5,172.5 228.7,157.5 246.0,140.0"/>
+  <polyline fill="none" stroke="#8A94A6" stroke-width="2" points="56.0,202.5 73.3,200.0 90.5,205.0 107.8,197.5 125.1,200.0 142.4,195.0 159.6,135.0 176.9,190.0 194.2,192.5 211.5,187.5 228.7,190.0 246.0,185.0"/>
+  <text x="145" y="332" font-size="13" text-anchor="middle" fill="#5B6472">Jan … Dec</text>
+  <path d="M290 180 L318 180" stroke="#3B4252" stroke-width="1.8"/><path d="M318 174 L328 180 L318 186 z" fill="#3B4252"/>
+  <rect x="338" y="10" width="352" height="340" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="356" y="40" font-size="18" font-weight="700" fill="#4C74E0">Small multiples</text>
+  <text x="356" y="61" font-size="14" fill="#5B6472">One chart per region, same scale</text>
+  <rect x="356" y="78" width="316" height="252" fill="#FFFFFF" stroke="#D5DCEA"/>
+  <text x="432" y="94" font-size="12" font-weight="600" text-anchor="middle" fill="#2B2B3A">North</text>
+  <line x1="388" x2="476" y1="178.0" y2="178.0" stroke="#EEF0F4"/>
+  <text x="383" y="182.0" font-size="10" text-anchor="end" fill="#8A94A6">0</text>
+  <line x1="388" x2="476" y1="139.0" y2="139.0" stroke="#EEF0F4"/>
+  <text x="383" y="143.0" font-size="10" text-anchor="end" fill="#8A94A6">40</text>
+  <line x1="388" x2="476" y1="100.0" y2="100.0" stroke="#EEF0F4"/>
+  <text x="383" y="104.0" font-size="10" text-anchor="end" fill="#8A94A6">80</text>
+  <polyline fill="none" stroke="#4C74E0" stroke-width="2" points="390.0,139.0 397.6,137.1 405.3,134.1 412.9,132.2 420.5,129.3 428.2,127.3 435.8,124.4 443.5,122.4 451.1,121.5 458.7,119.5 466.4,116.6 474.0,113.7"/>
+  <text x="532" y="94" font-size="12" font-weight="600" text-anchor="middle" fill="#2B2B3A">South</text>
+  <line x1="488" x2="576" y1="178.0" y2="178.0" stroke="#EEF0F4"/>
+  <line x1="488" x2="576" y1="139.0" y2="139.0" stroke="#EEF0F4"/>
+  <line x1="488" x2="576" y1="100.0" y2="100.0" stroke="#EEF0F4"/>
+  <polyline fill="none" stroke="#4C74E0" stroke-width="2" points="490.0,124.4 497.6,125.3 505.3,127.3 512.9,129.3 520.5,130.2 528.2,132.2 535.8,133.2 543.5,135.1 551.1,136.1 558.7,137.1 566.4,139.0 574.0,140.0"/>
+  <text x="632" y="94" font-size="12" font-weight="600" text-anchor="middle" fill="#2B2B3A">East</text>
+  <line x1="588" x2="676" y1="178.0" y2="178.0" stroke="#EEF0F4"/>
+  <line x1="588" x2="676" y1="139.0" y2="139.0" stroke="#EEF0F4"/>
+  <line x1="588" x2="676" y1="100.0" y2="100.0" stroke="#EEF0F4"/>
+  <polyline fill="none" stroke="#4C74E0" stroke-width="2" points="590.0,148.8 597.6,146.8 605.3,140.9 612.9,134.1 620.5,127.3 628.2,121.5 635.8,119.5 643.5,123.4 651.1,131.2 658.7,139.0 666.4,144.8 674.0,147.8"/>
+  <text x="432" y="198" font-size="12" font-weight="600" text-anchor="middle" fill="#2B2B3A">West</text>
+  <line x1="388" x2="476" y1="282.0" y2="282.0" stroke="#EEF0F4"/>
+  <text x="383" y="286.0" font-size="10" text-anchor="end" fill="#8A94A6">0</text>
+  <line x1="388" x2="476" y1="243.0" y2="243.0" stroke="#EEF0F4"/>
+  <text x="383" y="247.0" font-size="10" text-anchor="end" fill="#8A94A6">40</text>
+  <line x1="388" x2="476" y1="204.0" y2="204.0" stroke="#EEF0F4"/>
+  <text x="383" y="208.0" font-size="10" text-anchor="end" fill="#8A94A6">80</text>
+  <polyline fill="none" stroke="#4C74E0" stroke-width="2" points="390.0,235.2 397.6,234.2 405.3,236.2 412.9,233.3 420.5,235.2 428.2,232.3 435.8,234.2 443.5,231.3 451.1,233.3 458.7,230.3 466.4,232.3 474.0,229.3"/>
+  <text x="390" y="296" font-size="10" fill="#8A94A6">Jan</text><text x="474" y="296" font-size="10" text-anchor="end" fill="#8A94A6">Dec</text>
+  <text x="532" y="198" font-size="12" font-weight="600" text-anchor="middle" fill="#2B2B3A">Central</text>
+  <line x1="488" x2="576" y1="282.0" y2="282.0" stroke="#EEF0F4"/>
+  <line x1="488" x2="576" y1="243.0" y2="243.0" stroke="#EEF0F4"/>
+  <line x1="488" x2="576" y1="204.0" y2="204.0" stroke="#EEF0F4"/>
+  <polyline fill="none" stroke="#4C74E0" stroke-width="2" points="490.0,262.5 497.6,260.6 505.3,258.6 512.9,257.6 520.5,255.7 528.2,252.8 535.8,249.8 543.5,245.9 551.1,241.1 558.7,236.2 566.4,230.3 574.0,223.5"/>
+  <text x="490" y="296" font-size="10" fill="#8A94A6">Jan</text><text x="574" y="296" font-size="10" text-anchor="end" fill="#8A94A6">Dec</text>
+  <text x="632" y="198" font-size="12" font-weight="600" text-anchor="middle" fill="#2B2B3A">Online</text>
+  <line x1="588" x2="676" y1="282.0" y2="282.0" stroke="#EEF0F4"/>
+  <line x1="588" x2="676" y1="243.0" y2="243.0" stroke="#EEF0F4"/>
+  <line x1="588" x2="676" y1="204.0" y2="204.0" stroke="#EEF0F4"/>
+  <polyline fill="none" stroke="#4C74E0" stroke-width="2" points="590.0,247.9 597.6,246.9 605.3,248.8 612.9,245.9 620.5,246.9 628.2,244.9 635.8,221.6 643.5,243.0 651.1,244.0 658.7,242.0 666.4,243.0 674.0,241.1"/>
+  <text x="590" y="296" font-size="10" fill="#8A94A6">Jan</text><text x="674" y="296" font-size="10" text-anchor="end" fill="#8A94A6">Dec</text>
+</svg>

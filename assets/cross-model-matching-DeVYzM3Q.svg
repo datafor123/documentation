@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="400" viewBox="0 0 700 400" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">How a click on one model filters a component on another model</title>
+  <desc id="desc">Model A has the dimension Store with the hierarchy Geography: Region, State, Store. Model B has the dimension Outlet with the hierarchy Location: State, Store, and no Region level. A click on the member Midwest › Illinois in model A is matched to model B in two steps. First the field: model B has no level with the same unique name, so the level with the same caption, State, is used; captions are compared without regard to case, and dimension and hierarchy names may differ. Then the member: the display name Illinois is looked up in model B's State level, so the different member paths do not matter. Model B's component is filtered to Illinois.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="700" height="400" fill="#FFFFFF"/>
+
+  <!-- Model A -->
+  <rect x="10" y="10" width="250" height="300" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="30" y="42" font-size="18" font-weight="700" fill="#4C74E0">Model A</text>
+  <text x="30" y="64" font-size="14" fill="#5B6472">Store › Geography</text>
+  <rect x="30" y="80" width="210" height="40" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+  <text x="44" y="105" font-size="14" fill="#2B2B3A"><tspan font-weight="700">Region</tspan>  Midwest</text>
+  <rect x="30" y="130" width="210" height="40" rx="6" fill="#FFFFFF" stroke="#4C74E0" stroke-width="2"/>
+  <text x="44" y="155" font-size="14" fill="#2B2B3A"><tspan font-weight="700">State</tspan>  Illinois</text>
+  <rect x="30" y="180" width="210" height="40" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+  <text x="44" y="205" font-size="14" fill="#2B2B3A"><tspan font-weight="700">Store</tspan></text>
+  <text x="30" y="252" font-size="14" fill="#2B2B3A">Clicked member:</text>
+  <text x="30" y="274" font-size="14" fill="#2B2B3A" font-weight="700">Midwest › Illinois</text>
+
+  <!-- Model B -->
+  <rect x="440" y="10" width="250" height="300" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="460" y="42" font-size="18" font-weight="700" fill="#4C74E0">Model B</text>
+  <text x="460" y="64" font-size="14" fill="#5B6472">Outlet › Location (no Region)</text>
+  <rect x="460" y="130" width="210" height="40" rx="6" fill="#FFFFFF" stroke="#4C74E0" stroke-width="2"/>
+  <text x="474" y="155" font-size="14" fill="#2B2B3A"><tspan font-weight="700">State</tspan>  Illinois</text>
+  <rect x="460" y="180" width="210" height="40" rx="6" fill="#FFFFFF" stroke="#C3D1F5"/>
+  <text x="474" y="205" font-size="14" fill="#2B2B3A"><tspan font-weight="700">Store</tspan></text>
+  <text x="460" y="252" font-size="14" fill="#2B2B3A">Component filtered to:</text>
+  <text x="460" y="274" font-size="14" fill="#2B2B3A" font-weight="700">Illinois</text>
+
+  <!-- Matching steps -->
+  <line x1="244" y1="150" x2="454" y2="150" stroke="#3B4252" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="272" y="86" width="156" height="50" rx="8" fill="#FFFFFF" stroke="#B4BAC4"/>
+  <text x="350" y="106" font-size="14" text-anchor="middle" font-weight="700" fill="#2B2B3A">1. Field</text>
+  <text x="350" y="126" font-size="14" text-anchor="middle" fill="#2B2B3A">same caption: State</text>
+  <rect x="272" y="164" width="156" height="50" rx="8" fill="#FFFFFF" stroke="#B4BAC4"/>
+  <text x="350" y="184" font-size="14" text-anchor="middle" font-weight="700" fill="#2B2B3A">2. Member</text>
+  <text x="350" y="204" font-size="14" text-anchor="middle" fill="#2B2B3A">display name: Illinois</text>
+
+  <!-- Notes -->
+  <rect x="10" y="326" width="680" height="64" rx="10" fill="#F5F6F8" stroke="#D5D9E0"/>
+  <text x="30" y="352" font-size="14" fill="#2B2B3A">Same unique name is tried first. Captions ignore case; dimension and hierarchy names may differ.</text>
+  <text x="30" y="374" font-size="14" fill="#2B2B3A">No level with that caption: the field is ignored. No member with that name: the component is empty.</text>
+</svg>

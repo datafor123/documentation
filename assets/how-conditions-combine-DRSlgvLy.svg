@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1010" viewBox="0 0 700 1010" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">How conditions reach a component and where the Conditions list shows them</title>
+  <desc id="desc">Page filters, set by the author in the page settings, narrow the whole page: every component and the member lists of the filter components. Below them, six sources can affect a component: its own component filter, filter components, clicks on other charts, drilling, values passed in by a drill-through or the URL, and parameters. The component query applies every condition together with AND, and conditions on the same field narrow each other: the page filter Channel is Online, the filter Region is East China or North China and the component filter Region is East China or South China leave online sales in East China. The Conditions button lists the conditions grouped as Link, Filter, Passed in, Page and Own. Parameters add no condition and are not listed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+
+  <rect width="700" height="1010" fill="#FFFFFF"/>
+
+  <!-- Lane 0: page filters -->
+  <rect x="10" y="10" width="680" height="84" rx="12" fill="#4C74E0"/>
+  <text x="30" y="42" font-size="18" font-weight="700" fill="#FFFFFF">Page filters</text>
+  <text x="150" y="42" font-size="14" fill="#FFFFFF">page Settings › Filters, set by the author, fixed for readers</text>
+  <text x="30" y="70" font-size="14" fill="#FFFFFF">Narrow every component on the page and the values that filter components offer</text>
+  <rect x="604" y="54" width="64" height="24" rx="12" fill="#FFFFFF"/>
+  <text x="636" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#4C74E0">Page</text>
+
+  <!-- Lane 1: sources -->
+  <rect x="10" y="124" width="680" height="296" rx="12" fill="#F5F6F8" stroke="#D5D9E0" stroke-width="1.5"/>
+  <text x="30" y="154" font-size="18" font-weight="700" fill="#3B4252">Conditions within the page</text>
+
+  <!-- Row 1 -->
+  <rect x="26" y="170" width="204" height="112" rx="8" fill="#FFFFFF" stroke="#B4BAC4"/>
+  <text x="40" y="198" font-size="16" font-weight="700" fill="#2B2B3A">Component filter</text>
+  <text x="40" y="222" font-size="14" fill="#5B6472">Data › Filters of the</text>
+  <text x="40" y="242" font-size="14" fill="#5B6472">component; always on</text>
+  <rect x="40" y="252" width="50" height="22" rx="11" fill="#F5F6F8" stroke="#B4BAC4"/>
+  <text x="65" y="268" text-anchor="middle" font-size="14" fill="#3B4252">Own</text>
+
+  <rect x="248" y="170" width="204" height="112" rx="8" fill="#FFFFFF" stroke="#C3D1F5"/>
+  <text x="262" y="198" font-size="16" font-weight="700" fill="#2B2B3A">Filter component</text>
+  <text x="262" y="222" font-size="14" fill="#5B6472">Filters the components in</text>
+  <text x="262" y="242" font-size="14" fill="#5B6472">its Linked components</text>
+  <rect x="262" y="252" width="58" height="22" rx="11" fill="#EEF2FC" stroke="#C3D1F5"/>
+  <text x="291" y="268" text-anchor="middle" font-size="14" fill="#4C74E0">Filter</text>
+
+  <rect x="470" y="170" width="204" height="112" rx="8" fill="#FFFFFF" stroke="#F2C98A"/>
+  <text x="484" y="198" font-size="16" font-weight="700" fill="#2B2B3A">Click on a chart</text>
+  <text x="484" y="222" font-size="14" fill="#5B6472">Filters the clicked chart's</text>
+  <text x="484" y="242" font-size="14" fill="#5B6472">Linked components</text>
+  <rect x="484" y="252" width="50" height="22" rx="11" fill="#FFF6E5" stroke="#F2C98A"/>
+  <text x="509" y="268" text-anchor="middle" font-size="14" fill="#9A5B00">Link</text>
+
+  <!-- Row 2 -->
+  <rect x="26" y="294" width="204" height="112" rx="8" fill="#FFFFFF" stroke="#F2C98A"/>
+  <text x="40" y="322" font-size="16" font-weight="700" fill="#2B2B3A">Drill down</text>
+  <text x="40" y="346" font-size="14" fill="#5B6472">Linked components follow</text>
+  <text x="40" y="366" font-size="14" fill="#5B6472">the drilled member</text>
+  <rect x="40" y="376" width="50" height="22" rx="11" fill="#FFF6E5" stroke="#F2C98A"/>
+  <text x="65" y="392" text-anchor="middle" font-size="14" fill="#9A5B00">Link</text>
+
+  <rect x="248" y="294" width="204" height="112" rx="8" fill="#FFFFFF" stroke="#9CCFA4"/>
+  <text x="262" y="322" font-size="16" font-weight="700" fill="#2B2B3A">Drill-through or URL</text>
+  <text x="262" y="346" font-size="14" fill="#5B6472">Values passed in when</text>
+  <text x="262" y="366" font-size="14" fill="#5B6472">the report opens</text>
+  <rect x="262" y="376" width="84" height="22" rx="11" fill="#EAF6EC" stroke="#9CCFA4"/>
+  <text x="304" y="392" text-anchor="middle" font-size="14" fill="#2E7D32">Passed in</text>
+
+  <rect x="470" y="294" width="204" height="112" rx="8" fill="#FFFFFF" stroke="#C9BBF2" stroke-dasharray="6 4"/>
+  <text x="484" y="322" font-size="16" font-weight="700" fill="#2B2B3A">Parameter</text>
+  <text x="484" y="346" font-size="14" fill="#5B6472">No condition; components</text>
+  <text x="484" y="366" font-size="14" fill="#5B6472">that use it re-query</text>
+  <rect x="484" y="376" width="88" height="22" rx="11" fill="#F3EFFF" stroke="#C9BBF2"/>
+  <text x="528" y="392" text-anchor="middle" font-size="14" fill="#5B3FBF">Not listed</text>
+
+  <!-- Lane 2: the component query -->
+  <rect x="10" y="450" width="680" height="200" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="30" y="480" font-size="18" font-weight="700" fill="#4C74E0">Component query</text>
+  <text x="30" y="506" font-size="15" fill="#2B2B3A">Every condition applies: a row must pass all of them (AND).</text>
+  <text x="30" y="528" font-size="15" fill="#2B2B3A">Conditions on the same field narrow each other; none replaces another.</text>
+
+  <rect x="30" y="544" width="196" height="88" rx="8" fill="#FFFFFF" stroke="#4C74E0"/>
+  <text x="44" y="566" font-size="14" font-weight="700" fill="#4C74E0">Page</text>
+  <text x="44" y="590" font-size="14" fill="#2B2B3A">Channel is Online</text>
+  <text x="232" y="594" font-size="18" font-weight="700" fill="#3B4252">+</text>
+  <rect x="250" y="544" width="150" height="88" rx="8" fill="#FFFFFF" stroke="#C3D1F5"/>
+  <text x="264" y="566" font-size="14" font-weight="700" fill="#4C74E0">Filter</text>
+  <text x="264" y="590" font-size="14" fill="#2B2B3A">Region is</text>
+  <text x="264" y="612" font-size="14" fill="#2B2B3A">East, North China</text>
+  <text x="406" y="594" font-size="18" font-weight="700" fill="#3B4252">+</text>
+  <rect x="424" y="544" width="150" height="88" rx="8" fill="#FFFFFF" stroke="#B4BAC4"/>
+  <text x="438" y="566" font-size="14" font-weight="700" fill="#3B4252">Own</text>
+  <text x="438" y="590" font-size="14" fill="#2B2B3A">Region is</text>
+  <text x="438" y="612" font-size="14" fill="#2B2B3A">East, South China</text>
+  <text x="580" y="594" font-size="18" font-weight="700" fill="#3B4252">=</text>
+  <rect x="598" y="544" width="80" height="88" rx="8" fill="#FFFFFF" stroke="#4C74E0" stroke-width="1.5"/>
+  <text x="638" y="566" text-anchor="middle" font-size="14" font-weight="700" fill="#4C74E0">Shows</text>
+  <text x="638" y="590" text-anchor="middle" font-size="14" fill="#2B2B3A">Online,</text>
+  <text x="638" y="612" text-anchor="middle" font-size="14" fill="#2B2B3A">East China</text>
+
+  <!-- Lane 3: the Conditions list -->
+  <rect x="10" y="680" width="680" height="318" rx="12" fill="#F5F6F8" stroke="#D5D9E0" stroke-width="1.5"/>
+  <text x="30" y="710" font-size="18" font-weight="700" fill="#3B4252">Conditions button (funnel with a count)</text>
+
+  <rect x="30" y="726" width="330" height="256" rx="8" fill="#FFFFFF" stroke="#B4BAC4"/>
+  <text x="46" y="752" font-size="15" font-weight="700" fill="#2B2B3A">Conditions applied to this component</text>
+  <text x="46" y="778" font-size="14" font-weight="700" fill="#9A5B00">Link</text>
+  <text x="120" y="778" font-size="14" fill="#2B2B3A">Format is Flagship</text>
+  <rect x="290" y="762" width="54" height="24" rx="6" fill="#FFFFFF" stroke="#B4BAC4"/>
+  <text x="317" y="779" text-anchor="middle" font-size="14" fill="#3B4252">Clear</text>
+  <text x="46" y="808" font-size="14" font-weight="700" fill="#4C74E0">Filter</text>
+  <text x="120" y="808" font-size="14" fill="#2B2B3A">Region is East China, …</text>
+  <text x="46" y="838" font-size="14" font-weight="700" fill="#2E7D32">Passed in</text>
+  <text x="120" y="838" font-size="14" fill="#2B2B3A">Year is 2026</text>
+  <text x="46" y="868" font-size="14" font-weight="700" fill="#4C74E0">Page</text>
+  <text x="120" y="868" font-size="14" fill="#2B2B3A">Channel is Online</text>
+  <text x="46" y="898" font-size="14" font-weight="700" fill="#3B4252">Own</text>
+  <text x="120" y="898" font-size="14" fill="#2B2B3A">Region is East China, …</text>
+  <line x1="30" y1="926" x2="360" y2="926" stroke="#E2E5EA"/>
+  <rect x="236" y="940" width="108" height="24" rx="6" fill="#FFFFFF" stroke="#B4BAC4"/>
+  <text x="290" y="957" text-anchor="middle" font-size="14" fill="#3B4252">Clear all links</text>
+
+  <text x="384" y="752" font-size="14" fill="#2B2B3A">Groups always appear in this order.</text>
+  <text x="384" y="782" font-size="14" fill="#2B2B3A">Hover a row for the full condition</text>
+  <text x="384" y="802" font-size="14" fill="#2B2B3A">and where it comes from.</text>
+  <text x="384" y="838" font-size="14" fill="#2B2B3A">Clear removes one chart click.</text>
+  <text x="384" y="858" font-size="14" fill="#2B2B3A">Links made by drilling have no Clear.</text>
+  <text x="384" y="894" font-size="14" fill="#2B2B3A">Not listed: parameters, and the</text>
+  <text x="384" y="914" font-size="14" fill="#2B2B3A">drill-down of the chart itself,</text>
+  <text x="384" y="934" font-size="14" fill="#2B2B3A">which its drill path shows.</text>
+
+  <!-- Arrows are drawn after the lanes so the lane backgrounds do not cover them -->
+  <line x1="350" y1="94" x2="350" y2="121" stroke="#3B4252" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="362" y="113" font-size="14" font-weight="700" fill="#3B4252">apply to everything below</text>
+  <line x1="350" y1="420" x2="350" y2="447" stroke="#3B4252" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="362" y="439" font-size="14" font-weight="700" fill="#3B4252">all combined with AND</text>
+  <line x1="350" y1="650" x2="350" y2="677" stroke="#3B4252" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="362" y="669" font-size="14" font-weight="700" fill="#3B4252">listed by source</text>
+</svg>
