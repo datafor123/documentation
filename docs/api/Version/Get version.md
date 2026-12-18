@@ -34,12 +34,12 @@ curl -u admin:password "http://localhost:28080/datafor/plugin/datafor/api/versio
 {
   "success": true,
   "current": {
-    "version": "11.00.0",
+    "version": "11.00",
     "branch": "commercial",
     "buildId": "datafor-2026-11-16-120000"
   },
   "newest": {
-    "version": "11.00.0",
+    "version": "11.00",
     "branch": "commercial",
     "buildId": "datafor-2026-11-16-120000"
   },
