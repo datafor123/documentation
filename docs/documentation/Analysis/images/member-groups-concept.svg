@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="318" viewBox="0 0 700 318" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Member groups: three members shown as one item</title>
+  <desc id="desc">Net Sales by Acquisition Channel in the Larkwood Retail Sales sample. Before: In-Store Sign-up $4,508,006, Mobile App $1,561,191, Referral $1,182,047, Social Media $682,533 and Website $3,157,480. After grouping Mobile App, Social Media and Website as Digital: In-Store Sign-up $4,508,006, Referral $1,182,047 and Digital $5,401,204. The total stays $11.09M.</desc>
+  <defs>
+    <marker id="mg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4C74E0"/>
+    </marker>
+  </defs>
+  <rect width="700" height="318" fill="#FFFFFF"/>
+
+  <!-- Before -->
+  <rect x="10" y="10" width="300" height="250" rx="12" fill="#F6F7F9" stroke="#D9DEE7" stroke-width="1.5"/>
+  <text x="28" y="40" font-size="17" font-weight="700" fill="#2B2B3A">Members of the field</text>
+  <text x="28" y="62" font-size="14" fill="#5B6472">Net Sales by Acquisition Channel</text>
+  <g font-size="15" fill="#2B2B3A">
+    <rect x="22" y="78" width="276" height="30" rx="6" fill="#FFFFFF" stroke="#E3E7EE"/>
+    <text x="34" y="98">In-Store Sign-up</text><text x="286" y="98" text-anchor="end">$4,508,006</text>
+    <rect x="22" y="112" width="276" height="30" rx="6" fill="#EEF2FC" stroke="#4C74E0"/>
+    <text x="34" y="132">Mobile App</text><text x="286" y="132" text-anchor="end">$1,561,191</text>
+    <rect x="22" y="146" width="276" height="30" rx="6" fill="#FFFFFF" stroke="#E3E7EE"/>
+    <text x="34" y="166">Referral</text><text x="286" y="166" text-anchor="end">$1,182,047</text>
+    <rect x="22" y="180" width="276" height="30" rx="6" fill="#EEF2FC" stroke="#4C74E0"/>
+    <text x="34" y="200">Social Media</text><text x="286" y="200" text-anchor="end">$682,533</text>
+    <rect x="22" y="214" width="276" height="30" rx="6" fill="#EEF2FC" stroke="#4C74E0"/>
+    <text x="34" y="234">Website</text><text x="286" y="234" text-anchor="end">$3,157,480</text>
+  </g>
+
+  <!-- After -->
+  <rect x="390" y="10" width="300" height="250" rx="12" fill="#EEF2FC" stroke="#C3D1F5" stroke-width="1.5"/>
+  <text x="408" y="40" font-size="17" font-weight="700" fill="#4C74E0">With one group</text>
+  <text x="408" y="62" font-size="14" fill="#5B6472">What the chart or table shows</text>
+  <g font-size="15" fill="#2B2B3A">
+    <rect x="402" y="78" width="276" height="30" rx="6" fill="#FFFFFF" stroke="#E3E7EE"/>
+    <text x="414" y="98">In-Store Sign-up</text><text x="666" y="98" text-anchor="end">$4,508,006</text>
+    <rect x="402" y="112" width="276" height="30" rx="6" fill="#FFFFFF" stroke="#E3E7EE"/>
+    <text x="414" y="132">Referral</text><text x="666" y="132" text-anchor="end">$1,182,047</text>
+    <rect x="402" y="146" width="276" height="30" rx="6" fill="#FFFFFF" stroke="#4C74E0" stroke-width="1.6"/>
+    <text x="414" y="166" font-weight="700" fill="#4C74E0">Digital</text><text x="666" y="166" text-anchor="end" font-weight="700">$5,401,204</text>
+  </g>
+  <text x="414" y="200" font-size="14" fill="#5B6472">Mobile App, Social Media and Website</text>
+  <text x="414" y="220" font-size="14" fill="#5B6472">are no longer listed on their own.</text>
+
+  <!-- The three grouped members run into one item -->
+  <g fill="none" stroke="#4C74E0" stroke-width="1.6">
+    <path d="M298,127 C340,127 340,161 372,161"/>
+    <path d="M298,195 C340,195 340,161 372,161"/>
+    <path d="M298,229 C348,229 340,161 372,161"/>
+    <line x1="372" y1="161" x2="400" y2="161" marker-end="url(#mg-arrow)"/>
+  </g>
+
+  <text x="350" y="296" font-size="15" text-anchor="middle" fill="#2B2B3A">Every member is still counted once, so the total stays <tspan font-weight="700">$11.09M</tspan>.</text>
+</svg>

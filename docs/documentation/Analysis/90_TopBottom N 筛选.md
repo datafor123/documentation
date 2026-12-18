@@ -37,4 +37,4 @@ A field with a row limit shows a check mark next to **Row limit** in its menu, a
 
 The ranking follows the current filters, links and drill level, so it can change when readers filter. For a table that must show the whole list but highlight the top items, use [conditional formatting](/documentation/Visualization/Conditional-Colors/) instead.
 
-Related: [Sorting](/documentation/Analysis/Sorting/) · [Quick Calculated Measures](/documentation/Analysis/Quick-Calculated-Measures/)
+Related: [Member Groups](/documentation/Analysis/Member-Groups/) · [Sorting](/documentation/Analysis/Sorting/) · [Quick Calculated Measures](/documentation/Analysis/Quick-Calculated-Measures/)

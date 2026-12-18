@@ -22,7 +22,7 @@ Readers explore a report through the components themselves: clicking, right-clic
 | **Drill through** | A drill-through is set up | Opens the target report or URL. See [Drill through](/documentation/Analysis/Drill-through/). |
 | **Copy value** | Always | Copies the value as displayed. |
 
-The menu is available on charts in the report and in the editor, not on GIS maps or phones. The *Others* item of a row limit offers only **Copy value**. Tables and pivot tables have their own cell menu, see below.
+The menu is available on charts in the report and in the editor, not on GIS maps or phones. The *Others* item of a row limit and a [member group](/documentation/Analysis/Member-Groups/) offer only **Copy value**. Tables and pivot tables have their own cell menu, see below.
 
 ### View details
 
@@ -59,6 +59,7 @@ Authors set when the toolbar appears in **Style › Toolbar › Display mode**: 
 | See the next level of detail | [Drill down](/documentation/Analysis/Drill-down/) |
 | Open another report for the clicked member | [Drill through](/documentation/Analysis/Drill-through/) |
 | Keep the top or bottom N | [Row limit](/documentation/Analysis/Top-Bottom-N/) |
+| Show several members as one item | [Member groups](/documentation/Analysis/Member-Groups/) |
 | Compare with a target | [Reference lines](/documentation/Analysis/Chart-Reference-Lines/) |
 | Test an assumption | [What-if Analysis](/documentation/Analysis/What-if-Analysis/) |
 
