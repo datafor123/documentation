@@ -1,7 +1,7 @@
 ---
 title: Table
 permalink: /documentation/Visualization/Table/
-description: Build a table of dimensions and measures, set its columns, totals and layout, and highlight values with colors, data bars and icons.
+description: Build a table of dimensions and measures, set its columns, totals and layout, highlight values with colors, data bars and icons, and let a long table scroll by itself on a wall screen.
 createTime: 2026/09/01 22:03:26
 ---
 
@@ -63,6 +63,23 @@ Layout behavior worth knowing:
 - When the rows do not fill the component, the total row sits directly under the last row; otherwise it stays at the bottom.
 - Style changes keep the scroll position.
 - Cell text is shown as plain text: HTML in data values is not rendered.
+
+## Auto-scroll
+
+On a wall screen nobody scrolls, so a table with more rows than fit hides its lower part. Turn on **Actions › Playback › Auto-scroll** and the table moves down by itself when the report is viewed. [Pivot tables](/documentation/Visualization/Pivot-Table/) have the same settings.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Auto-scroll** | Off | Scrolls down step by step. At the bottom the last rows stay for one interval, then the table starts again from the top. |
+| **Interval (s)** | 3 | Time between two steps, at least 1. |
+| **Scroll by** | **Row** | **Row** moves one row at a time. **Page** moves a full screen; a row that was cut off at the bottom becomes the first row of the next screen. |
+
+<div align="left"><img src="./images/table-auto-scroll.png" alt="Actions tab of a table with the Playback group open: Auto-scroll on, Interval (s) 3, Scroll by Row" width="280" /></div>
+
+- A table whose rows all fit does not move.
+- Rows that are not loaded yet are fetched on the way, so the table goes through all rows up to the page's **Max query records**. For a ranking, a **Row limit** on the field keeps the round short: 60 rows, 10 visible, scrolling by row every 3 seconds take about two and a half minutes.
+- Resting the pointer on the table pauses it. After someone scrolls or clicks in the table it waits 30 seconds, then goes on from where it is.
+- The editor does not scroll; use **Preview**. When it pauses and where it does not run is the same for all playback, see [Building a Wallboard](/documentation/Visualization/Wallboard/#make-it-play-by-itself).
 
 ## Totals and limits
 

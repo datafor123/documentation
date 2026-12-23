@@ -1,7 +1,7 @@
 ---
 title: Building a Wallboard
 permalink: /documentation/Visualization/Wallboard/
-description: Set up a report for a wall screen, make tabs, tooltips and lists play by themselves, and add a clock and a scrolling list.
+description: Set up a report for a wall screen, make tabs, tooltips, tables, lists and text play by themselves, and add a clock and a scrolling list.
 createTime: 2026/12/11 18:00:00
 ---
 
@@ -23,7 +23,7 @@ When you [create the share link](/documentation/Embedded/Share-link/) for the sc
 
 ## Make it play by itself
 
-Tabs, some charts and the Scroll list can move through their content on their own. The settings are in the **Playback** group on the component's **Actions** tab.
+Tabs, some charts, tables, text and the Scroll list can move through their content on their own. The settings are in the **Playback** group on the component's **Actions** tab.
 
 | Component | Setting | Default | What it does |
 | --- | --- | --- | --- |
@@ -33,6 +33,11 @@ Tabs, some charts and the Scroll list can move through their content on their ow
 | Charts | **Cycle tooltips** | Off | Highlights the data points in turn and shows their tooltips. See [Cycle tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/#cycle-tooltips). |
 | | **Interval (s)** | 3 | At least 1; at least 10 with **Cross-filter while cycling**. |
 | | **Cross-filter while cycling** | Off | Each point filters the linked components as if it were clicked. |
+| [Table](/documentation/Visualization/Table/#auto-scroll), Pivot table | **Auto-scroll** | Off | Scrolls down when the rows do not fit, then starts again from the top. |
+| | **Interval (s)** | 3 | At least 1. |
+| | **Scroll by** | Row | **Row** moves one row at a time, **Page** a full screen. |
+| [Text](/documentation/Visualization/Text/#scrolling-text) | **Scrolling text** | Off | Moves the text in a loop, for example a notice. |
+| | **Direction**, **Speed** | Left, Medium | **Left** for one line, **Up** for several lines that do not fit; **Slow**, **Medium** or **Fast**. |
 | [Scroll list](#scroll-list) | **Auto scroll** | On | Moves the list up and loops back to the top. |
 | | **Seconds per step** | 3 | At least 1. |
 | | **Scroll by** | Row | **Row** moves one row at a time, **Page** a full screen. |
@@ -41,7 +46,12 @@ Playback runs when the report is viewed, previewed or shown in TV mode. It does 
 
 - the pointer is on the component. A pointer that has not moved for 10 seconds does not count, so a mouse left resting on a wall screen does not stop it;
 - the component is on a tab that is not open, or the browser tab is hidden;
-- a reader has just used it: 30 seconds after clicking a data point or a row. Clicking a tab restarts the rotation from that tab.
+- a dialog is open, for example the share dialog;
+- a reader has just used it: 30 seconds after clicking a data point or a row, or scrolling a table. Clicking a tab restarts the rotation from that tab.
+
+### Table or Scroll list?
+
+Use the [Scroll list](#scroll-list) for a ranking with a few values: it shows rank and progress bar and fits a fixed number of rows. Use a Table with **Auto-scroll** when people need several columns, conditional formatting or a total row.
 
 ## Clock
 

@@ -95,7 +95,7 @@ In a List box, the search filters as you type (it waits while an input method is
 | --- | --- | --- |
 | **Linked components** | Actions › Interactions | The components this filter filters. |
 | **Cascade other filters** | Actions › Interactions | One switch that adds every other filter on the same model to Linked components (loops and parameter-bound filters are skipped). See [Linking and Cascading Filters](/documentation/Visualization/Filter-Subscriptions/). |
-| **Value changed** | Actions (Dropdown, List box) | A script function `changedEvent(value, old)` that runs after the selection changes. An empty array means All. |
+| **Value changed** | Actions (Dropdown, List box) | A script function `changedEvent(value, old)` that runs after the selection changes. An empty array means All. See [Event Scripts](/documentation/Advanced/Event-Scripts-and-Custom-CSS/). |
 
 ![Dropdown Interactions with Cascade other filters and Linked components](./images/dropdown-actions.png)
 

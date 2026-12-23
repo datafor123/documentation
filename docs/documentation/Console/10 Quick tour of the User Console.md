@@ -42,7 +42,7 @@ On an installation upgraded from before 10.02 there is no samples folder, so Hom
 | **AI Agent** | Ask questions about your data in plain language. Shown when AI is enabled; users without AI permission see *Please contact your administrator to enable AI for this user*. See [AI Agent](/documentation/AI-Agent/AI-Chat/). |
 | **Content › Personal**, **Public** | Your own folders and the shared folders you may open. **New** creates a folder, a dashboard **Report** or a [Paginated Report](/documentation/Paginated-Reports/Understanding-Paginated-Reports/); it is offered only in folders you can write to. |
 | **Content › Favorites**, **Recent** | Items you starred, items you opened recently |
-| **Content › Trash** | Deleted items you can restore |
+| **Content › Trash** | Items you deleted, to restore or remove for good. See [Trash](#trash). |
 | **Data › Data sources** | Database connections and uploaded files |
 | **Data › Models** | Analysis models: fields, relationships, measures |
 | **Data › Metrics library** | Agreed definitions of business metrics. See [Metrics Library](/documentation/Metrics-Library/Metrics-Library/). |
@@ -69,3 +69,21 @@ In a folder list, ticking rows offers actions for all of them: **Delete**, **Dow
 Files other than reports, for example an uploaded PDF, are listed too; click the name to download one. The search filters the list as you type. A new search term clears the ticks, so a bulk delete or download never touches rows you can no longer see; a search without hits says *No results match “…”*. **Personal** has no **Modified by** column, because only you can change the files there; **Public** and other shared folders show who saved each file last. A copied file lists the person who made the copy, not the author of the original.
 
 Deleting a report needs the **Delete** or **Full control** permission on it; **Edit** alone is not enough. See [Permission Evaluation Overview](/documentation/System/Permission-Evaluation-Overview/).
+
+## Trash
+
+**Delete** in a folder or on the **Models** list moves the item to **Content › Trash**: folders, reports, paginated reports, analysis models and other files. The last deleted item is listed first.
+
+![Trash with five deleted items; the actions menu of the first report shows Delete permanently and Restore](./images/trash-actions.png)
+
+| To | Do this |
+| --- | --- |
+| Get an item back | Point to the row, click **⋮** and choose **Restore**. It returns to the folder it came from. Restoring a folder brings back its contents. |
+| Remove one item for good | Click **⋮** and choose **Delete permanently**, type `DELETE` and confirm. |
+| Remove several | Tick the rows and click **Delete** in the toolbar. |
+| Empty Trash | With nothing ticked, click **Delete all** in the toolbar. |
+
+- **You see only what you deleted yourself.** If a colleague deleted your report from a shared folder, it is in the colleague's Trash and only they see it there. The [audit log](/documentation/System/Audit-Log/) tells an administrator who deleted it.
+- **A name that is taken stops the restore**: *A file or folder named "Sales" already exists in the original location. Move it elsewhere or delete it first, then restore again.*
+- **Deleted items break what uses them.** Reports stop working while their model is in Trash and work again once it is restored.
+- A permanent deletion cannot be undone; only a [backup](/documentation/System/backup/) brings the item back.

@@ -34,7 +34,7 @@ The page reloads when parameters or filters in the address change. Only `http`, 
 
 ## Actions
 
-**Visibility**, and **Events › Pre-change**, a script that can change the address before the page loads.
+**Visibility**, and **Events › Pre-change**, a script that can change the address before the page loads. See [Event Scripts](/documentation/Advanced/Event-Scripts-and-Custom-CSS/#events).
 
 ## If the page stays blank
 

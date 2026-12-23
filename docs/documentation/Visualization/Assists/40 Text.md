@@ -1,7 +1,7 @@
 ---
 title: Text
 permalink: /documentation/Visualization/Text/
-description: Add headings and short text with one style, insert live values such as the selected region or today's date, and make text clickable.
+description: Add headings and short text with one style, insert live values such as the selected region or today's date, and let a notice scroll across a wall screen.
 createTime: 2026/09/01 22:03:26
 ---
 
@@ -31,6 +31,19 @@ createTime: 2026/09/01 22:03:26
 The inserted value goes where the cursor was, as a placeholder such as `{{filter.Region}}` or `{{date:YYYY-MM-DD}}`. Readers see the current value, updated when filters or parameters change. See [Dynamic Values](/documentation/Visualization/Dynamic-Values/).
 
 **Style › Effects** sets the background (solid or gradient), border, padding (default 5 px), opacity and hover effect.
+
+## Scrolling text
+
+**Actions › Playback › Scrolling text** moves the text in an endless loop, for example a notice along the bottom of a wall screen. It is off by default.
+
+| Setting | Default | Options |
+| --- | --- | --- |
+| **Direction** | **Left** | **Left** runs the text on one line, also when it is short. **Up** is for text of several lines and moves only when the text is taller than the component. |
+| **Speed** | **Medium** | **Slow**, **Medium**, **Fast**. The speed follows the font size, so large text on a wall screen reads at the same pace as small text. |
+
+<div align="left"><img src="./images/text-scrolling-settings.png" alt="Actions tab of a text with the Playback group open: Scrolling text on, Direction Left, Speed Medium" width="280" /></div>
+
+Dynamic values work in scrolling text: `Data as of {{date:YYYY-MM-DD}} · Region: {{filter.Region}}`. The text stands still in the editor, use **Preview** to see it move, and it pauses while the pointer is on it. See [Building a Wallboard](/documentation/Visualization/Wallboard/#make-it-play-by-itself).
 
 ## Actions
 

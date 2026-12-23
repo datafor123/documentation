@@ -38,7 +38,7 @@ Which panes are open, their widths and the AI Agent placement are remembered in 
 
 From left to right:
 
-- **Refresh** reloads the data of all components. **Grid** turns an alignment grid on or off and sets its size.
+- **Refresh** reloads the data of all components. It first saves the changes you have not saved yet, without asking. **Grid** turns an alignment grid on or off and sets its size.
 - **Undo** (Ctrl+Z) and **Redo** (Ctrl+Y).
 - The page display list (**Fit to page**, **Fit to width**, **Stretch**, **Actual size**) sets how readers' windows show the page and is saved with the report; see [Page Settings](/documentation/Visualization/Size-Display/#display-mode). It does not change the zoom you edit at.
 - **W(px)** and **H(px)** show and change the size of the selection, or of the page when nothing is selected. Press **Enter** after typing a value.

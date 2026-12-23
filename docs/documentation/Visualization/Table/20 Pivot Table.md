@@ -60,6 +60,8 @@ To leave one measure blank in all subtotal and total rows, choose **⋮ › Show
 
 The row-field columns stay frozen while readers scroll sideways, as long as they fit in the component. **Fit columns to width** is not available on Pivot tables.
 
+**Actions › Playback › Auto-scroll** lets a long pivot table scroll by itself on a wall screen; see [Auto-scroll](/documentation/Visualization/Table/#auto-scroll).
+
 Templates, conditional formatting, data bars and icons work as on the Table. See [Table Styles](/documentation/Visualization/Table-Styles/) and [Conditional Formatting](/documentation/Visualization/Conditional-Colors/).
 
 ## Totals and known issues
