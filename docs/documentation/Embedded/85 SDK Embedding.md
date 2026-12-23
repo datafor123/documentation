@@ -15,7 +15,7 @@ The JavaScript SDK renders a report directly in a `<div>` of your page instead o
 2. **Allow your page's origin (CORS).** The SDK calls the Datafor server from your page's origin. In **Settings › Access & Integration › Cross-origin access (CORS)** (see [Cross-Origin Access (CORS)](/documentation/System/CORS/)):
    - Turn on **Enable CORS**.
    - In **Allowed origins**, add the origin of the host page, for example `https://app.example.com`, without a path or trailing `/`. Separate several origins with commas. Don't use `*` in production; while **Allow credentials** is on, `*` is not accepted.
-   - In **Allowed request headers**, add `Authorization`. The SDK sends the token as `Authorization: Bearer <jwt>`; without this header in the list, the browser blocks the requests.
+   - The SDK sends the token as `Authorization: Bearer <jwt>`. Since 11.00 this header is always allowed; on earlier servers, add `Authorization` to **Allowed request headers**.
    - The default **Allowed methods** are GET, HEAD and POST. If the browser console reports another blocked method, for example while saving in edit mode, add it.
 
 ## Quick start

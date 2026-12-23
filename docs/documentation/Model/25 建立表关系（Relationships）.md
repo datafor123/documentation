@@ -7,7 +7,7 @@ createTime: 2026/09/03 21:51:08
 
 # Establishing Table Relationships
 
-Relationships determine how Datafor joins tables when a query uses fields from more than one table. An incorrect key or cardinality can duplicate rows, remove valid rows, or produce misleading totals.
+Relationships determine how Datafor joins tables when a query uses fields from more than one table. An incorrect key or join type can remove valid rows, and a wrong cardinality can multiply rows and inflate totals.
 
 ## Create a relationship
 
@@ -33,6 +33,8 @@ The available join types depend on the current data source. When supported by th
 | **Full join** | Rows from both sides must remain when either side has no match. |
 
 Choose the table order and join type from the required query result, not only from the physical foreign-key direction.
+
+When you choose keys, Datafor counts the rows without a partner and warns in the dialog if the join would lose them, for example *128 rows in "sales" have no match in "customer" and won't appear in reports with this join. Switch to Left join*. Click the suggested join to keep the rows. Ignore the warning only when these rows really do not belong in the reports, such as test orders.
 
 ## Set cardinality correctly
 

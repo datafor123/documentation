@@ -22,27 +22,31 @@ Start with one row field and one column field, check the numbers, then add detai
 
 ## Subtotals and grand total
 
-**Subtotals** are set per row or column field: hover the field, click **⋮ › Show total**.
+Subtotals and grand totals are switches on the **Style** tab, separately for rows and columns:
 
-| Field | Dialog | Default name |
-| --- | --- | --- |
-| First field on the axis (for example *Region*) | **Enable** | *Total of {field}* |
-| Inner field (for example *Channel Type*) | **Show a subtotal within each {parent}** | *Subtotal* |
+<img src="./images/pivot-totals-style.png" alt="Style tab of a pivot table: Sub total with Row subtotals on, Column subtotals off, Subtotal position Bottom, Subtotal name, Background and Font; Grand total with Row grand total on, Column grand total off and Grand total name" width="270" align="right" />
 
-![Show total for an inner field: a subtotal within each Region](./images/pivot-show-total-dialog.png)
+| Setting | Effect |
+| --- | --- |
+| **Sub total › Row subtotals** | With two or more row fields, a subtotal row within each parent group: with *Region* and *Channel Type*, one per region. |
+| **Sub total › Column subtotals** | The same for column fields, as subtotal columns. |
+| **Sub total › Subtotal position** | **Top** or **Bottom** of each group. |
+| **Sub total › Subtotal name** | Replaces the default *Subtotal*. |
+| **Grand total › Row grand total** | One row with the total of all rows. |
+| **Grand total › Column grand total** | One column with the total of all columns. |
+| **Grand total › Grand total name** | Replaces the default *Grand total*. |
 
-Type a **Total name** to replace the default.
+<br clear="all" />
 
-Then, on **Style**:
+With three or more fields on an axis you may not want a subtotal at every level. Turn single ones on or off in the menu of the inner field: **⋮ › Show subtotal**. A tick means it is shown. For *Region*, *Channel Type* and *Channel*, the entry on *Channel Type* controls the subtotal per region, the one on *Channel* the subtotal per channel type.
 
-- **Sub total › Subtotal at**: **Top** or **Bottom** of each group, plus background and font.
-- **Grand total › Grand total** turns the overall total row on; **Caption** defaults to *Grand total*.
+<img src="./images/pivot-show-subtotal-menu.png" alt="Menu of the row field Channel Type with Show subtotal ticked" width="440" />
+
+Pivot tables saved before 11.00 keep the subtotals they had; the switches show what is on.
 
 Clicking a subtotal or total cell does not filter other components. Row numbers skip subtotal and total rows.
 
-::: tip Two different "Show total" items
-On a **row or column field**, **Show total** adds a subtotal. On a **measure**, **Show total › Hidden** leaves that measure blank in all subtotal and total rows, which is useful for measures that must not be added up.
-:::
+To leave one measure blank in all subtotal and total rows, choose **⋮ › Show total › Hidden** on the measure.
 
 ## Layout
 
@@ -61,7 +65,6 @@ Templates, conditional formatting, data bars and icons work as on the Table. See
 ## Totals and known issues
 
 - A ratio or distinct count in a subtotal is recalculated, not summed.
-- Do not turn on **Show total** for the first row field while **Grand total** is on: both produce the same overall total row.
-- Known issue in 10.00: with a subtotal on an inner **column** field and two or more measures, the subtotal columns do not show every measure. Put that field on Rows, or use one measure.
+- Known issue: with a subtotal on an inner **column** field and two or more measures, the subtotal columns do not show every measure. Put that field on Rows, or use one measure.
 
 Related: [Table](/documentation/Visualization/Table/) · [Tree table](/documentation/Visualization/Hierarchy-Table/) · [Export](/documentation/Visualization/Export/)

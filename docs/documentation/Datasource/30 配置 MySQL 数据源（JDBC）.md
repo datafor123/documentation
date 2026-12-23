@@ -14,23 +14,22 @@ A MySQL connection stores the address, account and JDBC settings Datafor uses to
 
 - **A database account** with `SELECT` on the tables and views you need, allowed to connect from the Datafor server. Use a dedicated reporting account, not `root`. It is separate from your Datafor login.
 - **The address as the Datafor server sees it.** Datafor connects from its server, not from your browser, so a database tool that works on your laptop proves nothing. `localhost` and `127.0.0.1` mean the machine running Datafor, or its container when Datafor runs in one. **Host** takes a host name or IP only: no `http://` and no JDBC URL.
-- **A JDBC driver** for MySQL installed on the server. If the server has none, the test says so; an administrator adds one under [JDBC Driver Management](/documentation/Datasource/JDBC-Driver-Management/).
+- **A JDBC driver** for MySQL installed on the server. If the server has none, the form says so as soon as it opens; an administrator adds one under [JDBC Driver Management](/documentation/Datasource/JDBC-Driver-Management/).
 
 ## Create the connection
 
 1. Open **Data sources** in the left navigation. On **Database connections**, click **New connection**.
-2. Under **Choose a database type**, click **MySQL**. To narrow the tiles, type part of the name in **Search database type** and press Enter.
+2. Under **Choose a database type**, click **MySQL**. To narrow the tiles, type part of the name in **Search database type**.
 
-   ![Choose a database type filtered by sql: MySQL, PostgreSQL, MS SQL Server (Native), SparkSQL and AzureSQL](./images/datasource-type-picker.png)
+   ![Choose a database type: one tile per database, with a search box above](./images/datasource-type-picker.png)
 
 3. Fill in the form. The example uses placeholder values; `mysql.example.com` is not a working server.
 
-   ![Create MySQL connection form with Connection name Sales MySQL, Driver mysql8, Host mysql.example.com, Port number 3306, Database sales, Username datafor_reader and a masked password, and the collapsed Advanced section](./images/mysql-connection-basic-en.png)
+   ![Create MySQL connection form with Connection name Sales MySQL, Host mysql.example.com, Port number 3306, Database sales, Username datafor_reader, an empty Password, and the collapsed Advanced section](./images/mysql-connection-basic-en.png)
 
    | Field | What to enter |
    | --- | --- |
    | **Connection name** | The name models and users see, for example `Sales MySQL`. It must be unique. Once models use the connection, it can no longer be changed. |
-   | **Driver** | The installed MySQL driver to use. The field appears only when the server has more than one; with one, it is used. |
    | **Host** | Host name or IP address of the MySQL server, reachable from the Datafor server. For TLS with host name verification, use the name in the server certificate. |
    | **Port number** | Starts at `3306`. |
    | **Database** | An existing MySQL database (schema). Not a table name. |
@@ -74,11 +73,15 @@ If the server refuses to save the connection, the page says *Not saved* with the
 
 ## Advanced settings
 
-Click **Advanced** below the form. It holds the JDBC **Option** rows, **Pooling** and **SQL sentence**; most connections need none of them changed.
+Click **Advanced** below the form. It holds the **Driver**, the JDBC **Option** rows, **Pooling** and **SQL sentence**; most connections need none of them changed.
+
+### Driver
+
+The JDBC driver this connection uses. A new MySQL connection starts with `mysql8`. Choose another one when the server needs it, for example an older driver for MySQL 5.5. **Manage drivers** opens [Database drivers](/documentation/Datasource/JDBC-Driver-Management/) for administrators.
 
 ### JDBC options
 
-![Option rows of a new MySQL connection: databaseTerm schema, useSSL false, useUnicode true, characterEncoding utf8, serverTimezone America/Chicago, and the New button](./images/mysql-connection-options-en.png)
+![Advanced section of a new MySQL connection: Driver mysql8 with the Manage drivers link, and the Option rows databaseTerm schema, useSSL false, useUnicode true and characterEncoding utf8](./images/mysql-connection-options-en.png)
 
 Each **Option** row is a JDBC property and its value. **+ New** adds a row, the minus icon removes one. Enter one property per row, without `?` or `&`. A new MySQL connection starts with:
 
@@ -97,18 +100,19 @@ Each **Option** row is a JDBC property and its value. **+ New** adds a row, the 
 
 **Enable Connection Pooling** lets Datafor reuse database connections; it is on for new connections. Each row of the table has its own **Enable** switch: only rows switched on are saved with the connection. A row switched off shows the server default in grey, and the connection uses that default.
 
-![Pooling with Enable Connection Pooling on and every parameter row switched off; the greyed values are the server defaults, such as maxActive 20, maxIdle 2, minIdle 1 and maxWait 100](./images/mysql-connection-pooling-en.png)
+![Pooling with Enable Connection Pooling on and eight parameters, all switched off; the greyed values are the server defaults, such as maxActive 20, maxIdle 2, minIdle 1 and maxWait 100. Show all parameters is below the table](./images/mysql-connection-pooling-en.png)
 
-The defaults come from `dbcp-defaults` in `pentaho-solutions/system/pentaho.xml`. A standard installation has:
+The table lists the parameters most often changed, with a **?** that explains each; **Show all parameters** lists the rest. The defaults come from `dbcp-defaults` in `pentaho-solutions/system/pentaho.xml`. A standard installation has:
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `initialSize` | `0` | Connections opened when the pool starts. |
 | `maxActive` | `20` | Most connections in use at the same time. |
 | `maxIdle` / `minIdle` | `2` / `1` | Most and fewest idle connections kept open. |
 | `maxWait` | `100` | Milliseconds to wait for a free connection from the pool. Not a query timeout. |
 | `validationQuery` | none | A cheap query such as `select 1` to check a connection. |
 | `testOnBorrow` | `true` | Check a connection before it is used. |
+| `testWhileIdle` | `true` | Check idle connections in the background and drop dead ones. |
+| `timeBetweenEvictionRunsMillis` | `30000` | Milliseconds between two of these background checks. |
 
 A connection used by many people at once, such as a production reporting database, usually needs a `maxActive` above 20. Agree the number with your DBA: several connections, Datafor servers and other applications share the database's connection limit. A larger pool does not make slow queries faster. To change the defaults of all connections that do not set their own, edit `dbcp-defaults` and restart Datafor.
 
@@ -125,6 +129,8 @@ Click the connection's name in the list. The page shows the form, the connection
 - **Connection name** is locked while models use the connection: *4 models use this name. Renaming would break them, so the name can’t be changed.* Models refer to the connection by name.
 - **Password** stays empty and shows *Leave blank to keep*; enter a password only to change it.
 - **Save** becomes available after you change something, and *Unsaved changes* appears next to the buttons. Save tests the connection first, as for a new one.
+
+Saving a change, or deleting a connection, also closes the database connections opened with the old settings, so the new account or address counts at once.
 
 After a password rotation or a change of host, database, driver, TLS or time zone, open a model and a report that use the connection as well.
 

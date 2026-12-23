@@ -101,7 +101,7 @@ Start it again with `docker start datafor-ee`.
 
 `docker rm datafor-ee` removes the container. With the volume from step 2, the content stays in `datafor-data` and a new container started with the same `-v` option uses it. `docker volume rm datafor-data` deletes the content permanently.
 
-Recreate the container with the same `--hostname` (or `hostname:` in Compose) as before. The license is kept in the volume, so a recreated container stays licensed. If the volume is lost, the result is a new installation and the license has to be transferred (see [Moving to another server](/documentation/System/License/#4-moving-to-another-server)).
+Recreate the container with the same `--hostname` (or `hostname:` in Compose) as before. The license is kept in the volume, so a recreated container stays licensed. If the volume is lost, the result is a new installation and the license has to be transferred (see [Moving to another server](/documentation/System/License/#_4-moving-to-another-server)).
 
 ## 5. Update
 

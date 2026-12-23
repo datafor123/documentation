@@ -58,6 +58,14 @@ The button at the left of the top bar hides and shows the navigation. While you 
 
 Open a folder and click a report to view it; click **Edit** in the report to change it. Use the breadcrumb to go up and the search box at the top to find a report, model or folder by name. When several items share a name, check the path. The browser tab shows the name of the open report, so several reports in several tabs can be told apart.
 
-In a folder list, ticking rows offers actions for all of them. Typing a new search term clears the ticks, so a bulk delete or download never touches rows you can no longer see; a search without hits says *No results match “…”*. **Personal** has no **Modified by** column, because only you can change the files there; **Public** and other shared folders show who saved each file last. A copied file lists the person who made the copy, not the author of the original.
+![Folder list with three reports ticked; the icons Delete, Download, Copy and Move appear next to New and Upload](./images/content-batch-toolbar.png)
+
+In a folder list, ticking rows offers actions for all of them: **Delete**, **Download** and, when only files are ticked, **Copy** and **Move**. Choose the target folder and click **Save**.
+
+- **Copy** gives a copy a new name when the target already has a file with that name. If some files cannot be copied, the message lists them.
+- **Move** moves all files or none: if the target already has a file with one of the names, the names are listed and nothing is moved.
+- Copies keep the locked permissions of the original; the person who copies gets **Full control** of the copy.
+
+Files other than reports, for example an uploaded PDF, are listed too; click the name to download one. The search filters the list as you type. A new search term clears the ticks, so a bulk delete or download never touches rows you can no longer see; a search without hits says *No results match “…”*. **Personal** has no **Modified by** column, because only you can change the files there; **Public** and other shared folders show who saved each file last. A copied file lists the person who made the copy, not the author of the original.
 
 Deleting a report needs the **Delete** or **Full control** permission on it; **Edit** alone is not enough. See [Permission Evaluation Overview](/documentation/System/Permission-Evaluation-Overview/).

@@ -83,13 +83,15 @@ The **Dimension concepts** tab registers business dimensions shared across model
 
 ### Certify
 
-Certification requires a **Business definition** and a **Unit**; without them Datafor asks you to fill them in first. Use **Mark as certified** only after the definition, synonyms, calculation relationship, unit, direction, owner, and intended model implementation have been reviewed. Missing synonyms or model bindings produce warnings but do not block certification. The current interface does not provide a return-to-Draft action.
+Certification requires a **Business definition** and a **Unit**; without them Datafor asks you to fill them in first. Use **Mark as certified** only after the definition, synonyms, calculation relationship, unit, direction, owner, and intended model implementation have been reviewed. Missing synonyms or model bindings produce warnings but do not block certification. To withdraw a certification, choose **Remove certification** in the metric's menu: the metric goes back to **Draft**, and the Agent no longer treats its definition as mandatory. You can certify it again at any time.
 
 Draft metrics take part in answers, but the Agent labels the definition as not certified. Once certified, the Agent must use the definition when answering questions about the metric and may no longer improvise. A certified metric that no model binds can still be explained in full; asked for a number, the Agent answers from the model's fields and says that the number did not come through a certified binding.
 
 ### Change a certified or bound definition
 
 Editing a substantive field (**Business definition**, **Calculation relation**, **Unit**, **Direction**, **Applicable dimensions**) of a certified or bound metric opens **Definition change requires a new version** when you save. **Bump version and save** increments the version, and every model binding switches to **Needs comparison (metric definition changed)**. Until a model author runs **Compare against new definition** on the **Metric bindings** tab, answers that use the metric carry a "pending re-check" note. Drafts without bindings can be edited freely and keep their version.
+
+The approval belongs to the definition that was approved. When you change the definition of a certified metric, the dialog says *Saving removes certification* and names the changed fields; after saving, the metric is a **Draft** until someone reviews and certifies it again.
 
 ## 3. Generate metrics from an analysis model
 
@@ -188,7 +190,7 @@ Draft, stale, drift, or inconclusive bindings can produce governance warnings in
 
 ## 8. Bulk maintenance and access
 
-- **Import:** Accepts exported JSON or CSV files up to 2 MB. Resolve each conflict as Skip or Overwrite. New records arrive as Draft and existing ones keep their status unless **Keep the certification status from the file** is ticked; tick it only when migrating a whole environment. Model bindings are never imported; overwriting a metric preserves its existing bindings.
+- **Import:** Accepts exported JSON or CSV files up to 2 MB. Resolve each conflict as Skip or Overwrite. New records arrive as Draft and existing ones keep their status unless **Keep the certification status from the file** is ticked; tick it only when migrating a whole environment. Even then, a certified metric whose definition in the file differs from the one in the library becomes a draft and must be certified again; the preview lists it. Model bindings are never imported; overwriting a metric preserves its existing bindings.
 - **Export:** **Export CSV (editable in Excel)** suits bulk editing of synonyms and definitions; **Export JSON (full bundle)** moves the library between environments. If rows are selected, Datafor exports the selection. With no selection, it exports the complete library. Search and filters do not define the export scope.
 - **Delete:** Deletion is permanent. A metric that another metric's calculation relation still uses cannot be deleted on its own: the message names those metrics. Change them, or select them too and delete them together. Model bindings produce a warning but do not block deletion; rebind those measures afterwards.
 - **Access:** The Metrics Library page requires administrator or metric-creation permission. Metric definitions themselves are readable by every signed-in user (not share links), so the AI Agent can use them when anyone asks. A binding on a model you cannot open shows only the model, the measure, the comparison result and the version, not its tables, columns, grain or reason. Adding, changing or removing bindings, and **Generate metrics from this model**, need write permission on the model; re-running a comparison needs only read permission.

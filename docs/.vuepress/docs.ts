@@ -169,6 +169,7 @@ export const documentationNote = defineNoteConfig({
 				{ text: "Datasets and Parameters", link: "/documentation/Paginated-Reports/Datasets-and-Parameters/" },
 				{ text: "Working with Parameters", link: "/documentation/Paginated-Reports/Working-with-Parameters/" },
 				{ text: "Tables and Crosstabs", link: "/documentation/Paginated-Reports/Tables-and-Crosstabs/" },
+				{ text: "Sections and Multiple Tables", link: "/documentation/Paginated-Reports/Sections-and-Multiple-Tables/" },
 				{ text: "Page Layout, Header and Footer", link: "/documentation/Paginated-Reports/Page-Layout-Header-and-Footer/" },
 				{ text: "Viewing, Pagination and Export", link: "/documentation/Paginated-Reports/Viewing-Pagination-and-Export/" },
 				{ text: "Report Downloads", link: "/documentation/Paginated-Reports/Report-Downloads/" },

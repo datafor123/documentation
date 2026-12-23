@@ -9,9 +9,9 @@ createTime: 2026/12/16 12:00:00
 
 Small multiples split one chart into a grid of small charts, one for each member of a dimension, such as one line chart of monthly sales per region. All small charts share the same axes, so the reader compares the shapes and the heights directly. Use them when one chart with a series per member would be a tangle of overlapping lines or a forest of thin bars.
 
-![Line chart of monthly Net Sales in 2025 split by Region into four small charts in a 2 × 2 grid titled Midwest, Northeast, South and West, all on one value axis from 30K to 300K; value labels appear only in the left column and month labels only in the bottom row, and the tooltip for Northeast in 2025-04 shows Region, Month and Net Sales](./images/small-multiples-region-lines.png)
+![Line chart of monthly Net Sales split by Region into four small charts in a 2 × 2 grid titled Midwest, Northeast, South and West, each with a line for 2024 and one for 2025 on one value axis from 0 to 300K; month labels appear under every small chart, value labels in the left column, and the legend once at the bottom](./images/small-multiples-region-lines.png)
 
-The sample is a **Line** with Month in **X-axis**, Net Sales in **Measures**, Region in **Small multiples** and Year = 2025 in **Filters**. Because the scale is shared, West's December rise to about 300K is visibly larger than the Midwest's to about 130K.
+The sample is a **Line** with Month of Year in **X-axis**, Year in **Legend**, Region in **Small multiples** and Net Sales in **Measures**. Because the scale is shared, West's rise to about 300K in December 2025 is visibly larger than the Midwest's to about 120K, and one glance shows that West and South grew over 2024 while the other two hardly did.
 
 ![One line chart with six overlapping series compared with the same data as a grid of six small charts on one shared scale](./images/small-multiples-concept.svg)
 
@@ -36,7 +36,7 @@ The small charts appear in the order of the members in the result. To change it,
 - **Titles**: each small chart is titled with its member, in the font of the axis labels.
 - **One scale**: the value axis has the same range and ticks in every small chart, wide enough for the largest and smallest value of all of them. A fixed **Y-axis min value** or **Y-axis max value** applies to all.
 - **One category axis**: every small chart has the same categories, those that occur in any of them. A category with no data in one small chart leaves a gap there, not a shifted axis.
-- **Axis labels once**: value labels appear only in the left column and category labels only under the bottom chart of each column. The axis names are written once.
+- **Axis labels**: category labels appear under every small chart, value labels only in the left column. The axis names are written once.
 - **Legend once**: a series has the same color in every small chart and is listed once in the legend. With one series per small chart (one measure and no **Legend** field), the legend is hidden; the titles name each small chart.
 
 There is no zoom slider while **Small multiples** is filled.
@@ -55,6 +55,6 @@ There is no fixed maximum. Every member adds rows to the chart's query, and the 
 
 ## Reference lines
 
-Lines and bands from the **Analytics** tab are drawn in every small chart. A calculated line, such as **Average**, is calculated once over the data of all small charts, so it is at the same value in each: use it as a common benchmark, not as each member's own average. See [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
+Lines and bands from the **Analytics** tab are drawn in every small chart. A calculated line, such as **Average**, is calculated for each small chart from its own data, so each region is compared with its own average. For one benchmark in all of them, add a line with a fixed value. See [Reference lines](/documentation/Analysis/Chart-Reference-Lines/).
 
 Related: [Clustered column](/documentation/Visualization/Clustered-Column-Chart/) · [Line](/documentation/Visualization/Line-Chart/) · [Area charts](/documentation/Visualization/Area/) · [Stacked column and bar](/documentation/Visualization/Stacked-Column-Chart/)

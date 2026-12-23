@@ -8,9 +8,9 @@ createTime: 2026/09/01 22:03:26
 
 # JDBC Driver Management
 
-Datafor keeps a list of JDBC drivers so that each database connection can use a driver version that matches its database server. Add a driver when a database needs a different driver version than the ones listed.
+Datafor keeps a list of JDBC drivers so that each database connection can use a driver version that matches its database server. Add a driver when a database needs a different version than the ones listed, or has none: the drivers for **KingbaseES** and **Dameng** are not included. The drivers for Snowflake, BigQuery, Databricks and Azure SQL are, since 11.00.
 
-Only administrators can add, update or delete drivers. Other users choose from the listed drivers in the **Driver** field of a connection.
+Only administrators can add, update or delete drivers. Other users choose from the listed drivers under **Advanced › Driver** of a connection. When a database type has no driver, its connection form says so when it opens; administrators can upload one from there with **Upload a driver**.
 
 ## 1. Open the driver list
 
@@ -25,7 +25,7 @@ Go to **Settings › Data › Database drivers**. The list shows:
 | **JAR files** | JAR files of the driver. |
 | **Actions** | **Edit** and **Delete**. |
 
-Use the search box above the list to filter by name, database type, driver class, version or file name. Columns can be sorted.
+Type in the search box above the list to filter by name, database type, driver class, version or file name. Columns can be sorted.
 
 ![Database drivers list](./images/settings-drivers.png)
 
@@ -51,6 +51,6 @@ Use the search box above the list to filter by name, database type, driver class
 
 ## 4. Delete a driver
 
-Datafor does not check whether a connection still uses the driver. Before deleting, open each connection of that database type and check its **Driver**; switch connections that use it to another driver.
+Datafor does not check whether a connection still uses the driver. Before deleting, open each connection of that database type and check **Advanced › Driver**; switch connections that use it to another driver.
 
 Then choose **Delete** in the driver's **Actions** menu and confirm. The driver entry and its JAR files are removed; this cannot be undone.

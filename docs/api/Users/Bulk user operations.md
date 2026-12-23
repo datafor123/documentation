@@ -8,7 +8,7 @@ description: Enable, disable or delete several users at once, and export or impo
 createTime: 2026/10/10 12:00:00
 ---
 
-Four endpoints work on many users at once, as the **Users** page does with selected rows, **Export** and **Import**. All need an administrator and act on the current tenant.
+These endpoints work on many users at once, as the **Users** page does with selected rows, **Export users** and **Import users**. All need an administrator and act on the current tenant.
 
 ## Enable or disable users
 
@@ -60,13 +60,17 @@ The response is `{"success": true, "code": "200"}`. Users are deleted in order; 
 
 | | |
 | --- | --- |
-| Method and path | `GET /plugin/datafor-modeler/api/user/download` (all users) or `POST /plugin/datafor-modeler/api/user/download` (selected users) |
+| Method and path | `GET /plugin/datafor-modeler/api/user/download` (all users) or `POST /plugin/datafor-modeler/api/user/download` (selected or filtered users) |
 | Permission | Administrator |
 | Content type | None for GET; `application/json` for POST |
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `usernames` | body | string[] | No | POST only. Login names to export. Empty or missing exports all users. |
+| `usernames` | body | string[] | No | POST only. Login names to export. When given, `filter` and `enabled` are ignored. |
+| `filter` | body | string | No | POST only, since 11.00. Exports the users this search term finds, as the search box of the **Users** page does. |
+| `enabled` | body | string | No | POST only, since 11.00. `1` exports enabled users only. |
+
+Without any of them, all users are exported.
 
 ```bash
 curl -u admin:password -o user.xlsx "http://localhost:28080/datafor/plugin/datafor-modeler/api/user/download"
@@ -76,6 +80,19 @@ curl -u admin:password -o user.xlsx -X POST "http://localhost:28080/datafor/plug
 ```
 
 The response is an Excel file `user.xlsx` with one sheet `user` and the columns `username`, `password`, `company`, `dept`, `title`, `name`, `dob`, `mobile`, `email`, `enabled`, `ai_enabled`, `description`, `usertype`, `roles` (joined with `&`), `create_time` and `update_time`. The `password` column is always empty. Errors are plain HTTP statuses: 403 for a non-administrator, 400 for a malformed body, 500 otherwise.
+
+## Get the import template
+
+| | |
+| --- | --- |
+| Method and path | `GET /plugin/datafor-modeler/api/user/template` |
+| Permission | Administrator |
+
+```bash
+curl -u admin:password -o user-template.xlsx "http://localhost:28080/datafor/plugin/datafor-modeler/api/user/template"
+```
+
+The response is an Excel file `user-template.xlsx` with the header row only: the columns of the export without `create_time` and `update_time`. Since 11.00. Errors are plain HTTP statuses, as for the export.
 
 ## Import users
 
@@ -87,7 +104,7 @@ The response is an Excel file `user.xlsx` with one sheet `user` and the columns 
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `file` | form | file | Yes | An `.xlsx` file in the export layout. Rows start on line 2; the header row names the columns. |
+| `file` | form | file | Yes | An `.xlsx` file in the layout of the template or the export. Rows start on line 2; the header row names the columns. |
 
 Each row creates the user, or updates the user if the login name exists. An empty `password` leaves an existing password unchanged; for a new user, fill it in. When the file has a `usertype` or `roles` column, the user's roles are replaced as in [Add or modify a user](/api/Users/Add%20or%20modify%20a%20user/): an empty `roles` cell removes the user's business roles, and an empty `usertype` cell keeps the current user type. The `create_time` and `update_time` columns are ignored.
 

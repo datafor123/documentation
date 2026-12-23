@@ -25,7 +25,7 @@ Open **Settings › Access & Integration › Cross-origin access (CORS)**. The s
 | | **Allowed origins** | Empty | Origins allowed to call Datafor, written exactly as the browser sends them: scheme, host and port if it is not the default, without a path or trailing `/`, for example `https://app.example.com` or `http://localhost:5173`. Separate several origins with commas. `*` allows every origin; don't use it in production. |
 | | **Trusted domains** | Empty | More origins, separated by commas, that are treated like **Allowed origins** while **Enable CORS** is on. Until 10.02 this field was on the Site address page; existing values were kept. |
 | | **Allowed methods** | GET, HEAD, POST | HTTP methods other origins may use. Click **Add**, type a method and press Enter. |
-| **Request and response headers** | **Allowed request headers** | Content-Type, X-CSRF-Token | Headers other origins may send; click **Add header** to add one. Add `Authorization` for the SDK. If you remove every entry, Datafor allows whatever headers the browser asks for. |
+| **Request and response headers** | **Allowed request headers** | Content-Type, X-CSRF-Token | Headers other origins may send; click **Add header** to add one. `Authorization`, `X-Requested-With` and `Content-Type`, which the SDK sends, are always allowed since 11.00, also when they are not listed. If you remove every entry, Datafor allows whatever headers the browser asks for. |
 | | **Exposed response headers** | Empty | Response headers that scripts on other origins may read, for example `Content-Disposition`. |
 | | **Allow credentials** | On | Lets the browser send and receive cookies on calls from allowed origins. While it is on, **Allowed origins** cannot contain `*`; saving shows "Allowed domains cannot be * when credentials are allowed. Enter explicit origin domains." |
 
@@ -49,11 +49,11 @@ A request to a tenant address (`/datafor/t/<tenant id>/…`) is checked against 
 
 ## Set up CORS for the SDK
 
-The SDK sends the embed token in an `Authorization: Bearer <jwt>` header. A cross-origin request with that header always triggers a preflight, so the server must allow both the origin and the header:
+The SDK sends the embed token in an `Authorization: Bearer <jwt>` header. A cross-origin request with that header always triggers a preflight, so the server must allow the origin:
 
 1. Turn on **Enable CORS**.
 2. In **Allowed origins**, enter the origin of the page that hosts the SDK, for example `https://app.example.com`.
-3. In **Allowed request headers**, add `Authorization`. Keep `Content-Type` and `X-CSRF-Token`.
+3. Keep `X-CSRF-Token` in **Allowed request headers**. Before 11.00 you also had to add `Authorization`.
 4. If the browser console reports a blocked method, for example while saving a report in edit mode, add it to **Allowed methods**.
 5. Click **Save**.
 
@@ -72,6 +72,6 @@ curl -i -X OPTIONS \
 | Browser console message | Likely cause | What to do |
 | --- | --- | --- |
 | No `Access-Control-Allow-Origin` header is present | **Enable CORS** is off, or the page's origin is not in **Allowed origins** exactly (different scheme or port, a path or trailing `/`) | Turn on **Enable CORS** and enter the origin as the browser shows it in the request's `Origin` header. |
-| Request header field `authorization` is not allowed | `Authorization` is missing from **Allowed request headers** | Add it and save. |
+| Request header field `authorization` is not allowed | A server before 11.00 without `Authorization` in **Allowed request headers** | Add it and save, or upgrade. |
 | Method `PUT` (or another method) is not allowed | The method is missing from **Allowed methods** | Add it and save. |
 | Calls work in one tenant but not in another | Settings, including **Trusted domains**, are per tenant | Repeat the settings in that tenant. |

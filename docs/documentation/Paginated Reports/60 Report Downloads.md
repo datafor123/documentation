@@ -42,6 +42,7 @@ The lists refresh themselves every few seconds while a task of yours is still ru
 | Tasks running at once (model datasets) | 1 | `model-task-concurrency` |
 | Rows exported, SQL dataset | 200,000 | `export-max-rows` |
 | Rows exported, model dataset | 100,000 | `model-export-max-rows` |
+| Sections exported | 1,000 | `list-max-sections` |
 
 Model datasets are calculated by the same analysis engine as dashboards and are held in memory as one result, which is why they run one at a time and have the lower row limit. Files are stored on the server under `pentaho-solutions/system/datafor-pagereport-output/<user>/`, or the folder named in `output-dir`; they survive plugin upgrades.
 
@@ -51,13 +52,14 @@ Model datasets are calculated by the same analysis engine as dashboards and are 
 | --- | --- | --- |
 | *The data exceeds the export limit. Use parameters to narrow the range.* | An SQL dataset returned more rows than `export-max-rows`. | Add or tighten parameters, or split the report. |
 | *The model data exceeds the export limit…* | A model dataset returned more rows than `model-export-max-rows`. | Narrow the range; for detail listings use an SQL dataset instead. |
+| *Too many sections to export.* | The report would have more sections than `list-max-sections`. | Narrow it with parameters, or let a [subscription](/documentation/Paginated-Reports/Subscriptions/) produce one file per parameter value. |
 | *The query result exceeds the analysis engine's limit.* | The analysis engine refused the query (more than 500,000 result rows). | Same as above. |
 | *The query timed out.* | The database or the analysis engine did not answer within the query timeout. | Narrow the range, or ask an administrator to raise `query-timeout-seconds`. |
 | *The task ran longer than allowed and was stopped.* | The task exceeded `task-timeout-minutes`. | Narrow the range or choose a data export, which is faster than PDF. |
 | *You already have several tasks queued or running.* | You reached `task-max-queued-per-user`. | Wait for a task to finish or cancel one. |
 | *The server restarted and the task was interrupted.* | Tasks do not survive a server restart. | Submit it again. |
 | *The server ran out of memory.* | The render needed more memory than the server had. | Narrow the range or use a data export; tell an administrator if it repeats. |
-| *The report definition has errors.* | The saved report no longer validates, for example after a model change. | Open it in the designer, fix the errors it lists, and save. |
+| *The report definition has errors.* | The report was saved with issues, or no longer validates after a model change. | Open it in the designer, fix the errors it lists, and save. |
 
 ## Opening an export URL directly
 

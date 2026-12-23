@@ -15,7 +15,7 @@ Clicking a paginated report in the console opens it in the viewer. Set the param
 
 | Control | What it does |
 | --- | --- |
-| **Parameters › View** | Runs the report with the values entered. Paging, export, print, **Open in new tab** and a new subscription all use the values of the last **View**; values changed in the panel afterwards count only after you click **View** again. Required parameters are marked; the report does not run until they have a value. A list parameter with choices offers **Select all** and **Clear**; left empty it reads **All** and does not filter. A pair of from/to date parameters appears as one date range picker. Clearing a parameter sets it back to **All** rather than to its default. The full rules are in [How values behave in the viewer](/documentation/Paginated-Reports/Datasets-and-Parameters/#how-values-behave-in-the-viewer). |
+| **Parameters › View** | Runs the report with the values entered and reads the data again, also when no value changed. Paging, export, print, **Open in new tab** and a new subscription all use the values of the last **View**; values changed in the panel afterwards count only after you click **View** again. Required parameters are marked; until they have a value the report does not run and export and print are greyed out. A multi-select parameter offers **Select all** and **Clear**; left empty it reads **All** and does not filter. A date range has one picker with **This month**, **Last quarter** and other ready-made ranges. Clearing a parameter sets it back to **All** rather than to its default. The full rules are in [How values behave in the viewer](/documentation/Paginated-Reports/Datasets-and-Parameters/#how-values-behave-in-the-viewer). |
 | **First / Previous / Next / Last page** | Moves between pages. Each new page opens at its top. Pages are rendered once and cached, so paging does not query again. |
 | **Zoom** | Fit width, fit page, actual size, or a percentage; also on the floating bar at the bottom right. |
 | **Full screen** | Fills the browser window, also when the viewer is embedded in the console. |
@@ -48,21 +48,23 @@ When something does not look right, it is almost always one of these:
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Validation error *Column widths exceed the usable width* when saving | The column widths add up to more than the page width minus the margins. The usable width is shown under **Columns**. | Narrow the columns, remove one, reduce the margins, or switch to landscape. |
+| *Column widths exceed the usable width* when saving | The column widths add up to more than the page width minus the margins. The usable width is shown under **Columns**. | Narrow the columns, remove one, reduce the margins, or switch to landscape. |
 | Crosstab columns cut off at the right edge | A crosstab never splits horizontally. With **Fit to page width** on, value columns are compressed down to 8 mm; beyond that the rest is cut. | Use landscape or a larger paper, filter the column dimension to fewer members, turn off totals you do not need, or swap the row and column dimensions. |
 | Header or footer element pushed to the next page or clipped | The element is wider than the usable width or sits outside the band. | Leave **Width** empty so the element fills its column, or reduce its width. |
 | Many short pages | **Page break after group** is on and the groups are small. | Turn it off, or keep it and accept the page count. |
-| A blank line after each group | **Space after group** is set. | Set it to 0 if you do not want it. |
+| A blank line after each group | **Space after group** is set; the outermost group starts with 4 mm. | Set it to 0 if you do not want it. |
+| *This report has n unresolved issue(s) and can't be opened until they are fixed in the designer* | The report was saved with issues, or a model change removed a field it uses. | Open it with **Edit**, fix the listed issues and save. |
 
 ## Preview limits and truncation
 
-- The viewer shows at most **5,000 rows**. When the data has more, the report ends with *Data exceeds the preview limit, only the first N rows are shown*, and subtotals and totals are calculated over those rows only. Exports are not limited this way.
+- The viewer shows at most **5,000 rows**. When the data has more, the report says so at its start, *Data exceeds the preview limit, only the first N rows are shown*, and subtotals and totals are calculated over those rows only. Exports are not limited this way.
+- Of a report with [sections](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/), the viewer shows the first **50** sections; exports contain up to **1,000**.
 - Exports stop at **200,000 rows** for SQL datasets and **100,000 rows** for model datasets. Beyond that the export fails with a message asking you to narrow the range with parameters. Model datasets share the analysis engine with dashboards, so long detail lists belong in an SQL dataset.
 - A query that runs longer than **120 seconds** is cancelled.
 - A formatted Excel export above **20,000 rows** switches to a faster writer that uses less memory; the result is the same workbook.
 - An export made right after a preview with the same parameters reuses the preview's data and does not query again, unless the preview was truncated.
 
-Administrators change these limits in the plugin's `settings.xml`: `preview-max-rows`, `export-max-rows`, `model-export-max-rows`, `query-timeout-seconds`, `xlsx-fast-threshold-rows`.
+Administrators change these limits in the plugin's `settings.xml`: `preview-max-rows`, `export-max-rows`, `model-export-max-rows`, `query-timeout-seconds`, `xlsx-fast-threshold-rows`, `list-max-sections`.
 
 ## Export formats
 
@@ -74,16 +76,18 @@ The **Export** menu has two groups.
 | --- | --- | --- |
 | **Formatted** | **PDF** | The pages exactly as the viewer shows them. Also used by **Print**. |
 | | **Excel** | The report as one continuous table per sheet, with the page styles: fills, fonts, grid lines, column widths, frozen header rows. Not cut into pages. |
-| | **Word (RTF)** | The same table layout in a document Word can open and edit. |
+| | **Word (RTF)** | The same table layout in a document Word can open and edit. Page numbers are left out. |
 | **Data only** | **Excel (flat)** | One row per record, group values repeated in every row, no subtotals, totals or merged cells, column titles as headers. Made for pivot tables. |
-| | **CSV** | The same rows as plain text, UTF-8 with BOM so Excel opens it directly; numbers without thousands separators, dates as `2026-10-27`. |
+| | **CSV** | The same rows as plain text, UTF-8 with BOM so Excel opens it directly; numbers without thousands separators, dates as `2026-10-27`. Not offered for reports with several tables or with sections. |
 
 Rules of the formatted Excel export:
 
-- The header band is written at the top of each sheet and frozen. A table without groups also freezes its column header row.
+- The header band is written at the top of each sheet and frozen. A table without groups also freezes its column header row, a crosstab all rows of its column headers. When printed, a crosstab repeats these rows on every page and is scaled to one page wide.
 - The footer band goes into Excel's page footer, so it prints on every page; page numbers become Excel page numbers.
 - A group with **Page break after group** becomes one sheet per group, named after the group value. The grand total stays on the last sheet. With **Restart page numbers for each group**, PDF and print restart at page 1 for every group.
-- Without such a group, the sheet is named after the report; **Excel (flat)** names its sheet after the report as well. Excel's rules for sheet names apply: `: \ / ? * [ ]` and a leading or trailing `'` become `_`, and names are cut to 31 characters, so *Q1/Q2 Review* becomes *Q1_Q2 Review*.- Columns in the table-type outputs (Excel, Word) are cut wherever an element starts: every table column edge and the left edge of every header or footer element. An element that starts in the middle of a column adds a narrow extra column with merged cells on every row. The designer places header and footer elements on column edges for you; if you position one by hand, validation warns you.
+- Without such a group, the sheet is named after the report; **Excel (flat)** names its sheet after the report as well. Excel's rules for sheet names apply: `: \ / ? * [ ]` and a leading or trailing `'` become `_`, and names are cut to 31 characters, so *Q1/Q2 Review* becomes *Q1_Q2 Review*.
+- A report with several tables gets one sheet per table, named after the text above the table; a report with sections one sheet per section.
+- Columns in the table-type outputs (Excel, Word) are cut wherever an element starts: every table column edge and the left edge of every header or footer element. An element that starts in the middle of a column adds a narrow extra column with merged cells on every row. The designer places header and footer elements on column edges for you; if you position one by hand, validation warns you.
 
 Which format to choose:
 

@@ -18,6 +18,8 @@ Show one measure's progress toward a target as a ring. Use it for a completion o
 
 For example, 75 completed items against a target of 100 represents 75% achievement. A decimal rate of 0.75 must be compared with a target of 1, not 100. Avoid a zero target: a meaningful progress percentage needs a valid denominator.
 
+Without a target, a measure formatted as a percentage is compared with 100%. Any other measure has nothing to be compared with: the ring is half full and the label shows the value itself. Before 11.00 such a ring always read *50.00%*.
+
 The automatic title names only the Progress measure, not the target.
 
 ![Ring progress in Preview: Net Sales for 2025 at 86.94% of a fixed Target value of 3,500,000, with the name line under the percentage](../images/current/ring-progress-target.jpg)

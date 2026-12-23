@@ -15,13 +15,13 @@ Choose landscape or a larger paper for wide crosstabs and tables with many colum
 
 ## Header and footer bands
 
-The **Header** and **Footer** bands repeat on every page. Each has a **Band height** in millimetres, which is a minimum: the band grows when its elements need more room. Select a band by clicking its label on the canvas, then **Add element**, or select an element to edit it.
+The **Header** and **Footer** bands repeat on every page. Each has a **Band height** in millimetres, which is a minimum: the band grows when its elements need more room. Select a band by clicking its label on the canvas and use **Insert** in the toolbar to add an element to it, or select an element to edit it.
 
-![Header text element selected, with the Insert menu open under the text: Current time, Current user, Parameters and Total; below it font size, bold and the nine-cell Position grid](./images/designer-header-element.png)
+![Header text element selected, with the Insert menu open under the text: Current time, Current user and Parameters; below it the nine-cell Position grid, Left offset, Width and Height, and Font and color](./images/designer-header-element.png)
 
 | Element | Content |
 | --- | --- |
-| **Text** | Static text, `{parameter}` values, `{_filters}`, `{_user}`, and `{=…}` expressions such as `{=Now()}` or `{=Sum(amount)}`. **Insert** under the text adds them for you: **Current time**, **Current user**, a parameter or `{_filters}` from **Parameters**, and a sum or row count of the main dataset from **Total**. The canvas shows a parameter placeholder as a blue tag, for example *Filter summary*. |
+| **Text** | Static text, `{parameter}` values, `{_filters}`, `{_user}`, and `{=…}` expressions such as `{=Now()}` or `{=Sum(amount)}`. **Insert** under the text adds them for you: **Current time**, **Current user**, a parameter or `{_filters}` from **Parameters**, and, in reports with one table, a sum or row count of the main dataset from **Total**. The canvas shows a parameter placeholder as a blue tag, for example *Filter summary*. |
 | **Image** | A picture from the repository (`repo:/public/logo.png`) or an uploaded file; **Fit** contain, cover or stretch. |
 | **Page number** | A format with `{page}` and `{total}`, for example `Page {page} of {total}`. |
 | **Field** | A value from a dataset. With the dataset of the table or crosstab it shows the current row at the top of the page, so a header can print the group that the page starts with. With any other dataset it shows the first row of that dataset's result, useful for a company name or a period taken from a lookup query. **Format** applies number or date patterns. |
@@ -42,9 +42,9 @@ In table-type exports (Excel, Word), every element edge becomes a column boundar
 
 ## Body blocks
 
-Besides the table or crosstab, the body can hold any number of **Text** and **Image** blocks (**Insert** in the toolbar). They flow from top to bottom with the data block. A text block has a height, font size and bold setting and accepts the same placeholders as header text. Common uses:
+Besides tables and crosstabs, the body can hold any number of **Text** and **Image** blocks (**Insert** in the toolbar). They flow from top to bottom with the data blocks. To print several tables, or repeat blocks per store or customer, see [Sections and Multiple Tables](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/). A text block has a height, font size and bold setting and accepts the same placeholders as header text. Common uses:
 
-- `{_filters}` under the title, so the first page says what the report was filtered by. The designer inserts this block when you add the first parameter; delete it if the header already shows the parameters.
+- `{_filters}` under the title (**Insert › Filter summary**), so the first page says what the report was filtered by. The designer inserts this block when you add the first parameter; delete it if the header already shows the parameters.
 - A total above the table: `Total net sales: {=Format(Sum(Net Sales), "#,##0")}`.
 - Notes or a signature line after the table.
 

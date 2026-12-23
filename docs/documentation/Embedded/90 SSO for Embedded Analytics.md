@@ -37,7 +37,7 @@ An embedded report, whether in an `iframe` or rendered by the [SDK](/documentati
 2. When a user opens the page with the report, your backend signs a token whose payload has the Datafor login name in the claim named by **Username field**, and an `exp` claim. See [Send a token](/documentation/System/JWT/#_3-send-a-token).
 3. Pass the token:
    - `iframe`: add it to the report URL, for example `http://your-server:28080/datafor/plugin/datafor/api/integrate/<report id>?__compact=true&token=your-jwt-token`.
-   - SDK: pass it as the `jwt` option. The SDK sends it as `Authorization: Bearer <jwt>`; the Datafor server must allow your page's origin and the `Authorization` header in **Cross-origin access (CORS)** (see [Cross-Origin Access (CORS)](/documentation/System/CORS/)).
+   - SDK: pass it as the `jwt` option. The SDK sends it as `Authorization: Bearer <jwt>`; the Datafor server must allow your page's origin (before 11.00 also the `Authorization` header) in **Cross-origin access (CORS)** (see [Cross-Origin Access (CORS)](/documentation/System/CORS/)).
 
 Users who do not exist in Datafor yet are created on first use when **Initialize user** is selected in the configuration, with its **User type** and **Initialization role**. Existing users keep their own user type and roles. Without **Initialize user**, create the users in Datafor in advance with the same login names.
 

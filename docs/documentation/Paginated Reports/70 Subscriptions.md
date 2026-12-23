@@ -30,7 +30,7 @@ Open the report in the viewer and click **Subscriptions** in the toolbar. The bu
 | **Send to** | People and roles; you are added by default. Type part of a name to search; roles are searched the same way as people. A role is expanded at every run, so new members of the role receive the next run. People who will be skipped are listed under the field with the reason before you save. |
 | **Post to channels** | Slack and Teams channels and the group robots an administrator authorized for you; see [Post to channels](/documentation/Subscriptions-and-Alerts/Dashboard-Subscriptions/#post-to-channels). Not available with **Different parameters per person**, because each copy holds different data. |
 | **When** | **Daily**, **Workdays** (Monday to Friday), **Weekly** on chosen weekdays, **Monthly** on a day or the last day, or **Manual only**. Times are in your tenant's [time zone](/documentation/System/System-Configuration/#time-zone); **Next:** shows the next run. |
-| **Format** | **PDF**, **Excel**, **Word (RTF)**, **Excel (flat)** or **CSV**. |
+| **Format** | **PDF**, **Excel**, **Word (RTF)**, **Excel (flat)** or **CSV**. CSV is not offered for reports with [several tables or sections](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/#export). |
 | **Data** | The parameter values the subscription uses, in the report's own parameter panel. Change them here, also when editing a saved subscription. A date parameter you leave at its relative default stays relative (see below). |
 | **More settings** | **Active dates**: optional start and end; after the end date the subscription switches itself off and you are notified. |
 
@@ -48,7 +48,7 @@ Open the report in the viewer and click **Subscriptions** in the toolbar. The bu
 The report is generated **as you**, with the parameters stored in the subscription. Recipients get the data those parameters produce, not data filtered by their own row-level security, and a channel shows the same file to everyone in it. To give different people different data, use **Different parameters per person**.
 :::
 
-**Parameters that take the current user.** When a parameter takes its value from the signed-in user (values from **User**, or a reference to the user name system variable):
+**Parameters that take the current user.** When a parameter takes its value from the signed-in user (**Value source** is **User**, or a reference to the user name system variable):
 
 - with **Different parameters per person**, each recipient's own user name is used, so everyone gets their own copy even if you fill in no other parameter; the report's text showing the current user shows the recipient too. The data is still read with your permissions, and other system variables such as the department keep your values;
 - with **Single** or **Per parameter value**, everyone gets the copy made with your user name, and the editor warns you.
@@ -102,7 +102,7 @@ A recipient is skipped, and the reason recorded, when the user does not exist or
 
 ## Run history and management
 
-Point to a **Failed** or **Partly** last result in the drawer to see its first three problems; click it, or expand the subscription, to see its runs: time, scheduled or manual, how many files were produced, how many failed, how many deliveries went out, and the problems. Runs are kept for 90 days. When a run fails or partly fails, you are notified with the problems. Recipients who [stopped receiving](/documentation/Subscriptions-and-Alerts/Managing-Subscriptions-and-Alerts/#sent-to-me) the subscription are listed in grey; they are not problems.
+Point to a **Failed** or **Partly** last result in the drawer to see its first three problems; click it, or expand the subscription, to see its runs: time, scheduled or manual, how many files were produced, how many failed, how many deliveries went out, and the problems. A run whose files reached nobody counts as **Failed**. Runs are kept for 90 days, and the [audit log](/documentation/System/Audit-Log/) records them too. When a run fails or partly fails, you are notified with the problems. Recipients who [stopped receiving](/documentation/Subscriptions-and-Alerts/Managing-Subscriptions-and-Alerts/#sent-to-me) the subscription are listed in grey; they are not problems.
 
 - The **On** switch pauses a subscription without deleting it.
 - **Edit** changes any setting; past runs are kept.

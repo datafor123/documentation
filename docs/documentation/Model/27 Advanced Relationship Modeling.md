@@ -69,7 +69,11 @@ A typical bridge design has:
 - A 1:N relationship from the fact's unique grain key to its repeated key in the bridge.
 - One bridge row for each valid association.
 
-A bridge can let one fact participate in multiple associations. Validate additive Measures at the total level and at each bridged Dimension level; do not assume duplicate contributions are removed. Do not expose bridge-row Measures unless those values have an intentional business meaning.
+A bridge can let one fact participate in multiple associations. Validate additive Measures at the total level and at each bridged Dimension level.
+
+Since 11.00, Datafor counts a fact row once per member shown, however many matching rows the other side of a one-to-many or many-to-many relationship has. If an order has two sales representatives, its amount appears in full under each of them, and once in the total. The rows can therefore add up to more than the total; that is correct for a many-to-many association. Before 11.00, amounts behind one-to-many joins and behind chains of several joins were multiplied by the number of matching rows.
+
+Do not expose bridge-row Measures unless those values have an intentional business meaning.
 
 If a direct N:N relationship is intentional, leave **Key values are unique** disabled on both sides and validate its results with a trusted source query. The modeler warns about N:N cardinality but does not prevent confirmation. Prefer a bridge when the association itself needs a defined grain or attributes.
 

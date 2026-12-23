@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" font-family="'Segoe UI','Helvetica Neue',Arial,'Noto Sans',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">How Datafor signs in to a cloud data warehouse</title>
+  <desc id="desc">Report readers sign in to Datafor. The Datafor server holds one machine identity per connection and opens an outbound connection to the warehouse: Snowflake on port 443 with a user and password or private key, BigQuery on port 443 with a service account key, Databricks on port 443 with an access token, Azure SQL and Synapse on port 1433 with an Entra ID service principal or SQL login. The grants of that identity decide which tables Datafor can read. What each reader sees is decided in Datafor by permissions and data security.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/></marker>
+  </defs>
+  <rect width="920" height="440" fill="#FFFFFF"/>
+
+  <rect x="20" y="150" width="150" height="110" rx="8" fill="#F7F9FC" stroke="#C3CCD9" stroke-width="1.5"/>
+  <text x="95" y="180" font-size="14" font-weight="700" fill="#2B2B3A" text-anchor="middle">Report readers</text>
+  <text x="95" y="204" font-size="12" fill="#5B6472" text-anchor="middle">Sign in to Datafor.</text>
+  <text x="95" y="222" font-size="12" fill="#5B6472" text-anchor="middle">Need no account</text>
+  <text x="95" y="240" font-size="12" fill="#5B6472" text-anchor="middle">in the warehouse.</text>
+
+  <line x1="172" y1="205" x2="236" y2="205" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="240" y="90" width="220" height="230" rx="8" fill="#EDF4FF" stroke="#3B6FB6" stroke-width="1.5"/>
+  <text x="350" y="118" font-size="15" font-weight="700" fill="#2B2B3A" text-anchor="middle">Datafor server</text>
+  <rect x="256" y="134" width="188" height="76" rx="6" fill="#FFFFFF" stroke="#BFD3EE"/>
+  <text x="350" y="156" font-size="13" font-weight="700" fill="#2B2B3A" text-anchor="middle">Connection</text>
+  <text x="350" y="176" font-size="12" fill="#5B6472" text-anchor="middle">One machine identity,</text>
+  <text x="350" y="194" font-size="12" fill="#5B6472" text-anchor="middle">used for every reader</text>
+  <rect x="256" y="224" width="188" height="80" rx="6" fill="#FFFFFF" stroke="#BFD3EE"/>
+  <text x="350" y="246" font-size="13" font-weight="700" fill="#2B2B3A" text-anchor="middle">Permissions, data security</text>
+  <text x="350" y="266" font-size="12" fill="#5B6472" text-anchor="middle">Decide which rows and</text>
+  <text x="350" y="284" font-size="12" fill="#5B6472" text-anchor="middle">columns each reader sees</text>
+
+  <g fill="none" stroke="#3B4252" stroke-width="1.5">
+    <path d="M462,172 C520,172 520,60 576,60" marker-end="url(#arrow)"/>
+    <path d="M462,172 C520,172 520,155 576,155" marker-end="url(#arrow)"/>
+    <path d="M462,172 C520,172 520,250 576,250" marker-end="url(#arrow)"/>
+    <path d="M462,172 C520,172 520,345 576,345" marker-end="url(#arrow)"/>
+  </g>
+
+  <g>
+    <rect x="580" y="22" width="320" height="78" rx="8" fill="#FFFFFF" stroke="#C3CCD9" stroke-width="1.5"/>
+    <text x="596" y="46" font-size="14" font-weight="700" fill="#2B2B3A">Snowflake</text><text x="884" y="46" font-size="12" fill="#5B6472" text-anchor="end">port 443</text>
+    <text x="596" y="68" font-size="12" fill="#5B6472">User with password or private key;</text>
+    <text x="596" y="86" font-size="12" fill="#5B6472">queries run on a warehouse</text>
+
+    <rect x="580" y="117" width="320" height="78" rx="8" fill="#FFFFFF" stroke="#C3CCD9" stroke-width="1.5"/>
+    <text x="596" y="141" font-size="14" font-weight="700" fill="#2B2B3A">Google BigQuery</text><text x="884" y="141" font-size="12" fill="#5B6472" text-anchor="end">port 443</text>
+    <text x="596" y="163" font-size="12" fill="#5B6472">Service account with a JSON key;</text>
+    <text x="596" y="181" font-size="12" fill="#5B6472">queries run in the project you name</text>
+
+    <rect x="580" y="212" width="320" height="78" rx="8" fill="#FFFFFF" stroke="#C3CCD9" stroke-width="1.5"/>
+    <text x="596" y="236" font-size="14" font-weight="700" fill="#2B2B3A">Databricks</text><text x="884" y="236" font-size="12" fill="#5B6472" text-anchor="end">port 443</text>
+    <text x="596" y="258" font-size="12" fill="#5B6472">Access token of a user or service principal;</text>
+    <text x="596" y="276" font-size="12" fill="#5B6472">queries run on the HTTP Path's SQL warehouse</text>
+
+    <rect x="580" y="307" width="320" height="78" rx="8" fill="#FFFFFF" stroke="#C3CCD9" stroke-width="1.5"/>
+    <text x="596" y="331" font-size="14" font-weight="700" fill="#2B2B3A">Azure SQL, Azure Synapse</text><text x="884" y="331" font-size="12" fill="#5B6472" text-anchor="end">port 1433</text>
+    <text x="596" y="353" font-size="12" fill="#5B6472">Entra ID service principal, or a SQL login;</text>
+    <text x="596" y="371" font-size="12" fill="#5B6472">needs a user in the database</text>
+  </g>
+  <text x="580" y="416" font-size="12" fill="#5B6472">The identity's grants decide which tables Datafor can read.</text>
+  <text x="240" y="346" font-size="12" fill="#5B6472">All connections go outbound from the server.</text>
+</svg>

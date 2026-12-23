@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans',sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">Where a parameter's value comes from</title>
-  <desc id="desc">On the left, the four Values from options of a parameter and what readers see: Manual is a typed box, Dataset and Global give a drop-down of choices, User is not shown. In the middle, the order in which the value is decided when the report runs: a User parameter, or a hidden parameter whose default is currentUser, always takes the signed-in user's value and ignores values from the panel, URL, drill-through or subscription; otherwise a supplied value is used, and an empty value means no filter; otherwise the report's default is used, then the global parameter's default; a required parameter that is still empty stops the report. On the right, where the value is used: model dataset filters, SQL placeholders, text placeholders and the filter summary.</desc>
+  <desc id="desc">On the left, the four Value source options of a parameter and what readers see: Manual is a typed box, Dataset and Global give a drop-down of choices, User is not shown. In the middle, the order in which the value is decided when the report runs: a User parameter, or a hidden parameter whose default is currentUser, always takes the signed-in user's value and ignores values from the panel, URL, drill-through or subscription; otherwise a supplied value is used, and an empty value means no filter; otherwise the report's default is used, then the global parameter's default; a required parameter that is still empty stops the report. On the right, where the value is used: model dataset filters, SQL placeholders, text placeholders and the filter summary.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
@@ -8,9 +8,9 @@
   </defs>
   <rect width="900" height="560" fill="#FFFFFF"/>
 
-  <!-- Lane 1: Values from -->
+  <!-- Lane 1: Value source -->
   <rect x="10" y="10" width="250" height="540" rx="12" fill="#EEF4FF" stroke="#C7D6F2" stroke-width="1.5"/>
-  <text x="30" y="40" font-size="18" font-weight="700" fill="#2B2B3A">1. Values from</text>
+  <text x="30" y="40" font-size="18" font-weight="700" fill="#2B2B3A">1. Value source</text>
   <text x="30" y="62" font-size="13" fill="#5B6472">Set in the designer.</text>
 
   <rect x="30" y="80" width="210" height="96" rx="8" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="1.5"/>

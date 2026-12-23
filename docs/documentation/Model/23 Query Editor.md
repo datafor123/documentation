@@ -157,7 +157,7 @@ Click **Edit settings** to repair the step, or delete it.
 
 ## See and write the SQL
 
-**View SQL** in a step's menu shows the SQL up to that step, with **Copy**. Each step wraps the one before it in a subquery; Datafor writes it in the SQL dialect of the data source and quotes names as that database requires.
+**View SQL** in a step's menu shows the SQL up to that step, with **Copy**. Each step wraps the one before it in a subquery; Datafor writes it in the SQL dialect of the data source and quotes names as that database requires. Since 11.00 this includes BigQuery, Databricks, Redshift, SAP HANA and Dameng.
 
 <div align="left"><img src="./images/query-editor-view-sql.png" alt="View SQL of the Group by step: SELECT ORDERDATE, PRODUCTLINE, COUNT(DISTINCT ORDERNUMBER) AS Orders, SUM(TOTALPRICE) AS Sales and SUM(QUANTITYORDERED) over nested subqueries with the column list, the CAST of ORDERNUMBER, WHERE STATUS NOT IN ('Cancelled') OR STATUS IS NULL, LEFT JOIN public.PRODUCTS on PRODUCTCODE, and GROUP BY ORDERDATE, PRODUCTLINE, with Copy and Close" width="85%" /></div>
 

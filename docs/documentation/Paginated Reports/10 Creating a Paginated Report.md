@@ -9,9 +9,9 @@ createTime: 2026/10/28 10:00:00
 
 ## Create the file
 
-Open the folder where the report should live (**Personal** or **Public**) and choose **New › Paginated Report**. The designer opens in a new tab with the folder preselected; the file is created when you first save.
+Open the folder where the report should live (**Personal** or **Public**) and choose **New › Paginated report**. The designer opens in a new tab with the folder preselected; the file is created when you first save.
 
-![New menu of a folder with Folder, Report and Paginated Report](./images/console-new-paginated-report.png)
+![New menu of a folder with Folder, Report and Paginated report](./images/console-new-paginated-report.png)
 
 You need write permission on the folder. To edit an existing report later, use the row menu › **Edit** or the **Edit** button in the viewer.
 
@@ -19,12 +19,12 @@ You need write permission on the folder. To edit an existing report later, use t
 
 A new report opens with the wizard. It builds a complete table or crosstab in two steps; everything it produces can be changed afterwards.
 
-![Wizard step 1, Data: Model dataset selected, Retail Chain Operations as the analysis model and cube](./images/wizard-step1-data.png)
+![Wizard step 1, Data: Model dataset selected, Larkwood Retail Sales as the analysis model](./images/wizard-step1-data.png)
 
-1. **Data.** Choose **Model dataset** (an analysis model and its cube) or **SQL dataset** (a connection and a query); see [Datasets and Parameters](/documentation/Paginated-Reports/Datasets-and-Parameters/). If the report already has datasets, you can **Use a dataset in this report** instead. For an SQL dataset, **Next** runs the query first if you have not run it; an error keeps you on this step.
-2. **Layout.** Pick the shape at the top: **Detail table** (one row per record, optional total), **Grouped report** (groups with subtotals and optional page breaks), **Crosstab** (rows by columns with totals; greyed out when the dataset has no numeric field) or **Parent-child** (indented by parent and child, with parents totalled; see below). Then choose the fields and set the **Report title**.
+1. **Data.** Choose **Model dataset** (an analysis model) or **SQL dataset** (a connection and a query); see [Datasets and Parameters](/documentation/Paginated-Reports/Datasets-and-Parameters/). If the report already has datasets, you can **Use a dataset in this report** instead. For an SQL dataset, **Next** runs the query first if you have not run it; an error keeps you on this step.
+2. **Layout.** Pick the shape at the top: **Detail table** (one row per record, optional total), **Grouped report** (groups with subtotals and optional page breaks), **Crosstab** (rows by columns with totals; greyed out when the dataset has no numeric field) or **Parent-child** (indented by parent and child, with parents totalled; see below). Then choose the fields.
 
-![Wizard step 2, Layout: Grouped report with Region as Group and City, Net Sales, Order Count and Average Order Value as Columns, subtotal and grand total ticked](./images/wizard-step2-layout.png)
+![Wizard step 2, Layout: Grouped report with Region as Group and City, Net Sales, Units Sold and Average Order Value as Columns, subtotal and grand total ticked](./images/wizard-step2-layout.png)
 
 Fields go into areas on the right: **Group** and **Column** for a grouped report, **Row**, **Column** and **Value** for a crosstab, **Column** for a detail table, and **Node ID**, **Parent ID**, **Name** and **Other columns** for a parent-child table.
 
@@ -32,7 +32,6 @@ Fields go into areas on the right: **Group** and **Column** for a grouped report
 - Areas that cannot take the dragged field fade and say why: **Value** takes only measures (model measures, numeric SQL fields), and a model measure can only be a column or a value. The role drop-down greys out the same choices.
 - Empty areas say what is missing; **Generate** stays disabled until every required area has a field.
 - Options below add a **Subtotal per group**, a **Grand total row**, a **Page break after each group** or, for crosstabs, **Row and column totals**.
-- The **Report title** starts as the cube name for a model dataset; it becomes the report name and the title in the header.
 - A crosstab, or a table whose columns are estimated wider than portrait paper, shows *Landscape paper will be used* and switches the page to landscape.
 
 ### Parent-child layout
@@ -49,19 +48,25 @@ For a balance sheet, a chart of accounts or an organization list. The three area
 
 How the result works and what to change afterwards is in [Parent-child table](/documentation/Paginated-Reports/Tables-and-Crosstabs/#parent-child-table).
 
-**Generate** replaces the body with the table and fills it with sample rows. Numeric measures that are sums or counts in the model are totalled; averages, distinct counts and calculated measures are set to **By model**, so their subtotals come from the model rather than from adding rows. If the result is not what you wanted, **Undo** (Ctrl+Z) returns to the empty report; **Use the wizard** on an empty body opens it again.
+**Generate** replaces the body with the table and fills it with sample rows. Numeric measures that are sums or counts in the model are totalled; averages, distinct counts and calculated measures are set to **Calculated by model**, so their subtotals come from the model rather than from adding rows. If the result is not what you wanted, **Undo** (Ctrl+Z) returns to the empty report; **Use the wizard** on an empty body opens it again. The header starts with the title *New paginated report*; click it and type your own.
+
+For a second table or crosstab, choose **Insert › Table**: the same wizard adds it below. See [Sections and Multiple Tables](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/).
 
 ## The designer
 
-![Designer: data panel on the left, the canvas with header, body table and footer in the middle, report properties on the right](./images/designer-overview.png)
+![Designer with Executive Sales Summary: parameters and datasets on the left, the canvas with header and several tables in the middle, report properties on the right](./images/designer-overview.png)
 
 | Area | What it holds |
 | --- | --- |
-| **Toolbar** | Undo, Redo, **Insert** (Text, Image, Page number, Table, Crosstab), Delete selection, **Open viewer**; on the right **Save as**, **Save**, **Preview**. |
-| **Data** panel (left) | **Parameters** first, each with its type and how many datasets use it, then **Datasets**, each with a filter, run, edit and delete button and its field tree. Click a dataset to fold it, double-click to edit it. **«** collapses the panel. |
-| **Outline** (bottom left) | The report structure: header elements, body blocks with their groups and columns, footer elements. Clicking an item selects it on the canvas. Fold it with the arrow to give the field tree more room. |
+| **Toolbar** | Undo, Redo, **Insert**, Delete selection; on the right **Save as**, **Save**, **Preview**. |
+| **Data** tab (left) | **Parameters** first, each with its type, then **Datasets**, each named after its model or connection, with edit and delete buttons (SQL datasets also **Run**) and its field tree. Click a dataset to fold it. The arrow at the top collapses the panel. |
+| **Outline** tab (left) | The report structure: header elements, body blocks with their groups and columns, footer elements. Clicking an item selects it on the canvas; use it for blocks that are hard to hit. |
 | **Canvas** | The page at its real proportions. **Header** and **Footer** bands, the body with its blocks. The table shows real sample rows, group titles, subtotals and the grand total. The zoom bar sits at the bottom right. |
 | **Property panel** | Properties of the selected element: the report (nothing selected), a band element, the table or crosstab, a column, a parameter. |
+
+**Insert** offers **Text**, **Image**, **Page number**, **Filter summary** (once the report has a parameter), and, once it has a dataset, **Table** and **Sections**. The menu follows the selection: with the header selected it adds to the header, inside sections it adds to the section.
+
+<img src="./images/designer-insert-menu.png" alt="Insert menu: Text, Image, Page number, Filter summary greyed out, Table and Sections" width="480" />
 
 The canvas is live:
 
@@ -73,27 +78,24 @@ The canvas is live:
 
 With nothing selected, the property panel shows the report:
 
-<img src="./images/report-properties-language.png" alt="Report properties: Name Halden Group - Balance Sheet, Default font Times New Roman, Report language English with its description, Parameter panel Top" width="300" align="right" />
+<img src="./images/report-properties-language.png" alt="Report properties: Default font, Report language Follow the interface language, Parameter panel Left; Page with Paper Letter, Orientation Portrait, the four margins and Usable width 196.1 mm" width="300" align="right" />
 
 | Property | Notes |
 | --- | --- |
-| **Name** | Shown in the header by default and used as the file name on the first save. |
 | **Default font** | Leave empty to use the server's default font (a CJK font, so Chinese text renders in PDF). Fonts without Chinese glyphs are marked *no Chinese glyphs* in the list. See [Page Layout, Header and Footer](/documentation/Paginated-Reports/Page-Layout-Header-and-Footer/#fonts). |
 | **Report language** | The language of the words the report engine writes into the report: the filter summary, *All*, subtotal and total labels, the no-data message, Yes/No, the *–* between dates, the **Level** column of flat exports. **Follow the interface language** (default) uses the language of whoever views the report, and for a subscription the language saved with it; pick a language to print an English report in English for everyone. The viewer's toolbar and parameter panel always follow the interface language. |
 | **Parameter panel** | **Left** or **Top** in the viewer. Readers can collapse it but not move it. |
 | **Paper**, **Orientation**, **Margins (mm)** | A3, A4, A5, B5, Letter, Legal or **Custom** width and height. The **Usable width** under the margins is the space your columns must fit in. |
-| **Table style** | Template, accent color and density that tables and crosstabs inherit; see [Tables and Crosstabs](/documentation/Paginated-Reports/Tables-and-Crosstabs/#table-style). |
 
 <br clear="all" />
 
 ## Save, validate, preview
 
 - **Save** writes the file to its path. The first save of a new report, and **Save as**, open the save dialog: pick **Personal** or **Public**, a folder, and a file name. Saving over an existing name asks for confirmation. Every save records you as the last editor, shown in the **Modified by** column of the console's file lists, as for dashboards.
-- Every save validates the report. **Errors** (a column wider than the page, a missing field, a bad expression) stop the save and are listed at the bottom with **Locate**, which selects the offending element. **Warnings** (a dataset nothing uses, a header element that does not line up with a column edge) let the save go through. The toolbar shows *No errors*, *No errors, n warnings* or *n errors* at all times.
-- **Preview** renders the report with the real engine, including parameters, page breaks and totals, without leaving the designer; it works before the first save too. **Design** returns to editing. **Report downloads** in the preview lists only this report's files and is greyed out until the report has been saved once.
-- **Open viewer** opens the saved report in the viewer in a new tab.
+- Every save checks the report. Since 11.00 a report with issues (columns wider than the page, a missing field, a bad expression) is saved too, so unfinished work is not lost, but nobody can open it in the viewer: *Saved, but n issue(s) remain; others can't open this report until they are fixed*. The issues are listed with **Locate**, which selects the element concerned. Fix them and save again.
+- **Preview** renders the report with the real engine, including parameters, page breaks and totals, without leaving the designer; it works before the first save too. **Edit** returns to the canvas. Export, print and **Report downloads** are greyed out until the report has been saved once.
 
-![Preview of the Regional Sales Statement inside the designer, with the Region and Date parameters on the left](./images/designer-preview.png)
+![Preview of a report inside the designer: parameters Region and Date with the View button on the left, page 1 of 25 with a table and a crosstab on the right, Edit at the top](./images/designer-preview.png)
 
 Unsaved changes are protected. Closing the tab asks for confirmation; leaving the designer for another console page offers **Save and leave**, **Discard changes** and **Keep editing**.
 
@@ -101,5 +103,6 @@ Unsaved changes are protected. Closing the tab asks for confirmation; leaving th
 
 - Add parameters so readers can narrow the data: [Datasets and Parameters](/documentation/Paginated-Reports/Datasets-and-Parameters/).
 - Format columns, groups and totals, or switch to a crosstab: [Tables and Crosstabs](/documentation/Paginated-Reports/Tables-and-Crosstabs/).
+- Add more tables, or repeat them per store or customer: [Sections and Multiple Tables](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/).
 - Arrange the header and footer: [Page Layout, Header and Footer](/documentation/Paginated-Reports/Page-Layout-Header-and-Footer/).
 - Check how it exports and prints: [Viewing, Pagination and Export](/documentation/Paginated-Reports/Viewing-Pagination-and-Export/).

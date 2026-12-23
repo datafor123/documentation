@@ -25,7 +25,7 @@ The Date component uses **Filter all components** instead of a manual list by de
 
 ## Cascade filters
 
-Turn on **Cascade other filters** in a filter's Interactions to add every other filter on the same analysis model to its Linked components in one step. Filters that already filter this one (which would create a loop) and filters bound to a parameter are skipped. Turning the switch off removes those filters again.
+Turn on **Cascade other filters** in a filter's Interactions to add every other filter on the same analysis model to its Linked components in one step. Filters that already filter this one (which would create a loop) and filters bound to a parameter are skipped. Turning the switch off removes those filters again. The switch is on as long as at least one other filter is linked.
 
 The switch is available on Dropdown, List box, Button group, Radio/Checkbox, Paginate and Search.
 

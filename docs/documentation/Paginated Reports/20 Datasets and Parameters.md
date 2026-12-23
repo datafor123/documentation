@@ -11,43 +11,38 @@ A paginated report gets its rows from **datasets** and lets readers narrow them 
 
 ## Datasets
 
-Datasets are listed in the **Data** tab, under the parameters. Click a dataset to fold or unfold its field tree, double-click it to edit it. Each row has buttons to show its filters, **Run** it (fetch the fields and sample rows), **Edit** it and delete it. The table or crosstab of the report, the choice list of a parameter and the fields in the header or footer all name the dataset they read from. A dataset that is still in use cannot be deleted; the message names the elements that use it.
+Datasets are listed in the **Data** tab, under the parameters; **+** adds one. A model dataset is named after its model, an SQL dataset after its connection. Click a dataset to fold or unfold its field tree. Each row has buttons to edit and delete it, SQL datasets also **Run** (fetch the fields and sample rows). The table or crosstab of the report, the choice list of a parameter and the fields in the header or footer all name the dataset they read from. A dataset that is still in use cannot be deleted; the message names the elements that use it.
 
-![Add dataset dialog: dataset id, Model dataset or SQL dataset, analysis model and cube](./images/dataset-dialog-model.png)
+![Add dataset dialog: Type with Model dataset and SQL dataset, and the Analysis model](./images/dataset-dialog-model.png)
 
 ### Model dataset
 
-A model dataset reads an **analysis model** through the same engine as dashboard charts. Choose the model and its cube; the field tree then shows the model's dimensions (with hierarchies, levels and attributes) and its measures and calculated measures. You do not write a query: the designer builds it from the fields you place on the report, and the dataset returns one row per combination of the dimension fields in use.
+A model dataset reads an **analysis model** through the same engine as dashboard charts. Choose the model; the field tree then shows the model's dimensions (with hierarchies, levels and attributes) and its measures and calculated measures. You do not write a query: the designer builds it from the fields you place on the report, and the dataset returns one row per combination of the dimension fields in use.
 
 - Row-level security and the model's permissions apply to the reader who runs the report.
 - Date hierarchy levels come back as text such as `2025`, `2025-Q3`, `2025-08` or `2025-08-15`.
-- Measures keep the model's aggregation. Sums and counts can be re-totalled by the report; averages, distinct counts and calculated measures should be totalled **By model** (see [Tables and Crosstabs](/documentation/Paginated-Reports/Tables-and-Crosstabs/#totals)).
+- Measures keep the model's aggregation. Sums and counts can be re-totalled by the report; averages, distinct counts and calculated measures should be totalled **Calculated by model** (see [Tables and Crosstabs](/documentation/Paginated-Reports/Tables-and-Crosstabs/#totals)).
 - Suited to summaries. A model dataset is calculated and held in memory as one result and exports at most 100,000 rows; long detail listings belong in an SQL dataset.
 - Needs the dashboard plugin on the server; without it the dialog says *Visualizer is not installed; model datasets are unavailable*.
 
 #### Filters
 
-A model dataset's **Filters** table (dataset dialog, or the filter button next to the dataset) holds conditions on hierarchy levels:
+The quickest way to filter is a [parameter created from a field](#add-a-parameter): it filters every model dataset of the report that has the field. A model dataset's **Filters** table (in the dataset dialog) shows these conditions and takes your own, with fixed values or parameters:
 
 | Filter | Value | Behavior |
 | --- | --- | --- |
 | **Is one of** | Fixed member names, or a parameter | Keeps the members listed. Member names must match exactly. Works on text and number levels alike. |
 | **Date range** | From and To, each a date or a parameter | Keeps the days between the two, inclusive; one end may be empty. |
 
-A filter whose parameter has no value is skipped, so an optional parameter means "no filter", not "no rows". The quickest way to create a filter and its parameter together is the field's context menu:
+A filter whose parameter has no value is skipped, so an optional parameter means "no filter", not "no rows".
 
-![Context menu of the Region field: Add as column, Filter by parameter](./images/designer-field-context-menu.png)
-
-- **Filter by parameter** on a level or attribute creates a list parameter named after the field, labelled with the level's caption, with that level's members as choices, and adds an **Is one of** filter that reads it.
-- **Filter by date range parameters** on a date level creates two date parameters, `<field>_from` and `<field>_to`, and a **Date range** filter. The viewer shows the pair as one date range picker.
-
-When a parameter takes its choices from a level of a model dataset and no dataset uses the parameter yet, the designer adds the matching **Is one of** filter to that dataset for you; otherwise picking a value would filter nothing.
+A date range covers whole days, from the start of the first to the end of the last, in the tenant's [time zone](/documentation/System/System-Configuration/#time-zone).
 
 ### SQL dataset
 
 An SQL dataset runs the SQL you write on a **database connection** from **Data sources**. **Run** executes it with the current parameter values and shows the fields and sample rows; the field names are the result's column names.
 
-![SQL dataset on the SampleData connection with an optional condition on #{regions}, the syntax hint below the SQL, a value field for the regions parameter and the Run button](./images/dataset-dialog-sql.png)
+![SQL dataset with a condition on #{startDate} and an optional condition on #{regions}, the syntax hint below the SQL, value fields for both parameters and the Run button](./images/dataset-dialog-sql.png)
 
 ```sql
 select region, city, order_date, amount
@@ -60,11 +55,13 @@ Parameters are written the same way as in a model's SQL views:
 
 | Syntax | What happens | Use it for |
 | --- | --- | --- |
-| `#{name}` | Prepared: replaced by `?` and bound with the parameter's type. A list parameter expands to `?, ?, ?`, so `in (#{regions})` works. No quotes around it. | Almost everything: dates, numbers, text, lists. |
-| `'${name}'` | Text replacement inside quotes you write yourself. Single quotes in the value are doubled, values with a backslash are refused. A list becomes `a','b`, so `in ('${regions}')` works; no value gives an empty string. | Building part of a string, for example `like '${prefix}%'`. |
+| `#{name}` | Prepared: replaced by `?` and bound with the parameter's type. A multi-select parameter expands to `?, ?, ?`, so `in (#{regions})` works. No quotes around it. | Almost everything: dates, numbers, text, lists. |
+| `'${name}'` | Text replacement inside quotes you write yourself. Single quotes in the value are doubled, values with a backslash are refused. Several values become `a','b`, so `in ('${regions}')` works; no value gives an empty string. | Building part of a string, for example `like '${prefix}%'`. |
 | `${name}` without quotes | A number is written into the SQL as is (a negative number as `(-5)`); any other value is bound like `#{name}`. | Reports written for an earlier version, and arithmetic such as `time_id = ${t}`. |
 
-Rules that validation enforces when you save:
+A parameter that the SQL uses but the report does not have yet is listed under **Parameters** as *Referenced in SQL, not yet defined*; click it to create it.
+
+Rules that are checked when you save:
 
 - A parameter may only stand where a value can stand. Neither syntax can replace a table or column name, and a parameter directly after `order by` or `group by`, or followed by `asc`/`desc`, is refused.
 - `#{name}` inside quotes is refused.
@@ -74,9 +71,9 @@ Rules that validation enforces when you save:
 
 Wrap a condition in `[[ … ]]` to drop it when any parameter inside has no value. Without the brackets an empty `#{}` parameter binds `NULL`, and `region in (NULL)` returns no rows.
 
-A list parameter is bound with the type of its choice field: when the choices come from an integer column, `in (#{storeIds})` compares integers. The designer runs a choices dataset in the background once to learn its field types if you never ran it yourself.
+A multi-select parameter is bound with the type of its choice field: when the choices come from an integer column, `in (#{storeIds})` compares integers. The designer runs a choices dataset in the background once to learn its field types if you never ran it yourself.
 
-**Databases.** SQL datasets are tested on PostgreSQL (and Greenplum), MySQL, SQL Server, Oracle and ClickHouse. Date and date-time parameters bind as dates on all of them, so `order_date >= #{startDate}` needs no cast. A trailing semicolon is removed before the query runs, and on a SQL Server connection names in square brackets such as `[Order Date]` are accepted. Values a driver returns in a type of its own (arrays, tuples) arrive as text.
+**Databases.** SQL datasets are tested on PostgreSQL (and Greenplum), MySQL, SQL Server, Oracle, ClickHouse and, since 11.00, BigQuery, Databricks and Vertica. Date and date-time parameters bind as dates on all of them, so `order_date >= #{startDate}` needs no cast. A trailing semicolon is removed before the query runs, and on a SQL Server connection names in square brackets such as `[Order Date]` are accepted. Values a driver returns in a type of its own (arrays, tuples) arrive as text.
 
 **Dates in results.** **Run**, the sample rows on the canvas and choice lists show dates as `yyyy-MM-dd` and date-times as `yyyy-MM-dd HH:mm:ss` (with `.SSS` when the value has milliseconds). In the report, a date column without a **Format** prints the same way; give the column a date pattern such as `dd.MM.yyyy` or `MMM yyyy` to print it differently. A date dimension of a crosstab prints as `yyyy-MM-dd`, or with the time when any of its values has one. Dates stay dates: sorting, comparisons and Excel date cells work on the value, not on the text.
 
@@ -94,23 +91,47 @@ If you point a table or crosstab at another dataset, or change a dataset's model
 
 ## Parameters
 
-Parameters are listed at the top of the **Data** tab. Each row shows the parameter's label, its type and how many datasets use it; hover the count for their names. Click a parameter to edit it in the property panel.
+Parameters are listed at the top of the **Data** tab with their label and type. Click one to edit it in the property panel.
 
-![Parameter properties: name, label, type List, default, required and hidden switches, values from a dataset with stored value Region](./images/designer-parameter-props.png)
+### Add a parameter
+
+Click **+** next to **Parameters** and answer *Filter by which field?*:
+
+<img src="./images/parameter-add-by-field.png" alt="The plus button next to Parameters opens the box Filter by which field? with a searchable list of fields and Manual parameter at the end" width="420" />
+
+- **A field such as Region** creates a multi-select parameter with the members of the field as choices.
+- **A date field** creates a date range: two parameters such as `date_from` and `date_to` that readers fill in one date range picker.
+  <img src="./images/parameter-date-range.png" alt="Properties of a date range parameter: Selection set to Date range, with Default from and Default to" width="300" />
+
+- **Manual parameter** creates an empty one. Use it for SQL datasets, search texts and thresholds.
+
+A parameter made from a field filters **every** model dataset of the report that has this field, and datasets you add later as well; the designer says which. Each field has one parameter; choosing the field again selects the existing one. The context menu of a field in the tree does the same with **Filter by parameter** or **Filter by date range parameters**:
+
+![Context menu of the Region field: Add as column, Filter by parameter](./images/designer-field-context-menu.png)
+
+### Parameter properties
+
+<img src="./images/designer-parameter-props.png" alt="Parameter region: Name, Label, Value source Dataset with Larkwood Retail Sales and the stored value Store › Geography › Region, Shown as, Multi-select, Default, Required, Hide in the parameter panel, and Filters with Region from choice field and Filter a field" width="300" align="right" />
+
 
 | Property | Meaning |
 | --- | --- |
 | **Name** | Used in `#{name}`, `${name}`, `{name}`, URLs (`p_name`) and lists. Letters, digits and underscores, starting with a letter. A new name takes effect when you leave the field or press Enter, and every reference (dataset filters, SQL, text, header and footer fields) is renamed with it. |
 | **Label** | What readers see in the parameter panel and in `{_filters}`. |
-| **Type** | **Text**, **Number**, **Date**, **Date time**, **Yes/No** or **List** (several values). Changing the type clears a default that no longer fits. |
+| **Type** | **Text**, **Number**, **Date**, **Date time** or **Yes/No**. Shown when the type does not follow from the field or the source. Changing it clears a default that no longer fits. |
+| **Multi-select** | Readers can choose several values. |
+| **Selection** | For dates: **Single date**, or **Date range** with a start and an end. A range is two parameters, `<name>_from` and `<name>_to`, with a default each (**Default · from**, **Default · to**); in SQL, use each by its own name. |
 | **Default** | The value used when none is passed. It must fit the type, or the save fails. Dates take a relative date (below) or a fixed date such as `2026-01-31`; text accepts `currentUser`; with choices, pick the default from them. |
 | **Required** | The report does not run until the parameter has a value. Checked in the viewer and again on the server for previews, exports and subscriptions. |
 | **Hide in the parameter panel** | The parameter is not shown; its value comes from the URL (`p_name`), a subscription or the default, and it is left out of `{_filters}`. A hidden required parameter without a default produces a validation warning. |
-| **Values from** | Where readers' choices come from; see below. |
+| **Value source** | Where readers' choices come from; see below. |
+| **Filters** | The model fields this parameter filters. **Filter a field** adds one, for example when two models name the same thing differently; **×** removes it. A date range filters date fields. |
+
+<br clear="all" />
 
 Deleting a parameter that is still referenced first lists the references. Saving warns about parameters that no dataset, text or field uses.
 
-### Values from
+### Value source
 
 | Option | What readers get |
 | --- | --- |
@@ -125,7 +146,7 @@ To restrict data to the person viewing the report, use **User**. A visible param
 
 Date and date-time parameters can default to a date that is calculated each time the report is opened or run. Pick it from the **Default** drop-down; the hint below shows what it gives today.
 
-![Default drop-down of a date parameter listing Today, Yesterday, Monday this week, Sunday this week and the other relative dates with their keywords](./images/designer-date-parameter.png)
+![Date range parameter with the Default · from drop-down open: Today, Yesterday, Monday this week, Sunday this week and the other relative dates with their keywords](./images/designer-date-parameter.png)
 
 | Keyword | Date |
 | --- | --- |
@@ -144,7 +165,8 @@ Weeks start on Monday. For a date-time parameter, `today` is the current moment,
 
 - **Not passed and cleared are different.** A parameter that is not passed gets its default. A parameter the reader cleared stays empty, so a parameter with a default can still be set back to **All**. Empty strings, empty lists and empty items in a list all count as no value.
 - **Yes/No** parameters offer **All / Yes / No**; required ones only **Yes / No**.
-- **Lists with choices** get **Select all** and **Clear**; left empty they show **All** and do not filter. At most 1,000 choices are loaded; when the list is full it says *Only the first 1000 are listed; you can type other values*, and **Select all** is not offered.
+- **Multi-select parameters with choices** get **Select all** and **Clear**; after a search, **Select matches (n)** selects what was found. Left empty they show **All** and do not filter.
+- **Date ranges** offer **This week**, **Last week**, **This month**, **Last month** and the same for quarter and year next to the calendar. At most 1,000 choices are loaded; when the list is full it says *Only the first 1000 are listed; you can type other values*, and **Select all** is not offered.
 - **Cascading.** A parameter's choices depend only on parameters listed above it. When an upstream value changes, the list is reloaded and selected values that are no longer offered are removed; the others stay.
 - **Invalid values.** A URL value that does not fit the type is dropped with a message. A value that is not among the choices is kept and marked *Not among the choices*. A date range whose start is after its end is swapped.
 - In a URL, repeat the key for several values of a list: `p_region=East&p_region=North`.
@@ -157,9 +179,9 @@ Text blocks and header or footer text can show parameter values and totals. **In
 | --- | --- |
 | `{region}` | The parameter's display label (its choice label when it has one), several values separated by commas, **All** when empty; dates as `2026-10-27`, date-times as `2026-10-27 09:30`, yes/no as Yes/No. |
 | `{_filters}` | All visible parameters as `Label: value; Label: value`. A from/to date pair is shown as one item: `Date: 2026-06-01 – 2026-06-30`, `from 2026-06-01` or `until 2026-06-30` when only one end is set. The designer adds a `{_filters}` text block above the table when you create the first parameter; move it to the header if you want it on every page. |
-| `{_user}` | The signed-in user. In a subscription, the owner; with **Different parameters per person**, the recipient. |
-| `{=Sum(amount)}`, `{=Count()}`, `{=Avg(x)}`, `{=Min(x)}`, `{=Max(x)}` | A total over the whole dataset, so it can stand above the table or in the header. |
-| `{=Now()}` | Date and time of rendering, `yyyy-MM-dd HH:mm`. |
+| `{_user}` | The signed-in user. On a share link opened without signing in, *Anonymous visitor*. In a subscription, the owner; with **Different parameters per person**, the recipient. |
+| `{=Sum(amount)}`, `{=Count()}`, `{=Avg(x)}`, `{=Min(x)}`, `{=Max(x)}` | A total over the whole dataset, so it can stand above the table or in the header. In reports with several tables or with sections, see [Sections and Multiple Tables](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/#totals-and-texts). |
+| `{=Now()}` | Date and time of rendering in the tenant's time zone, `yyyy-MM-dd HH:mm`. |
 | `{=Format(Sum(amount), "#,##0.00")}` | A formatted value; `If(cond, a, b)`, `Param("name")`, `Field("name")`, `User()` are also available. |
 
 A lone total is shown as `#,##0.##` and a lone `Now()` as `yyyy-MM-dd HH:mm`; use `Format()` for anything else. An expression that does not parse is reported by validation and printed as written. Field names are written as they appear in the dataset, without brackets or quotes, including names with spaces or non-Latin characters: `{=Sum(Net Sales)}`, `Field(Store Name)`. A name may not contain brackets, commas or quotes.
