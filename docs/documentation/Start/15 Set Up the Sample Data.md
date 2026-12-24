@@ -26,14 +26,13 @@ Amounts are in CNY. All names are generated; the data describes no real company 
 ## 1. Upload the workbook as a file dataset
 
 1. Open **Data › Data sources** and select the **File datasets** tab.
-2. Under **Upload a file dataset**, click **+** on the **CSV / Excel Files** card and choose `retail-chain-operations.xlsx`.
-3. In the upload dialog:
-   - **Dataset**: enter `retail_chain_operations` exactly. The model refers to its tables by this name.
-   - **Sheets**: select every sheet except `_README`.
-   - **Table**: keep each table name identical to its sheet name (`dim_date`, `fact_sales_line`, …).
-4. Click **Upload** and wait until the dataset's **Status** turns green. `fact_sales_line` has the most rows and finishes last.
+2. Click **Upload file** and choose `retail-chain-operations.xlsx`.
+3. In the **Upload file** dialog:
+   - **Dataset name**: replace the suggested name with `retail_chain_operations`, with underscores. The model refers to its tables by this name.
+   - **Sheets**: clear `_README` and leave the other nine sheets ticked. Each sheet becomes a table with the sheet's name.
+4. Click **Create**. When the import is finished, the new dataset opens with its nine tables and their row counts; `fact_sales_line` has 31,673 rows.
 
-See [File Dataset](/documentation/Datasource/File-Dataset/) for the dialog fields.
+See [File Dataset](/documentation/Datasource/File-Dataset/) for the other settings in the dialog.
 
 ## 2. Upload the model
 
@@ -53,7 +52,7 @@ Build a quick report on the model, for example a **Measure card** or a **Table**
 | **Order Count** | 13,596 |
 | **Paid Order Count** | 12,388 |
 
-If a total differs, the most common cause is a sheet that was skipped or uploaded into a table with another name: check the dataset's table list.
+If a total differs, the most common cause is a sheet that was not ticked: check that the dataset has all nine tables.
 
 ## Optional: register the metrics
 
