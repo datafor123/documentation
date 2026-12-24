@@ -44,7 +44,7 @@ This example prints one page per store, with a table by category and a crosstab 
    - **Section dataset**: the dataset that lists the sections.
    - **Section by**: the field with one value per section, here *Store*. Leave it empty for one section per row, for example when an SQL dataset returns one row per order.
    - **New page per section**: on by default. Turn it off to print short sections one below the other.
-3. Select the sections on the canvas and use **Insert › Section field** to print a field of the current section, such as the store name, as a heading.
+3. For a heading, select the sections on the canvas and choose **Insert › Text** in the toolbar. Then open **Insert** under the text in the property panel and pick the field under **Section field**, here *Store*.
 4. Select the sections again and choose **Insert › Table** for each table or crosstab inside.
 5. Click **Preview**. The canvas shows sample rows of all sections together; only the preview shows them split.
 
