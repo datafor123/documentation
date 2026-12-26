@@ -97,8 +97,8 @@ Settings take effect without a restart. Changes are counted in a bar at the bott
 | **Subscriptions per reader** | 5 | Readers can only subscribe themselves |
 | **Restricted alerts per reader** | 5 | 0 turns restricted alerts off |
 | **Recipients per subscription** | 50 | People, after roles are expanded |
-| **Daily AI brief budget** | 200 | AI briefs per day for the whole site. 0 turns briefs off and removes the option from the editor. Once the budget is used up, the day's remaining runs go out without a brief. |
-| **Daily attributions** | 50 | AI analyses of alerts per day for the whole site; 0 turns them off |
+| **Daily AI brief budget** | 200 | AI briefs per day for each tenant. 0 turns briefs off and removes the option from the editor. Once the budget is used up, the day's remaining runs go out without a brief. |
+| **Daily attributions** | 50 | AI analyses of alerts per day for each tenant; 0 turns them off |
 
 The AI brief and the alert analysis do not count against anyone's personal AI quota; these two budgets limit them instead. See also [AI Operations and Quotas](/documentation/AI-Agent/AI-Operations-and-Quotas/).
 

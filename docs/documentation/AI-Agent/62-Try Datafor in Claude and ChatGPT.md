@@ -20,8 +20,8 @@ This page applies to Datafor 10.00 and later.
 | **Claude Desktop** (Windows, macOS) | The Datafor extension `datafor.mcpb` | Node.js 18 or later |
 | **Claude Code** | One `claude mcp add` command | — |
 | **ChatGPT desktop app** | An MCP server under **Settings › Plugins › MCP** | — |
-| **claude.ai** (also in the Claude desktop and mobile apps) | A custom connector; you sign in by pasting a personal token | A public HTTPS MCP address |
-| **ChatGPT on the web** | An app in developer mode; you sign in by pasting a personal token | A ChatGPT Business, Enterprise or Edu workspace, and a public HTTPS MCP address |
+| **claude.ai** (also in the Claude desktop and mobile apps) | A custom connector; you confirm the connection on a Datafor page | A public HTTPS MCP address |
+| **ChatGPT on the web** | An app in developer mode; you confirm the connection on a Datafor page | A ChatGPT Business, Enterprise or Edu workspace, and a public HTTPS MCP address |
 
 The first three run on your own computer and reach Datafor from there, so the MCP address only has to be reachable from that computer. claude.ai and ChatGPT on the web connect from Anthropic's and OpenAI's cloud: they work only when your administrator has published Datafor's MCP address on the internet over HTTPS (an address starting with `https://`, not `127.0.0.1` or a name that only resolves inside your network).
 
@@ -137,7 +137,7 @@ On chatgpt.com, Datafor is added as an app in **developer mode**. This is availa
 1. A workspace admin turns on developer mode in the workspace settings, under **Permissions & Roles › Connected Data**. On Enterprise and Edu, admins can allow it for selected members, who then turn it on in their own **Apps** settings.
 2. In the settings, open **Apps** and click **Create**. Enter the name `Datafor`, `<MCP address>` as the MCP server URL, and choose **OAuth** as the authentication.
 3. Click **Scan Tools**. A Datafor page opens; sign in to Datafor if it asks, check that the page names ChatGPT and shows your account, and click **Allow**. When the scan has listed the five Datafor tools, click **Create**.
-4. The app is now a draft, marked **Dev** in your own settings. To offer it to the workspace, an admin publishes it from **Workspace settings › Apps**. Every member then connects it and pastes their own token, so each one queries Datafor with their own permissions.
+4. The app is now a draft, marked **Dev** in your own settings. To offer it to the workspace, an admin publishes it from **Workspace settings › Apps**. Every member then connects it and clicks **Allow** on the Datafor page under their own account, so each one queries Datafor with their own permissions.
 
 ChatGPT keeps the token Datafor created for it until it expires and then asks you to connect again: click **Allow** once more. When Datafor's tools change after an upgrade, an admin clicks **Refresh** on the app so ChatGPT picks up the new list.
 

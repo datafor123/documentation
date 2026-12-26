@@ -1,5 +1,5 @@
 ---
-source: 1dc4dfa43c
+source: 3fac3f5ef3
 title: 标签页
 description: 用标签页组件把内容分成几页，把组件放进各页，设置默认打开哪一页（可以按用户、角色或参数），并调整标签栏样式。
 ---

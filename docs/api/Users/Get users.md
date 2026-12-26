@@ -8,7 +8,7 @@ description: List the users of the current tenant with paging, search and option
 createTime: 2026/09/01 22:03:26
 ---
 
-Lists the users of the current tenant, as on **Settings › Users**.
+Lists the users of the current tenant, as on the **Users** page.
 
 | | |
 | --- | --- |

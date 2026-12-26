@@ -1,5 +1,5 @@
 ---
-source: 863e5a397c
+source: 2bdeebc393
 title: 批量操作用户
 description: 一次启用、停用或删除多个用户，用 Excel 文件导出和导入用户。
 ---
@@ -96,7 +96,7 @@ curl -u admin:password -o user-template.xlsx "http://localhost:28080/datafor/plu
 
 | | |
 | --- | --- |
-| 请求方法与路径 | `POST /plugin/datafor-modeler/api/user/uploadFile` |
+| 请求方法与路径 | `POST /plugin/datafor-modeler/api/user/uploadFile`（跳过已有用户）或 `POST /plugin/datafor-modeler/api/user/uploadFile/update`（更新已有用户） |
 | 所需权限 | 管理员 |
 | 内容类型 | `multipart/form-data` |
 
@@ -104,11 +104,12 @@ curl -u admin:password -o user-template.xlsx "http://localhost:28080/datafor/plu
 | --- | --- | --- | --- | --- |
 | `file` | form | file | 是 | `.xlsx` 文件，格式和模板或导出文件相同：第一行是列名，数据从第 2 行开始。 |
 
-每行对应一个用户：登录名不存在就新建，已存在就修改。几个列要留意：
+每行对应一个用户，按登录名判断是否已存在：
 
-- `password` 留空，已有用户的密码不变；新用户必须填。
-- 文件里只要有 `usertype` 或 `roles` 列，用户的角色就会整个替换，规则同[新增或修改用户](/api/Users/Add%20or%20modify%20a%20user/)。`roles` 留空会去掉用户的全部业务角色，`usertype` 留空则用户类型不变。
-- `create_time` 和 `update_time` 不起作用。
+- **登录名不存在**：新建用户，`password` 必须填。用户类型和角色取自 `usertype` 和 `roles`，规则同[新增或修改用户](/api/Users/Add%20or%20modify%20a%20user/)。
+- **登录名已存在**：`uploadFile` 跳过这一行。`uploadFile/update`（11.00 起）更新这几个资料字段：`name`、`email`、`company`、`dept`、`title`、`dob`、`mobile`、`description`，单元格留空或内容相同的不改。
+
+导入不会改动已有用户的密码、用户类型、角色、`enabled` 和 `ai_enabled`。`create_time` 和 `update_time` 两列不起作用。
 
 ```bash
 curl -u admin:password -X POST "http://localhost:28080/datafor/plugin/datafor-modeler/api/user/uploadFile" \
@@ -120,13 +121,13 @@ curl -u admin:password -X POST "http://localhost:28080/datafor/plugin/datafor-mo
   "success": true,
   "code": "200",
   "data": [
-    {"row": 2, "username": "analyst1", "success": true, "msg": ""},
-    {"row": 3, "username": "analyst2", "success": false, "msg": "analyst2@example.com already existed"}
+    {"row": 2, "username": "analyst1", "success": true, "status": "created"},
+    {"row": 3, "username": "analyst2", "success": false, "status": "failed", "code": "EMAIL_IN_USE", "msg": "email already in use"}
   ]
 }
 ```
 
-`data` 里每行一条结果，`row` 是 Excel 行号。保存之前会先检查登录名有没有空的、重复的（不区分大小写）。这一步没通过，整份文件都不导入，`data` 只列出有问题的行，每条都是 `"success": false`。检查通过后，某一行保存失败不影响其他行。
+`data` 里每行一条结果，`row` 是 Excel 行号，`status` 是 `created`（已新建）、`updated`（已更新）、`skipped`（已跳过）或 `failed`（失败）。保存之前会先检查整份文件：登录名有没有空的、重复的（不区分大小写），新用户有没有填密码。检查没通过，整份文件都不导入，响应里带有 `"validationFailed": true`，`data` 只列出有问题的行，每条都是 `"success": false`。检查通过后，某一行保存失败不影响其他行。
 
 ## 错误码
 

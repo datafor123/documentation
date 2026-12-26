@@ -9,7 +9,7 @@ createTime: 2026/11/15 18:00:00
 
 This page is for administrators. A **delivery channel** is a destination you set up once under **Settings › Notifications › Delivery channels**; subscriptions, metric alerts and paginated report subscriptions then send to it. There are two kinds:
 
-- **Group channels** post one shared message into a group or another system: **WeCom group robot**, **DingTalk robot**, **Feishu robot**, **Teams Webhook**, **Slack Webhook** and **Generic webhook**. Users pick them under **Post to channels › Groups set up by admins**.
+- **Group channels** post one shared message into a group or another system: **WeCom group robot**, **DingTalk robot**, **Feishu robot**, **Teams Webhook**, **Slack Webhook** and **Generic webhook**. Users pick them under **Post to channels › Channels set up by admins**.
 - **Direct-message channels** send each person their own message through an IM app: **Slack direct message**, **Teams direct message**, **WeCom app message**, **DingTalk app message** and **Feishu app message**. People choose them under **How I receive**.
 
 Slack and Teams channels reached through an IM app are not delivery channels: users pick them directly in **Post to channels**, see [IM Platforms](/documentation/System/IM-Platforms/).
@@ -48,7 +48,7 @@ Temporary links are signed, work without signing in and expire after 7 days by d
 
 ![New channel dialog for a DingTalk robot with setup instructions, Name, Webhook URL, Secret, Available to everyone, Authorized users and Authorized roles](./images/delivery-channel-new.png)
 
-Users who may post to the channel then find it in the subscription and alert editors, under **Post to channels › Groups set up by admins**:
+Users who may post to the channel then find it in the subscription and alert editors, under **Post to channels › Channels set up by admins**:
 
 ![The Post to channels list open in the Subscribe dialog, with Groups set up by admins expanded to East China sales (DingTalk robot) and Store operations (WeCom group robot)](./images/post-to-channels-groups.png)
 
@@ -195,7 +195,7 @@ The built-in **Email** channel uses the mail server and cannot be deleted.
 1. In the DingTalk group *East China sales*, add a custom robot named *Datafor* with **Sign**, and copy the webhook and the secret.
 2. Under **Delivery channels**, click **New channel**, choose **DingTalk robot**, name it *East China sales*, paste the webhook and the secret, and add the role *East China managers* to **Authorized roles**. Save, then **Test**: the group shows the test message.
 3. On the **Overview** tab of **Subscriptions & alerts**, check under **Details** that **Temporary links** is **Available**, so the screenshot shows in the card.
-4. A member of *East China managers* opens the dashboard, sets **Region** to *East China*, clicks **Subscribe**, adds *East China sales (DingTalk robot)* under **Post to channels › Groups set up by admins**, sets **When** to **Workdays** at 08:00 and saves.
+4. A member of *East China managers* opens the dashboard, sets **Region** to *East China*, clicks **Subscribe**, adds *East China sales (DingTalk robot)* under **Post to channels › Channels set up by admins**, sets **When** to **Workdays** at 08:00 and saves.
 5. To see the result without waiting, they click **Run now** in the subscription list. **Send me a test** does not post to channels.
 
 The group's card shows the dashboard as that member sees it, because channel messages use the creator's permissions.

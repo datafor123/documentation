@@ -1,5 +1,5 @@
 ---
-source: bb061febf0
+source: a61ce4b32c
 title: 层级表筛选
 description: 让读者在层次的任意一级选择成员，可以带度量列，成员多的级别分批加载，也可以收成下拉框。
 ---

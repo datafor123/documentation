@@ -1,5 +1,5 @@
 ---
-source: 75370b4fe6
+source: 1bef6ff2d6
 title: 在 Claude 和 ChatGPT 中试用 Datafor
 description: 用个人令牌把 Claude（桌面应用、Claude Code、claude.ai 自定义连接器）或 ChatGPT（桌面应用、开发者模式应用）接入 Datafor，问几个问题确认连接正常，并解决常见的配置错误。
 ---
@@ -136,7 +136,7 @@ Authorization = "Bearer <token>"
 1. 工作区管理员在工作区设置的 **Permissions & Roles › Connected Data** 里开启开发者模式。Enterprise 和 Edu 的管理员可以只对选定的成员开放，成员再到自己的 **Apps** 设置里开启。
 2. 在设置中打开 **Apps**，单击 **Create**。名称填 `Datafor`，MCP 服务器 URL 填 `<MCP address>`，认证方式选 **OAuth**。
 3. 单击 **Scan Tools**，会打开一个 Datafor 页面，要求登录时先登录 Datafor。核对页面上写的应用是 ChatGPT、账号是您自己的，单击**允许**。扫描列出五个 Datafor 工具后，单击 **Create**。
-4. 这时应用还是草稿，在您自己的设置里带有 **Dev** 标记。要给整个工作区使用，由管理员在 **Workspace settings › Apps** 里发布。发布后每个成员各自连接，用自己的令牌，按自己的权限查询 Datafor。
+4. 这时应用还是草稿，在您自己的设置里带有 **Dev** 标记。要给整个工作区使用，由管理员在 **Workspace settings › Apps** 里发布。发布后每个成员各自连接，用自己的账号在 Datafor 的页面上单击**允许**，按自己的权限查询 Datafor。
 
 Datafor 为 ChatGPT 创建的令牌过期后，ChatGPT 会要求重新连接，再单击一次**允许**即可。Datafor 升级后工具有变化时，管理员要在应用上单击 **Refresh**，ChatGPT 才会读到新的工具列表。
 

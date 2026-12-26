@@ -19,7 +19,7 @@ An embedded report, whether in an `iframe` or rendered by the [SDK](/documentati
 | --- | --- | --- | --- |
 | Existing Datafor session | The user has already signed in to Datafor in the same browser. | `iframe` with a [report URL](/documentation/Embedded/Report-URLs/) | Every user needs a Datafor account. |
 | [Share link](/documentation/Embedded/Share-link/) | Nobody signs in: the report runs as the user who created the link. | `iframe` | No accounts for viewers. All viewers see the creator's data. |
-| Embed token (JWT) | Your backend signs a token for the current user with an [embed token configuration](/documentation/System/JWT/). The token goes in the report URL under the configuration's **Token name** (default `token`), or, with the SDK, in the `Authorization: Bearer` header. | `iframe`, SDK | Created on first use if **Initialize user** is selected. |
+| Embed token (JWT) | Your backend signs a token for the current user with an [embed token configuration](/documentation/System/JWT/). The token goes in the report URL as the parameter `token`, or, with the SDK, in the `Authorization: Bearer` header. | `iframe`, SDK | Created on first use if **Create an account on first login** is selected. |
 | Single sign-on: [OAuth 2.0](/documentation/System/OAuth2-Authentication/), [SAML 2.0](/documentation/System/SAML2/), [CAS](/documentation/System/CAS-Authentication/) | A user without a Datafor session is sent to your identity provider to sign in, then back to Datafor. | `iframe`, new window | Created on first sign-in if **Create users on first sign-in** is selected. |
 
 ## Which to choose
@@ -31,15 +31,15 @@ An embedded report, whether in an `iframe` or rendered by the [SDK](/documentati
 
 ## Embed token
 
-![Your backend signs a JWT with the embed token configuration's key. The browser sends it to Datafor either in the iframe URL under the Token name parameter, or from the SDK in an Authorization Bearer header after a CORS preflight. Datafor checks the token only when the browser has no Datafor session: it verifies signature and expiry, takes the login name from the Username field claim, creates the user if Initialize user is selected, and renders the report under that user's permissions and row-level security](./images/embedded-sign-in-sequence.svg)
+![Your backend signs a JWT with the embed token configuration's key. The browser sends it to Datafor either in the iframe URL as the token parameter, or from the SDK in an Authorization Bearer header after a CORS preflight. Datafor checks the token only when the browser has no Datafor session: it verifies signature and expiry, takes the login name from the Login account field claim, creates the user if Create an account on first login is selected, and renders the report under that user's permissions and row-level security](./images/embedded-sign-in-sequence.svg)
 
 1. Create and enable a configuration in **Settings › Access & Integration › Embed tokens (JWT)**.
-2. When a user opens the page with the report, your backend signs a token whose payload has the Datafor login name in the claim named by **Username field**, and an `exp` claim. See [Send a token](/documentation/System/JWT/#_3-send-a-token).
+2. When a user opens the page with the report, your backend signs a token whose payload has the Datafor login name in the claim named by **Login account field**, and an `exp` claim. See [Send a token](/documentation/System/JWT/#_3-send-a-token).
 3. Pass the token:
    - `iframe`: add it to the report URL, for example `http://your-server:28080/datafor/plugin/datafor/api/integrate/<report id>?__compact=true&token=your-jwt-token`.
    - SDK: pass it as the `jwt` option. The SDK sends it as `Authorization: Bearer <jwt>`; the Datafor server must allow your page's origin (before 11.00 also the `Authorization` header) in **Cross-origin access (CORS)** (see [Cross-Origin Access (CORS)](/documentation/System/CORS/)).
 
-Users who do not exist in Datafor yet are created on first use when **Initialize user** is selected in the configuration, with its **User type** and **Initialization role**. Existing users keep their own user type and roles. Without **Initialize user**, create the users in Datafor in advance with the same login names.
+Users who do not exist in Datafor yet are created on first use when **Create an account on first login** is selected in the configuration, with its **Default user type for new accounts** and **Default roles for new accounts**. Existing users keep their own user type and roles. Without this option, create the users in Datafor in advance with the same login names.
 
 Datafor checks the token only when the request has no Datafor session. If the browser is already signed in to Datafor, for example as an administrator testing in the same browser, the report runs as that user and the token is ignored. Test in a private window.
 

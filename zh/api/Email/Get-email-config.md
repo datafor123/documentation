@@ -1,5 +1,5 @@
 ---
-source: b91874b808
+source: 3ceec36dae
 title: 查询邮件配置
 description: 读取发件服务器的设置，包括 SMTP 密码。
 ---

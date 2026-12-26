@@ -9,7 +9,7 @@ description: Let a signed-in user check whether personal tokens are on, issue a 
 createTime: 2026/10/10 12:00:00
 ---
 
-Issues, lists and revokes JWTs for the signed-in user, for an AI client or a script that acts as that user. This is what **My account › Personal tokens** in the portal calls. It works only after an administrator has enabled **Allow users to issue personal tokens** on an enabled `HS*` embed token configuration (see [Turn on personal tokens](/documentation/AI-Agent/Connect-AI-Clients/#_8-1-turn-on-personal-tokens)).
+Issues, lists and revokes JWTs for the signed-in user, for an AI client or a script that acts as that user. This is what **My account › Personal tokens** in the portal calls. It works only after an administrator has enabled **Allow users to create personal access tokens** on an enabled `HS*` embed token configuration (see [Turn on personal tokens](/documentation/AI-Agent/Connect-AI-Clients/#_8-1-turn-on-personal-tokens)).
 
 | | |
 | --- | --- |
@@ -25,7 +25,7 @@ Issue (`POST …/token/personal`):
 | --- | --- | --- | --- | --- |
 | `name` | body | string | No | Embed token configuration to issue from. Leave it out (or send no body) to use the first configuration with personal tokens on. |
 | `label` | body | string | No | A name for the token, shown in the list; up to 64 characters. Default `AI client`. |
-| `expire` | body | integer | No | Lifetime in seconds. Capped at the configuration's expiration time, which is also the default. |
+| `expire` | body | integer | No | Lifetime in seconds. Capped at the configuration's login validity, which is also the default, and at 365 days. |
 
 Revoke (`POST …/token/personal/revoke`):
 
@@ -102,7 +102,7 @@ curl -u analyst1:password "http://localhost:28080/datafor/plugin/datafor-modeler
 }
 ```
 
-`status` is `active`, `expired` or `revoked`. `last_used_at` is updated when the token signs in, at most once an hour. Revoked and expired entries are kept for 90 days.
+`status` is `active`, `expired`, `revoked` or `inactive`. A token that is not used for 90 days in a row, counted from its last use or from the day it was issued, becomes `inactive` and stops working. `last_used_at` is updated when the token signs in, at most once an hour. Revoked, expired and inactive entries are kept for 90 days.
 
 Revoke one:
 
@@ -115,7 +115,7 @@ curl -u analyst1:password -X POST "http://localhost:28080/datafor/plugin/datafor
 { "success": true }
 ```
 
-A revoked token stops working at once on the node that handled the revocation, and the sessions opened with it there end; other nodes of a cluster follow within a minute. Changing the configuration's secret or deleting the configuration still invalidates every token issued from it at once. With the audit log on, each token issued is recorded as **Issue personal token** and each revocation as **Revoke personal token**.
+A revoked token stops working at once on the node that handled the revocation, and the sessions opened with it there end; other nodes of a cluster follow within a minute. Changing the configuration's integration key or deleting the configuration still invalidates every token issued from it at once. With the audit log on, each token issued is recorded as **Issue personal token** and each revocation as **Revoke personal token**.
 
 Tokens issued before Datafor 10.00 carry no `jti`: they keep working until they expire, are not listed and cannot be revoked individually.
 

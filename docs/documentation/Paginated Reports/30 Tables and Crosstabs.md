@@ -166,7 +166,6 @@ A crosstab has **Row dimensions**, **Column dimensions** and **Measures**. Add o
 | **Format** of a measure | Number pattern. |
 | **Row header width** (mm), **Cell width** (mm) | On the **Style** tab. Left empty, the columns are as wide as their contents need. Long row headers wrap onto up to three lines. |
 | **Fit to page width** | Off for new crosstabs: value columns keep the cell width, so the layout is predictable. On: they shrink down to 8 mm when there are many columns. When the table is narrower than the paper, value columns are widened to fill it either way. |
-| **Row height** | Overrides the density of the style template. |
 
 Things to know:
 
@@ -185,7 +184,7 @@ The **Style** tab gives tables and crosstabs the same look system as the dashboa
 - **Templates:** Classic, Minimal, Banded rows, Bold header, Bold header banded, Contrast bands, Grid, Three-line, None. New reports start with **Minimal**.
 - **Accent:** eight presets (navy, blue, teal, green, amber, red, violet, graphite) or a custom color. Classic, Three-line and None ignore it.
 - **Density:** Compact, Standard or Spacious, which set the row height (5, 6 or 7.5 mm).
-- The sections below (**Grid**, **Header**, **Body**, **Group header row** or **Row headers**, **Subtotal**, **Total**) show the values the template produces. Change any of them: grid line width and color, direction (all, horizontal only, vertical only, none), top and bottom rules, odd and even row fills, header background, font size, color, bold, italic and alignment, the dividers under the header and above the total, row height and padding. A changed item shows ↺ to return to the template value; **Reset to template style** clears all of them.
+- The sections below (**Grid**, **Header**, **Body**, **Group header row** or **Row headers**, **Subtotal**, **Total**) show the values the template produces. Change any of them: grid line width and color, direction (all, horizontal only, vertical only, none), top and bottom rules, odd and even row fills, header background, font size, color, bold, italic and alignment, the dividers under the header and above the total, and padding. The row height follows the density. A changed item shows ↺ to return to the template value; **Reset to template style** clears all of them.
 
 Templates affect colors, lines and row height only. Column widths, alignment, number formats, fonts and conditional formats are kept when you switch templates. The same look is written to the formatted Excel export.
 

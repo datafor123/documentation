@@ -1,5 +1,5 @@
 ---
-source: 4b43f48fa2
+source: 0017ac30bd
 title: 订阅仪表板
 description: 按计划把仪表板发给人员、角色和频道，可以带截图、数字摘要、PDF、Excel 和 AI 简报，每个人收到的都是自己有权看到的数据。
 ---

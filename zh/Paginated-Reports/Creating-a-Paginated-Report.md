@@ -1,5 +1,5 @@
 ---
-source: 0da547bbf9
+source: cba7f7ea94
 title: 创建分页报表
 description: 在控制台新建分页报表，用向导生成第一张表格，熟悉设计器的各个区域，再保存、检查和预览。
 ---

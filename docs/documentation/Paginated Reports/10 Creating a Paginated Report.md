@@ -70,7 +70,7 @@ For a second table or crosstab, choose **Insert › Table**: the same wizard add
 
 The canvas is live:
 
-- **Drag a field** from the tree onto the table to add a column, or onto the **Groups** strip above the table to add a group. The field's context menu offers the same (**Add as column**, **Add as group**) plus **Filter by parameter**.
+- **Drag a field** from the tree onto the table to add a column, or onto the **Groups** strip above the table to add a group. The field's context menu has **Add as column** and **Filter by parameter**.
 - **Drag the right edge of a column header** to change its width; a tooltip shows the width and the millimetres left on the page. **Drag a header** left or right to reorder columns. **Double-click a header** to rename it. **Click the sort mark** on a header to cycle no sort, ascending, descending.
 - **Click** a header to select the column, the **Groups** strip to select the table, a header or footer element to select it, and empty paper to return to the report properties.
 

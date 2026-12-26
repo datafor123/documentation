@@ -1,5 +1,5 @@
 ---
-source: 6d73464ede
+source: 875c4226d8
 title: 嵌入报表的用户登录
 description: 了解嵌入报表的几种用户登录方式（已有会话、分享链接、嵌入令牌、单点登录），选出适合自己的一种。
 ---
@@ -14,7 +14,7 @@ description: 了解嵌入报表的几种用户登录方式（已有会话、分�
 | --- | --- | --- | --- |
 | 已有的 Datafor 会话 | 用户已经在同一个浏览器里登录了 Datafor。 | 用 `iframe` 嵌入[报表地址](/documentation/Embedded/Report-URLs/) | 每个用户都要有 Datafor 账户。 |
 | [分享链接](/documentation/Embedded/Share-link/) | 不需要登录，报表以创建链接的用户身份运行。 | `iframe` | 访客不需要账户，看到的都是链接创建者的数据。 |
-| 嵌入令牌（JWT） | 后端按[嵌入令牌配置](/documentation/System/JWT/)为当前用户签发令牌。令牌放在报表 URL 里，参数名是配置里的**令牌名称**（默认 `token`）；用 SDK 时放在 `Authorization: Bearer` 请求头里。 | `iframe`、SDK | 勾选了**首次登录时自动创建账号**的，第一次使用时自动创建。 |
+| 嵌入令牌（JWT） | 后端按[嵌入令牌配置](/documentation/System/JWT/)为当前用户签发令牌。令牌放在报表 URL 的 `token` 参数里；用 SDK 时放在 `Authorization: Bearer` 请求头里。 | `iframe`、SDK | 勾选了**首次登录时自动创建账号**的，第一次使用时自动创建。 |
 | 单点登录：[OAuth 2.0](/documentation/System/OAuth2-Authentication/)、[SAML 2.0](/documentation/System/SAML2/)、[CAS](/documentation/System/CAS-Authentication/) | 没有 Datafor 会话的用户先转到身份提供方登录，再回到 Datafor。 | `iframe`、新窗口 | 开启了**首次登录时自动创建用户**的，第一次登录时自动创建。 |
 
 ## 怎样选择
@@ -26,7 +26,7 @@ description: 了解嵌入报表的几种用户登录方式（已有会话、分�
 
 ## 嵌入令牌
 
-![时序图：后端用嵌入令牌配置的密钥签发 JWT；浏览器把它发给 Datafor，iframe 方式放在 URL 的令牌名称参数里，SDK 方式在 CORS 预检之后放在 Authorization Bearer 请求头里；浏览器没有 Datafor 会话时，Datafor 才检查令牌，验证签名和有效期，从登录账号对应字段的声明里取登录名，按配置自动创建用户，再按这个用户的权限和行级权限渲染报表](./images/embedded-sign-in-sequence.svg)
+![时序图：后端用嵌入令牌配置的密钥签发 JWT；浏览器把它发给 Datafor，iframe 方式放在 URL 的 token 参数里，SDK 方式在 CORS 预检之后放在 Authorization Bearer 请求头里；浏览器没有 Datafor 会话时，Datafor 才检查令牌，验证签名和有效期，从登录账号对应字段的声明里取登录名，按配置自动创建用户，再按这个用户的权限和行级权限渲染报表](./images/embedded-sign-in-sequence.svg)
 
 1. 在**设置 › 访问与集成 › 嵌入令牌 (JWT)** 里新建一条配置并启用。
 2. 用户打开含有报表的页面时，后端签发令牌。载荷里要有**登录账号对应字段**指定的声明，值是 Datafor 登录名，还要有 `exp` 声明，见[发送令牌](/documentation/System/JWT/#_3-send-a-token)。

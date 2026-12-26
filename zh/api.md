@@ -1,5 +1,5 @@
 ---
-source: d7b3da6c5a
+source: 7cb557d221
 title: API 参考入门
 description: 说明 Datafor REST API 的基础地址、三种身份认证方式、请求和响应格式，并带读者完成第一次调用。
 ---
@@ -57,7 +57,7 @@ curl 会自动生成 `Authorization: Basic <base64 of user:password>` 请求头�
 
 ### JSON Web Token（JWT）
 
-带上签好名的 JWT，可以放在 `Authorization: Bearer` 请求头里，也可以放在 URL 参数里，参数名是令牌配置中的**令牌名称**（默认 `token`）。只有 `/plugin/...` 路径接受令牌。
+带上签好名的 JWT，可以放在 `Authorization: Bearer` 请求头里，也可以放在 URL 的 `token` 参数里。只有 `/plugin/...` 路径接受令牌。
 
 ```bash
 curl -H "Authorization: Bearer <signed-jwt>" \

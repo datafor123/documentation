@@ -1,5 +1,5 @@
 ---
-source: 3ca8e4af2d
+source: c9c32e4d90
 title: 报表地址（打开、编辑、嵌入）
 description: 用 URL 以查看、编辑或嵌入模式打开报表，了解可用的 URL 选项，以及嵌入时用户怎样登录。
 ---
@@ -55,7 +55,7 @@ description: 用 URL 以查看、编辑或嵌入模式打开报表，了解可�
 | --- | --- | --- |
 | 已有的会话 | 用户已经在同一个浏览器里登录了 Datafor。 | `iframe` 在另一个网站上时，浏览器可能不发送 Datafor 的会话 Cookie（第三方 Cookie）。 |
 | 分享链接 | 不用报表地址，改用关闭了**显示工具条**的[分享链接](/documentation/Embedded/Share-link/)。 | 不管谁看，都以创建链接的用户身份运行。 |
-| 嵌入令牌 | 您的后端为用户签发 [JWT](/documentation/System/JWT/)，加到 URL 里，参数名是配置里的**令牌名称**（默认 `token`），例如 `.../api/integrate/<report id>?__compact=true&token=your-jwt-token`。 | 浏览器拦截 Datafor 会话 Cookie 时也能用，见下文。URL 会留在浏览器历史记录和服务器日志里，所以令牌的 `exp` 要设得短。 |
+| 嵌入令牌 | 您的后端为用户签发 [JWT](/documentation/System/JWT/)，加到 URL 的 `token` 参数里，例如 `.../api/integrate/<report id>?__compact=true&token=your-jwt-token`。 | 浏览器拦截 Datafor 会话 Cookie 时也能用，见下文。URL 会留在浏览器历史记录和服务器日志里，所以令牌的 `exp` 要设得短。 |
 | 单点登录 | 启用 OAuth 2.0、SAML 2.0 或 CAS 后，没有会话的用户到身份提供方登录。 | 见[嵌入报表的用户登录](/documentation/Embedded/Signing-In-Users/)。 |
 
 ### 会话 Cookie 被拦截时的嵌入令牌
@@ -64,7 +64,7 @@ description: 用 URL 以查看、编辑或嵌入模式打开报表，了解可�
 
 为此，报表页面加载时会检查能不能使用 Cookie。不能用而 URL 里带有令牌时，页面发给 Datafor 的每个请求都会带上 `Authorization: Bearer <token>`；通过钻取、导航按钮或点击行为打开报表时，目标地址也会带上令牌。能用 Cookie 时一切照旧，例如直接在标签页里打开，或者 `iframe` 在同一个网站上。
 
-- 页面按 JWT 的格式识别令牌：先取名为 `token` 的参数，没有就取第一个看起来像 JWT 的参数，所以自定义的**令牌名称**也能识别。
+- 页面按 JWT 的格式识别令牌：先取名为 `token` 的参数，没有就取第一个看起来像 JWT 的参数，所以 10.00 以前建的、用了其他**令牌名称**的配置也能识别。
 - 不经过页面脚本的请求不带令牌，包括 `<img>` 加载的图片、表单提交，以及在新窗口打开的非报表页面地址。读者要用到的导出和链接，请逐一测试。
 - 控制台和分页报表页面没有这个机制，嵌入它们请用[分享链接](/documentation/Embedded/Share-link/)或单点登录。
 

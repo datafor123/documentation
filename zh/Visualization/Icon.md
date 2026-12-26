@@ -1,5 +1,5 @@
 ---
-source: 75c20d1ed6
+source: 2980603135
 title: 图标
 description: 添加字体图标或上传 SVG，用来装饰、强调或当按钮单击，还可以配上带格式的提示。
 ---

@@ -1,5 +1,5 @@
 ---
-source: a89e77f772
+source: 47b42326d6
 title: 升级 Datafor
 description: 按备份、应用升级包、恢复自己的设置、补做各版本步骤、检查结果的顺序升级 Datafor。
 ---
@@ -115,7 +115,7 @@ docker restart datafor-ee
 - **自己维护的 `applicationContext-spring-security.xml`。** 里面有两条匿名规则，匹配模式含有 `(require)(-js)?(-cfg)?.js`，请删除后重启。留着这两条规则，任何以 `/require.js` 结尾的地址都能绕过登录检查。升级包里的文件已经没有它们。
 - **自己开发的集成。** `/plugin/datafor/api/core/getSysteminfo`、`core/server/*` 和 `core/auth/*` 现在要登录后才能调用，查询只能走 `/plugin/datafor/api/cube/query`。脚本如果匿名调用这些接口，或者用了其他查询地址，会收到 401 或 404。请让脚本先登录，例如使用 [JWT](/documentation/System/JWT/)，并改用上面的查询地址。
 - **分页报表。** Datafor 插件和分页报表插件（`datafor-pagereport`）要一起升到 10.03，分页报表的分享链接同时依赖这两个插件。
-- **钻取。** 没有设置映射的条件，现在会传给目标报表里的同名字段（**自动按同名字段传递**，所有钻取都已开启）。目标报表不应该按某个条件筛选的，在钻取设置里把这个条件设为**不传递**。见[钻取](/documentation/Analysis/Drill-through/)。
+- **钻取。** 没有设置映射的条件，现在会传给目标报表里的同名字段。目标报表不应该按某个条件筛选的，到读者单击的那张报表里改钻取设置：11.00 在**传递条件**里选中这个字段，把它的格子清空；10.03 把它设为**不传递**。见[钻取](/documentation/Analysis/Drill-through/)。
 - **用了上期度量的报表。** 在*去年*、*同比*这类度量上做前 N 名、排序和条件筛选，以前的结果是错的。有些报表的数字要和其他系统核对，升级后请比对一遍。
 - **10.03 之前创建的租户。** 这些租户的 `/home` 下有从 template0 复制过来的个人文件夹。如果有用户打不开自己的主文件夹、最近访问或收藏夹，由租户管理员删除 `/home` 下该用户的文件夹，再让用户重新登录。见 [template0](/documentation/Multi-tenancy/Multi-tenancy/#template0)。
 - **保存在 Datafor 之外的模型文件。** 一张表上有多个维度的模型，现在不能上传，要先改好再传。见[上传和下载](/documentation/Model/Managing-Analysis-Models/#upload-and-download)。

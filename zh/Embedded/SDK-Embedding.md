@@ -1,5 +1,5 @@
 ---
-source: c97825e50b
+source: ad91e804b7
 title: SDK 嵌入
 description: 用 JavaScript SDK 把 Datafor 报表直接渲染到自己网页的 div 里，用嵌入令牌验证用户身份。
 ---

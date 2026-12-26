@@ -1,5 +1,5 @@
 ---
-source: 40ff80997a
+source: b935c56c3b
 title: KPI 趋势卡
 description: 在一张卡片里显示指标的最新值、与目标或上一期相比的状态，以及背后的趋势。
 ---

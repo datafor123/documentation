@@ -1,5 +1,5 @@
 ---
-source: 85286ca8ad
+source: a4406c57bf
 title: 投递通道
 description: 供管理员使用。添加企业微信、钉钉、飞书群机器人，Teams 和 Slack Webhook，通用 Webhook 和私信通道，设置谁能用，测试并排查投递失败。
 ---

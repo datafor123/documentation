@@ -120,7 +120,7 @@ It looks the report up by name, link or folder and gets its tabs, components, me
 
 - The app can only use results from its own Datafor questions in that conversation. It has no SQL, MDX or database access, and it cannot save, share or delete reports.
 - A draft opens only for the user who created it. Another user, a replaced draft or a deleted one gets *This AI report draft could not be opened: it does not exist, was replaced, or you do not have access.* If the administrator turns on deletion of expired records, drafts not changed for 30 days (the default) are deleted; reports saved from them stay. See [Agent data retention](/documentation/AI-Agent/AI-Operations-and-Quotas/#_4-agent-data-retention).
-- The links use **Settings › Site address**. If it is not set, they point to `127.0.0.1` or the server's own host name. See [Site Address](/documentation/System/Site-Address/).
+- The links use **Settings › Access & Integration › Site address**. If it is not set, they point to `127.0.0.1` or the server's own host name. See [Site Address](/documentation/System/Site-Address/).
 - The preview needs the render service on the Datafor server. If it is not running, the draft is still created; open the link without the picture.
 - Pictures you add must be SVG drawn by the app or images you give it (PNG, JPEG, WebP, GIF, SVG), at most 12 of 64 KB each. Web addresses are refused. A picture is decoration: figures drawn in it do not follow the data.
 

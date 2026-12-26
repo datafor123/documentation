@@ -32,7 +32,7 @@ The button works in **Preview** and in view mode. In the editor a click only sho
 
 ## What a click does
 
-The first click on a page loads the AI program and checks the model, which can take a few seconds. If the window is not open after a moment, *Opening AI insight…* appears at the top right; further clicks while it opens do nothing.
+The first click on a page loads the AI program and checks the model, which can take a few seconds. Further clicks while the window opens do nothing.
 
 The insight analyses only the data already loaded in the components in scope and runs no extra queries. It reads at most 50 rows per component. When a component has more rows and its first field is a time level (days, months, …) sorted in time order, the most recent 50 rows are sent, so a question such as *how did the last weeks go* can still be answered; otherwise the first 50 rows are sent. The answer ends with a coverage note that names the cut components, for example *"Net sales by day": last 50 of 365 rows*.
 

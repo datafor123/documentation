@@ -40,11 +40,11 @@ Adds one shared message in a group chat. The list is a tree:
 
 - **Slack · *app name***: the public channels of the Slack app. Private channels are listed for administrators only, after the Datafor bot has been invited into them.
 - **Microsoft Teams · *app name***: teams, and under each team its standard channels. Datafor installs the app into the team when you save.
-- **Groups set up by admins**: WeCom, DingTalk and Feishu group robots and webhooks that an administrator has created and authorized for you, see [Delivery Channels](/documentation/Subscriptions-and-Alerts/Delivery-Channels/).
+- **Channels set up by admins**: WeCom, DingTalk and Feishu group robots and webhooks that an administrator has created and authorized for you, see [Delivery Channels](/documentation/Subscriptions-and-Alerts/Delivery-Channels/).
 
 An administrator can turn off **Let users choose channels** for a Slack or Teams app; its channels are then listed for administrators only.
 
-![The Post to channels tree open, with Slack · datafor-slack collapsed, Microsoft Teams · datafor expanded to its teams and the General channel, and Groups set up by admins](./images/subscribe-channels.png)
+![The Post to channels tree open, with Slack · datafor-slack collapsed, Microsoft Teams · datafor expanded to its teams and the General channel, and Channels set up by admins](./images/subscribe-channels.png)
 
 The row is hidden when there is nothing you may post to. Channel messages are rendered **with your permissions** and everyone in the channel can read them, so use channels only for dashboards whose data everyone there may see.
 
@@ -79,7 +79,7 @@ The line reads *Using the report's default filters* or lists the values you chan
 | **Scope** | **Whole page**, or **One tab** of a tabbed report (only offered when the report has tabs). |
 | **Layout** | **Desktop**, or **Mobile** for a tall image that reads well in IM apps. Mobile is available only when the report has a [mobile layout](/documentation/Visualization/Mobile-Layout-View/). |
 | **Outputs** | **Screenshot (PNG)**: an image of the page. **Figures summary**: the values of the report's metric and KPI cards written into the message, one *name: value* per line; no AI is involved. **PDF**: the page as a PDF. **Excel**: appears when the report has tables; choose up to 5 table components, each exported to its own Excel file. At least one output is required. |
-| **AI brief** | A short written summary of the dashboard, generated at send time **as each recipient**, so it only discusses data that person can see. **Standard** takes about 30 seconds, **Detailed** up to 2 minutes. Needs the AI extension; briefs count against a site-wide daily budget, and once it is used up the day's remaining runs go out without a brief. When an administrator sets the budget to 0, the option is not shown. |
+| **AI brief** | A short written summary of the dashboard, generated at send time **as each recipient**, so it only discusses data that person can see. **Standard** takes about 30 seconds, **Detailed** up to 2 minutes. Needs the AI extension; briefs count against a daily budget for each tenant, and once it is used up the day's remaining runs go out without a brief. When an administrator sets the budget to 0, the option is not shown. |
 | **Active dates** | Optional start and end dates. After the end date the subscription switches itself off and you get an email. |
 
 ## Send me a test

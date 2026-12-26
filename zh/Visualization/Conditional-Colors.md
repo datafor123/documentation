@@ -1,5 +1,5 @@
 ---
-source: 04f93ee8ed
+source: 2a87c8a9a2
 title: 条件格式
 description: 按数值给表格的单元格或整行着色，在表格、透视表和父子树表格的度量列里加数据条和图标。
 ---

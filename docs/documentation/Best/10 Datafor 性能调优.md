@@ -101,10 +101,6 @@ For HTTPS, caching of static files and long-running requests, put Nginx in front
 
 ## Garbage collection log
 
-To see whether pauses come from garbage collection, add these options to the `CATALINA_OPTS` line of the start script (see [Memory (heap size)](#memory-heap-size)) and restart:
+Since 10.03, the start scripts and the Windows service write a garbage collection log to `bi-server/tomcat/logs/gc.log`, in up to 5 files of 20 MB that are overwritten in turn. To see whether pauses come from garbage collection, compare the times of the long collections in this log with the times of the pauses.
 
-```
--Xloggc:/opt/bi-server/tomcat/logs/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=20M
-```
-
-Use your own installation path. These options are for the bundled Java 8. If the server runs on Java 9 or later, use `-Xlog:gc*:file=/opt/bi-server/tomcat/logs/gc.log` instead: Java 9 and later do not start with some of the Java 8 options (for example `-XX:+PrintGCDateStamps`), and Java 8 does not start with `-Xlog`. No JIT options are needed; Java 8 already enables tiered compilation and compressed object pointers.
+The scripts set the log options themselves, so do not add your own. On the first out-of-memory error they also write a heap dump, `java_pid*.hprof`, to the same folder; leave room on that disk for a file about the size of the heap. No JIT options are needed; Java 8 already enables tiered compilation and compressed object pointers.

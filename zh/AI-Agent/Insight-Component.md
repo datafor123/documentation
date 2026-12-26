@@ -1,5 +1,5 @@
 ---
-source: 3c714ff193
+source: 099cc87ff0
 title: AI 洞察组件
 description: 在报表里添加 AI 洞察按钮，指定它分析哪些组件，并学会查看、切换详细程度和重试洞察结果。
 ---

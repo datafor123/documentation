@@ -1,5 +1,5 @@
 ---
-source: 69115655a8
+source: bfb62f7c6c
 title: 在 Claude 和 ChatGPT 中搭建仪表板
 description: 在 Claude、ChatGPT 或其他 MCP 客户端里用文字描述仪表板，由受控查询生成 Datafor 报表，在对话里预览、修改，到 Datafor 里保存后就是一张实时查询的报表。
 ---

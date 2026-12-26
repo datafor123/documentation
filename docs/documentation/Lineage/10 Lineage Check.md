@@ -30,7 +30,7 @@ The **Problem** column names the object, one line per problem:
 - *Data source "erp" does not exist*: an SQL dataset of a paginated report uses a connection that was deleted. Create the connection again with the same name, or edit the dataset.
 - *Bound model "Retail Sales" was deleted* (metrics): the metric is no longer computed through that model. Restore the model, or bind the metric to a measure in another model.
 
-Reports are sorted by folder, so the copies of one report in different folders sit together. Models are sorted with the most recently modified first: *A recently modified model may just not have reports yet. Check before you delete it.* The system model **Platform Audit**, which the audit dashboards use, is never listed as unused.
+Reports are sorted by folder. Models are sorted with the most recently modified first: *A recently modified model may just not have reports yet. Check before you delete it.* The system model **Platform Audit**, which the audit dashboards use, is never listed as unused.
 
 **Search name or location** filters the current list by name, path and folder (reports) or data source (models). Lists longer than 50 rows are split into pages.
 

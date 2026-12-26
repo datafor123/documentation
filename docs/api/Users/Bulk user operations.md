@@ -98,7 +98,7 @@ The response is an Excel file `user-template.xlsx` with the header row only: the
 
 | | |
 | --- | --- |
-| Method and path | `POST /plugin/datafor-modeler/api/user/uploadFile` |
+| Method and path | `POST /plugin/datafor-modeler/api/user/uploadFile` (existing users are skipped) or `POST /plugin/datafor-modeler/api/user/uploadFile/update` (existing users are updated) |
 | Permission | Administrator |
 | Content type | `multipart/form-data` |
 
@@ -106,7 +106,9 @@ The response is an Excel file `user-template.xlsx` with the header row only: the
 | --- | --- | --- | --- | --- |
 | `file` | form | file | Yes | An `.xlsx` file in the layout of the template or the export. Rows start on line 2; the header row names the columns. |
 
-Each row creates the user, or updates the user if the login name exists. An empty `password` leaves an existing password unchanged; for a new user, fill it in. When the file has a `usertype` or `roles` column, the user's roles are replaced as in [Add or modify a user](/api/Users/Add%20or%20modify%20a%20user/): an empty `roles` cell removes the user's business roles, and an empty `usertype` cell keeps the current user type. The `create_time` and `update_time` columns are ignored.
+A row whose login name does not exist yet creates the user, with the `usertype` and `roles` in the file as in [Add or modify a user](/api/Users/Add%20or%20modify%20a%20user/). A new user needs a `password`.
+
+A row whose login name exists is skipped by `uploadFile`. With `uploadFile/update` (since 11.00), these profile fields are updated when the cell is not blank and differs: `name`, `email`, `company`, `dept`, `title`, `dob`, `mobile` and `description`. An import never changes an existing user's password, user type, roles, `enabled` or `ai_enabled`. The `create_time` and `update_time` columns are ignored.
 
 ```bash
 curl -u admin:password -X POST "http://localhost:28080/datafor/plugin/datafor-modeler/api/user/uploadFile" \
@@ -118,13 +120,13 @@ curl -u admin:password -X POST "http://localhost:28080/datafor/plugin/datafor-mo
   "success": true,
   "code": "200",
   "data": [
-    {"row": 2, "username": "analyst1", "success": true, "msg": ""},
-    {"row": 3, "username": "analyst2", "success": false, "msg": "analyst2@example.com already existed"}
+    {"row": 2, "username": "analyst1", "success": true, "status": "created"},
+    {"row": 3, "username": "analyst2", "success": false, "status": "failed", "code": "EMAIL_IN_USE", "msg": "email already in use"}
   ]
 }
 ```
 
-`data` has one entry per row, with the Excel row number. Before saving anything, the file is checked for empty and duplicate login names (compared case-insensitively). If that check fails, nothing is imported and `data` lists only the rows at fault, each with `"success": false`. A row that fails while saving does not stop the other rows.
+`data` has one entry per row, with the Excel row number and a `status`: `created`, `updated`, `skipped` or `failed`. Before saving anything, the file is checked for empty login names, duplicate login names (compared case-insensitively) and new users without a password. If that check fails, nothing is imported, the response has `"validationFailed": true`, and `data` lists only the rows at fault, each with `"success": false`. A row that fails while saving does not stop the other rows.
 
 ## Errors
 

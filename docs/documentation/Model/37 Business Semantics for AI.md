@@ -87,7 +87,7 @@ An attribute's **Semantic role** (in **Core**) changes how the Agent understands
 - **Time: Year**, **Time: Quarter**, **Time: Month**, **Time: Week** and **Time: Date** set the field's time grain, so that "trend by month", "same period last year" and "month over month" have something to land on. Build the full date hierarchy (Year → Quarter → Month, optionally → Day) and give every level its matching role. See [Time Semantics and Default Time Settings](/documentation/Model/Time-Dimensions-and-Time-Intelligence/).
 - **Geography: Country**, **Geography: State / Province**, **Geography: City**, **Identifier / Code**, **Name / Display name**, **Category**, **Type**, **Segment / Range**, **Status**, **Flag**, **Numeric attribute** and **Sort field** help the Agent judge how a field is used: a code is not a good grouping label, and a status is usually a filter.
 
-Advanced Attribute settings can include **Caption column**, **Source column format**, **Order by**, and **Member formatter**. Make sure a source format matches the stored value.
+Advanced Attribute settings can include **Caption field**, **Source column format**, **Sort field**, and **Member formatter**. Make sure a source format matches the stored value.
 
 **Member formatter** offers **No member formatter** and **Dictionary**. **JavaScript** is offered only when model scripting was enabled by the administrator when the server started; a script runs on the server, so leave it to trusted model authors. On a server without scripting:
 

@@ -1,5 +1,5 @@
 ---
-source: 4fa23e8b6f
+source: e966bf1527
 title: 个人令牌
 description: 已登录的用户查询个人令牌是否开放，为自己签发 JWT，查看自己的令牌并作废其中一个。
 ---
@@ -20,7 +20,7 @@ description: 已登录的用户查询个人令牌是否开放，为自己签发 
 | --- | --- | --- | --- | --- |
 | `name` | body | string | 否 | 用哪条嵌入令牌配置签发。不传（或者不带请求体），用第一条开放了个人令牌的配置。 |
 | `label` | body | string | 否 | 令牌的名称，显示在列表里，最长 64 个字符。默认 `AI client`。 |
-| `expire` | body | integer | 否 | 有效期，单位是秒。最长不超过配置里的过期时间；不传就取配置里的过期时间。 |
+| `expire` | body | integer | 否 | 有效期，单位是秒。最长不超过配置里的登录有效期，也不超过 365 天；不传就取配置里的登录有效期。 |
 
 作废（`POST …/token/personal/revoke`）：
 
@@ -97,7 +97,7 @@ curl -u analyst1:password "http://localhost:28080/datafor/plugin/datafor-modeler
 }
 ```
 
-`status` 有三种：`active`（有效）、`expired`（已过期）、`revoked`（已作废）。`last_used_at` 在用令牌登录时更新，最多每小时更新一次。已作废和已过期的记录保留 90 天。
+`status` 有四种：`active`（有效）、`expired`（已过期）、`revoked`（已作废）、`inactive`（闲置失效）。令牌连续 90 天没有使用就变为 `inactive`，不能再用；从最后一次使用算起，没用过的从签发那天算起。`last_used_at` 在用令牌登录时更新，最多每小时更新一次。已作废、已过期和闲置失效的记录保留 90 天。
 
 作废一个令牌：
 

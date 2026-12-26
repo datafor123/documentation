@@ -1,5 +1,5 @@
 ---
-source: 5914c045ed
+source: 64822fe288
 title: 性能与容量调优
 description: 查清报表慢在哪里，再调整 Datafor、Tomcat 和 JVM 的设置，包括服务器的堆内存大小。
 ---
@@ -101,14 +101,8 @@ Web 连接器在 `bi-server/tomcat/conf/server.xml` 里配置，监听 28080 端
 
 ## 垃圾回收日志
 
-想知道卡顿是不是垃圾回收引起的，在启动脚本的 `CATALINA_OPTS` 那一行（见[内存（堆大小）](#memory-heap-size)）加上这些选项，然后重启：
+10.03 起，启动脚本和 Windows 服务会自动把垃圾回收日志写到 `bi-server/tomcat/logs/gc.log`，最多 5 个文件，每个 20 MB，循环覆盖。想知道卡顿是不是垃圾回收引起的，看日志里耗时较长的回收，时间和卡顿对不对得上。
 
-```
--Xloggc:/opt/bi-server/tomcat/logs/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=20M
-```
-
-路径换成自己的安装路径。
-
-这些选项适用于自带的 Java 8。服务器如果运行在 Java 9 或更高版本上，改用 `-Xlog:gc*:file=/opt/bi-server/tomcat/logs/gc.log`。两种写法不能混用：Java 9 及以上版本遇到某些 Java 8 选项（例如 `-XX:+PrintGCDateStamps`）会启动失败，Java 8 遇到 `-Xlog` 也会启动失败。
+日志选项已经写在脚本里，不要再自己加。第一次内存溢出时，还会在同一个文件夹里生成堆转储 `java_pid*.hprof`，这块磁盘要留出和堆内存差不多大的空间。
 
 JIT 相关的选项不用加，Java 8 默认就启用了分层编译和压缩对象指针。

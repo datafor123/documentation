@@ -33,6 +33,8 @@ For a dynamically selected label, use the same business field as the controlling
 | More than three members | The first three names followed by "…", for example *North China, East China, South China…*. The total is not shown. |
 | No rows | The empty-data message, see [Empty data and errors](/documentation/Visualization/Empty-Data-and-Errors/). |
 
+With **List multiple values** off, only the first member is shown, however many match.
+
 Hovering the text shows the listed names. Names are shown as plain text, even if they contain HTML. When the component cross-filters other components or links to another page, it passes only the first member.
 
 ![Dimension field in Preview with Region and no filter: the first three regions followed by …](../images/current/dimension-field-multi.jpg)
@@ -45,6 +47,7 @@ Hovering the text shows the listed names. Names are shown as plain text, even if
 | **Main value › Font** | Size, color, bold, italic of the value. | 28 px |
 | **Main value › Align** | Horizontal alignment. | Left |
 | **Main value › Text wrap** | Wraps long names onto several lines. | On |
+| **Main value › List multiple values** | Lists the first three members when several match. Off: shows only the first one. | On; off in reports from before 10.00, which showed only the first member |
 | **Empty data** | Message when no row matches. | Page setting |
 
 Give long product or store names enough width. Do not design the report as though a single value is guaranteed unless the filters enforce that. Avoid a specific region name as the empty-data text, because it could imply that a filter is active when no data matches.

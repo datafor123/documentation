@@ -25,7 +25,7 @@ The tree column header lists every level, joined with " / ": *Category L1 / Cate
 
 ## Long levels: Show more
 
-When **Style › Default expand level** is **None**, the first level and each expanded node load **1,000 members at a time**. A **Show more (1,000 of 3,452 shown)** row at the end loads the next batch. A parent whose children are not all loaded is not shown as fully selected. Exports are not limited.
+When **Style › Default expanded levels** is **None**, the first level and each expanded node load **1,000 members at a time**. A **Show more (1,000 of 3,452 shown)** row at the end loads the next batch. A parent whose children are not all loaded is not shown as fully selected. Exports are not limited.
 
 ## List or dropdown
 
@@ -42,7 +42,7 @@ When **Style › Default expand level** is **None**, the first level and each ex
 | --- | --- | --- |
 | **Show** | Style › Header | Show or hide the header row. |
 | **Fit columns to width** | Style › Grid | On for new filters: columns widen to fill the component; columns you resized keep their width. |
-| **Default expand level** | Style | How many levels are expanded when the report opens. |
+| **Default expanded levels** | Style | How many levels are expanded when the report opens. |
 | Row height, fonts, colors | Style › Grid, Content | As in the [Tree table](/documentation/Visualization/Hierarchy-Table/). |
 
 ## Reader actions
