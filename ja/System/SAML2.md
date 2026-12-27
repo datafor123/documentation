@@ -1,5 +1,5 @@
 ---
-source: 9b00f63443
+source: 4e5d2e3238
 title: SAML2認証
 description: SAML 2.0のIDプロバイダー経由でDataforにログインできるようにする、シングルサインオン画面での設定を説明します。
 ---
@@ -29,8 +29,8 @@ Dataforは、`pentaho-solutions/system/server.properties`の`fully-qualified-ser
 | ID プロバイダー (IdP) | **IdP SSO URL** * | IdPのシングルサインオンURL。例：`https://login.microsoftonline.com/<tenant-id>/saml2` | 空の間、カードに**未設定**と表示されます。 |
 | ID プロバイダー (IdP) | **IdP エンティティ ID** * | IdPのエンティティID。例：`https://sts.windows.net/<tenant-id>/` | |
 | ID プロバイダー (IdP) | **IdP 署名証明書** * | IdPがレスポンスの署名に使うX.509証明書。 | `-----BEGIN CERTIFICATE-----`と`-----END CERTIFICATE-----`の行も含めて貼り付けます。 |
-| サービスプロバイダー (SP) | **SP エンティティ ID** * | IdPに登録したDataforのエンティティID。例：`bi` | IdPの設定と一致させます。 |
-| サービスプロバイダー (SP) | **許容する時刻のずれ** * | DataforとIdPの時刻のずれをどこまで許容するか（分）。例：`2` | |
+| サービスプロバイダー (SP) | **SP エンティティ ID** * | IdPに登録したDataforのエンティティID。例：`bi` | IdPの設定と一致させます。レスポンスのオーディエンスがこのエンティティIDでない場合、Dataforはログインを拒否します。 |
+| サービスプロバイダー (SP) | **許容する時刻のずれ** * | DataforとIdPの時刻のずれをどこまで許容するか（分）。例：`2` | SAMLレスポンスが有効期間内かどうかの判定に使います。`0`は`2`として扱われます。 |
 | ユーザー属性のマッピング | **ユーザー名属性** * | ユーザー名が入っているアサーションの属性。例：`http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name` | どの属性ステートメントからも読み取ります。`xs:string`型でも型なしのテキストでもかまいません。 |
 | ユーザー属性のマッピング | **メール属性** | メールアドレスが入っている属性。例：`http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` | |
 | ユーザー属性のマッピング | **名前属性** | 氏名が入っている属性。例：`http://schemas.microsoft.com/identity/claims/displayname` | |
@@ -39,6 +39,8 @@ Dataforは、`pentaho-solutions/system/server.properties`の`fully-qualified-ser
 | 新規ユーザー | **初回サインイン時にユーザーを自動作成** | 選択すると、IdPのユーザーが初めてログインしたときにDataforのユーザーを自動作成します。 | |
 | 新規ユーザー | **既定のユーザータイプ** | 自動作成するユーザーのユーザー種別。例：`Reader` | **初回サインイン時にユーザーを自動作成**を選択したときだけ設定できます。 |
 | 新規ユーザー | **既定のロール** | 自動作成するユーザーに割り当てるロール（1つ以上）。 | 同上 |
+
+Dataforが受け付けるのは、IdPの証明書で署名され、有効期間内で、オーディエンスが**SP エンティティ ID**と一致し、まだ使われていないSAMLレスポンスだけです。
 
 ## 3. 保存とテスト
 
@@ -55,6 +57,7 @@ Dataforは、`pentaho-solutions/system/server.properties`の`fully-qualified-ser
 | SAMLレスポンスが拒否される | **IdP SSO URL**、**IdP エンティティ ID**、**IdP 署名証明書**のいずれかが間違っている | IdPのメタデータから値をコピーし直します。証明書は、BEGINとENDの行も含めて全体を貼り付けます。 |
 | IdPがDataforを認識しない | **SP エンティティ ID**が、IdPに登録した値と異なる | 両方に同じエンティティIDを設定します。 |
 | IdPで、応答URLが無効というエラーが出る | IdPに登録したACS URLがDataforのものではない | ユーザーが実際に使うアドレスで、`https://your-server/datafor/saml/consumer`を登録します。 |
-| 時刻に関するエラーでログインに失敗する | DataforとIdPの時刻がずれている | サーバーの時刻を同期するか、**許容する時刻のずれ**を大きくします。 |
+| ログインしようとすると、毎回Dataforのログインページに戻る | レスポンスが拒否されている（証明書が違う、有効期限が切れている、別のエンティティID宛てに発行されている） | `tomcat/logs/datafor.log`で`SAML sign-in refused`を検索します。その行に理由が書かれています。 |
+| ログに、アサーションが期限切れ、またはまだ有効でないと記録される | DataforとIdPの時刻がずれている | サーバーの時刻を同期するか、**許容する時刻のずれ**を大きくします。 |
 | ユーザー名、メールアドレス、氏名が取得できない | 属性名がアサーションと合っていない | **ユーザー名属性**、**メール属性**、**名前属性**を、IdPが送るクレームと照合します。 |
 | 初回ログイン時にDataforのユーザーが作成されない | **初回サインイン時にユーザーを自動作成**がオフ | 選択して**既定のユーザータイプ**と**既定のロール**を設定し、保存します。 |

@@ -1,5 +1,5 @@
 ---
-source: 3106b78021
+source: dbf787e9ba
 title: 命令行工具
 description: 用 import-export 脚本在服务器之间复制报表文件夹，用 encr 生成配置文件里的混淆密码。
 ---
@@ -66,7 +66,7 @@ Windows 上选项相同，换成 `import-export.bat`，每条命令写在一行�
 
 脚本会输出一行，以 `Encrypted ` 开头。把整行复制过去替换旧值，开头的单词和后面的空格都要保留，然后重启 Datafor。
 
-- 只有原来的值就以 `Encrypted ` 开头，才能这样替换。其他设置会把整行原样当成密码，导致登录失败。
+- 只有在 `repository.conf` 里，或者原来的值就以 `Encrypted ` 开头时，才能这样写。其他设置会把整行原样当成密码，导致登录失败。
 - 混淆只能避免密码让人一眼看到，起不到保护作用。拿到这个值的人都能还原出密码，所以要限制谁能读取这个文件。
 
 相关主题：[升级 Datafor](/documentation/Setup/Upgrading-Datafor/) · [备份和还原](/documentation/System/backup/)

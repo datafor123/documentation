@@ -1,5 +1,5 @@
 ---
-source: df75d214e3
+source: 482475ba83
 title: Mapas GeoJSON
 description: Mantenga los mapas GeoJSON que usan el Mapa coroplético y el mapa base Contornos de regiones del Mapa de marcadores y del Mapa de calor - añada mapas y submapas, suba archivos GeoJSON y defina alias de mapas y regiones y centros de región.
 ---
@@ -65,9 +65,9 @@ Cuando un usuario profundiza en una región, el Mapa coroplético y el Mapa de m
 ## Subir el archivo GeoJSON
 
 1. En el mapa, haga clic en **Configurar archivo GeoJSON**.
-2. Haga clic en **Subir archivo** y elija un archivo `.json` o `.geojson`. No debe superar 1 MB.
+2. Haga clic en **Subir archivo** y elija un archivo `.json` o `.geojson`. No debe superar 5 MB (1 MB en la 11.00 y versiones anteriores).
 
-   <div align="left"><img src="./images/geojson-set-file.png" alt="Cuadro Configurar archivo GeoJSON con el botón Subir archivo y el límite de 1 MB" width="520px" /></div>
+   <div align="left"><img src="./images/geojson-set-file.png" alt="Cuadro Configurar archivo GeoJSON con el botón Subir archivo y el límite de 5 MB" width="520px" /></div>
 
 3. Haga clic en **Guardar**. La vista del mapa muestra los límites del archivo subido.
 

@@ -1,5 +1,5 @@
 ---
-source: 9b00f63443
+source: 4e5d2e3238
 title: SAML2 认证
 description: 在单点登录设置页面配置 SAML 2.0，让用户通过 SAML 2.0 身份提供方登录 Datafor。
 ---

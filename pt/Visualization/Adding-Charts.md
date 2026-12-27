@@ -1,5 +1,5 @@
 ---
-source: 0699dce0d7
+source: 0b2b1cd428
 title: Adicionar componentes
 description: Adicione componentes pelo painel Visualizações, preencha-os com campos do painel Modelo de análise arrastando ou clicando, escolha e troque o modelo, mova campos entre caixas e mude o tipo do gráfico.
 ---
@@ -26,7 +26,7 @@ Clique em uma parte vazia da tela e abra **Componentes** no painel Visualizaçõ
 | Mapas | Mapa coroplético, Mapa de imagem, Mapa de marcadores, Mapa de calor |
 | Outros | Radar, Nuvem de palavras, Imagem dinâmica, Gráfico de Gantt |
 
-**Assistentes**: Texto, Texto formatado, Imagem, Ícone, Forma, Linha, Botão de ação, Página web, Insight de IA, Abas. **Filtros**: Menu suspenso, Caixa de lista, Grupo de botões, Rádio / Caixa de seleção, Filtro de tabela hierárquica, Data, Controle deslizante numérico, Paginação, Busca, Botão de filtros. **Painel de parede**: [Lista rolante](/documentation/Visualization/Wallboard/#scroll-list), [Relógio](/documentation/Visualization/Wallboard/#clock).
+**Assistentes**: Texto, Texto formatado, Imagem, Ícone, Forma, Linha, Botão de ação, Página web, Insight de IA, Abas. **Filtros**: Menu suspenso, Caixa de lista, Grupo de botões, Rádio / Caixa de seleção, Filtro de tabela hierárquica, Data, Controle deslizante numérico, Paginação, Busca, Botão de filtros. **Painel de parede**: [Lista rolante](/documentation/Visualization/Wallboard/#scroll-list), [Relógio](/documentation/Visualization/Wallboard/#clock). Quando o administrador publica [componentes de gráfico personalizados](/documentation/Advanced/Custom-Chart-Components/), aparece uma quinta seção, **Personalizado**.
 
 ### Colocar um componente na página
 

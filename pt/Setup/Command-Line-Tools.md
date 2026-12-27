@@ -1,5 +1,5 @@
 ---
-source: 3106b78021
+source: dbf787e9ba
 title: Ferramentas de linha de comando
 description: Copie pastas de relatórios de um servidor para outro por script, com o import-export, e gere senhas ofuscadas para arquivos de configuração, com o encr.
 ---
@@ -66,7 +66,7 @@ Alguns arquivos de configuração guardam as senhas na forma `Encrypted 2be98afc
 
 O script mostra uma linha que começa com `Encrypted `. Copie a linha inteira, com essa palavra e o espaço que vem depois dela, no lugar do valor antigo e reinicie o Datafor.
 
-- Faça isso só onde o arquivo já tem um valor que começa com `Encrypted `. Outras configurações leem o texto como está, e o login falharia.
+- Faça isso só no `repository.conf` ou onde o arquivo já tem um valor que começa com `Encrypted `. Outras configurações leem o texto como está, e o login falharia.
 - A ofuscação esconde a senha de um olhar de passagem, mas não a protege. Quem tem o valor consegue recuperar a senha; por isso, restrinja quem pode ler o arquivo.
 
 Veja também: [Atualizar o Datafor](/documentation/Setup/Upgrading-Datafor/) · [Backup e restauração](/documentation/System/backup/)

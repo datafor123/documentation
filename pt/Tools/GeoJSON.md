@@ -1,5 +1,5 @@
 ---
-source: df75d214e3
+source: 482475ba83
 title: Mapas GeoJSON
 description: Mantenha os mapas GeoJSON usados pelo mapa coroplético e pelo mapa base Contornos das regiões do mapa de marcadores e do mapa de calor - adicione mapas e submapas, envie arquivos GeoJSON, defina aliases de mapas e regiões e o centro das regiões.
 ---
@@ -65,9 +65,9 @@ A lista de **Adicionar Submapa** vem do arquivo GeoJSON do mapa pai. Por isso, u
 ## Enviar o arquivo GeoJSON
 
 1. No mapa, clique em **Definir arquivo GeoJSON**.
-2. Clique em **Enviar arquivo** e escolha um arquivo `.json` ou `.geojson`. Ele não pode passar de 1 MB.
+2. Clique em **Enviar arquivo** e escolha um arquivo `.json` ou `.geojson`. Ele não pode passar de 5 MB (1 MB na 11.00 e em versões anteriores).
 
-   <div align="left"><img src="./images/geojson-set-file.png" alt="Janela Definir arquivo GeoJSON com o botão Enviar arquivo e o limite de 1 MB" width="520px" /></div>
+   <div align="left"><img src="./images/geojson-set-file.png" alt="Janela Definir arquivo GeoJSON com o botão Enviar arquivo e o limite de 5 MB" width="520px" /></div>
 
 3. Clique em **Salvar**. A visualização mostra as fronteiras do arquivo enviado.
 

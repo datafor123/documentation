@@ -1,5 +1,5 @@
 ---
-source: 0a3287eca0
+source: 8e4d04b6a7
 title: 备份和还原
 description: 手动或按计划备份 Datafor，上传和下载备份包，用备份还原系统，并设置备份保留多久。
 ---
@@ -34,7 +34,7 @@ description: 手动或按计划备份 Datafor，上传和下载备份包，用�
 
 ### 资料库在自己的 PostgreSQL 服务器上
 
-按[资料库分离部署指南](/documentation/Setup/Repository-Separation-Deployment-Guide/)部署的，只要 `tomcat/conf/server.xml` 里的五个数据库有一个不在内置 PostgreSQL 上，Datafor 就不再备份和还原**内容与设置**，这些数据库要用数据库服务器自己的工具备份。
+按[资料库分离部署指南](/documentation/Setup/Repository-Separation-Deployment-Guide/)部署的，只要 `repository.conf`（11.00 及更早版本是 `tomcat/conf/server.xml`）里的五个数据库有一个不在内置 PostgreSQL 上，Datafor 就不再备份和还原**内容与设置**，这些数据库要用数据库服务器自己的工具备份。
 
 这时页面顶部会给出说明，**立即备份**和计划对话框里都不能选**内容与设置**。已有的计划如果包含这一项，运行时会跳过，状态下面显示“已跳过内容与设置（配置库在外部）”。**程序文件**和**上传的数据文件**仍然照常备份。
 

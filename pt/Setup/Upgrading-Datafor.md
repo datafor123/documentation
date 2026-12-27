@@ -1,5 +1,5 @@
 ---
-source: 47b42326d6
+source: 4b6e80377a
 title: Atualizar o Datafor
 description: Faça backup, aplique o pacote de atualização, refaça as configurações que ele sobrescreve, conclua as etapas de cada versão que você pular e confira o resultado.
 ---
@@ -13,8 +13,9 @@ Uma instalação existente é atualizada no próprio lugar com um pacote de atua
 1. **Leia as notas de atualização** da versão, por exemplo as [notas da versão 11.00](/release/11.00/#upgrade-notes). Elas listam as mudanças de comportamento e as etapas que só valem para aquela versão.
 2. **Crie um backup** com **Conteúdo e configurações** selecionado e baixe-o para outro computador (veja [Backup e restauração](/documentation/System/backup/)). Se o repositório roda no seu próprio servidor PostgreSQL ([Mover o repositório para o seu PostgreSQL](/documentation/Setup/Repository-Separation-Deployment-Guide/)), faça também o backup desses bancos com as suas ferramentas.
 3. **Copie dois arquivos do Agente de IA** para um lugar seguro: `bi-server/ai-agent/instance-secrets.env` e `bi-server/ai-agent/.env`. Nenhum backup do Datafor os inclui. O `instance-secrets.env` guarda a chave que criptografa as chaves de API dos modelos de linguagem gravadas no banco de dados; sem ele, um sistema restaurado não consegue lê-las. O `.env` guarda as suas configurações do Agente de IA, como `DATABASE_URL`, as chaves `MCP_*` e `AI_AGENT_DISPATCH_WORKERS`.
-4. **Anote o que você mudou nos arquivos que o pacote substitui** (seção 3): o heap Java no script de início, as conexões com o banco de dados, senhas e portas no `server.xml` e qualquer outro arquivo de `pentaho-solutions/system` editado à mão.
-5. **Tenha em mãos todos os componentes do pacote de atualização.** Instale-os juntos: vários recursos precisam que as partes do navegador e do servidor sejam da mesma versão, e um mecanismo antigo não funciona com um plugin mais novo.
+4. **Anote o que você mudou nos arquivos que o pacote substitui** (seção 3): o heap Java no script de início, as portas e outras configurações do `server.xml` e qualquer outro arquivo de `pentaho-solutions/system` editado à mão.
+5. **Se o repositório roda no seu próprio servidor PostgreSQL e você vai atualizar para a 11.00 ou uma versão anterior**, copie também os arquivos que guardam as conexões dele, listados em [Mover o repositório para o seu PostgreSQL](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server). O pacote os substitui. As versões posteriores guardam as conexões no `repository.conf`, que nenhum pacote substitui.
+6. **Tenha em mãos todos os componentes do pacote de atualização.** Instale-os juntos: vários recursos precisam que as partes do navegador e do servidor sejam da mesma versão, e um mecanismo antigo não funciona com um plugin mais novo.
 
 ## 2. Aplicar o pacote de atualização
 
@@ -67,6 +68,8 @@ docker restart datafor-ee
 
 Sobre o contêiner em si, veja [Implantar o Datafor com Docker](/documentation/Setup/Deploying-Datafor-Using-Docker/).
 
+**Se a atualização parar com a mensagem "The repository connections of this installation do not agree"** (as conexões do repositório não coincidem entre si), nada foi alterado e a versão antiga volta a iniciar. Siga a seção [Atualizações de Mover o repositório para o seu PostgreSQL](/documentation/Setup/Repository-Separation-Deployment-Guide/#_6-upgrades).
+
 ## 3. Refazer as suas configurações
 
 O pacote substitui os arquivos inteiros; não mescla as suas mudanças neles. Entre os substituídos estão os scripts `start-server.*`, `set-env.*`, `import-export.*` e `encr.*`, o `tomcat/conf/server.xml`, o `tomcat/webapps/datafor/WEB-INF/web.xml`, tudo o que está em `tomcat/webapps/datafor/WEB-INF/classes/` (inclusive o `log4j2.xml`) e arquivos de `pentaho-solutions/system`, como `pentaho.xml`, `applicationContext-spring-security*.xml` e as pastas dos plugins, com os respectivos `settings.xml` e `datafor/mondrian.properties`. Confira cada arquivo que você mudou à mão.
@@ -76,7 +79,8 @@ Os arquivos substituídos ficam em `bi-server/update/backup<time stamp>/`, na me
 | O que você pode ter mudado | Arquivo | Depois da atualização |
 | --- | --- | --- |
 | Heap Java (`-Xms`/`-Xmx` em `CATALINA_OPTS`) | `start-server.sh` ou `start-server.bat` | Defina os valores de novo. |
-| Conexões do repositório, senhas, portas, `RemoteIpValve` | `tomcat/conf/server.xml` | Copie as suas configurações de `<Resource>`, `<Connector>` e `<Valve>` para o arquivo novo. Sem isso, um [repositório separado](/documentation/Setup/Repository-Separation-Deployment-Guide/) volta a ser trocado pelo banco integrado, e uma [configuração com proxy](/documentation/Setup/Deploying-Datafor-Behind-Nginx/) deixa de tratar os cabeçalhos encaminhados. |
+| Conexões do repositório | Depois da 11.00: `repository.conf`. Até a 11.00: `tomcat/conf/server.xml` e [outros arquivos](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server) | No `repository.conf`, nada: o pacote não traz esse arquivo. Ao atualizar para a 11.00 ou uma versão anterior, coloque as suas conexões de volta nos arquivos novos antes que alguém entre; sem isso, o Datafor volta a usar o banco integrado. |
+| Portas, `RemoteIpValve` | `tomcat/conf/server.xml` | Copie as suas configurações de `<Connector>` e `<Valve>` para o arquivo novo. Sem isso, uma [configuração com proxy](/documentation/Setup/Deploying-Datafor-Behind-Nginx/) deixa de tratar os cabeçalhos encaminhados. |
 | Padrões do pool de conexões, propriedades do mecanismo | `pentaho-solutions/system/pentaho.xml`, `pentaho-solutions/system/datafor/mondrian.properties` | Defina os seus valores de novo. |
 | Segredo compartilhado do Agente de IA, Agente de IA em outro servidor | `-Ddatafor.agent.secret` em `CATALINA_OPTS`, no `start-server.sh` ou `start-server.bat` | Acrescente a opção de novo ou passe o valor para a variável de ambiente `DATAFOR_AGENT_SECRET`, que as atualizações não alteram. Se o Agente de IA roda no mesmo servidor, não é preciso fazer nada: o Datafor lê o valor em `ai-agent/instance-secrets.env`. Desde a versão 10.01, o `<agent-secret>` do `settings.xml` do modelador é ignorado ([Segredo compartilhado do Agente de IA](/documentation/AI-Agent/Agent-Shared-Secret/#_7-upgrading-from-10-00)). |
 | Configurações do Agente de IA | `ai-agent/.env` | Desde a versão 10.03, o pacote não contém o `.env` e nunca substitui o seu; só atualiza o modelo de arquivo `ai-agent/.env.example`. Antes da versão 10.03, o pacote podia alterar o `.env` (nesse caso, ele aparecia no `change-list.md`): compare-o com a sua cópia e restaure as suas configurações. |
@@ -164,7 +168,7 @@ Ao atualizar para a versão 10.00, faça também o que segue. A lista completa d
 ## 9. Conferir a atualização
 
 1. Procure erros da atualização e da inicialização na saída da atualização (`tomcat/logs/catalina.out` no Linux, o console do servidor no Windows) e no log do servidor, `tomcat/logs/datafor.log` (`pentaho.log` antes da versão 11.00).
-2. Entre como administrador. Abra alguns relatórios e modelos e confira se eles mostram dados. Se o seu conteúdo sumiu e só aparece o de exemplo, o Datafor está conectado ao banco integrado: refaça as suas configurações no `server.xml` (seção 3).
+2. Entre como administrador. Abra alguns relatórios e modelos e confira se eles mostram dados. Se o seu conteúdo sumiu e só aparece o de exemplo, o Datafor está conectado ao banco integrado: confira as conexões do repositório (seção 3).
 3. Execute `curl -i http://127.0.0.1:28081/ai/health` no servidor. `HTTP/1.1 200` indica que o Agente de IA está pronto; em um `503`, o corpo da resposta informa a causa. Para o serviço de renderização, execute `curl http://127.0.0.1:38082/health`; ele responde `"ok":true`. Depois, envie um teste de uma assinatura de painel para você (**Assinar › Enviar um teste para mim**) e confira se ele traz uma captura de tela.
 4. Abra **Agente de IA › LLM** e confira se **Atribuições** mostra **16/16 atribuídos**.
 5. Se **Revisão do painel**, **Resumo do modelo** ou **Sugestões de perguntas** não tem atribuição própria, teste esse recurso com um usuário que não seja administrador. Um erro de modelo nesse teste aponta para o segredo compartilhado.

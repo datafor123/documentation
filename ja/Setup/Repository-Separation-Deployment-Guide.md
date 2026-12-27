@@ -1,38 +1,107 @@
 ---
-source: 730f087d47
+source: 0a99c0748a
 title: リポジトリ分離構成のデプロイ
-description: Dataforのリポジトリデータベースを組み込みのPostgreSQLから自社のPostgreSQLサーバーへ移し、DataforとAIエージェントの接続先を変更する方法を説明します。
+description: 1つのファイルと1つのコマンドで、Dataforのリポジトリデータベースを組み込みのPostgreSQLから自社のPostgreSQLサーバーへ移す方法を説明します。
 ---
 
 # リポジトリ分離構成のデプロイ
 
-Dataforは、リポジトリ（レポート、モデル、ユーザー、権限、スケジュール、AIエージェントのデータ）を、ポート`25432`で動作する組み込みのPostgreSQLサーバーに保存しています。このページでは、リポジトリのデータベースを自社で管理するPostgreSQLサーバーに移し、DataforとAIエージェントの接続先を切り替えます。手順は、既存の環境でも新規の環境でも同じです。新規の環境では、まず組み込みのデータベースのままDataforを1回起動し、データベースを初期化してから始めてください。
+Dataforは、リポジトリ（レポート、モデル、ユーザー、権限、スケジュール、AIエージェントのデータ）を、ポート`25432`で動作する組み込みのPostgreSQLサーバーに保存しています。このページでは、リポジトリを自社で管理するPostgreSQLサーバーに移します。新しい接続設定を1つのファイルに書いてコマンドを1回実行すると、データベースの作成、データのコピー、Dataforの接続先の切り替えまで行われます。
 
-> **重要**：最初に**フルバックアップ**を取り（[バックアップと復元](/documentation/System/backup/)を参照）、「4. DataforとAIエージェントの接続先を変更する」で編集するファイルは、すべてコピーを残してください。
+> `repository.conf`ファイルと`move-repository`コマンドは、11.00より後のバージョンで使えます。11.00以前では、先にアップグレードするか、[セクション7](#_7-11-00-and-earlier-move-by-hand)の手順に従ってください。
 
 ## 1. 移動の対象
 
-| データベース | 組み込み環境のアカウント | 使用箇所 |
+| データベース | 保存されている内容 | 組み込み環境のアカウント |
 | --- | --- | --- |
-| `hibernate` | `hibuser` | `server.xml`の`jdbc/Hibernate`、`postgresql.hibernate.cfg.xml` |
-| `quartz` | `pentaho_user` | `jdbc/Quartz`（スケジュール） |
-| `jackrabbit` | `jcr_user` | `jdbc/jackrabbit`、Jackrabbitリポジトリのファイル（レポート、モデルなどのコンテンツ） |
-| `datafor` | `postgres` | `jdbc/datafor_modeler_auth`、`applicationContext-spring-security-jdbc.properties`（ユーザーとロール）、AIエージェント（`DATABASE_URL`） |
-| `upload` | `upload` | `jdbc/datafor_repository` |
+| `hibernate` | プラットフォームのユーザー設定 | `hibuser` |
+| `quartz` | スケジュール | `pentaho_user` |
+| `jackrabbit` | レポート、モデル、データソース接続、フォルダーと、それぞれの権限 | `jcr_user` |
+| `datafor` | ユーザー、ロール、データ権限、AIエージェントのデータ | `postgres` |
+| `upload` | ユーザーがアップロードしたデータ | `upload` |
 
-サンプルデータベース`foodmart`は業務データで、リポジトリの一部ではありません。レポートで使っている場合にだけ移動してください。
+5つのデータベースはまとめて移動します。サンプルデータベース`foodmart`は業務データなので、移動しません。
 
 **業務データは別のサーバーに置いてください。** 10.00以降、リポジトリデータベースに到達できるデータベースアカウントを使う接続では、管理者以外の作成者がSQLビュー、条件、式を書くと、`SQL_FRAGMENT_FORBIDDEN`または`SQL_EXECUTE_FORBIDDEN`になります。業務データは別のPostgreSQLインスタンスに置くか、リポジトリデータベースへの権限がないレポート用アカウントで接続してください。
 
-## 2. 要件
+## 2. 事前に用意するもの
 
-- Dataforサーバーから接続できるPostgreSQLサーバー。プライベートネットワーク経由の接続をお勧めします。バージョンは、組み込みのPostgreSQL以降にしてください。組み込みのバージョンは、`bi-server/pgsql/bin/postgres --version`（Linux）または`bi-server\postgresql\bin\postgres.exe --version`（Windows）で確認できます。
-- 以下の手順で使う、そのサーバーのスーパーユーザーアカウント。
-- DataforとAIエージェントが停止していること（各プラットフォームのインストールガイドを参照）。
+- Dataforサーバーから接続できるPostgreSQLサーバー。プライベートネットワーク経由の接続をお勧めします。メジャーバージョンは、組み込みのPostgreSQL以降にしてください（コマンドが確認します）。PostgreSQL 15と17で動作を確認しています。
+- そのサーバーでアカウントとデータベースを作成できる管理者アカウント。スーパーユーザーである必要はなく、クラウドデータベースの管理者アカウントも使えます。用意できない場合は、5つのアカウントとデータベースの作成をデータベース管理者に依頼してください。文字エンコーディングは`UTF8`とし、各アカウントをそれぞれのデータベースの所有者にします。
+- Dataforを誰も使わない時間帯。データのコピー中はDataforが停止します。所要時間の目安は数分ですが、アップロードされたデータが多いと長くなります。
+- バックアップ（[バックアップと復元](/documentation/System/backup/)を参照）。
 
-## 3. データベースをコピーする
+## 3. リポジトリを移動する
 
-### 3.1 組み込みのデータベースをダンプする
+**1. 新しい接続設定を書く。** `bi-server`フォルダーで`repository.conf`を`repository-new.conf`という名前でコピーし、5つの接続をすべて書き換えます。例：
+
+```ini
+jackrabbit.url=jdbc:postgresql://db.example.com:5432/jackrabbit
+jackrabbit.username=jcr_user
+jackrabbit.password=your-own-password
+```
+
+- パスワードは、推測されにくい独自のものにしてください。アカウントとデータベースは、まだ作成されていなくてもかまいません。
+- `datafor`には、`postgres`ではなく、`datafor_owner`のような専用のアカウントを使います。
+- 値は書いたとおりに読み取られます。特殊文字を引用符で囲んだり、エスケープしたりしないでください。
+- 接続を暗号化する場合は、各`url`の末尾に`?sslmode=require`を付けます。
+
+**2. コマンドを実行する。** Dataforが起動している状態で、Dataforの起動に使っているOSアカウントで実行します。Linuxの場合：
+
+```bash
+cd /opt/bi-server
+sh move-repository.sh
+```
+
+Windowsでは、コマンドプロンプトの`bi-server`フォルダーで実行します。
+
+```bat
+move-repository.bat
+```
+
+アカウントやデータベースがまだない場合は、管理者アカウントの入力を求められ、足りないものが作成されます。入力したパスワードは保存されません。既存のアカウントやデータベースが変更されることはありません。
+
+続いて、コマンドは新しいサーバーを確認します。問題があればその内容が表示され、Dataforは動作し続けます。問題がなければ、Dataforを停止して5つのデータベースをコピーし、すべてのテーブルの行数を照合します。その後、新しい接続設定を`repository.conf`に書き込み、Dataforを起動し直します。
+
+**コピーに失敗した場合**は、新しいデータベースが空の状態に戻され、Dataforは元どおり組み込みのデータベースで起動します。原因を取り除いてから、もう一度実行してください。
+
+ログは`bi-server/backup/move-repository-<time stamp>.log`に保存されます。
+
+## 4. 結果を確認する
+
+1. 管理者でログインします。**公開**フォルダーのレポートとモデルを開き、データが表示されることを確認します。
+2. AIエージェントを確認します。`curl -i http://127.0.0.1:28081/ai/health`が`200`を返せば正常です。
+3. データベースサーバー側のツールで、5つのデータベースのバックアップを設定します。移動後にDataforがバックアップするのは、アプリケーションファイルとアップロードされたデータファイルだけです（[バックアップと復元](/documentation/System/backup/)を参照）。
+
+**元に戻すには**、Dataforを停止し、`repository.conf.bak`を`repository.conf`に上書きコピーしてから起動します。組み込みのデータベースには、移動した時点までの内容がすべて残っています。移動後の変更は、新しいサーバーにだけあります。
+
+`start-server`を実行すると、組み込みのデータベースも引き続き起動しますが、もう使われていません。
+
+## 5. 後からアドレスやパスワードを変更する
+
+`repository.conf`を編集し、Dataforを再起動します。このファイルは、Dataforと、同じサーバーにあるAIエージェントの両方が読み取ります。
+
+- AIエージェントが別のサーバーにある場合、このファイルは読み取られません。そのサーバーの`ai-agent/.env`に、`postgresql+asyncpg://datafor_owner:<password>@db.example.com:5432/datafor`のように`DATABASE_URL`を設定します。パスワードの特殊文字はURLエンコードします（`@`は`%40`）。
+- 変更後にDataforが起動しない場合は、`tomcat/logs/catalina.out`（Linux）またはサーバーのコンソール（Windows）で`repository database`を探します。メッセージに、データベース、アドレス、アカウント、原因が書かれています。Dataforが自動的に組み込みのデータベースに切り替わることはありません。
+- `repository.conf`にはパスワードが含まれます。読み取れるユーザーを制限してください。パスワードは[難読化した形](/documentation/Setup/Command-Line-Tools/#obfuscate-a-password-with-encr)でも書けます。
+
+## 6. アップグレード
+
+アップデートパッケージが`repository.conf`を置き換えることはないため、アップグレード後も分離したリポジトリに接続したままです。
+
+11.00以前から初めてアップグレードすると、その時点で使われている接続設定をもとに、このファイルが作成されます。手作業でリポジトリを分離した環境（セクション7）でも同じです。その後、AIエージェントが同じサーバーにあり、`ai-agent/.env`に`DATABASE_URL`の行がある場合は、その行を削除してください。これで、接続設定の置き場所は`repository.conf`だけになります。
+
+**アップデートが「The repository connections of this installation do not agree」と表示して停止した場合**、何も変更されていません。以前のアップデートで、一部のファイルだけが組み込みのデータベースに戻り、残りのファイルは自社のサーバーを指したままになっています。そのため、コンテンツが2つのデータベースに分かれている可能性があります。メッセージには、各ファイルとその接続先のアドレスが表示されます。
+
+1. 最新のデータがどちらのデータベースにあるかを調べます。新しいレポート、ユーザー、AIエージェントとの会話を確認してください。両方のサーバーに必要なコンテンツがある場合は、作業を進める前にDataforのサポートにお問い合わせください。
+2. `bi-server`フォルダーに`repository.conf`を作成し、使用する接続設定を書きます。セクション3と同じく5つです。
+3. アップデートパッケージは、起動のたびに起動スクリプトがファイル名を変更します。`bi-server/update`にもう一度入れてから、Dataforを起動します。
+
+## 7. 11.00以前：手作業で移動する
+
+これらのバージョンには`repository.conf`がなく、接続設定は複数のファイルに分かれています。新規の環境では、まず組み込みのデータベースのままDataforを1回起動し、データベースを初期化してください。次に、バックアップを取り、編集するファイルのコピーをすべて残してから、DataforとAIエージェントを停止します。以下の手順では、新しいサーバーのスーパーユーザーアカウントを使います。
+
+### 7.1 組み込みのデータベースをダンプする
 
 組み込みのデータベースだけを起動し、付属のツールで5つのデータベースをダンプします。Linuxでは、`biadmin`で次のコマンドを実行します。
 
@@ -53,7 +122,7 @@ for %d in (hibernate quartz jackrabbit datafor upload) do postgresql\bin\pg_dump
 postgresql\bin\pg_ctl.exe -D postgresql\data stop
 ```
 
-### 3.2 移動先のサーバーにアカウントとデータベースを作成する
+### 7.2 移動先のサーバーにアカウントとデータベースを作成する
 
 `psql`を使い、`psql -h <database_host> -p <port> -U postgres -d postgres`のようにスーパーユーザーで接続します。続いて、次のSQLのパスワードを推測されにくい独自のものに置き換えてから実行します。
 
@@ -75,9 +144,9 @@ CREATE DATABASE datafor OWNER datafor_owner ENCODING 'UTF8';
 
 `bi-server/data/postgresql/`にあるスクリプトは、Dataforのデータが入っているサーバーに対して実行しないでください。どのスクリプトも、最初に`drop database if exists`を実行します。
 
-### 3.3 ダンプを復元する
+### 7.3 ダンプを復元する
 
-ダンプは`bi-server`フォルダーに保存されています。このフォルダーで、3.2で作成したアカウントを所有者にして、それぞれのデータベースに復元します。
+ダンプは`bi-server`フォルダーに保存されています。このフォルダーで、7.2で作成したアカウントを所有者にして、それぞれのデータベースに復元します。
 
 ```bash
 pg_restore -h <database_host> -p <port> -U postgres -d hibernate  --no-owner --role=hibuser       hibernate.dump
@@ -87,9 +156,9 @@ pg_restore -h <database_host> -p <port> -U postgres -d upload     --no-owner --r
 pg_restore -h <database_host> -p <port> -U postgres -d datafor    --no-owner --role=datafor_owner datafor.dump
 ```
 
-## 4. DataforとAIエージェントの接続先を変更する
+### 7.4 DataforとAIエージェントの接続先を変更する
 
-次の各ファイルで、`localhost:25432`または`127.0.0.1:25432`を`<database_host>:<port>`に置き換え、3.2のアカウントとパスワードを設定します。パスはすべて`bi-server`からの相対パスです。
+次の各ファイルで、`localhost:25432`または`127.0.0.1:25432`を`<database_host>:<port>`に置き換え、7.2のアカウントとパスワードを設定します。パスはすべて`bi-server`からの相対パスです。
 
 ![5つのデータベースをpg_dumpとpg_restoreでコピーした後の接続先。server.xmlではjdbc/Hibernate、jdbc/Quartz、jdbc/jackrabbit、jdbc/datafor_modeler_auth、jdbc/datafor_repositoryがそれぞれhibernate、quartz、jackrabbit、datafor、uploadを指す。postgresql.hibernate.cfg.xmlはhibernate、Jackrabbitのrepository.xmlとworkspace.xmlはjackrabbit、applicationContext-spring-security-jdbc.propertiesとai-agent/.envのDATABASE_URLはdataforを指す](./images/repository-separation-config-map.svg)
 
@@ -104,9 +173,9 @@ pg_restore -h <database_host> -p <port> -U postgres -d datafor    --no-owner --r
 
 `start-server`を実行すると、組み込みのデータベースも引き続き起動します。もう使われていませんが、新しい構成の動作を確認するまでは残しておいてください。
 
-> **重要**：アップデートパッケージは、`tomcat/conf/server.xml`をファイルごと置き換えます（元のファイルは`bi-server/update/backup<time stamp>/`に残ります）。そのため、アップデート後のDataforは、再び組み込みのデータベースに接続します。アップデートの前に、上で変更した`<Resource>`の設定を毎回控えておいてください。アップデート後はDataforを停止し、バックアップフォルダーから新しい`server.xml`に設定を書き写して、起動し直します。[Dataforのアップグレード](/documentation/Setup/Upgrading-Datafor/)を参照してください。
+> **重要**：11.00以前へのアップデートでは、`tomcat/conf/server.xml`、`pentaho-solutions/system/jackrabbit/repository.xml`と、上の表にあるその他のファイルが置き換えられます。そのため、Dataforの一部またはすべてが、再び組み込みのデータベースに接続します。`repository.xml`は、バックアップフォルダーにコピーを残さずに置き換えられるので、自分でコピーを取っておいてください。アップデート後は、ユーザーがログインする前にDataforを停止し、新しいファイルに設定を書き写してから起動し直します。
 
-## 5. キャッシュを消去する
+### 7.5 キャッシュを消去して起動する
 
 `bi-server`フォルダーで、次の操作をします。
 
@@ -118,19 +187,13 @@ pg_restore -h <database_host> -p <port> -U postgres -d datafor    --no-owner --r
   sh clear.sh
   ```
 
-## 6. 起動して確認する
-
-1. DataforとAIエージェントを起動し、`tomcat/logs/catalina.out`（Linux）またはサーバーのコンソール（Windows）に接続エラーがないかを確認します。
-2. `admin`でログインします。**公開**フォルダーのレポートとモデルを開き、データが表示されることを確認します。
-3. サンプルの`foodmart`なども移動した場合は、**データソース**を開き、組み込みのサーバーを指していた接続を変更します。
-4. AIエージェントを確認します。`curl -i http://127.0.0.1:28081/ai/health`が`200`を返せば正常です。`503`と`database.reachable: false`が返る場合は、`DATABASE_URL`が間違っています。
-5. 新しいバックアップを取ります。
+Dataforを起動し、セクション4と同じように結果を確認します。
 
 ## 付録：PostgreSQLのパラメーター
 
 | パラメーター | 推奨値 | 備考 |
 | --- | --- | --- |
-| `max_connections` | 200以上 | `server.xml`の`<Resource>`は、それぞれ起動時に10本の接続を開き（`initialSize`）、`maxActive`まで増えます。AIエージェントやほかのアプリケーションの接続も必要です。 |
+| `max_connections` | 200以上 | Dataforは、起動時に5つのデータベースのそれぞれに10本の接続を開き、それぞれ最大200本まで増えます。AIエージェントやほかのアプリケーションの接続も必要です。 |
 | `shared_buffers` | サーバーのRAMの25% | データベースのキャッシュ |
 | `work_mem` | 4MB〜64MB | 並べ替えやハッシュの処理1回ごとに使うメモリ |
 | `wal_level` | `replica` | レプリケーションとポイントインタイムリカバリに必要です。 |

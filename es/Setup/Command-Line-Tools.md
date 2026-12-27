@@ -1,5 +1,5 @@
 ---
-source: 3106b78021
+source: dbf787e9ba
 title: Herramientas de línea de comandos
 description: Copie carpetas de informes de un servidor a otro desde un script con import-export y escriba con encr contraseñas ofuscadas para los archivos de configuración.
 ---
@@ -66,7 +66,7 @@ Algunos archivos de configuración guardan las contraseñas como `Encrypted 2be9
 
 El script muestra una línea que empieza por `Encrypted `. Sustituya el valor antiguo por la línea entera, con esa palabra y el espacio que la sigue, y reinicie Datafor.
 
-- Hágalo solo donde el archivo ya tenga un valor que empiece por `Encrypted `. Otros ajustes leen el texto tal cual, y el inicio de sesión fallaría.
+- Hágalo solo en `repository.conf` o donde el archivo ya tenga un valor que empiece por `Encrypted `. Otros ajustes leen el texto tal cual, y el inicio de sesión fallaría.
 - Así la contraseña no queda a la vista, pero tampoco está protegida: quien tenga el valor puede volver a obtenerla. Limite quién puede leer el archivo.
 
 Ver también: [Actualizar Datafor](/documentation/Setup/Upgrading-Datafor/) · [Copia de seguridad y restauración](/documentation/System/backup/)

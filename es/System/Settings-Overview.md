@@ -1,5 +1,5 @@
 ---
-source: a1e1ca53f1
+source: 8e2731e3c7
 title: Resumen de las configuraciones
 description: Dónde está cada página de administración en Configuraciones, dentro de la consola.
 ---
@@ -13,6 +13,7 @@ Los administradores abren **Configuraciones**, el icono de engranaje, en la nave
 | **General** | **Licencia** | Ver y actualizar la licencia, obtener el código de máquina | [Licencia y activación](/documentation/System/License/) |
 | | **Configuración del sistema** | La zona horaria de la plataforma o del inquilino, los valores predeterminados de los informes y modelos nuevos, los límites de consulta y el primer día de la semana | [Configuración del sistema](/documentation/System/System-Configuration/) |
 | | **Marca** | Logotipo, nombre del producto, color de marca, página de inicio de sesión, título de Inicio y menú de ayuda | [Marca blanca](/documentation/Console/Branding/) |
+| | **Componentes de extensión** | Subir, publicar y desactivar sus propios componentes de gráfico, y descargar el kit de desarrollo | [Componentes de gráfico personalizados](/documentation/Advanced/Custom-Chart-Components/) |
 | **Acceso e integración** | **Inicio de sesión único** | LDAP, OAuth 2.0, SAML 2.0 y CAS | [Introducción al inicio de sesión único](/documentation/System/Single-Sign-On/), [LDAP](/documentation/System/LDAP/), [OAuth2](/documentation/System/OAuth2-Authentication/), [SAML2](/documentation/System/SAML2/), [CAS](/documentation/System/CAS-Authentication/) |
 | | **Dirección del sitio** | La dirección pública del servidor | [Dirección del sitio](/documentation/System/Site-Address/) |
 | | **Tokens de inserción (JWT)** | El inicio de sesión en los informes incrustados | [JSON Web Token (JWT)](/documentation/System/JWT/) |

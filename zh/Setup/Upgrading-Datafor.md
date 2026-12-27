@@ -1,5 +1,5 @@
 ---
-source: 47b42326d6
+source: 4b6e80377a
 title: 升级 Datafor
 description: 按备份、应用升级包、恢复自己的设置、补做各版本步骤、检查结果的顺序升级 Datafor。
 ---
@@ -15,8 +15,9 @@ description: 按备份、应用升级包、恢复自己的设置、补做各版�
 3. **另存 AI 助手的两个文件**：`bi-server/ai-agent/instance-secrets.env` 和 `bi-server/ai-agent/.env`。Datafor 的任何备份都不包含它们，要手工复制到安全的地方。
    - `instance-secrets.env` 保存着加密密钥，数据库里的大模型 API Key 就是用它加密的。没有这个文件，还原出来的系统读不出这些 API Key。
    - `.env` 保存 AI 助手的设置，例如 `DATABASE_URL`、各个 `MCP_*` 键和 `AI_AGENT_DISPATCH_WORKERS`。
-4. **记下自己改过哪些会被替换的文件**，范围见第 3 节：启动脚本里的 Java 堆内存，`server.xml` 里的数据库连接、密码和端口，以及 `pentaho-solutions/system` 下手工改过的其他文件。
-5. **备齐升级包的所有组件，一起安装。** 有几项功能要求浏览器端和服务器端的版本配套，旧版引擎也不能和新版插件一起使用。
+4. **记下自己改过哪些会被替换的文件**，范围见第 3 节：启动脚本里的 Java 堆内存，`server.xml` 里的端口和其他设置，以及 `pentaho-solutions/system` 下手工改过的其他文件。
+5. **资料库放在自己的 PostgreSQL 服务器上，而且要升级到 11.00 或更早版本的**，还要复制保存资料库连接的那些文件，清单见[资料库分离部署指南](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server)。升级包会替换它们。11.00 之后的版本把连接写在 `repository.conf` 里，升级包不会动这个文件。
+6. **备齐升级包的所有组件，一起安装。** 有几项功能要求浏览器端和服务器端的版本配套，旧版引擎也不能和新版插件一起使用。
 
 ## 2. 应用升级包
 
@@ -69,6 +70,8 @@ docker restart datafor-ee
 
 容器的创建和配置见[使用 Docker 部署](/documentation/Setup/Deploying-Datafor-Using-Docker/)。
 
+**升级中止并提示 "The repository connections of this installation do not agree"**（这套系统里各处的资料库连接不一致）时，什么都没有改动，旧版本会照常启动。处理办法见[资料库分离部署指南的“升级”一节](/documentation/Setup/Repository-Separation-Deployment-Guide/#_6-upgrades)。
+
 ## 3. 恢复自己的设置
 
 升级包替换的是整个文件，不会把手工改动合并进去。替换范围包括：
@@ -84,7 +87,8 @@ docker restart datafor-ee
 | 可能改过的内容 | 所在文件 | 升级后怎么处理 |
 | --- | --- | --- |
 | Java 堆内存（`CATALINA_OPTS` 里的 `-Xms`/`-Xmx`） | `start-server.sh` 或 `start-server.bat` | 重新设置。 |
-| 资料库连接、密码、端口、`RemoteIpValve` | `tomcat/conf/server.xml` | 把自己的 `<Resource>`、`<Connector>` 和 `<Valve>` 设置复制到新文件。不复制的话，[分离部署的资料库](/documentation/Setup/Repository-Separation-Deployment-Guide/)会变回内置数据库，[Nginx 代理部署](/documentation/Setup/Deploying-Datafor-Behind-Nginx/)也不再处理转发请求头。 |
+| 资料库连接 | 11.00 之后：`repository.conf`；11.00 及更早：`tomcat/conf/server.xml` 和[其他几个文件](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server) | `repository.conf` 不用处理，升级包里没有这个文件。升级到 11.00 或更早版本时，要在用户登录之前把自己的连接填回新文件，否则 Datafor 又会用回内置数据库。 |
+| 端口、`RemoteIpValve` | `tomcat/conf/server.xml` | 把自己的 `<Connector>` 和 `<Valve>` 设置复制到新文件。不复制的话，[Nginx 代理部署](/documentation/Setup/Deploying-Datafor-Behind-Nginx/)不再处理转发请求头。 |
 | 连接池默认值、引擎参数 | `pentaho-solutions/system/pentaho.xml`、`pentaho-solutions/system/datafor/mondrian.properties` | 重新设置。 |
 | AI 助手共享密钥（AI 助手在另一台服务器上时） | `start-server.sh` 或 `start-server.bat` 里 `CATALINA_OPTS` 的 `-Ddatafor.agent.secret` | 重新加上这个选项，或者改用 `DATAFOR_AGENT_SECRET` 环境变量，升级不会改动它。AI 助手和 Datafor 在同一台服务器上的不用处理，Datafor 从 `ai-agent/instance-secrets.env` 读取。10.01 起，建模插件 `settings.xml` 里的 `<agent-secret>` 不再起作用，见 [AI 助手共享密钥](/documentation/AI-Agent/Agent-Shared-Secret/#_7-upgrading-from-10-00)。 |
 | AI 助手的设置 | `ai-agent/.env` | 10.03 起，升级包里没有 `.env`，不会替换现有的文件，只更新模板 `ai-agent/.env.example`。10.03 之前的升级包可能改动 `.env`，改动时会列在 `change-list.md` 里：请和自己的副本比对，把设置改回来。 |
@@ -172,7 +176,7 @@ docker restart datafor-ee
 ## 9. 检查升级结果
 
 1. 查看升级过程的输出，Linux 上是 `tomcat/logs/catalina.out`，Windows 上是服务器的控制台窗口。再查看服务器日志 `tomcat/logs/datafor.log`（11.00 之前是 `pentaho.log`）。确认升级和启动过程中没有报错。
-2. 以管理员身份登录，打开几张报表和几个模型，确认有数据。如果自己的内容不见了，只剩示例，说明 Datafor 连到了内置数据库，要重新恢复 `server.xml` 里的设置（第 3 节）。
+2. 以管理员身份登录，打开几张报表和几个模型，确认有数据。如果自己的内容不见了，只剩示例，说明 Datafor 连到了内置数据库，要检查资料库连接（第 3 节）。
 3. 检查 AI 助手和渲染服务：
    - 在服务器上执行 `curl -i http://127.0.0.1:28081/ai/health`，返回 `HTTP/1.1 200` 说明 AI 助手已就绪；返回 `503` 时，原因写在响应正文里。
    - 执行 `curl http://127.0.0.1:38082/health`，渲染服务正常时返回 `"ok":true`。

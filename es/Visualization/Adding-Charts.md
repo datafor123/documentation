@@ -1,5 +1,5 @@
 ---
-source: 0699dce0d7
+source: 0b2b1cd428
 title: Añadir componentes
 description: Añada componentes desde Visualizaciones, asígneles campos del panel Modelo de análisis con un clic o arrastrándolos, elija y cambie el modelo, pase campos de un cuadro a otro y cambie el tipo de gráfico.
 ---
@@ -26,7 +26,7 @@ Haga clic en una zona vacía del lienzo y abra **Componentes** en el panel Visua
 | Mapas | Mapa coroplético, Mapa de imagen, Mapa de marcadores, Mapa de calor |
 | Otros | Radar, Nube de palabras, Imagen dinámica, Diagrama de Gantt |
 
-**Asistentes**: Texto, Texto enriquecido, Imagen, Icono, Forma, Línea, Botón de acción, Página web, Insight de IA, Pestañas. **Filtros**: Desplegable, Cuadro de lista, Grupo de botones, Radio / Casilla, Filtro de tabla jerárquica, Fecha, Deslizador numérico, Paginación, Buscar, Botón de filtros. **Pantalla mural**: [Lista desplazable](/documentation/Visualization/Wallboard/#scroll-list), [Reloj](/documentation/Visualization/Wallboard/#clock).
+**Asistentes**: Texto, Texto enriquecido, Imagen, Icono, Forma, Línea, Botón de acción, Página web, Insight de IA, Pestañas. **Filtros**: Desplegable, Cuadro de lista, Grupo de botones, Radio / Casilla, Filtro de tabla jerárquica, Fecha, Deslizador numérico, Paginación, Buscar, Botón de filtros. **Pantalla mural**: [Lista desplazable](/documentation/Visualization/Wallboard/#scroll-list), [Reloj](/documentation/Visualization/Wallboard/#clock). Cuando el administrador ha publicado [componentes de gráfico personalizados](/documentation/Advanced/Custom-Chart-Components/), aparece además una quinta sección, **Personalizado**.
 
 ### Colocar un componente
 

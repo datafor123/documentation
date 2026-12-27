@@ -1,5 +1,5 @@
 ---
-source: df75d214e3
+source: 482475ba83
 title: GeoJSON 地图
 description: 维护着色地图、标记地图和热力地图用到的行政区地图：添加各级地图，上传 GeoJSON 文件，设置别名和区域中心点。
 ---
@@ -65,9 +65,9 @@ description: 维护着色地图、标记地图和热力地图用到的行政区�
 ## 上传 GeoJSON 文件
 
 1. 在地图上单击**设置GeoJSON文件**。
-2. 单击**上传文件**，选择 `.json` 或 `.geojson` 文件，大小不能超过 1 MB。
+2. 单击**上传文件**，选择 `.json` 或 `.geojson` 文件，大小不能超过 5 MB（11.00 及更早版本是 1 MB）。
 
-   <div align="left"><img src="./images/geojson-set-file.png" alt="设置GeoJSON文件对话框，有上传文件按钮和 1 MB 的大小限制" width="520px" /></div>
+   <div align="left"><img src="./images/geojson-set-file.png" alt="设置GeoJSON文件对话框，有上传文件按钮和 5 MB 的大小限制" width="520px" /></div>
 
 3. 单击**保存**，地图视图会显示文件里的边界。
 

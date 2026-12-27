@@ -1,5 +1,5 @@
 ---
-source: a1e1ca53f1
+source: 8e2731e3c7
 title: 設定の概要
 description: コンソールの「設定」にある管理画面の一覧と、それぞれの用途を説明します。
 ---
@@ -13,6 +13,7 @@ description: コンソールの「設定」にある管理画面の一覧と、�
 | **全般** | **ライセンス** | ライセンスの確認と更新、マシンコードの取得 | [ライセンスとアクティベーション](/documentation/System/License/) |
 | | **システム設定** | プラットフォームまたはテナントのタイムゾーン、新しいレポートとモデルの既定値、クエリの上限、週の開始曜日 | [システム設定](/documentation/System/System-Configuration/) |
 | | **ブランディング** | ロゴ、製品名、ブランドカラー、ログインページ、ホームのタイトル、ヘルプメニュー | [ブランディング](/documentation/Console/Branding/) |
+| | **拡張コンポーネント** | 自作のグラフコンポーネントのアップロード、公開、無効化、開発キットのダウンロード | [カスタムグラフコンポーネント](/documentation/Advanced/Custom-Chart-Components/) |
 | **アクセスと連携** | **シングルサインオン** | LDAP、OAuth 2.0、SAML 2.0、CAS | [シングルサインオンの概要](/documentation/System/Single-Sign-On/)、[LDAP](/documentation/System/LDAP/)、[OAuth2](/documentation/System/OAuth2-Authentication/)、[SAML2](/documentation/System/SAML2/)、[CAS](/documentation/System/CAS-Authentication/) |
 | | **サイトアドレス** | サーバーの公開アドレス | [サイトアドレス](/documentation/System/Site-Address/) |
 | | **埋め込みトークン (JWT)** | 埋め込みレポートのログイン | [JSON Web Token（JWT）](/documentation/System/JWT/) |

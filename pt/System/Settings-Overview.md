@@ -1,5 +1,5 @@
 ---
-source: a1e1ca53f1
+source: 8e2731e3c7
 title: Visão geral das configurações
 description: Onde fica cada página de administração na área Configurações do console.
 ---
@@ -13,6 +13,7 @@ Os administradores abrem **Configurações** (ícone de engrenagem) no menu late
 | **Geral** | **Licença** | Ver e atualizar a licença, obter o código da máquina | [Licença e ativação](/documentation/System/License/) |
 | | **Configuração do sistema** | Fuso horário da plataforma ou do locatário, padrões dos novos relatórios e modelos, limites de consulta, primeiro dia da semana | [Configuração do sistema](/documentation/System/System-Configuration/) |
 | | **Marca** | Logo, nome do produto, cor da marca, página de login, título da página inicial, menu de ajuda | [Identidade visual (white label)](/documentation/Console/Branding/) |
+| | **Componentes de extensão** | Enviar, publicar e desativar os seus próprios componentes de gráfico, baixar o kit de desenvolvimento | [Componentes de gráfico personalizados](/documentation/Advanced/Custom-Chart-Components/) |
 | **Acesso e integração** | **Logon único** | LDAP, OAuth 2.0, SAML 2.0 e CAS | [Visão geral do logon único (SSO)](/documentation/System/Single-Sign-On/), [LDAP](/documentation/System/LDAP/), [Autenticação OAuth2](/documentation/System/OAuth2-Authentication/), [Autenticação SAML2](/documentation/System/SAML2/), [Autenticação CAS](/documentation/System/CAS-Authentication/) |
 | | **Endereço do site** | O endereço público do servidor | [Endereço do site](/documentation/System/Site-Address/) |
 | | **Tokens de incorporação (JWT)** | Login nos relatórios incorporados | [JSON Web Token (JWT)](/documentation/System/JWT/) |

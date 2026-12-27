@@ -1,5 +1,5 @@
 ---
-source: 0a3287eca0
+source: 8e4d04b6a7
 title: Copia de seguridad y restauración
 description: Haga copias de seguridad de Datafor a mano o de forma programada, suba y descargue paquetes, restaure una copia y decida cuánto tiempo se conservan.
 ---
@@ -34,7 +34,7 @@ Las copias de versiones anteriores no tienen manifiesto y contienen la carpeta d
 
 ### Si el repositorio está en su propio servidor PostgreSQL
 
-Si siguió [Llevar el repositorio a otro PostgreSQL](/documentation/Setup/Repository-Separation-Deployment-Guide/) y al menos una de las cinco bases de datos de `tomcat/conf/server.xml` no está en el PostgreSQL integrado, Datafor deja de copiar y restaurar **Contenido y configuración**. Haga las copias de esas bases de datos con las herramientas de su servidor de base de datos.
+Si siguió [Llevar el repositorio a otro PostgreSQL](/documentation/Setup/Repository-Separation-Deployment-Guide/) y al menos una de las cinco bases de datos de `repository.conf` (hasta la 11.00, `tomcat/conf/server.xml`) no está en el PostgreSQL integrado, Datafor deja de copiar y restaurar **Contenido y configuración**. Haga las copias de esas bases de datos con las herramientas de su servidor de base de datos.
 
 La página lo indica en la parte superior. **Contenido y configuración** no se puede seleccionar en **Hacer copia ahora** ni en el cuadro de diálogo de los programas, y los programas existentes que lo incluyen lo omiten (*Contenido y configuración omitidos (repositorio externo)*, debajo del estado). Los **Archivos del programa** y los **Archivos de datos cargados** se siguen copiando.
 

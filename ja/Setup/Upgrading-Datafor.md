@@ -1,5 +1,5 @@
 ---
-source: 47b42326d6
+source: 4b6e80377a
 title: Dataforのアップグレード
 description: バックアップ、アップデートパッケージの適用、上書きされた設定の反映、途中のリリースごとの作業、アップグレード後の確認について説明します。
 ---
@@ -13,8 +13,9 @@ description: バックアップ、アップデートパッケージの適用、�
 1. **リリースごとの注意事項を読む。** たとえば[11.00のアップグレード時の注意事項](/release/11.00/#upgrade-notes)です。動作の変更と、そのリリースだけに必要な作業が載っています。
 2. **バックアップを作成する。** **コンテンツと設定**を選択して作成し、別のコンピューターにダウンロードします（[バックアップと復元](/documentation/System/backup/)を参照）。リポジトリを自社のPostgreSQLサーバーに置いている場合（[リポジトリ分離構成](/documentation/Setup/Repository-Separation-Deployment-Guide/)）は、そのデータベースも自社のツールでバックアップしてください。
 3. **AIエージェントの2つのファイルをコピーする。** `bi-server/ai-agent/instance-secrets.env`と`bi-server/ai-agent/.env`を、安全な場所にコピーします。どちらもDataforのバックアップには含まれません。`instance-secrets.env`には、データベースに保存されたLLMのAPIキーを暗号化する鍵が入っています。このファイルがないと、復元したシステムではAPIキーを読み取れません。`.env`には、`DATABASE_URL`、`MCP_*`のキー、`AI_AGENT_DISPATCH_WORKERS`など、AIエージェントの設定が入っています。
-4. **パッケージが置き換えるファイルに加えた変更を控えておく**（セクション3を参照）。起動スクリプトのJavaヒープ、`server.xml`のデータベース接続、パスワード、ポートのほか、`pentaho-solutions/system`の下で手作業で編集したファイルが対象です。
-5. **アップデートパッケージのコンポーネントをすべてそろえる。** すべて同時にインストールしてください。ブラウザー側とサーバー側のバージョンをそろえる必要がある機能がいくつもあり、古いエンジンは新しいプラグインと組み合わせて使えません。
+4. **パッケージが置き換えるファイルに加えた変更を控えておく**（セクション3を参照）。起動スクリプトのJavaヒープ、`server.xml`のポートなどの設定のほか、`pentaho-solutions/system`の下で手作業で編集したファイルが対象です。
+5. **リポジトリを自社のPostgreSQLサーバーに置いていて、11.00以前のバージョンにアップグレードする場合は、接続設定のファイルもコピーする。** 対象のファイルは[リポジトリ分離構成のデプロイ](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server)にあります。これらのファイルは、パッケージで置き換えられます。11.00より後のバージョンでは、接続設定は`repository.conf`にあり、パッケージで置き換えられることはありません。
+6. **アップデートパッケージのコンポーネントをすべてそろえる。** すべて同時にインストールしてください。ブラウザー側とサーバー側のバージョンをそろえる必要がある機能がいくつもあり、古いエンジンは新しいプラグインと組み合わせて使えません。
 
 ## 2. アップデートパッケージを適用する
 
@@ -67,6 +68,8 @@ docker restart datafor-ee
 
 コンテナそのものについては、[Dockerを使ったDataforのデプロイ](/documentation/Setup/Deploying-Datafor-Using-Docker/)を参照してください。
 
+**アップデートが「The repository connections of this installation do not agree」と表示して停止した場合**は、リポジトリの接続設定がファイルによって食い違っています。この時点では何も変更されておらず、元のバージョンがそのまま起動します。[リポジトリ分離構成のデプロイの「アップグレード」](/documentation/Setup/Repository-Separation-Deployment-Guide/#_6-upgrades)に従って対処してください。
+
 ## 3. 独自の設定を反映し直す
 
 パッケージはファイルをまるごと置き換え、加えてあった変更は引き継ぎません。置き換えられるのは、スクリプト`start-server.*`、`set-env.*`、`import-export.*`、`encr.*`、`tomcat/conf/server.xml`、`tomcat/webapps/datafor/WEB-INF/web.xml`、`tomcat/webapps/datafor/WEB-INF/classes/`のすべてのファイル（`log4j2.xml`を含む）のほか、`pentaho-solutions/system`の下の`pentaho.xml`、`applicationContext-spring-security*.xml`、プラグインのフォルダーとその`settings.xml`、`datafor/mondrian.properties`などです。手作業で変更したファイルは、すべて確認してください。
@@ -76,7 +79,8 @@ docker restart datafor-ee
 | 変更している可能性のある設定 | ファイル | アップグレード後の作業 |
 | --- | --- | --- |
 | Javaヒープ（`CATALINA_OPTS`の`-Xms`/`-Xmx`） | `start-server.sh` または `start-server.bat` | 値を設定し直します。 |
-| リポジトリの接続、パスワード、ポート、`RemoteIpValve` | `tomcat/conf/server.xml` | `<Resource>`、`<Connector>`、`<Valve>`の設定を新しいファイルに書き写します。書き写さないと、[リポジトリ分離構成](/documentation/Setup/Repository-Separation-Deployment-Guide/)では組み込みのデータベースに戻り、[プロキシ構成](/documentation/Setup/Deploying-Datafor-Behind-Nginx/)では転送ヘッダーが処理されなくなります。 |
+| リポジトリの接続 | 11.00より後：`repository.conf`<br>11.00以前：`tomcat/conf/server.xml`と[その他のファイル](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server) | `repository.conf`はパッケージに含まれないため、作業は不要です。11.00以前にアップグレードする場合は、ユーザーがログインする前に、接続設定を新しいファイルに書き写します。書き写さないと、組み込みのデータベースに戻ります。 |
+| ポート、`RemoteIpValve` | `tomcat/conf/server.xml` | `<Connector>`と`<Valve>`の設定を新しいファイルに書き写します。書き写さないと、[プロキシ構成](/documentation/Setup/Deploying-Datafor-Behind-Nginx/)では転送ヘッダーが処理されなくなります。 |
 | 接続プールの既定値、エンジンのプロパティ | `pentaho-solutions/system/pentaho.xml`、`pentaho-solutions/system/datafor/mondrian.properties` | 値を設定し直します。 |
 | AIエージェントの共有シークレット（AIエージェントを別のサーバーに置いている場合） | `start-server.sh`または`start-server.bat`の`CATALINA_OPTS`にある`-Ddatafor.agent.secret` | オプションを追加し直すか、アップデートで変更されない環境変数`DATAFOR_AGENT_SECRET`に値を移します。AIエージェントが同じサーバーにあれば、作業は不要です。Dataforが`ai-agent/instance-secrets.env`から値を読み取ります。10.01以降、モデラーの`settings.xml`の`<agent-secret>`は無視されます（[AIエージェントの共有シークレット](/documentation/AI-Agent/Agent-Shared-Secret/#_7-upgrading-from-10-00)を参照）。 |
 | AIエージェントの設定 | `ai-agent/.env` | 10.03以降のパッケージには`.env`が含まれず、既存のファイルが置き換わることはありません。更新されるのは、テンプレートの`ai-agent/.env.example`だけです。10.03より前のパッケージは`.env`を変更することがありました（その場合は`change-list.md`に記載されます）。控えておいたコピーと比べ、設定を戻してください。 |
@@ -164,7 +168,7 @@ Dataforを停止し、値を新しいファイルに書き写してから、起�
 ## 9. アップグレードを確認する
 
 1. アップデートの出力（Linuxは`tomcat/logs/catalina.out`、Windowsはサーバーのコンソール）と、サーバーログ`tomcat/logs/datafor.log`（11.00より前は`pentaho.log`）を開き、アップデート中と起動時にエラーがなかったかを確認します。
-2. 管理者でログインし、レポートとモデルをいくつか開いて、データが表示されることを確認します。自社のコンテンツがなくサンプルだけが表示される場合は、Dataforが組み込みのデータベースに接続しています。`server.xml`の設定を反映し直してください（セクション3を参照）。
+2. 管理者でログインし、レポートとモデルをいくつか開いて、データが表示されることを確認します。自社のコンテンツがなくサンプルだけが表示される場合は、Dataforが組み込みのデータベースに接続しています。リポジトリの接続設定を確認してください（セクション3を参照）。
 3. サーバーで`curl -i http://127.0.0.1:28081/ai/health`を実行します。`HTTP/1.1 200`が返れば、AIエージェントを使用できます。`503`の場合は、レスポンスのボディで原因がわかります。描画サービスは`curl http://127.0.0.1:38082/health`で確認し、`"ok":true`が返れば正常です。続いて、ダッシュボードの購読で**購読 › 自分にテスト送信**を実行し、スクリーンショットが付いていることを確認します。
 4. **AI アシスタント › LLM設定**を開き、**モデルの割り当て**に**16/16 件を割り当て済み**と表示されることを確認します。
 5. **ダッシュボードレビュー**、**モデルサマリー**、**質問の提案**に独自の割り当てがない場合は、管理者以外のユーザーでその機能を試します。モデルのエラーが出たら、共有シークレットに原因があります。

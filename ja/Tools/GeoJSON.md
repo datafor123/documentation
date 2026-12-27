@@ -1,5 +1,5 @@
 ---
-source: df75d214e3
+source: 482475ba83
 title: GeoJSON地図
 description: 塗り分け地図と、マーカーマップとヒートマップの背景地図「行政区の輪郭」で使うGeoJSON地図を管理します。マップとサブマップの追加、GeoJSONファイルのアップロード、マップと地域の別名、地域の中心の設定方法を説明します。
 ---
@@ -65,9 +65,9 @@ description: 塗り分け地図と、マーカーマップとヒートマップ�
 ## GeoJSONファイルをアップロードする
 
 1. マップの**GeoJSON ファイルを設定**をクリックします。
-2. **ファイルをアップロード**をクリックし、`.json`または`.geojson`ファイルを選択します。ファイルのサイズは1MBまでです。
+2. **ファイルをアップロード**をクリックし、`.json`または`.geojson`ファイルを選択します。ファイルのサイズは5MBまでです（11.00以前は1MB）。
 
-   <div align="left"><img src="./images/geojson-set-file.png" alt="GeoJSONファイルを設定するダイアログ。ファイルをアップロードするボタンと、1MBの上限の表示" width="520px" /></div>
+   <div align="left"><img src="./images/geojson-set-file.png" alt="GeoJSONファイルを設定するダイアログ。ファイルをアップロードするボタンと、5MBの上限の表示" width="520px" /></div>
 
 3. **保存**をクリックします。アップロードしたファイルの境界が、地図に表示されます。
 

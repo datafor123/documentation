@@ -1,5 +1,5 @@
 ---
-source: 0a3287eca0
+source: 8e4d04b6a7
 title: Backup e restauração
 description: Faça backup do Datafor manualmente ou por agendamento, envie e baixe pacotes de backup, restaure um backup e defina por quanto tempo eles são guardados.
 ---
@@ -34,7 +34,7 @@ Os backups feitos por versões anteriores não têm manifesto e trazem a pasta d
 
 ### Quando o repositório está no seu próprio servidor PostgreSQL
 
-Se você seguiu [Mover o repositório para o seu PostgreSQL](/documentation/Setup/Repository-Separation-Deployment-Guide/) e pelo menos um dos cinco bancos em `tomcat/conf/server.xml` não está no PostgreSQL incluído, o Datafor não faz mais backup nem restauração de **Conteúdo e configurações**. Faça o backup desses bancos com as ferramentas do seu servidor de banco de dados.
+Se você seguiu [Mover o repositório para o seu PostgreSQL](/documentation/Setup/Repository-Separation-Deployment-Guide/) e pelo menos um dos cinco bancos em `repository.conf` (até a 11.00, `tomcat/conf/server.xml`) não está no PostgreSQL incluído, o Datafor não faz mais backup nem restauração de **Conteúdo e configurações**. Faça o backup desses bancos com as ferramentas do seu servidor de banco de dados.
 
 A página avisa isso na parte de cima, **Conteúdo e configurações** não pode ser selecionado em **Fazer backup agora** nem na janela do agendamento, e os agendamentos existentes que o incluem pulam essa parte (“Conteúdo e configurações ignorados (repositório externo)” abaixo do status). **Arquivos do programa** e **Arquivos de dados enviados** continuam entrando no backup.
 
