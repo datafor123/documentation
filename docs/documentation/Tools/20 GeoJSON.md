@@ -67,9 +67,9 @@ Sub-maps are what the Filled map, and the Marker map on **Region outlines**, swi
 ## Upload the GeoJSON file
 
 1. Click **Set GeoJSON File** on the map.
-2. Click **Upload File** and choose a `.json` or `.geojson` file. The file must not exceed 1 MB.
+2. Click **Upload File** and choose a `.json` or `.geojson` file. The file must not exceed 5 MB (1 MB in 11.00 and earlier).
 
-   <div align="left"><img src="./images/geojson-set-file.png" alt="Set GeoJSON File dialog with the Upload File button and the 1 MB limit" width="520px" /></div>
+   <div align="left"><img src="./images/geojson-set-file.png" alt="Set GeoJSON File dialog with the Upload File button and the 5 MB limit" width="520px" /></div>
 
 3. Click **Save**. The map view shows the boundaries of the uploaded file.
 
