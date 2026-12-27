@@ -1,58 +1,96 @@
 ---
 title: Privacy Policy
 permalink: /documentation/Security/Privacy-Policy/
-tags: null
+description: What personal information Datafor collects, how it is used and shared, where it is kept, and how to see, correct or delete yours.
 createTime: 2026/09/01 22:03:26
 ---
 
-**Effective Date:** **May 5, 2024**
+**Last updated:** **January 1, 2027**
 
-We value your privacy and understand your concerns about how your personal information is used and shared. By using or accessing Datafor’s services, you agree to the practices and policies outlined in this Privacy Policy, and you consent to the collection, use, and sharing of your information as described below.
+This Privacy Policy explains how Datafor handles personal information. By using our website or our services, you acknowledge that your information is handled as this policy describes.
 
-#### 1. Scope of This Privacy Policy
+## 1. Who We Are and What This Policy Covers
 
-This Privacy Policy covers how we handle personally identifiable information (“Personal Information”) collected when you visit or use Datafor’s services. However, it does not apply to companies we do not own or control, or to individuals we do not manage. We collect various types of Personal Information as outlined below and use this information for internal operations related to our services, including personalization, service improvement, user account creation and management, communication, and analyzing service usage. In certain cases, we may share some Personal Information with third parties, but only under the conditions described in this policy.
+“Datafor”, “we” and “us” mean Datafor, Room 303, Haixiang Building, 26 Zhoukang Road, Pudong New Area, Shanghai, China. You can reach us at info@datafor.cc.
 
-#### 2. Will This Privacy Policy Change?
+This policy covers the personal information we handle when you:
 
-As we continuously strive to improve our services, we may need to update this Privacy Policy periodically. If changes occur, we will notify you via announcements on the Datafor website, email notifications, or other means. Please note that even if you choose not to receive legal notices (or have not provided an email address), these notices will still govern your use of our services, and you are responsible for reading and understanding them. If you continue using our services after changes to this Privacy Policy, it means you accept those changes. Information collected will be used in accordance with the updated policy.
+- Visit our websites.
+- Fill in a form, such as a demo or contact request.
+- Use the online trial environment that we host.
+- Ask us for support, buy from us, or write to us.
 
-#### 3. What Information Does Datafor Collect?
+It does not cover the following:
 
-##### Information You Provide:
+- **Datafor software that a customer runs in its own environment.** The customer decides what data that installation holds and who may use it, and is responsible for it. We do not receive that data. If your employer or a service provider gives you access to Datafor, ask them how your information is handled.
+- **Websites and services of other companies**, including those our pages link to.
 
-We collect information you voluntarily provide, such as your name, email address, and phone number, through registration processes or account settings. You can view, update, and correct this information through the service's features. If you wish to access all Personal Information we hold about you or request its deletion, please email us at **info@Datafor.com**.
+## 2. Information We Collect
 
-We may contact you if you have provided contact details. For example, if you provide an email address, we may send you product announcements, security alerts, updates about new Datafor versions, or information about your service usage. If you do not wish to receive such communications, you can opt out using the unsubscribe link in the emails.
+### Information You Provide
 
-##### Information Collected Automatically:
+- **Forms:** your name, work email address, company, country or region, what you want to use Datafor for, and anything you write in the message.
+- **Online trial accounts:** your username, email address and password, and the content you create in the trial environment.
+- **Support and correspondence:** your contact details, what you tell us, and the files or logs you send.
+- **Purchases and licenses:** the contact details of the people who handle the order and administer the license.
 
-Whenever you interact with our services, we automatically receive and record information from your browser or device, such as your IP address, device ID, cookie data, browser type, and requested pages or features. We may use this data to personalize content, improve our services, and enhance your user experience.
+Please do not send us sensitive personal information, and do not enter production data or other people’s personal information in the online trial environment.
 
-#### 4. Will Personal Information Be Shared with Third Parties?
+### Information Collected Automatically
 
-We do not rent or sell your Personal Information in an identifiable form to third parties. However, we may share your Personal Information under the following circumstances:
+When you use our websites or the online trial, our servers record information your browser or device sends, such as your IP address, browser type, the pages or features you request, and the time. We use cookies and similar browser storage to remember your preferences, such as your language, and to keep you signed in.
 
-- **Anonymized Information:** We may anonymize your Personal Information and share it with our partners. Additionally, we may provide aggregate usage data to partners to help them understand how users interact with our services.
-- **Agents and Service Providers:** We collaborate with third-party companies to provide related products or services. We share Personal Information only to the extent necessary to deliver these services. We take measures to ensure these partners adhere to appropriate privacy protection standards when handling your data.
-- **Legal Compliance:** If we believe it is necessary to comply with legal processes, court orders, enforce our Terms of Use, or protect the rights, property, or safety of Datafor, our employees, users, or others, we may access, read, preserve, and disclose any information as required.
+### Information From Licensed Installations
 
-#### 5. How Can I Protect My Personal Information?
+A Datafor installation checks in with our license service. The check-in sends deployment and license details, such as the license number and machine code, and usage counts, such as the number of active users. It does not send report content, query results or the personal details of the installation’s users.
 
-Your account is protected by a password to ensure your privacy and security. If you access your account through a third-party site or service, you may have additional or different login protections provided by that third party. You must prevent unauthorized access by safeguarding your password and login information and logging out after using your account.
+## 3. How We Use Information
 
-We implement reasonable security measures to protect your Personal Information, but we cannot guarantee absolute security. Unauthorized access, hardware or software failures, and other factors may affect the security of user information.
+We use personal information to:
 
-#### 6. What Personal Information Can I Access?
+- Answer your request and provide the services you ask for.
+- Create and run trial accounts.
+- Provide support, issue licenses and manage our relationship with customers.
+- Send notices about the service, such as security notices and release announcements.
+- Send information about our products. You can unsubscribe at any time with the link in the email, or by writing to us.
+- Keep our websites and services secure, find and fix problems, and improve them.
+- Meet our legal obligations and protect our rights.
 
-Through your account settings, you can access and update the Personal Information you have provided. If you have any questions about accessing or updating your Personal Information, please contact us.
+## 4. How We Share Information
 
-#### 7. What Are My Choices?
+We do not sell personal information. We share it only as follows:
 
-You can choose not to provide certain information, but some data may be required to register or use specific features.
+- **Service providers:** companies that host our servers, deliver our email and run our service desk handle information on our behalf and under our instructions.
+- **Partners and resellers:** when your request is one an authorized partner or reseller handles, for example a quote in their region, we pass them what they need to answer it.
+- **Legal reasons:** when we believe it is necessary to comply with the law, a court order or another legal process, to enforce our agreements, or to protect the rights, property or safety of Datafor, our users or others.
+- **Business transfers:** if our business or part of it is merged, acquired or sold, information may pass to the successor, which remains bound by this policy.
+- **Aggregated information:** we may share information that has been aggregated or anonymized so that it no longer identifies anyone.
 
-If you wish to delete your account or stop receiving our communications, you can contact us via email. Some information may still be retained in our records after account deletion, but we will ensure it is no longer used to identify you.
+## 5. Where Information Is Stored and How Long We Keep It
 
-#### 8. What If I Have Questions About This Privacy Policy?
+We and our service providers store and process information on servers that may be outside the country or region where you live. Where the law requires it, we take the steps it prescribes for transferring personal information across borders.
 
-If you have any questions or concerns about this Privacy Policy, please contact us at **info@Datafor.com**. We will do our best to address your concerns.
+We keep personal information for as long as the purposes in this policy require, or as long as the law requires, and then delete or anonymize it. Trial accounts and their content may be deleted when a trial ends or an account is no longer in use.
+
+## 6. Security
+
+We take reasonable technical and organizational measures to protect personal information. No method of transmission or storage is completely secure, and we cannot guarantee absolute security. Keep your password confidential, sign out when you finish, and tell us promptly if you believe your account has been used without your permission.
+
+## 7. Your Choices and Rights
+
+- You may choose not to provide certain information. Some of it is required to register or to use certain features.
+- You can see and update the information in a trial account in your account settings.
+- Subject to the law that applies to you, you may ask us for a copy of your personal information, to correct or delete it, to stop using it for marketing, or to withdraw a consent you gave. Write to info@datafor.cc. We may need to confirm who you are before acting, and we answer within the time the law requires.
+- After we delete information, copies may remain in backups for a limited time, and we may keep what the law requires us to keep.
+
+## 8. Children
+
+Our websites and services are intended for business users. They are not directed to minors, and we do not knowingly collect personal information from them. If you believe a minor has given us personal information, write to us and we will delete it.
+
+## 9. Changes to This Policy
+
+We may update this policy from time to time. The updated version is published on this page with a new date. If a change is material, we also give notice on our website or by email. Continuing to use our websites or services after a change takes effect means the updated policy applies to you.
+
+## 10. Contact Us
+
+If you have questions about this policy or about your personal information, write to info@datafor.cc.
