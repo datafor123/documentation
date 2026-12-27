@@ -43,7 +43,7 @@ Datafor responds to service requests according to the severity of the reported i
 | Severity Level    | Critical                                                     | Severe                                                       | General                                                      |
 | ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | **Description**   | The issue severely disrupts the production system, rendering critical business operations inoperable. | The software remains operational, but significant functionality and performance degradation impact business operations and productivity. | The software is functional, but non-critical features or components are affected, with most operations remaining unaffected. |
-| **Response Time** | 3 hours                                                      | 24 hours                                                     | 3 business days                                              |
+| **Response Time** | 3 hours                                                      | 1 business day                                               | 3 business days                                              |
 
 - "Response" means that Datafor acknowledges the request and begins working on it. It is not a commitment to resolve the issue within that time.
 - Response times are counted within the service hours in section 5. A request received outside service hours is treated as received at the start of the next business day.
