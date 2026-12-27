@@ -1,5 +1,5 @@
 ---
-source: df84f7eb9e
+source: 2b9640275a
 title: Donuts agrupados
 description: Compare la composición de varios grupos con un donut por grupo. Los cuadros de campos, el color de cada sector, la agrupación de los sectores pequeños, el ajuste de las etiquetas y los grupos con todos los valores a cero.
 ---
@@ -13,13 +13,13 @@ Comparan la composición de varios grupos con un donut para cada uno, por ejempl
 1. En **Componentes › Gráficos › Proporción**, añada **Donuts agrupados** y elija un modelo en la parte superior del panel **Modelo de análisis**.
 2. Coloque los campos en los cuadros de la pestaña **Datos**: arrástrelos desde el panel **Modelo de análisis** o use el **+** que hay debajo de cada cuadro.
 
-| Cuadro | Ejemplo | Significado |
-| --- | --- | --- |
-| **Grupo** | Region | Un donut por miembro. No se puede profundizar. |
-| **Detalles** | Product Category | Los sectores, que se repiten en cada donut. |
-| **Medidas** | Net Sales | Tamaño de los sectores. Una sola medida. |
-| **Color** | Opcional | Asignación propia de colores. |
-| **Tooltips** | Número de pedidos o cantidad, opcional | Información de apoyo. |
+   | Cuadro | Ejemplo | Significado |
+   | --- | --- | --- |
+   | **Grupo** | Region | Un donut por miembro. No se puede profundizar. |
+   | **Detalles** | Product Category | Los sectores, que se repiten en cada donut. |
+   | **Medidas** | Net Sales | Tamaño de los sectores. Una sola medida. |
+   | **Color** | Opcional | Asignación propia de colores. |
+   | **Tooltips** | Número de pedidos o cantidad, opcional | Información de apoyo. |
 
 3. Limite **Filtros** a un único periodo comparable, por ejemplo Year = 2025.
 4. Compruebe que cada donut representa el grupo previsto. Si se intercambian las dos dimensiones, el gráfico responde a otra pregunta.

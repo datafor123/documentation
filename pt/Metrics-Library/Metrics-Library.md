@@ -1,5 +1,5 @@
 ---
-source: 21aaca282f
+source: 2a0d9984fa
 title: Biblioteca de métricas
 description: Encontre, crie, certifique e vincule métricas corporativas, gere várias de uma vez a partir de um modelo de análise e confira como os modelos as implementam.
 ---
@@ -151,7 +151,7 @@ Uma comparação bem-sucedida também leva a vinculação para a versão atual d
 | **Não comparado** | Execute a comparação antes da aprovação de governança. |
 | **Corresponde à definição** | O que foi lido da implementação confirma a definição. |
 | **Possível desvio** | A implementação provavelmente contradiz a definição; o motivo, em uma linha, diz como. Combine com o responsável pela métrica se muda a fórmula ou a definição e compare de novo. |
-| **Requer comparação** | A definição ganhou uma nova versão ou a implementação mudou. Clique em **Comparar com a nova definição**. |
+| **Requer comparação (definição da métrica alterada)** ou **Requer comparação (implementação do modelo alterada)** | A definição ganhou uma nova versão ou a implementação mudou. Clique em **Comparar com a nova definição**. |
 | **Evidências insuficientes** | Parte da implementação não pôde ser lida, por exemplo um membro referenciado de tipo desconhecido ou uma fórmula cortada. Examine a medida você mesmo; o resultado não prova que a implementação está errada. |
 
 ## 6. Perguntar ao Agente de IA sobre uma métrica corporativa

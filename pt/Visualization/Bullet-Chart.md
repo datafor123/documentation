@@ -1,5 +1,5 @@
 ---
-source: bf28496ee0
+source: 7cad073c9b
 title: Bullet
 description: "Compare valores reais com uma meta e com faixas de avaliação em barras compactas: limites por medida ou por porcentagem, comportamento da escala e cores."
 ---

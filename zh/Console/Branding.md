@@ -1,5 +1,5 @@
 ---
-source: db8174da75
+source: ac9e4f26b2
 title: 品牌与外观（白标）
 description: 把控制台、登录页、关于弹窗、邮件和 IM 消息里的 Datafor 标识、名称和颜色换成自己的，并了解租户怎样继承、配置怎样导入导出和恢复。
 ---

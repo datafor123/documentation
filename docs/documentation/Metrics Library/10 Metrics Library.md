@@ -152,13 +152,13 @@ A successful comparison also moves the binding to the metric's current version, 
 | **Not compared** | Run the comparison before governance approval. |
 | **Matches definition** | The supplied implementation evidence supports the definition. |
 | **Possible drift** | The implementation likely contradicts the definition; the one-line reason says how. Agree with the metric owner whether to change the formula or the definition, then compare again. |
-| **Needs comparison** | The definition got a new version or the implementation changed. Click **Compare against new definition**. |
+| **Needs comparison (metric definition changed)** or **Needs comparison (model implementation changed)** | The definition got a new version or the implementation changed. Click **Compare against new definition**. |
 | **Not enough evidence** | Part of the implementation could not be read, for example a referenced member of unknown kind or a cut-off formula. Inspect the measure manually; the result is not proof that the implementation is wrong. |
 
 ## 6. Ask AI Agent about an enterprise metric
 
 1. Open **AI Agent** in the left navigation.
-2. Leave **Auto-select model** in the model selector, or select **Retail Chain Operations**. Selecting the model is optional: a metric bound to a model selects that model, and the answer card states "Basis: the governed metric … is bound to this model." When the metric is bound in several models you can use, the card lists the others, or the Agent asks which model to use.
+2. Leave **Auto-select model** in the model selector, or select **Retail Chain Operations**. Selecting the model is optional: a metric bound to a model selects that model, and the answer card states "Basis: a governed metric matching the question is bound to this model." When the metric is bound in several models you can use, the card lists the others, or the Agent asks which model to use.
 3. Ask with the official metric name or an unambiguous synonym, and include the required time period and breakdown.
 
 Example:

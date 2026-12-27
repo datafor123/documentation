@@ -41,7 +41,7 @@ Start only the built-in database and dump the five databases with the tools that
 cd /opt/bi-server
 pgsql/bin/pg_ctl -D pgsql/data start
 for db in hibernate quartz jackrabbit datafor upload; do
-  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f /tmp/$db.dump $db
+  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f $db.dump $db
 done
 pgsql/bin/pg_ctl -D pgsql/data stop
 ```
@@ -78,7 +78,7 @@ Do not run the scripts in `bi-server/data/postgresql/` against a server that alr
 
 ### 3.3 Restore the dumps
 
-Restore each dump into its database, owned by the account from 3.2:
+The dumps are now in the `bi-server` folder. In that folder, restore each one into its database, owned by the account from 3.2:
 
 ```bash
 pg_restore -h <database_host> -p <port> -U postgres -d hibernate  --no-owner --role=hibuser       hibernate.dump

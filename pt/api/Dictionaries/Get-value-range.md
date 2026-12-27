@@ -1,5 +1,5 @@
 ---
-source: b6c54d5a25
+source: 53c20553d5
 title: Listar os valores de um dicionário
 description: Lista as linhas de chave e valor de um dicionário gravado, executando o SQL dele.
 ---
@@ -16,8 +16,8 @@ Lista as linhas de um dicionário gravado, executando o SQL dele, como **Pré-vi
 
 | Nome | Onde | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- | --- |
-| `name` | form | string | `name` ou `id` | Nome do dicionário. |
-| `id` | form | string | `name` ou `id` | ID do dicionário. |
+| `name` | form | string | Não | Nome do dicionário. |
+| `id` | form | string | Não | ID do dicionário. |
 
 O número de linhas retornadas vai até o máximo de linhas de prévia do servidor (padrão: 1.000). Sem `name` nem `id`, vale o primeiro dicionário da lista.
 

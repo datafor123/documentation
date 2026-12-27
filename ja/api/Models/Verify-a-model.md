@@ -1,5 +1,5 @@
 ---
-source: 70bf33ba40
+source: 6e33827a07
 title: モデルの検証
 description: モデルのスキーマを、公開せずにデータ接続と照らし合わせて検証します。
 ---
@@ -44,7 +44,7 @@ HTTPステータスは200で、`success: false`を返します。
 | `code` | 発生する条件 |
 | --- | --- |
 | `400` | スキーマを読み込めたが、警告があった。警告は`msg`に入ります。 |
-| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`。または、呼び出し元のユーザーがこの接続で使えないSQLがスキーマに含まれるときの`SQL_FRAGMENT_FORBIDDEN:<connection>`。 |
+| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`。または、呼び出し元のユーザーがこの接続で使えないSQLがスキーマに含まれるときの`SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection`。 |
 | `500` | スキーマが正しくない。エラーの内容は`msg`に入ります。 |
 
 関連ページ：[モデル診断](/documentation/Model/Model-Diagnostics/)

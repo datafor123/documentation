@@ -1,5 +1,5 @@
 ---
-source: 48dca12a96
+source: a1e1ca53f1
 title: Visão geral das configurações
 description: Onde fica cada página de administração na área Configurações do console.
 ---
@@ -38,4 +38,4 @@ As páginas de formulário salvam todas do mesmo jeito. São elas: Configuraçã
 
 As páginas em que se edita por janelas ou chaves (Licença, Tokens de incorporação, Canais de entrega, Drivers de banco de dados, Índices de conhecimento, Backup, Multilocação) salvam cada alteração separadamente; **Verificação de linhagem** não tem nada a salvar. Em janelas com menos de 1.280 px de largura, o segundo nível da navegação vira uma lista no alto da página.
 
-Nomes de antes da versão 10.00: *Marca branca* agora é **Marca**; *Índices Vetoriais*, **Índices de conhecimento**; a página OLAP, **Mecanismo de consulta**; a página JDBC, **Drivers de banco de dados**. LDAP, OAuth2, SAML2 e CAS são abas de **Logon único**, e *Tarefas Vetoriais* virou a coluna **Agendamento** de Índices de conhecimento.
+Nomes de antes da versão 10.00: *Marca branca* agora é **Marca**; *Índices Vetoriais*, **Índices de conhecimento**; a página OLAP, **Mecanismo de consulta**; a página JDBC, **Drivers de banco de dados**. LDAP, OAuth2, SAML2 e CAS são cartões da página **Logon único**, e *Tarefas Vetoriais* virou a coluna **Agendamento** de Índices de conhecimento.

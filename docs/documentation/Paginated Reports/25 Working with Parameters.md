@@ -34,7 +34,7 @@ For model datasets there is usually nothing to choose: click **+** next to **Par
 | --- | --- | --- |
 | **Manual** | A box to type in; a date picker for dates; **All / Yes / No** for yes/no. | Values with no fixed list, or a list too long to pick from. |
 | **Dataset** | A drop-down filled from a field of a dataset in this report. | A list that belongs to this report: regions, product families, stores. |
-| **Global** | A drop-down filled from a global parameter in **Parameter Management**. | A list many reports share and an administrator maintains in one place. |
+| **Global** | A drop-down filled from a global parameter in **Tools › Parameters**. | A list many reports share and an administrator maintains in one place. |
 | **User** | Nothing; the parameter is hidden. | Filtering by who the reader is: login name, department, roles. |
 
 ### Manual: let readers type
@@ -62,7 +62,7 @@ A parameter created from a model field gets this source by itself. For a country
 
 ### Global: share one list across reports
 
-Pick a global parameter from **Parameter Management** (see [Creating Parameters](/documentation/Analysis/Creating-Parameters/#global-parameters)). The parameter takes its type, its choices are listed under the picker, and an empty **Default** uses the global default. Change the list once in Parameter Management and every report that uses it follows.
+Pick a global parameter from **Tools › Parameters** (see [Creating Parameters](/documentation/Analysis/Creating-Parameters/#global-parameters)). The parameter takes its type, its choices are listed under the picker, and an empty **Default** uses the global default. Change the list once there and every report that uses it follows.
 
 ![Value source Global with the picker "Pick a global parameter from parameter management", followed by the Default box](./images/parameter-source-global.png)
 

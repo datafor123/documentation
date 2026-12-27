@@ -1,5 +1,5 @@
 ---
-source: c166f26fb6
+source: 01f9a9351b
 title: Medidor
 description: Mostre um valor em uma escala, com ou sem meta. Trata de como o intervalo é escolhido, de como a meta é desenhada, do formato dos números, das marcas e da dica.
 ---
@@ -57,10 +57,10 @@ Como as metas entram na conta, a meta sempre cai dentro do arco. Sem meta e sem 
 - Um traço curto cruza o arco na posição da meta, na cor definida em **Valor alvo › Fonte**.
 - O valor da meta fica escrito logo fora do arco, no ângulo da meta. Se faltar espaço, todos os medidores encolhem até 15%; se ainda não bastar, o rótulo passa para dentro do arco.
 - Uma meta fora do intervalo é desenhada na extremidade do arco como um traço esmaecido, e o rótulo ganha › (acima do máximo) ou ‹ (abaixo do mínimo).
-
-![Medidor no modo de visualização: Gross Margin Rate de 40.85% em uma escala fixa de 0 a 60%, com o traço da meta de 45% e o rótulo fora do arco](../images/current/gauge-target.jpg)
 - Uma meta digitada é escrita no formato do valor principal: ao lado de 40.97%, uma meta de 0.3 aparece como 30.00%.
 - Sempre que há meta, o rótulo aparece.
+
+![Medidor no modo de visualização: Gross Margin Rate de 40.85% em uma escala fixa de 0 a 60%, com o traço da meta de 45% e o rótulo fora do arco](../images/current/gauge-target.jpg)
 
 ## Formatar o medidor
 

@@ -1,5 +1,5 @@
 ---
-source: 2a87c8a9a2
+source: c8850b0d78
 title: Formatação condicional
 description: Pinte as células de uma tabela conforme o valor, com gradientes ou regras, destaque linhas inteiras e acrescente barras de dados e ícones às medidas de Tabela, Tabela dinâmica e Tabela Pai-Filho.
 ---

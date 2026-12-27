@@ -22,7 +22,7 @@ Readers explore a report through the components themselves: clicking, right-clic
 | **Drill through** | A drill-through is set up | Opens the target report or URL. See [Drill through](/documentation/Analysis/Drill-through/). |
 | **Copy value** | Always | Copies the value as displayed. |
 
-The menu is available on charts in the report and in the editor, not on GIS maps or phones. The *Others* item of a row limit and a [member group](/documentation/Analysis/Member-Groups/) offer only **Copy value**. Tables and pivot tables have their own cell menu, see below.
+The menu is available on charts in the report and in the editor, not on GIS maps or phones. The *Others* item of a row limit offers only **Copy value**; a [member group](/documentation/Analysis/Member-Groups/) offers the same items as any other member. Tables and pivot tables have their own cell menu, see below.
 
 ### View details
 
@@ -41,7 +41,7 @@ Point to a component (tap on a touch screen) to show its toolbar:
 | Button | Does |
 | --- | --- |
 | **Drill up**, drill-down, drill-through | Drill buttons, on charts that can drill. Only one of drill-down and drill-through is on at a time; with both off, a click filters other charts. |
-| **Conditions** (funnel with a count) | Lists every condition behind the numbers: **Link**, **Filter**, **Passed in**, **Own**. Blue when a click on another chart filters this one. |
+| **Conditions** (funnel with a count) | Lists every condition behind the numbers: **Link**, **Filter**, **Passed in**, **Page**, **Own**. Blue when a click on another chart filters this one. |
 | **Zoom in** | Opens the component large. |
 | **⋮** | **Export**, **Data preview**, **Execution cost**. |
 

@@ -1,5 +1,5 @@
 ---
-source: 219e98a003
+source: 278a4e21e4
 title: 安装指南（Ubuntu）
 description: 在 Ubuntu 上安装 Datafor 和 AI 助手，以及启动、停止和更新的方法。
 ---

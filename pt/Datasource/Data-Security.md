@@ -1,5 +1,5 @@
 ---
-source: 24086ba2f2
+source: 0d376a6c0f
 title: Segurança de dados
 description: Configure o acesso a linhas, tabelas e colunas de uma fonte de dados e verifique o acesso efetivo de cada usuário, função ou tipo de usuário.
 ---

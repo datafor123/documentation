@@ -1,5 +1,5 @@
 ---
-source: 686f844f76
+source: 87ddcde228
 title: Unidades e escala de exibição
 description: Defina a unidade e a escala de exibição padrão das medidas, entenda quando o formato do relatório prevalece e use definições coerentes em vários idiomas.
 ---
@@ -135,7 +135,7 @@ Nas porcentagens, deixe a **Escala de exibição** em **Nenhuma**. A escala do m
 
 As unidades padrão são armazenadas como códigos comuns, e os rótulos seguem o idioma da interface de cada usuário. Um rótulo diferente não quer dizer que a unidade ou os dados mudaram. Unidades personalizadas ficam como foram digitadas.
 
-As escalas disponíveis também dependem do idioma. Algumas interfaces oferecem **10 mil** (10k) ou **100 mi** (100M), além de milhares, milhões e bilhões. Os relatórios em inglês não aplicam esses dois padrões fixos do modelo; neles continuam valendo o formato do relatório e o comportamento dos eixos.
+As escalas disponíveis também dependem do idioma. As interfaces em chinês e japonês oferecem também dez mil (**万**) e cem milhões (**亿**, em japonês **億**), além de milhares, milhões e bilhões. Os relatórios em inglês não aplicam esses dois padrões fixos do modelo; neles continuam valendo o formato do relatório e o comportamento dos eixos.
 
 Em relatórios usados em vários idiomas, prefira **mil** (K), **mi** (M) ou **bi** (B) e confira o resultado no idioma em que serão lidos. Evite pôr uma expressão como “milhões de dólares” na definição de uma unidade nova quando você pode escolher **USD** e **mi** separadamente.
 

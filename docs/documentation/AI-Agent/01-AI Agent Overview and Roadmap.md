@@ -1,7 +1,7 @@
 ---
 title: AI Agent Overview
 permalink: /documentation/AI-Agent/AI-Agent-Overview/
-description: What the Datafor AI Agent can do in 10.00, how it works, and the limits it keeps.
+description: What the Datafor AI Agent can do, how it works, and the limits it keeps.
 createTime: 2026/09/04 16:10:00
 ---
 
@@ -84,7 +84,7 @@ To save you from trying the same thing repeatedly, here is what the Agent cannot
 
 | Scenario | Today | Suggestion |
 | --- | --- | --- |
-| Map display | Not supported; regional results are shown as tables or charts | Use a map chart in a dashboard |
+| Map display | Drawn on a base map you choose yourself; regions that are not on that map are listed under it. Where the AI Agent is embedded in another site, answers show tables and KPI cards only | Use a map chart in a dashboard for a map readers can open at any time |
 | Value distributions and histograms (for example, orders by weight band) | Not supported | Use a histogram chart in a dashboard |
 | A complete report from a single request | Not supported | Use the **Generate metric report** quick action, or ask step by step |
 | Forecasting | The Agent does not forecast | Compare against plan or budget data that already exists in the model |

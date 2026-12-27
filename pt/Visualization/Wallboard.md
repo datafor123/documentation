@@ -1,5 +1,5 @@
 ---
-source: 01b5b6e3f4
+source: ade1453900
 title: Criar um painel de parede
 description: Prepare um relatório para um monitor de parede, faça abas, dicas, tabelas, listas e textos passarem sozinhos e acrescente um relógio e uma lista rolante.
 ---

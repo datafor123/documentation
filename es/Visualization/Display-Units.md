@@ -1,5 +1,5 @@
 ---
-source: c446e85c73
+source: b3169d3aed
 title: Unidades de visualización y decimales
 description: Dé formato a una medida en un componente con el cuadro de diálogo Formato (unidad, decimales, prefijo, sufijo) y use Unidades de visualización, en la pestaña Estilo, para abreviar etiquetas de datos, ejes y líneas de referencia.
 ---
@@ -27,7 +27,7 @@ Seleccione el componente, abra **Datos**, haga clic en ⋮ en la medida y elija 
 | **Porcentaje** | **Decimales**. El valor se multiplica por 100, así que 0,185 se escribe 18.5%. |
 | **Personalizado** | **Formato personalizado**: una cadena de formato con la sintaxis del modelo, por ejemplo `#,##0.00;(#,##0.00)` para escribir los valores negativos entre paréntesis. |
 
-**Unidad** ofrece **Ninguno**, **Miles (K)**, **Millones (M)** y **Miles de millones (B)**; las interfaces en chino y en japonés añaden sus propias unidades. Las tarjetas de medida y los indicadores ofrecen además **Automático**, que elige K, M o B según el tamaño del valor. En ese caso, **Decimales** cuenta las cifras que quedan tras abreviar: 11.086.000 con 2 decimales es *11.09M* y, con 1 decimal, *11.1M*.
+**Unidad** ofrece **Ninguno**, **Miles (K)**, **Millones (M)** y **Miles de millones (B)**; las interfaces en chino y en japonés añaden sus propias unidades. Las tarjetas de medida y los indicadores ofrecen además **Automático**, que elige K, M o B según el tamaño del valor. En ese caso, **Decimales** se aplica al número ya abreviado: 11.086.000 con 2 decimales es *11.09M* y, con 1 decimal, *11.1M*.
 
 **Vista previa** muestra con el formato elegido el valor actual de la medida en el componente o, si todavía no tiene ninguno, un número de ejemplo.
 

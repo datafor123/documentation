@@ -1,5 +1,5 @@
 ---
-source: aee9d497c0
+source: 730f087d47
 title: Mover o repositório para o seu PostgreSQL
 description: Transfira os bancos de dados do repositório do Datafor do PostgreSQL integrado para o seu servidor PostgreSQL e aponte o Datafor e o Agente de IA para ele.
 ---
@@ -40,7 +40,7 @@ Inicie só o banco de dados integrado e exporte os cinco bancos com as ferrament
 cd /opt/bi-server
 pgsql/bin/pg_ctl -D pgsql/data start
 for db in hibernate quartz jackrabbit datafor upload; do
-  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f /tmp/$db.dump $db
+  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f $db.dump $db
 done
 pgsql/bin/pg_ctl -D pgsql/data stop
 ```
@@ -77,7 +77,7 @@ Não execute os scripts de `bi-server/data/postgresql/` em um servidor que já t
 
 ### 3.3 Restaurar as cópias
 
-Restaure cada arquivo no banco correspondente, tendo como proprietária a conta criada em 3.2:
+Os arquivos exportados estão na pasta `bi-server`. Nessa pasta, restaure cada um no banco correspondente, tendo como proprietária a conta criada em 3.2:
 
 ```bash
 pg_restore -h <database_host> -p <port> -U postgres -d hibernate  --no-owner --role=hibuser       hibernate.dump

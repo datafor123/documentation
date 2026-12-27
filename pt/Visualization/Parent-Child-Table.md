@@ -1,5 +1,5 @@
 ---
-source: 16afc3dd8e
+source: b4cb2bba20
 title: Tabela pai-filho
 description: Monte uma árvore que se expande a partir de uma coluna de ID e de uma coluna de ID do pai, como funcionários e gestores ou contas e contas superiores.
 ---
@@ -19,12 +19,12 @@ Se a sua hierarquia está em colunas de nível separadas (categoria, subcategori
 1. Em **Componentes › Gráficos › Tabelas**, clique em **Tabela Pai-Filho** e depois na tela.
 2. Escolha um modelo no alto do painel **Modelo de análise** e preencha as caixas da aba **Dados**. **Pai**, **Filho** e **Rótulo** recebem uma dimensão cada; a tabela fica vazia até as três estarem preenchidas.
 
-| Caixa | O que colocar | Exemplo |
-| --- | --- | --- |
-| **Pai** | O ID do pai | `manager_id` |
-| **Filho** | O ID do próprio registro | `emp_id` |
-| **Rótulo** | O texto mostrado na coluna da árvore | `emp_name` |
-| **Campos** | As medidas e os outros atributos mostrados como colunas | `title`, `sales_amount` |
+   | Caixa | O que colocar | Exemplo |
+   | --- | --- | --- |
+   | **Pai** | O ID do pai | `manager_id` |
+   | **Filho** | O ID do próprio registro | `emp_id` |
+   | **Rótulo** | O texto mostrado na coluna da árvore | `emp_name` |
+   | **Campos** | As medidas e os outros atributos mostrados como colunas | `title`, `sales_amount` |
 
 3. Opcional: em **Estilo › Conteúdo › Níveis de expansão**, defina quanto da árvore já aparece aberto quando o relatório carrega.
 
@@ -88,7 +88,7 @@ Clicar em um nome ou em uma célula de medida filtra por aquele único registro 
 
 ## Opções de estilo e dos campos
 
-- A aba **Estilo** tem os grupos da Tabela **Estilo da tabela** (veja [Estilos de tabela](/documentation/Visualization/Table-Styles/)), **Grade** (com **Altura da linha** e **Ajustar colunas à largura**), **Cabeçalho** e **Total geral**. **Conteúdo** tem **Quebra de texto**, **Fonte**, **Alinhamento**, **Destaque ao passar o mouse**, **Níveis de expansão** e **Recuo**. Não há largura padrão da coluna, números de linha nem colunas congeladas.
+- A aba **Estilo** tem os grupos da Tabela **Estilo da tabela** (veja [Estilos de tabela](/documentation/Visualization/Table-Styles/)), **Grade** (com **Altura da linha** e **Ajustar colunas à largura**), **Cabeçalho** e **Total geral**. **Conteúdo** tem **Quebra de texto**, **Fonte**, **Alinhamento**, **Fundo da linha ao passar o mouse**, **Níveis de expansão** e **Recuo**. Não há largura padrão da coluna, números de linha nem colunas congeladas.
 - Os menus dos campos (**⋮** no campo) oferecem menos que em uma Tabela:
 
 | Caixa | Itens do menu |

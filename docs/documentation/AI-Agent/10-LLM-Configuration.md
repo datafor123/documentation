@@ -49,7 +49,7 @@ For Agent stages, use an OpenAI Responses or OpenAI-compatible Chat endpoint. A 
 
 With the provider **Qwen**, an embedding profile calls the embeddings API at the profile's **API Endpoint**. A key from an Alibaba Cloud Model Studio workspace or from the international site works only at that workspace's or site's address, so put that address in **API Endpoint**.
 
-The form has no capability selector. A new profile is classified as an embedding profile when its model ID, display name, or description contains `embed` or `embedding`; otherwise it is classified as chat. Prefer a supplied scheme or import file when you need an explicitly defined capability.
+The form has no capability selector. A new profile is classified as an embedding profile when its model name or display name contains `embed` or `embedding`; otherwise it is classified as chat. Prefer a supplied scheme or import file when you need an explicitly defined capability.
 
 ### Correct activation order
 

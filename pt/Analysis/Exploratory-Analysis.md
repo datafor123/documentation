@@ -1,5 +1,5 @@
 ---
-source: 6627bb3d41
+source: e31099d527
 title: Análise exploratória
 description: "O que quem lê pode fazer com um gráfico: filtrar outros gráficos, detalhar, abrir as linhas de detalhe, ver as condições por trás de um número e ir para outros relatórios."
 ---
@@ -21,7 +21,7 @@ Quem lê explora um relatório pelos próprios componentes: com cliques, com o b
 | **Ir para** | Há um drill-through configurado | Abre o relatório ou a URL de destino. Veja [Drill-through](/documentation/Analysis/Drill-through/). |
 | **Copiar valor** | Sempre | Copia o valor como aparece. |
 
-O menu existe nos gráficos do relatório e do editor, mas não em mapas GIS nem em celulares. O item *Outros* de um limite de linhas e um [grupo de membros](/documentation/Analysis/Member-Groups/) oferecem só **Copiar valor**. Tabelas e tabelas dinâmicas têm o próprio menu de célula, descrito abaixo.
+O menu existe nos gráficos do relatório e do editor, mas não em mapas GIS nem em celulares. O item *Outros* de um limite de linhas oferece só **Copiar valor**; um [grupo de membros](/documentation/Analysis/Member-Groups/) oferece as mesmas opções que qualquer outro membro. Tabelas e tabelas dinâmicas têm o próprio menu de célula, descrito abaixo.
 
 ### Ver detalhes
 
@@ -40,7 +40,7 @@ Passe o mouse sobre um componente (em uma tela sensível ao toque, toque nele) p
 | Botão | O que faz |
 | --- | --- |
 | **Subir um nível**, detalhamento, drill-through | Botões para detalhar, nos gráficos que permitem isso. O detalhamento e o drill-through não ficam ativos ao mesmo tempo; com os dois desligados, o clique filtra outros gráficos. |
-| **Condições** (funil com um número) | Lista todas as condições por trás dos números: **Vínculo**, **Filtro**, **Recebido**, **Próprio**. Fica azul quando um clique em outro gráfico filtra este. |
+| **Condições** (funil com um número) | Lista todas as condições por trás dos números: **Vínculo**, **Filtro**, **Recebido**, **Página**, **Próprio**. Fica azul quando um clique em outro gráfico filtra este. |
 | **Ampliar** | Abre o componente em tamanho grande. |
 | **⋮** | **Exportar**, **Prévia dos dados**, **Custo de execução**. |
 

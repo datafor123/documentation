@@ -1,5 +1,5 @@
 ---
-source: 60411574b4
+source: 2ba45dac14
 title: 在 Nginx 之后部署
 description: 在 Datafor 前面加一层 Nginx，提供 HTTPS 和域名访问，包含完整配置、Tomcat 要改的设置和逐项验证的方法。
 ---
@@ -106,7 +106,7 @@ server {
 ```
 
 ::: tip 暂时只用 HTTP
-还不能用 HTTPS 时，只保留一个 `server { listen 80; ... }` 块，请求头、缓冲区和两个 `location` 块照上面的写。以后加上 HTTPS，文件的其他部分不用改。
+还不能用 HTTPS 时，只保留一个 `server { listen 80; ... }` 块，请求头、缓冲区和各个 `location` 块照上面的写。以后加上 HTTPS，文件的其他部分不用改。
 :::
 
 ### 关键设置的作用

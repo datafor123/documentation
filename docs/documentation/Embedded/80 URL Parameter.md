@@ -39,7 +39,7 @@ Use a standard URL builder or `encodeURIComponent` for parameter names and value
 
 Avoid values containing a literal percent sign (`%`). The current runtime performs an additional decode after parsing the query string, so a remaining percent sequence can cause initialization to fail.
 
-Do not put a comparison operator in the URL key. Configure operators such as **Greater than or equal to** in the filter, then pass only the parameter value:
+Do not put a comparison operator in the URL key. Configure operators such as **Greater than or equal** in the filter, then pass only the parameter value:
 
 ```text
 ?Minimum%20Sales=1000

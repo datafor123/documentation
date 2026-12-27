@@ -1,5 +1,5 @@
 ---
-source: 73efbf8b7a
+source: 9190338d53
 title: Tarjeta de medida
 description: Muestre una cifra clave con hasta dos comparaciones, el color favorable o desfavorable según la dirección de la medida, un formato numérico para cada valor y un texto para los valores vacíos.
 ---

@@ -146,7 +146,7 @@ If reports and AI share infrastructure, include normal report traffic in your ca
 | **Response time / p95** | Compare recorded run durations for similar workloads. The main value is the median, or p50. |
 | **Total tokens** | Track model usage, including the input/output split. Use your provider's billing tools for actual charges. |
 
-**Measure the user wait separately.** The current Response time card is calculated from recorded run trace durations. It is not a dedicated measurement of the entire interval from clicking Submit to seeing an answer, including all queue waiting. For a capacity test, time that interval explicitly and pair it with the queue observations below. Usage also does not display the number of worker processes.
+**Measure the user wait separately.** The current Response time card is calculated from recorded run trace durations. It is not a dedicated measurement of the entire interval from clicking **Send** to seeing an answer, including all queue waiting. For a capacity test, time that interval explicitly and pair it with the queue observations below. Usage also does not display the number of worker processes.
 
 ### Check the queue from the server
 
@@ -192,8 +192,8 @@ A daily question quota limits how many questions each user asks per day; it does
 | One question is slow even when no other work is queued | Investigate model response time, query duration, retrieval, and question complexity. More dispatch workers will not remove that question's processing time. |
 | Provider rate-limit errors or timeouts increase after scaling | Return to the previous worker count. Check the provider allowance and other traffic sharing it before increasing again. Distinguish provider limits from a user's daily quota message. |
 | Datafor reports also slow down | Check shared query resources and database capacity. Keep a worker count that leaves capacity for normal reporting. |
-| Questions stay queued and workers show no activity | Inspect startup failures and fresh worker logs; use the supplied launcher to restore missing processes. Do not assume that opening the Assistant page proves the workers are healthy. |
-| `.env` was changed but only one worker starts | Check the actual installation directory, `.env.txt` mistakes, invalid values, inherited environment overrides, startup output, and whether this package includes a launcher supporting the setting. |
+| Questions stay queued and workers show no activity | Inspect startup failures and fresh worker logs; use the supplied launcher to restore missing processes. Do not assume that opening the **AI Agent** page proves the workers are healthy. |
+| `.env` was changed but the number of workers is still the old one | Check the actual installation directory, `.env.txt` mistakes, invalid values (they start 2 workers), inherited environment overrides, startup output, and whether this package includes a launcher supporting the setting. |
 | Reducing the count did not stop extra workers | Apply the lower value using `restart agent`; `start agent` only brings missing processes up. |
 
 Logs are under the installed `ai-agent/logs/` directory. Start with `ai-agent-dispatch-worker.log` and `ai-agent-dispatch-worker-err.log`; replica 2 uses `ai-agent-dispatch-worker-2.log` and `ai-agent-dispatch-worker-2-err.log`. Routing uses `ai-agent-routing-worker.log` and `ai-agent-routing-worker-err.log`.

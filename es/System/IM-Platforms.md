@@ -1,5 +1,5 @@
 ---
-source: 9f46191f18
+source: 3bda7d837f
 title: Plataformas de mensajería
 description: Para administradores. Conecte a Datafor aplicaciones de WeCom, DingTalk, Feishu, Slack y Microsoft Teams para iniciar sesión desde la mensajería, sincronizar el directorio, hacer preguntas en el chat y recibir suscripciones y alertas por mensaje directo, y vincule a las personas con sus cuentas de mensajería.
 ---

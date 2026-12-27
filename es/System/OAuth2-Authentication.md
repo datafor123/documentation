@@ -13,18 +13,18 @@ Seleccione la tarjeta **OAuth 2.0** (*Inicio de sesión en el proveedor de ident
 | Sección | Campo | Qué indicar | Observaciones |
 | --- | --- | --- | --- |
 | Autenticación | **Activar** | Actívelo para usar el inicio de sesión con OAuth 2.0. | Hágalo antes de modificar los demás campos. |
-| Endpoints | **Endpoint de autorización** * | URL con la que empieza el inicio de sesión en el proveedor, por ejemplo `https://accounts.google.com/o/oauth2/v2/auth`. | Mientras está vacío, la tarjeta muestra **Sin configurar**. |
-| Endpoints | **Endpoint de token** * | URL que canjea el código de autorización por un token de acceso, por ejemplo `https://oauth2.googleapis.com/token`. | |
-| Endpoints | **Endpoint de UserInfo** * | URL que devuelve los datos del usuario con la sesión iniciada, por ejemplo `https://www.googleapis.com/oauth2/v2/userinfo`. | |
+| Configuración de endpoints | **Endpoint de autorización** * | URL con la que empieza el inicio de sesión en el proveedor, por ejemplo `https://accounts.google.com/o/oauth2/v2/auth`. | Mientras está vacío, la tarjeta muestra **Sin configurar**. |
+| Configuración de endpoints | **Endpoint de token** * | URL que canjea el código de autorización por un token de acceso, por ejemplo `https://oauth2.googleapis.com/token`. | |
+| Configuración de endpoints | **Endpoint de UserInfo** * | URL que devuelve los datos del usuario con la sesión iniciada, por ejemplo `https://www.googleapis.com/oauth2/v2/userinfo`. | |
 | Credenciales del cliente | **ID de cliente** * | ID de cliente de la aplicación registrada en el proveedor. | |
 | Credenciales del cliente | **Secreto de cliente** * | Secreto de cliente de esa aplicación. | Una vez guardado se muestra oculto; para escribir otro, haga clic en **Reemplazar**. |
-| Autorización | **Parámetro del código de autorización** * | Nombre del parámetro que lleva el código de autorización, normalmente `code`. | |
-| Autorización | **Tipo de autorización** * | Normalmente `authorization_code`. | |
-| Autorización | **Ámbito (scope)** * | Ámbitos que se solicitan, separados por espacios, por ejemplo `openid profile email`. | |
-| Configuración de información de usuario | **Método de solicitud de información de usuario** * | **GET** o **POST**, según lo que espere el endpoint de UserInfo. | |
-| Configuración de información de usuario | **JSONPath del nombre de usuario** * | JSONPath del nombre de usuario en la respuesta de UserInfo, por ejemplo `$.preferred_username` o `$.email`. | |
-| Configuración de información de usuario | **JSONPath del nombre visible** | JSONPath del nombre completo del usuario, por ejemplo `$.name`. | |
-| Configuración de información de usuario | **JSONPath del correo** | JSONPath de la dirección de correo electrónico, por ejemplo `$.email`. | |
+| Configuración de autorización | **Parámetro del código de autorización** * | Nombre del parámetro que lleva el código de autorización, normalmente `code`. | |
+| Configuración de autorización | **Tipo de autorización** * | Normalmente `authorization_code`. | |
+| Configuración de autorización | **Ámbito (scope)** * | Ámbitos que se solicitan, separados por espacios, por ejemplo `openid profile email`. | |
+| Asignación de atributos de usuario | **Método de solicitud de información de usuario** * | **GET** o **POST**, según lo que espere el endpoint de UserInfo. | |
+| Asignación de atributos de usuario | **JSONPath del nombre de usuario** * | JSONPath del nombre de usuario en la respuesta de UserInfo, por ejemplo `$.preferred_username` o `$.email`. | |
+| Asignación de atributos de usuario | **JSONPath del nombre visible** | JSONPath del nombre completo del usuario, por ejemplo `$.name`. | |
+| Asignación de atributos de usuario | **JSONPath del correo** | JSONPath de la dirección de correo electrónico, por ejemplo `$.email`. | |
 | Reglas de rutas | **Rutas sin inicio de sesión único** | Rutas que nunca pasan por el inicio de sesión único. | Una ruta por línea o separadas por comas. |
 | Reglas de rutas | **Rutas con inicio de sesión único** | Rutas que siempre pasan por el inicio de sesión único. | Una ruta por línea o separadas por comas. |
 | Usuarios nuevos | **Crear usuarios en el primer inicio de sesión** | Selecciónelo para crear automáticamente el usuario de Datafor la primera vez que alguien del proveedor inicia sesión. | |

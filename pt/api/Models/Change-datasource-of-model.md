@@ -1,5 +1,5 @@
 ---
-source: 57d441cf32
+source: e9a80c37f2
 title: Alterar a fonte de dados de um modelo
 description: Aponta um modelo de análise para outra conexão de dados ou altera as configurações dele.
 ---
@@ -41,6 +41,6 @@ HTTP 200 com `success: false` e um `msg` que começa com `error occured:`.
 | `Edit Denied` | Quem faz a chamada não tem a permissão Editar no modelo. |
 | `Connection READ permission is required: <connection>` | Quem faz a chamada não tem Leitura na nova conexão. |
 | `Connection MANAGE permission is required to disable data policies` | `useAuth=false` sem Controle total na conexão. |
-| `SQL_FRAGMENT_FORBIDDEN:<connection>` | O modelo contém SQL, e quem faz a chamada não pode usar fragmentos de SQL na nova conexão. |
+| `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` | O modelo contém SQL, e quem faz a chamada não pode usar fragmentos de SQL na nova conexão. |
 
 Veja também: [Listar os modelos](/api/Models/Get%20models/), [Modelos de análise: ACL padrão e Leitura na fonte de dados](/documentation/System/Permission-Evaluation-Overview/#analysis-models-default-acl-and-data-source-read)

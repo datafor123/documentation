@@ -1,5 +1,5 @@
 ---
-source: 69356c1667
+source: 7bc0f41af4
 title: Activar las funciones de IA
 description: Active el servicio del agente de IA en Configuraciones › Agente de IA › Servicio de IA, indique las URL pública e interna y compruebe que el agente se abre.
 ---
@@ -38,7 +38,7 @@ En la instalación con el paquete, con el agente de IA en el servidor de Datafor
 
 1. Haga clic en **Guardar**. El botón solo está disponible después de cambiar algún valor.
 2. Haga clic en **Agente AI** en la navegación izquierda, justo debajo de **Inicio**.
-3. Compruebe que la página del agente se carga y que su barra de herramientas muestra **Nuevo chat**, **Historial**, **Connect AI**, **Preguntas frecuentes**, **Operaciones** y **LLM**. Los tres últimos, **Preguntas frecuentes**, **Operaciones** y **LLM**, los ven solo los administradores.
+3. Compruebe que la página del agente se carga y que su barra de herramientas muestra **Nuevo chat**, **Historial**, **Preguntas frecuentes**, **Operaciones** y **LLM**. Los tres últimos, **Preguntas frecuentes**, **Operaciones** y **LLM**, los ven solo los administradores.
 
 Después:
 

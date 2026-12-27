@@ -1,5 +1,5 @@
 ---
-source: daba4a4907
+source: a6b194ee31
 title: Trabajar con las tablas y el lienzo
 description: Añada, localice y previsualice las tablas de origen en el modelador, use el menú de las tablas, busque en el árbol del modelo y muévase por el lienzo.
 ---

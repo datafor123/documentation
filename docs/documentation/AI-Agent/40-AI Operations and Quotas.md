@@ -90,4 +90,4 @@ Each value shows where it comes from: **Set here**, **From .env** (the keys `AGE
 - A run that a conversation still uses for follow-ups is kept until it is no longer needed.
 - The audit log is not affected; it has its own retention under **Settings › Operations › Audit log**.
 - A conversation in **History** whose runs were deleted may no longer show its answers.
-- The sweep runs in its own process of the AI Agent, so the Agent now runs six processes; with deleting off, the process stays idle.
+- The sweep runs in its own process of the AI Agent, so with the default two dispatch workers the Agent runs six processes; with deleting off, the process stays idle.

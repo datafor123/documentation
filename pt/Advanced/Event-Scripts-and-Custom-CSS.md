@@ -1,5 +1,5 @@
 ---
-source: de9270a7a4
+source: 35faf3615b
 title: Scripts de eventos e CSS personalizado
 description: Execute o seu próprio JavaScript quando alguém clica em um gráfico ou muda um filtro e altere o visual de uma página com CSS. Traz todos os eventos com a função de cada um, os valores que um clique passa e exemplos testados.
 ---
@@ -40,7 +40,7 @@ Os eventos disponíveis dependem do tipo do componente.
 | **Valor alterado** | Menu suspenso, Caixa de lista | `changedEvent(value, old)` | Depois que a seleção muda. |
 | **Antes da alteração** | Alguns filtros | `preChange(value)` | Antes de o valor selecionado mudar. |
 | **Ação de parâmetro › Resposta** | Alguns filtros | `preLink(value, selected, requestor, parameterName)` | Quando outro componente lê o filtro como parâmetro. O valor de retorno é passado no lugar de `value`. |
-| **Pre-change** | Página web | `preChange(value)` | Antes de a página carregar. `value` traz os parâmetros da URL; retorne o objeto alterado. |
+| **Antes da alteração** | Página web | `preChange(value)` | Antes de a página carregar. `value` traz os parâmetros da URL; retorne o objeto alterado. |
 | **Evento de pré-execução** | A maioria dos componentes de dados | `shouldExecute(require, options)` | Antes de o componente se atualizar. `return false` cancela a atualização. |
 | **Evento de pré-busca** | A maioria dos componentes de dados | `shouldFetch(query)` | Antes do envio da consulta. Precisa retornar a consulta. |
 | **Evento pós-consulta** | Alguns componentes de dados | `fetched(data)` | Quando os dados chegaram, mas ainda não foram desenhados. Retorne `data`. |

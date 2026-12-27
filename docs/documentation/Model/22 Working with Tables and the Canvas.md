@@ -25,7 +25,9 @@ The **Schema** list shows how the model uses each schema. Schemas the model alre
 
 A model reads from one data source. When the canvas already has tables and you pick another **Data source**, Datafor first looks up every table in the new source by the same schema and table name and asks **Change the model's data source?**: all tables found, or *2 of 5 table(s) can't be found:* with their names, and how many SQL views will run on the new source instead. **Change data source** switches the model; **Cancel** keeps the current one.
 
-![Change the model's data source? from foodmart to SampleData: 4 of 4 table(s) can't be found, listing foodmart.sales_fact, product, product_class and time_by_day, with Cancel and a red Change data source button](./images/modeler-change-data-source.png) Nothing is written until you save, so switching back undoes it. With an empty canvas the data source changes without asking.
+![Change the model's data source? from foodmart to SampleData: 4 of 4 table(s) can't be found, listing foodmart.sales_fact, product, product_class and time_by_day, with Cancel and a red Change data source button](./images/modeler-change-data-source.png)
+
+Nothing is written until you save, so switching back undoes it. With an empty canvas the data source changes without asking.
 
 Tables that the new source does not have stay on the canvas and appear in [Model Diagnostics](/documentation/Model/Model-Diagnostics/) as errors. To point a saved model at a connection with another name but the same tables, you can also use **Change datasource** in the **Models** list.
 

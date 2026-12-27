@@ -1,5 +1,5 @@
 ---
-source: 2e59a8be6f
+source: 2acf0f65dd
 title: 矩形树图
 description: 用嵌套矩形的面积显示各层级的占比。说明系列、明细和度量怎么放、标签内容、按上一层着色和显示单位。
 ---

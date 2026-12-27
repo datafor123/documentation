@@ -1,5 +1,5 @@
 ---
-source: a57f8dfed2
+source: 9b00f63443
 title: SAML2 认证
 description: 在单点登录设置页面配置 SAML 2.0，让用户通过 SAML 2.0 身份提供方登录 Datafor。
 ---
@@ -31,7 +31,6 @@ Datafor 在登录请求里也会带上 ACS 地址，取的是 `pentaho-solutions
 | 身份提供方 (IdP) | **IdP 签名证书** * | IdP 给响应签名所用的 X.509 证书。 | 粘贴时连同 `-----BEGIN CERTIFICATE-----` 和 `-----END CERTIFICATE-----` 两行。 |
 | 服务提供方 (SP) | **SP 实体 ID** * | 在 IdP 登记的 Datafor 实体 ID，例如 `bi`。 | 必须和 IdP 里的一致。 |
 | 服务提供方 (SP) | **允许的时钟偏差** * | Datafor 和 IdP 的时间最多可以相差多少分钟，例如 `2`。 | |
-| 服务提供方 (SP) | **消息生命周期** * | SAML 消息多长时间内有效，单位为秒，例如 `300`。 | 防止消息被重放。 |
 | 用户属性映射 | **用户名属性** * | 断言里存放用户名的属性，例如 `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`。 | 在哪个属性声明里都能读到，`xs:string` 或不带类型的文本都可以。 |
 | 用户属性映射 | **电子邮件属性** | 存放邮箱地址的属性，例如 `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress`。 | |
 | 用户属性映射 | **姓名属性** | 存放姓名的属性，例如 `http://schemas.microsoft.com/identity/claims/displayname`。 | |

@@ -1,5 +1,5 @@
 ---
-source: 1789a9f84f
+source: 4d31ee9914
 title: Medidas rápidas
 description: Cree comparaciones de periodos, porcentajes, acumulados, medias móviles y posiciones a partir de plantillas, sin escribir MDX.
 ---

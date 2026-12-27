@@ -1,5 +1,5 @@
 ---
-source: 7d99c29b46
+source: 4dc7fb8b04
 title: 使用 Docker 部署
 description: 用 datafor123/datafor-ee 镜像运行 Datafor，把数据保存在卷里，只开放需要的端口，并正确地停止、更新和重建容器。
 ---

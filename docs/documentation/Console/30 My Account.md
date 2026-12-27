@@ -27,7 +27,7 @@ Choose a section from the account menu. Each section has its own save action:
 
 ## Update your profile
 
-Open **Personal information**, edit your details, and click **Save**. A **Save success** message confirms that the profile was saved.
+Open **Personal information**, edit your details, and click **Save**. A **Saved** message confirms that the profile was saved.
 
 | Field | What to enter or check |
 | --- | --- |
@@ -73,7 +73,7 @@ Use **Home page** to choose the content shown when you enter the console or sele
 2. Set **Home page address** to **Visualizer Report**.
 3. Click the blue report button beside **Select a page**.
 4. Expand **Personal** or **Public** and select your report. To find it by name, enter text in the picker's search box and press **Enter**.
-5. Click **Ok**. Check that **Select a page** now shows the intended report path.
+5. Click **OK**. Check that **Select a page** now shows the intended report path.
 6. Click **Apply**. The console reloads and opens the report as your home page.
 
 <img src="./images/my-account-home-report-en.png" alt="Custom home page set to Visualizer Report with Report Design Basics selected" width="1054" />
@@ -92,11 +92,11 @@ Turn off **Customize** and click **Apply**. The console reloads and returns to t
 
 ## Review share links
 
-Open **Share link** to review report links listed for your account. The table shows the report title, expiry, permission, toolbar visibility, creation date, and **Sharing Enabled** status. Use **Search Reports** to find a report by title.
+Open **Share link** to review report links listed for your account. The table shows the report title, expiry, permission, toolbar visibility, creation date, and **Sharing enabled** status. Use **Search reports** to find a report by title.
 
-- **Sharing Enabled**: turn the switch off to stop a link from opening without deleting it, and on again to restore it.
+- **Sharing enabled**: turn the switch off to stop a link from opening without deleting it, and on again to restore it.
 - **Copy link**: copy the link to the clipboard.
-- **Edit** (row menu): change **Access permission** (**Readonly** or **Editable**), **Expires** and **Show Toolbar**, then click **Upgrade** to save.
+- **Edit** (row menu): change **Access permission** (**Read-only** or **Editable**), **Expires** and **Show toolbar**, then click **Update** to save.
 - **Delete** (row menu): remove the link permanently after confirmation. The report itself is not deleted.
 
 For link creation, access options, and disabling sharing, see [Share Link](/documentation/Embedded/Share-link/).

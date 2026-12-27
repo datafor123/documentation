@@ -1,5 +1,5 @@
 ---
-source: 64822fe288
+source: 10b8d9f065
 title: Ajuste de desempenho e capacidade
 description: Descubra onde um relatório lento gasta o tempo e quais configurações do Datafor, do Tomcat e da JVM mudam isso, inclusive o tamanho do heap do servidor.
 ---
@@ -19,7 +19,7 @@ No modo de edição, passe o mouse sobre o componente, abra **⋮** e escolha **
 | Limites do mecanismo | **Configurações › Dados › Mecanismo de consulta**: **Limite de Consultas**, **Limite de Resultados**, **QueryTimeout** | Limita a carga que um servidor impõe aos bancos de dados e interrompe consultas fora de controle. Veja [Mecanismo de consulta](/documentation/System/Query-Engine/). |
 | Threads de SQL | `mondrian.rolap.maxSqlThreads` (padrão: 100) e `mondrian.rolap.maxSqlThreadsPerQuery` em `bi-server/pentaho-solutions/system/datafor/mondrian.properties` | Quantos comandos SQL rodam ao mesmo tempo, no total e por consulta. Veja [Mecanismo de consulta](/documentation/System/Query-Engine/). |
 | Linhas por componente | **Página › Configurações › Desempenho › Máx. registros de consulta**; o padrão (20.000) é o **Limite padrão de linhas das consultas de gráficos**, em **Configurações › Geral › Configuração do sistema** | Menos linhas são carregadas e desenhadas mais rápido. Veja [Configurações da página](/documentation/Visualization/Size-Display/) e [Configuração do sistema](/documentation/System/System-Configuration/). |
-| Cache do modelo | **Expiração do cache** no modelo; o padrão dos modelos novos é a **Expiração de cache padrão dos modelos**, em **Configuração do sistema** (0 = nunca expira) | Consultas repetidas são respondidas pelo cache, e não pelo banco de dados. Use uma expiração de acordo com a frequência de carga dos dados. Veja [Criar um modelo de análise](/documentation/Model/Creating-an-Analysis-Model/). |
+| Cache do modelo | **Expiração do cache** no modelo; o padrão dos modelos novos é a **Expiração de cache padrão dos modelos**, em **Configuração do sistema** (0 = sem cache) | Consultas repetidas são respondidas pelo cache, e não pelo banco de dados. Use uma expiração de acordo com a frequência de carga dos dados. Veja [Criar um modelo de análise](/documentation/Model/Creating-an-Analysis-Model/). |
 | Pool de conexões | **Pool de conexões** na fonte de dados; os padrões do servidor ficam em `dbcp-defaults`, em `pentaho-solutions/system/pentaho.xml` (`maxActive` 20) | Uma fonte de dados muito usada pode precisar de um pool maior. Um pool maior não deixa mais rápida uma consulta lenta. Veja [Configurar uma fonte de dados MySQL](/documentation/Datasource/Configuring-MySQL-Data-Source/). |
 | Tabelas de agregação | Modelo | As consultas a tabelas fato grandes são respondidas por tabelas já agregadas. Veja [Usar tabelas de agregação](/documentation/Model/Use-Aggregation-Tables/). |
 | Workers do Agente de IA | `AI_AGENT_DISPATCH_WORKERS` em `bi-server/ai-agent/.env` (1–8, padrão: 2) | As perguntas ao Agente de IA deixam de esperar umas pelas outras na fila. Veja [Atender muitas perguntas ao mesmo tempo](/documentation/AI-Agent/Managing-High-Concurrency/). |

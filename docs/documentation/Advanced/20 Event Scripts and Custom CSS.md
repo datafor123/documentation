@@ -41,7 +41,7 @@ Which events a component offers depends on its type.
 | **Value changed** | Dropdown, List box | `changedEvent(value, old)` | After the selection changed. |
 | **Before change** | Some filters | `preChange(value)` | Before the selected value changes. |
 | **Parameter action › Response** | Some filters | `preLink(value, selected, requestor, parameterName)` | Another component reads the filter as a parameter. The return value is passed on in place of `value`. |
-| **Pre-change** | Web page | `preChange(value)` | Before the page loads. `value` holds the URL parameters; return the changed object. |
+| **Before change** | Web page | `preChange(value)` | Before the page loads. `value` holds the URL parameters; return the changed object. |
 | **Pre-execution event** | Most data components | `shouldExecute(require, options)` | Before the component refreshes. `return false` cancels the refresh. |
 | **Pre-fetch event** | Most data components | `shouldFetch(query)` | Before the query is sent. Must return the query. |
 | **Post-fetch event** | Some data components | `fetched(data)` | Data has arrived and is not drawn yet. Return `data`. |

@@ -28,7 +28,7 @@ Select the component, open **Data**, click ⋮ on the measure and choose **Forma
 | **Percentage** | **Decimal places**. The value is multiplied by 100, so 0.185 is written 18.5%. |
 | **Custom** | **Custom format**: a format string in the model's syntax, for example `#,##0.00;(#,##0.00)` to write negative values in brackets. |
 
-**Unit** offers **None**, **Thousands (K)**, **Millions (M)** and **Billions (B)**; Chinese and Japanese interfaces add their own units. Measure cards and gauges also offer **Auto**, which picks K, M or B from the size of the value. With **Auto**, **Decimal places** counts the digits after the abbreviation: 11,086,000 with 2 decimals is *11.09M*, with 1 decimal *11.1M*.
+**Unit** offers **None**, **Thousands (K)**, **Millions (M)** and **Billions (B)**; Chinese and Japanese interfaces add their own units. Measure cards and gauges also offer **Auto**, which picks K, M or B from the size of the value. With **Auto**, **Decimal places** applies to the shortened number: 11,086,000 with 2 decimals is *11.09M*, with 1 decimal *11.1M*.
 
 **Preview** shows the measure's current value in the component written in the chosen format, or a sample number when the component has no value yet.
 

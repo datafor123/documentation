@@ -1,5 +1,5 @@
 ---
-source: 219e98a003
+source: 278a4e21e4
 title: Guia de instalação (Ubuntu)
 description: Instale, inicie, pare e atualize o Datafor e o Agente de IA no Ubuntu.
 ---

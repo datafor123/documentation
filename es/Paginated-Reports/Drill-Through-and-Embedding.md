@@ -1,5 +1,5 @@
 ---
-source: 54516a50f2
+source: f1362443e0
 title: Perforación e incrustación
 description: Abra un informe paginado desde un panel con los valores del clic como parámetros, e incruste el visor en otra página con una URL.
 ---
@@ -41,7 +41,7 @@ https://bi.example.com/datafor/api/repos/:public:Docs:Regional Sales Statement.p
 | Parámetro | Efecto |
 | --- | --- |
 | `p_<name>` | Da valor a un parámetro; repita la clave para pasar varios valores a uno de selección múltiple. |
-| `paramPanel=left` / `top` / `collapsed` / `hidden` | Dónde aparece el panel de parámetros, o que no aparezca. Con `hidden`, el informe se genera de inmediato con los valores de la URL y los predeterminados; si falta un parámetro obligatorio, aparece un mensaje en su lugar. Se combinan como `top,collapsed`. |
+| `paramPanel=left` / `top` / `collapsed` / `hidden` | Dónde aparece el panel de parámetros, o que no aparezca. Con `hidden`, el informe se genera de inmediato con los valores de la URL y los predeterminados; si queda vacío un parámetro obligatorio, el panel se abre de todos modos para completarlo. Se combinan como `top,collapsed`. |
 | `toolbar=false` | Sin barra de herramientas; los botones de página pasan a la barra flotante de abajo a la derecha, y no se puede exportar. |
 | `locale=en-US` | Idioma de la interfaz del visor. |
 
@@ -49,7 +49,7 @@ Con un parámetro oculto (consulte [Conjuntos de datos y parámetros](/documenta
 
 El inicio de sesión funciona como en los paneles. El visor usa la sesión de Datafor, así que incrústelo detrás del mismo inicio de sesión o pase un token, como se describe en [Inicio de sesión en informes incrustados](/documentation/Embedded/Signing-In-Users/). Si el iframe está en otro origen, hay que añadir el host en [Acceso entre orígenes (CORS)](/documentation/System/CORS/).
 
-Las exportaciones también son URL normales: `…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` devuelve el archivo directamente (de forma síncrona, con los mismos límites de filas que el visor). Para archivos programados, use una [suscripción](/documentation/Paginated-Reports/Subscriptions/).
+Las exportaciones también son URL normales: `…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` devuelve el archivo directamente (de forma síncrona, hasta 200.000 filas con conjuntos de datos SQL y 100.000 con conjuntos de datos de modelo). Para archivos programados, use una [suscripción](/documentation/Paginated-Reports/Subscriptions/).
 
 ## Todavía no disponible
 

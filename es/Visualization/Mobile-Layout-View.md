@@ -1,5 +1,5 @@
 ---
-source: e13f630918
+source: f9583a5481
 title: Diseño móvil
 description: Prepare el diseño de un informe para el teléfono, dele un formato adecuado a las pantallas pequeñas y compártalo.
 ---

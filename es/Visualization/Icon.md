@@ -1,5 +1,5 @@
 ---
-source: 2980603135
+source: fe4ce77ff6
 title: Icono
 description: Añada un icono de fuente o un SVG propio como adorno, para llamar la atención o como botón, con una explicación emergente si hace falta.
 ---

@@ -1,5 +1,5 @@
 ---
-source: 57d441cf32
+source: e9a80c37f2
 title: モデルのデータソースの変更
 description: 分析モデルが使うデータ接続を切り替えるか、モデルの設定を変更します。
 ---
@@ -40,6 +40,6 @@ HTTPステータスは200で、`success: false`と、`error occured:`で始ま�
 | `Edit Denied` | 呼び出し元のユーザーに、モデルに対する編集権限がない。 |
 | `Connection READ permission is required: <connection>` | 呼び出し元のユーザーに、新しい接続に対する読み取り権限がない。 |
 | `Connection MANAGE permission is required to disable data policies` | 接続に対するフルコントロールがないユーザーが`useAuth=false`を指定した。 |
-| `SQL_FRAGMENT_FORBIDDEN:<connection>` | モデルにSQLが含まれ、呼び出し元のユーザーが新しい接続でSQLの断片を使えない。 |
+| `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` | モデルにSQLが含まれ、呼び出し元のユーザーが新しい接続でSQLの断片を使えない。 |
 
 関連ページ：[モデル一覧の取得](/api/Models/Get%20models/)、[分析モデル：既定のACLとデータソースの読み取り](/documentation/System/Permission-Evaluation-Overview/#analysis-models-default-acl-and-data-source-read)

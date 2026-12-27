@@ -1,5 +1,5 @@
 ---
-source: 2fe50f8076
+source: 15b71850d1
 title: Link de compartilhamento
 description: Crie links que abrem um painel ou relatório paginado sem login, somente leitura ou editável, com data de validade e barra de ferramentas opcional.
 ---

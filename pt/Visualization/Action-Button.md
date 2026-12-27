@@ -1,5 +1,5 @@
 ---
-source: 69c73d3ee7
+source: 005935071a
 title: Botão de ação
 description: Adicione um botão que abre um relatório, troca de aba, redefine filtros ou executa outra ação, com estados e ícone próprios e regras de desativação e de visibilidade.
 ---

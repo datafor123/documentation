@@ -57,14 +57,14 @@ Go to **Settings › AI Agent › Knowledge indexes**. The page lists one row pe
 | --- | --- |
 | **Index** | The cube, with the analysis model and the embedding model below it. |
 | **Vectors** | Number of vectors in the index. |
-| **Status** | **Pending**, **Indexing**, **Completed**, **Failed** or **Invalid**. A running build also shows its stage (for example **Fetching field values** or **Generating vectors**) and a progress bar; after 3 minutes without progress it shows "No progress for N min". A failed build shows its failure reason and a **Details** link. **Invalid** marks a completed index the AI Agent can no longer use, with the reason below it (see the next table). |
+| **Status** | **Pending**, **Indexing**, **Completed**, **Failed** or **Invalid**. A running build also shows its stage (for example **Fetching field values** or **Generating vectors**) and a progress bar; after 3 minutes without progress it shows "No progress for N min". A failed build shows its failure reason and a **Details** link. **Invalid** marks a completed index the AI Agent can no longer use, with the reason below it (the reasons are listed after the row actions). |
 | **Updated** | When the index last changed. |
 | **Refresh schedule** | **Set up**, or the model's schedule ("frequency · time") with an on/off switch. See section 5. |
 | **Actions** | The row menu described below. |
 
 | Action | Effect |
 | --- | --- |
-| **Details** | Opens the build record: analysis model, index, status, stage, embedding model, vectors, **Run started**, **Run finished**, **Duration**, **Last activity**, **Updated**, **Created at**. A failed build adds **Failure reason** and **Diagnostic details**, with **Copy**; the full log is in the AI service's `logs/app.log`. |
+| **Details** | Opens the build record: analysis model, index, status, stage, embedding model, vectors, **Run started**, **Run finished**, **Duration**, **Last activity**, **Updated**, **Created**. A failed build adds **Failure reason** and **Diagnostic details**, with **Copy**; the full log is in the AI service's `logs/app.log`. |
 | **Rebuild index** | Deletes this index and builds it again from scratch, also when it is **Invalid**. Not available while a build is running. Users get the "being built" message (section 6) until it completes, so rebuild outside busy hours. |
 | **Set refresh schedule** / **Delete refresh schedule** | Create, edit or remove the model's refresh schedule. Deleting the schedule keeps the index. |
 | **Mark as failed** | Only while a build is **Pending** or **Indexing**. Use it for a build that stopped making progress, for example after the AI service restarted, so that it can be rebuilt. If the build is in fact still running, it stops at its next progress report and stays **Failed**. |
@@ -82,7 +82,7 @@ An **Invalid** index gives one of two reasons. Both are fixed with **Rebuild ind
 A refresh schedule re-reads the model's field values on a timetable, so that new members, such as new stores or products, become recognisable without a model save.
 
 1. In the **Refresh schedule** column, click **Set up** (or **Set refresh schedule** in the row menu).
-2. Choose the frequency: **Run once**, **Daily**, **Weekly**, **Monthly**, **Yearly**, or **Cron**. Set the start time and commencement date; additional fields appear for frequencies that need them.
+2. Choose the frequency: **Run once**, **Daily**, **Weekly**, **Monthly**, **Yearly**, or **Cron**. Set the **Start time** and **Start date**; additional fields appear for frequencies that need them.
 3. Confirm. "Refresh schedule saved" appears.
 
 A schedule belongs to the analysis model, so every index row of that model shows the same schedule. Use the switch to pause it; a paused schedule shows **Paused**. If a model has a schedule but no index, the page warns "These models have a refresh schedule but no index: …" and offers **Delete refresh schedule**.

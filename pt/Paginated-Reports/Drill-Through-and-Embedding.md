@@ -1,5 +1,5 @@
 ---
-source: 54516a50f2
+source: f1362443e0
 title: Drill-through e incorporação
 description: Abra um relatório paginado a partir de um painel, com os valores clicados como parâmetros, e incorpore o visualizador em outra página com uma URL.
 ---
@@ -41,7 +41,7 @@ https://bi.example.com/datafor/api/repos/:public:Docs:Regional Sales Statement.p
 | Parâmetro | Efeito |
 | --- | --- |
 | `p_<name>` | Define um parâmetro; repita a chave para passar vários valores a um parâmetro de seleção múltipla. |
-| `paramPanel=left` / `top` / `collapsed` / `hidden` | Onde o painel de parâmetros aparece, ou se não aparece. Com `hidden`, o relatório é executado na hora com os valores da URL e os padrões; se faltar um parâmetro obrigatório, aparece uma mensagem no lugar. Podem ser combinados, como em `top,collapsed`. |
+| `paramPanel=left` / `top` / `collapsed` / `hidden` | Onde o painel de parâmetros aparece, ou se não aparece. Com `hidden`, o relatório é executado na hora com os valores da URL e os padrões; se um parâmetro obrigatório continuar vazio, o painel se abre mesmo assim, para o leitor preenchê-lo. Podem ser combinados, como em `top,collapsed`. |
 | `toolbar=false` | Sem barra de ferramentas; a navegação entre páginas passa para a barra flutuante do canto inferior direito, e o leitor não pode exportar. |
 | `locale=en-US` | Idioma da interface do visualizador. |
 
@@ -49,7 +49,7 @@ Um parâmetro oculto (veja [Conjuntos de dados e parâmetros](/documentation/Pag
 
 O login funciona como nos painéis: o visualizador usa a sessão do Datafor. Incorpore-o, portanto, em uma página com o mesmo login ou passe um token, como descrito em [Login dos usuários em relatórios incorporados](/documentation/Embedded/Signing-In-Users/). Para um iframe em outra origem, o host precisa ser adicionado em [Acesso entre origens (CORS)](/documentation/System/CORS/).
 
-As exportações também são URLs comuns: `…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` devolve o arquivo diretamente (de forma síncrona, com os mesmos limites de linhas do visualizador). Para arquivos agendados, use uma [assinatura](/documentation/Paginated-Reports/Subscriptions/).
+As exportações também são URLs comuns: `…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` devolve o arquivo diretamente (de forma síncrona, até 200.000 linhas nos conjuntos SQL e 100.000 linhas nos conjuntos de modelo). Para arquivos agendados, use uma [assinatura](/documentation/Paginated-Reports/Subscriptions/).
 
 ## Ainda não disponível
 

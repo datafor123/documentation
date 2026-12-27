@@ -1,5 +1,5 @@
 ---
-source: ea41a0b2b9
+source: ce6b9d3c21
 title: Funciones MDX
 description: Dónde se escribe MDX en Datafor, una referencia rápida de las funciones MDX admitidas y las funciones que añade Datafor para cálculos a lo largo de las filas, comparaciones de periodos y parámetros.
 ---

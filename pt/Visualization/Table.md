@@ -1,5 +1,5 @@
 ---
-source: bc4f9966ae
+source: b332d0db8a
 title: Tabela
 description: Monte uma tabela de dimensões e medidas, configure colunas, totais e layout, destaque valores com cores, barras de dados e ícones e faça uma tabela longa rolar sozinha em um monitor de parede.
 ---

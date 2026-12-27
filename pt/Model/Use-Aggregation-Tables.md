@@ -1,5 +1,5 @@
 ---
-source: 5d80ac2d21
+source: e924c5a821
 title: Usar tabelas de agregação
 ---
 
@@ -149,7 +149,7 @@ Verifique se:
 - Os filtros do relatório não exigem uma coluna fora da granularidade da agregação.
 - O modelo foi salvo depois da mudança no mapeamento.
 
-Se o mapeamento parece correto, peça a um administrador que confirme se `mondrian.rolap.aggregates.Use` e `mondrian.rolap.aggregates.Read` estão ambos como `true` e se o servidor foi reiniciado depois disso (veja [Antes de começar](#enable-aggregation-tables-on-the-server)).
+Se o mapeamento parece correto, peça a um administrador que confirme se `mondrian.rolap.aggregates.Use` e `mondrian.rolap.aggregates.Read` estão ambos como `true` e se, depois disso, o cache dos modelos foi limpo ou o servidor foi reiniciado (veja [Ativar as tabelas de agregação no servidor](#enable-aggregation-tables-on-the-server)).
 
 ### Os resultados agregados diferem dos de detalhe
 

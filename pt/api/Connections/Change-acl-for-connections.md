@@ -1,5 +1,5 @@
 ---
-source: 4d5cc6d836
+source: e9e374b468
 title: Alterar a ACL de uma conexão
 description: Altera ou consulta a lista de quem pode usar, editar, excluir ou gerenciar uma conexão de dados.
 ---
@@ -55,14 +55,17 @@ curl -u admin:password -X PUT \
 { "Sales DW": "200", "Finance": "500" }
 ```
 
+Nessa resposta, `"500"` também indica uma conexão sobre a qual quem faz a chamada não tem Controle total.
+
 ## Erros
 
-HTTP 200. Em caso de falha, a resposta traz `responseCode` (um número) e não traz `success: true`.
+HTTP 200. Em caso de falha, a resposta traz `success: false` e, a não ser que o corpo seja inválido, `responseCode` (um número).
 
 | Resposta | Quando |
 | --- | --- |
 | `{"success": false, "msg": "invalid format"}` | O corpo não é uma ACL válida. |
 | `{"responseCode": 410}` | A conexão não existe. |
-| `{"responseCode": 500}` | Quem faz a chamada não tem Controle total, ou a alteração falhou. |
+| `{"responseCode": 403}` | Quem faz a chamada não tem Controle total. |
+| `{"responseCode": 500}` | A alteração falhou. |
 
 Veja também: [Lista de controle de acesso (ACL)](/documentation/System/Access-Control-List/), [Conexões de dados: destinos e SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)

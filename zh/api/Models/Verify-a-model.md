@@ -1,5 +1,5 @@
 ---
-source: 70bf33ba40
+source: 6e33827a07
 title: 校验模型
 description: 发布之前，用数据库连接检查模型的模式（schema）有没有错误。
 ---
@@ -45,7 +45,7 @@ curl -u admin:password -X POST \
 | `code` | 原因 |
 | --- | --- |
 | `400` | 模式能加载，但有警告，内容见 `msg`。 |
-| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`：没有连接的**查看**权限。`SQL_FRAGMENT_FORBIDDEN:<connection>`：模式里含有 SQL，而调用方不能在这个连接上使用。 |
+| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`：没有连接的**查看**权限。`SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection`：模式里含有 SQL，而调用方不能在这个连接上使用。 |
 | `500` | 模式无效，错误说明见 `msg`。 |
 
 相关页面：[模型诊断](/documentation/Model/Model-Diagnostics/)

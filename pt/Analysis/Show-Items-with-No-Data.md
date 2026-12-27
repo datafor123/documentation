@@ -1,5 +1,5 @@
 ---
-source: b3857c91a6
+source: b95ce2f87e
 title: Mostrar itens sem dados
 description: Mantenha em um gráfico ou uma tabela os membros de dimensão que não têm valor de medida, entenda o que a opção faz com o eixo inteiro e conheça as configurações para valores vazios.
 ---
@@ -17,7 +17,7 @@ O campo em **Dados** passa a ter um ícone cuja dica diz *Configurações de dad
 
 Normalmente, a consulta descarta as linhas e colunas vazias. **Mostrar itens sem dados** desliga isso no eixo inteiro em que o campo está, e não só nesse campo: ao ativá-la em um campo de linha, aparecem também os membros vazios dos outros campos de linha, e o item fica marcado em todos eles.
 
-Com dois ou mais campos no eixo, a consulta retorna todas as combinações dos membros, inclusive as que nunca ocorrem juntas. Region × Product com 8 regiões e 2.000 produtos, por exemplo, dá 16.000 linhas, mesmo que a maioria dos produtos só venda em uma região. Uma consulta assim pode parar no **Máx. registros de consulta** da página (Página → **Configurações** › **Desempenho**, padrão: 5.000) e mostrar *Mostrando apenas as primeiras … de … linhas*. Use a opção com um só campo no eixo ou restrinja os outros campos com filtros. Veja [Configurações da página](/documentation/Visualization/Size-Display/).
+Com dois ou mais campos no eixo, a consulta retorna todas as combinações dos membros, inclusive as que nunca ocorrem juntas. Region × Product com 8 regiões e 3.000 produtos, por exemplo, dá 24.000 linhas, mesmo que a maioria dos produtos só venda em uma região. Uma consulta assim pode parar no **Máx. registros de consulta** da página (Página → **Configurações** › **Desempenho**, padrão: 20.000) e mostrar *Mostrando apenas as primeiras … de … linhas*. Use a opção com um só campo no eixo ou restrinja os outros campos com filtros. Veja [Configurações da página](/documentation/Visualization/Size-Display/).
 
 Um filtro sobre o próprio campo continua valendo: um membro excluído não volta. Um filtro sobre outro campo, como Year = 2025, só esvazia os valores; por isso, os membros sem dados de 2025 aparecem. A opção também não acrescenta membros que não existem no modelo, como um mês que falta na tabela de datas.
 

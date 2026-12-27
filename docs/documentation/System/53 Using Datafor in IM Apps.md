@@ -49,6 +49,8 @@ Other replies you may get:
 - *This question can't be answered as asked:* followed by the assistant's reason, for example that the model has no such field. Rephrase, or name the model in the question (*in Retail Chain Operations, …*): a model you name is used even when the app has a default model.
 - *This analysis is taking longer; no result this time.* after 2 minutes. Ask again later, or in the AI assistant.
 
+When you ask:
+
 - **Follow-up questions.** Reply within 30 minutes to build on the previous answer, for example *Break it down by product*.
 - **Clarifications.** When the assistant needs more information, it lists the options; reply with the number or the name.
 - **Permissions.** Answers always use your permissions. In a group, everyone in the group sees the answer to your question.
@@ -59,7 +61,7 @@ If the app replies that data questions are not enabled, the administrator has tu
 
 ## Chat commands
 
-These commands work in the same places as questions, also when asking is turned off. Each command takes the name of one of your subscriptions or alerts.
+These commands work in the same places as questions, also when asking is turned off. Replace `NAME` with the name of one of your subscriptions or alerts.
 
 | Command | Effect |
 | --- | --- |

@@ -1,5 +1,5 @@
 ---
-source: ca7288ba3c
+source: 7045470da6
 title: Tabelas e tabelas cruzadas
 description: "Colunas, grupos, subtotais e totais gerais de uma tabela; tabelas pai-filho para balanços e outros demonstrativos recuados, inclusive em duas colunas; linhas, colunas, medidas e totais de uma tabela cruzada; como os totais são calculados, em especial com Calculado pelo modelo; formatação condicional e modelos de estilo de tabela."
 ---
@@ -37,7 +37,7 @@ Um grupo divide as linhas pelos valores de um campo. A ordem dos grupos é a da 
 
 | Propriedade | Observações |
 | --- | --- |
-| **Cabeçalho do grupo** | Uma linha `Region: East China` antes das linhas do grupo. Os dois-pontos seguem o idioma da interface. |
+| **Cabeçalho do grupo** | Uma linha `Region: East China` antes das linhas do grupo. Os dois-pontos seguem o idioma do relatório. |
 | **Mostrar também no cabeçalho do grupo** | Outros campos na mesma linha, tirados da primeira linha do grupo: `Customer: Ann Lee • Account: 1042 • Address: …`. Serve para campos que têm o mesmo valor no grupo inteiro. |
 | **Linha de subtotal**, **Rótulo do subtotal** | Uma linha depois do grupo com os totais das colunas que têm **Agregação**. Rótulo padrão: *Subtotal*. |
 | **Quebra de página após o grupo** | Cada grupo começa em uma página nova; na exportação formatada para Excel, cada grupo vira uma planilha com o nome do valor do grupo. |
@@ -51,8 +51,8 @@ Uma tabela de detalhes sem grupos é só uma tabela com a barra **Grupos** vazia
 ### Total geral e mensagem sem dados
 
 - **Linha de total geral** acrescenta no fim uma linha com os totais da tabela inteira; **Rótulo do total geral** muda o texto (por padrão, *Total*). Se a primeira coluna também tem total, o rótulo e o valor dividem a primeira célula.
-- **Mostrar um aviso quando não houver dados** imprime um texto no lugar de uma tabela vazia quando o conjunto não devolve linhas; o texto padrão segue o idioma da interface.
-- **Repetir o cabeçalho em cada página** vale para todas as tabelas: os cabeçalhos das colunas são impressos no alto de cada página em que a tabela continua.
+- **Mostrar um aviso quando não houver dados** imprime um texto no lugar de uma tabela vazia quando o conjunto não devolve linhas; o texto padrão segue o idioma do relatório.
+- **Repetir o cabeçalho em cada página**, na aba **Estilo**, vem ativado por padrão: os cabeçalhos das colunas são impressos no alto de cada página em que a tabela continua.
 
 ### Totais
 

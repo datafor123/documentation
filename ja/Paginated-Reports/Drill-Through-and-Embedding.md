@@ -1,5 +1,5 @@
 ---
-source: 54516a50f2
+source: f1362443e0
 title: ドリルスルーと埋め込み
 description: ダッシュボードでクリックした値をパラメーターとして渡し、ページ分割レポートを開く方法と、URLを使ってビューアーを別のページに埋め込む方法を説明します。
 ---
@@ -41,7 +41,7 @@ https://bi.example.com/datafor/api/repos/:public:Docs:Regional Sales Statement.p
 | パラメーター | 効果 |
 | --- | --- |
 | `p_<name>` | パラメーターを設定します。複数選択のパラメーターに複数の値を渡すには、キーを繰り返します。 |
-| `paramPanel=left` / `top` / `collapsed` / `hidden` | パラメーターパネルの位置を指定するか、非表示にします。`hidden`では、URLの値と既定値でレポートをすぐに実行します。必須のパラメーターに値がないと、代わりにメッセージが表示されます。`top,collapsed`のように組み合わせることもできます。 |
+| `paramPanel=left` / `top` / `collapsed` / `hidden` | パラメーターパネルの位置を指定するか、非表示にします。`hidden`では、URLの値と既定値でレポートをすぐに実行します。必須のパラメーターが空のときは、閲覧者が入力できるようにパネルが開きます。`top,collapsed`のように組み合わせることもできます。 |
 | `toolbar=false` | ツールバーを非表示にします。ページの移動は、右下のフローティングバーで操作します。閲覧者はエクスポートできなくなります。 |
 | `locale=en-US` | ビューアーのインターフェースの言語を指定します。 |
 
@@ -49,7 +49,7 @@ https://bi.example.com/datafor/api/repos/:public:Docs:Regional Sales Statement.p
 
 ログインの仕組みは、ダッシュボードと同じです。ビューアーはDataforのセッションを使うので、同じログインで保護されたページに埋め込むか、[埋め込みレポートのユーザーログイン](/documentation/Embedded/Signing-In-Users/)の方法でトークンを渡します。オリジンの異なるiframeでは、[クロスオリジンアクセス](/documentation/System/CORS/)にホストを追加してください。
 
-エクスポートも、URLを開くだけで実行できます。`…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China`を開くと、ファイルが直接返ります。処理は同期的で、行数の上限はビューアーと同じです。定期的にファイルを作成するには、[購読](/documentation/Paginated-Reports/Subscriptions/)を使います。
+エクスポートも、URLを開くだけで実行できます。`…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China`を開くと、ファイルが直接返ります。処理は同期的で、行数の上限は、SQLデータセットが200,000行、モデルデータセットが100,000行です。定期的にファイルを作成するには、[購読](/documentation/Paginated-Reports/Subscriptions/)を使います。
 
 ## まだ使えない機能
 

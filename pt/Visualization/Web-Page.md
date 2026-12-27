@@ -1,5 +1,5 @@
 ---
-source: 9d46e70df7
+source: 37f71c3dc1
 title: Página web
 description: Incorpore uma página web pela URL, passe parâmetros e valores de filtro no endereço e controle a atualização, as barras de rolagem e os cliques.
 ---

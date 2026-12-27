@@ -1,5 +1,5 @@
 ---
-source: 84772c9dd1
+source: 4228473a75
 title: 创建第一张分析报表
 description: 从选择模型开始，做出一张各地区销售额柱形图，只看一个年份的数据，然后保存成报表。
 ---
@@ -22,7 +22,7 @@ description: 从选择模型开始，做出一张各地区销售额柱形图，�
 
 ## 2. 用两个字段做出图表
 
-1. 在分析模型面板里展开**度量 › Sales**，单击 **Net Sales**。页面上没有选中组件时，单击度量会直接新建一个**簇状柱形图**。左边的 Visualizations 面板同时显示这个图表的**数据**标签页。
+1. 在分析模型面板里展开**度量 › Sales**，单击 **Net Sales**。页面上没有选中组件时，单击度量会直接新建一个**簇状柱形图**。分析模型面板左侧的 Visualizations 面板同时显示这个图表的**数据**标签页。
 2. 在面板顶部的**搜索字段**里输入 `Region`，单击 **Store › Store Hierarchy** 下的 **Region**。图表还处于选中状态，字段会自动放进第一个能放的框，也就是**轴**。
 
 ![标题为 Net Sales by Region 的簇状柱形图：“数据”标签页里，Region 在“轴”框，Net Sales 在“度量”框；分析模型面板里 Region 前面有勾](./images/tutorial-net-sales-by-region.png)

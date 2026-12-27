@@ -1,5 +1,5 @@
 ---
-source: daba4a4907
+source: a6b194ee31
 title: Trabalhar com tabelas e com a tela do modelo
 description: Adicione e localize tabelas de origem no modelador, veja uma prévia dos dados, use o menu das tabelas, pesquise na árvore do modelo e navegue pela tela do modelo.
 ---
@@ -24,7 +24,9 @@ A lista **Esquema** mostra como o modelo usa cada esquema. Primeiro, em **Usados
 
 Um modelo lê uma única fonte de dados. Se a tela do modelo já tem tabelas e você escolhe outra **Fonte de dados**, o Datafor primeiro procura cada tabela na nova fonte, pelo mesmo esquema e nome, e pergunta **Alterar a fonte de dados do modelo?** A janela informa se todas foram encontradas ou quais faltam, como em *2 de 5 tabela(s) não foram encontradas:*, seguido dos nomes, e quantas views SQL passarão a ser executadas na nova fonte. **Alterar fonte de dados** faz a troca; **Cancelar** mantém a atual.
 
-![Alterar a fonte de dados do modelo? de foodmart para SampleData: 4 de 4 tabela(s) não foram encontradas, com a lista foodmart.sales_fact, product, product_class e time_by_day, o botão Cancelar e o botão vermelho Alterar fonte de dados](./images/modeler-change-data-source.png) Nada é gravado até você salvar; por isso, voltar à fonte anterior desfaz a troca. Com a tela vazia, a fonte de dados muda sem pergunta.
+![Alterar a fonte de dados do modelo? de foodmart para SampleData: 4 de 4 tabela(s) não foram encontradas, com a lista foodmart.sales_fact, product, product_class e time_by_day, o botão Cancelar e o botão vermelho Alterar fonte de dados](./images/modeler-change-data-source.png)
+
+Nada é gravado até você salvar; por isso, voltar à fonte anterior desfaz a troca. Com a tela vazia, a fonte de dados muda sem pergunta.
 
 As tabelas que não existem na nova fonte continuam na tela e aparecem como erros no [Diagnóstico do modelo](/documentation/Model/Model-Diagnostics/). Para apontar um modelo já salvo para uma conexão com outro nome e as mesmas tabelas, você também pode usar **Alterar fonte de dados** na lista **Modelos**.
 

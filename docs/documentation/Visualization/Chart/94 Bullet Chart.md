@@ -24,7 +24,7 @@ Rows follow the data order from top to bottom; sort the **Category** field to ch
 
 If no usable target measure is supplied, **Style › Data values › Target value** provides a fixed target. It is also used for categories whose Target value measure is empty or 0.
 
-Under **Percentage settings (Based on target value)**, enter percentages as whole numbers: **80** means 80% of the target. Each field (**Normal %**, **Satisfactory %**, **Good %**, **Excellent %**, **Minimum %**, **Maximum %**) is used only when the corresponding measure in **Data** is not bound or its value for the row is empty or not above 0. Percentage thresholds have no effect without a target.
+Under **Percent of target**, enter percentages as whole numbers: **80** means 80% of the target. Each field (**Normal %**, **Satisfactory %**, **Good %**, **Excellent %**, **Minimum %**, **Maximum %**) is used only when the corresponding measure in **Data** is not bound or its value for the row is empty or not above 0. Percentage thresholds have no effect without a target.
 
 For a target of 100, the boundaries 0, 50, 70, 90, 105 and 120 below define an increasing set of ranges. Choose boundaries appropriate to your business; the labels Normal, Good and Excellent do not determine the numeric thresholds for you.
 
@@ -35,7 +35,7 @@ For a target of 100, the boundaries 0, 50, 70, 90, 105 and 120 below define an i
 ## The scale
 
 - **Each row has its own scale range** by default. Bar lengths are then not comparable between rows; compare each bar with its own target and ranges.
-- **Scale › Shared scale for all rows** (off by default) gives every row the same range, from the smallest to the largest boundary or value of all rows, and draws the scale once at the bottom. Turn it on when readers should compare the bars across rows, for example sales of regions of very different size against one national target.
+- **Scale › Shared scale** (off by default) gives every row the same range, from the smallest to the largest boundary or value of all rows, and draws the scale once at the bottom. Turn it on when readers should compare the bars across rows, for example sales of regions of very different size against one national target.
 - Without a **Maximum** (measure or percentage), a row's scale ends at least 5% above its largest value, rounded up to two significant digits (for example 1,052,565 → 1,200,000), so the target marker never sits on the right edge. The last range extends to the end of the scale.
 - Tick labels pick K, M or B automatically from the tick interval, with one unit for the whole chart, chosen from its largest tick; percent-formatted measures get percentage ticks. Chinese interfaces use `万` and `亿`.
 - The number of ticks follows the component's width. To reduce crowded ticks, widen the component or hide the scale.
@@ -48,7 +48,7 @@ For a target of 100, the boundaries 0, 50, 70, 90, 105 and 120 below define an i
 | **Colors › Value color**, **Target value color** | Actual bar and target marker. | Blue (#4285F4) |
 | **Colors › Minimum color** … **Excellent color** | One color per range. | Greys from dark to light for new bullets; grey, red, orange, green and dark green in reports from earlier versions |
 | **Scale › Show scale** | Scale ticks and values. | On |
-| **Scale › Shared scale for all rows** | One range for every row, scale drawn once at the bottom. | Off |
+| **Scale › Shared scale** | One range for every row, scale drawn once at the bottom. | Off |
 | **Scale › Scale color** | Font size, color and family of the scale text. | 10 px, grey |
 | **Category labels** | **Show labels**, font, and **Label width** (maximum width of a category name). | On, 12 px, 70 |
 | **Tooltip labels** | Names used in the tooltip for each threshold, the target and the value, in business terms. | |

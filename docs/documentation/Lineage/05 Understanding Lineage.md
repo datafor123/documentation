@@ -60,7 +60,7 @@ Because of this, a non-administrator can never conclude that a model is unused: 
 
 - It does not track columns inside SQL views, queries or calculated columns back to the physical table. A table is "used" when any measure or attribute built on it is used.
 - It does not follow a URL drill-through to an external site, only links between reports in this Datafor.
-- It does not stop a delete. Impact lists tell you what will break; the decision stays with you.
+- It does not stop a delete. Impact lists tell you what will break; the decision stays with you. The one exception is a model that reports you cannot see still use: only an administrator can delete it, see [Deleting a model](/documentation/Model/Managing-Analysis-Models/#deleting-a-model).
 
 ## Related topics
 

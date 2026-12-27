@@ -195,7 +195,7 @@ Every preview and check runs SQL on the data source, so **New query** and **Edit
 - Other users with **Full control** on the connection, if the connection is not sensitive. Sensitive connections are engines running inside Datafor (DuckDB and similar), JNDI connections, and connections on the database server that holds the Datafor repository whose account can reach the repository.
 - On an uploaded file dataset, users who may manage the dataset. SQL on a file dataset can read only that dataset's tables.
 
-Datafor refuses SQL that calls blocked server-side functions such as `dblink`, `pg_read_file`, `load_file`, `sleep` or `xp_cmdshell`. A non-administrator cannot save a model with such a table on a sensitive connection: saving fails with `SQL_FRAGMENT_FORBIDDEN:<connection>`. See [Data connections: targets and custom SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
+Datafor refuses SQL that calls blocked server-side functions such as `dblink`, `pg_read_file`, `load_file`, `sleep` or `xp_cmdshell`. A non-administrator cannot save a model with a table built in the Query Editor on a sensitive connection: saving fails with *This model uses custom SQL (SQL views, calculated columns or scripts), which requires custom SQL permission on its data source.* See [Data connections: targets and custom SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
 
 ## SQL views from earlier versions
 

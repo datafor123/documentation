@@ -21,7 +21,7 @@ Administrators and Creators can create alerts (20 per Creator by default). Reade
 
 ## The editor
 
-![Alert · Net Sales: Name Net Sales below 2,500,000.00, Period Year · Date Hierarchy and This year (to date), Currently 2026, Condition Below 2500000, the live check Now 2,051,342.07 (2026) · With current data: would trigger, Severity Warning, Check Daily 08:00 with the next run, Send to administrator (me), Post to channels and More settings](./images/alert-editor.png)
+![Alert · Net Sales: Name Net Sales below 400,000.00, Period Year · Date Hierarchy and This year (to date), Currently 2026, Condition Below 400000, the live check Now 2,051,342.07 (2026) · With current data: would not trigger, Severity Warning, Check Daily 08:00 with the next run, Send to administrator (me), Post to channels and More settings](./images/alert-editor.png)
 
 ### Measure
 

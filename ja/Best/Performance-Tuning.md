@@ -1,5 +1,5 @@
 ---
-source: 64822fe288
+source: 10b8d9f065
 title: パフォーマンスとキャパシティの調整
 description: 遅いレポートのどこに時間がかかっているかを調べる方法と、それを変えるDatafor、Tomcat、JVMの設定（サーバーのヒープサイズを含む）を説明します。
 ---
@@ -19,7 +19,7 @@ description: 遅いレポートのどこに時間がかかっているかを調�
 | エンジンの上限 | **設定 › データ › クエリエンジン**の**最大同時クエリ数**、**クエリ結果行とレベルメンバーの上限**、「**クエリタイムアウト(秒)**」 | 1台のサーバーがデータベースにかける負荷を抑え、終わらないクエリを止めます。[クエリエンジン](/documentation/System/Query-Engine/)を参照してください。 |
 | SQLのスレッド | `bi-server/pentaho-solutions/system/datafor/mondrian.properties`の`mondrian.rolap.maxSqlThreads`（既定値は100）と`mondrian.rolap.maxSqlThreadsPerQuery` | 同時に実行するSQL文の数を、全体と1つのクエリごとに決めます。[クエリエンジン](/documentation/System/Query-Engine/)を参照してください。 |
 | コンポーネントごとの行数 | **ページ › 設定 › パフォーマンス › 最大クエリ件数**。既定値（20,000）は、**設定 › 全般 › システム設定**の**グラフのクエリ行数上限の既定値**で決まります | 行が少ないほど、読み込みも描画も速くなります。[ページの設定](/documentation/Visualization/Size-Display/)と[システム設定](/documentation/System/System-Configuration/)を参照してください。 |
-| モデルのキャッシュ | モデルの**キャッシュ有効期限**。新しいモデルの既定値は、**システム設定**の**モデルのキャッシュ有効期限の既定値**（0は無期限） | 同じクエリには、データベースではなくキャッシュから結果を返します。データを読み込む頻度に合わせて期限を決めてください。[分析モデルの作成](/documentation/Model/Creating-an-Analysis-Model/)を参照してください。 |
+| モデルのキャッシュ | モデルの**キャッシュ有効期限**。新しいモデルの既定値は、**システム設定**の**モデルのキャッシュ有効期限の既定値**（0はキャッシュなし） | 同じクエリには、データベースではなくキャッシュから結果を返します。データを読み込む頻度に合わせて期限を決めてください。[分析モデルの作成](/documentation/Model/Creating-an-Analysis-Model/)を参照してください。 |
 | 接続プール | データソースの**プーリング**。サーバーの既定値は、`pentaho-solutions/system/pentaho.xml`の`dbcp-defaults`（`maxActive`は20） | 利用の多いデータソースでは、プールを大きくする必要があるかもしれません。プールを大きくしても、遅いクエリは速くなりません。[MySQLデータソースの設定](/documentation/Datasource/Configuring-MySQL-Data-Source/)を参照してください。 |
 | 集計テーブル | モデル | 大きなファクトテーブルへのクエリに、集計済みのテーブルから結果を返します。[集計テーブルの利用](/documentation/Model/Use-Aggregation-Tables/)を参照してください。 |
 | AIエージェントのワーカー | `bi-server/ai-agent/.env`の`AI_AGENT_DISPATCH_WORKERS`（1〜8、既定値は2） | AIエージェントへの質問が、ほかの質問の処理を待たずに済むようになります。[高い同時実行数の管理](/documentation/AI-Agent/Managing-High-Concurrency/)を参照してください。 |

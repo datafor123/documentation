@@ -1,5 +1,5 @@
 ---
-source: ce867c5e81
+source: c513d3feda
 title: 安装指南（Windows）
 description: 在 Windows 上启动、停止和更新 Datafor 及 AI 助手，并检查 AI 助手是否就绪。
 ---

@@ -34,16 +34,17 @@ All companies and people in the data are fictional. The package has no foodmart 
 
 - **Upgrade to 10.02 first** and make sure Datafor is running and you can sign in. See [Upgrading Datafor](/documentation/Setup/Upgrading-Datafor/). On an earlier version the importer says so and stops before it changes anything.
 - **An administrator account.** To import into a tenant, use an administrator of that tenant and note the tenant ID.
-- **Where to run it.** The importer talks to Datafor over HTTP, so the server does not need internet access. Run it on the Datafor server: it finds the Java that comes with Datafor (`bi-server/jre`). On another computer that can reach the server, it needs Java 8 or later on the `PATH`, or in `DATAFOR_JAVA` (the full path of the `java` program).
+- **Where to run it.** The importer talks to Datafor over HTTP, so the server does not need internet access. Run it on the Datafor server, with the Java that comes with Datafor. On Windows the importer finds that Java itself (`bi-server\jre`); on Linux it is in `bi-server/java`, where the importer does not look, so set `DATAFOR_JAVA` as shown in step 2 below. On another computer that can reach the server, it needs Java 8 or later on the `PATH`, or in `DATAFOR_JAVA` (the full path of the `java` program).
 
 ## Import
 
 1. Unzip the package, for example on the server.
 2. Start the importer:
    - **Windows:** double-click `import.bat`, or run it in a command prompt.
-   - **Linux:** in the unzipped folder, run
+   - **Linux:** in the unzipped folder, run the following. Replace `/opt/bi-server` if Datafor is installed elsewhere. The other `sh import.sh` commands on this page need the same `DATAFOR_JAVA`.
 
      ```bash
+     export DATAFOR_JAVA=/opt/bi-server/java/bin/java
      sh import.sh
      ```
 
@@ -127,7 +128,7 @@ template0 gets its own copy of the datasets, named with ` Template` at the end (
 | `This address is not a Datafor server` | The address answers, but it is not Datafor. Include the `/datafor` path. |
 | `Sign-in failed. Check the account, password and tenant ID.` | Check all three. A tenant administrator needs the tenant ID. |
 | `This account is not an administrator.` | Use an administrator account. |
-| `Java was not found. Enter the Datafor bi-server folder` | Enter the folder that contains `jre`, for example `/opt/bi-server`, or set `DATAFOR_JAVA` to the full path of `java` and run again. |
+| `Java was not found. Enter the Datafor bi-server folder` | **Windows:** enter the folder that contains `jre`, for example `D:\datafor-server\bi-server`. **Linux:** entering the folder does not help, because Java is in `java`, not `jre`. Set `DATAFOR_JAVA` to the full path of `java`, for example `/opt/bi-server/java/bin/java`, and run again. |
 | `[NOTE] … read access for SYS_Reader and SYS_Creator could not be added to its database connection …` | The dataset was imported, but only administrators can open the samples built on it. Give **SYS_Reader** and **SYS_Creator** read access to the database connection named in the message. |
 | `[NOTE] … the model's permissions could not be set …` | The model was imported with the permissions it inherits. Set it yourself: **SYS_Reader** and **SYS_Creator** read, **Administrator** full control, not inherited. |
 | `[FAIL] Model query failed` or `Paginated report does not render` | Open the log in the package folder; it has the server's answer. Run the importer again after fixing the cause: what was imported is skipped. |

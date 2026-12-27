@@ -1,5 +1,5 @@
 ---
-source: 0017ac30bd
+source: 0059e6e4ad
 title: Suscribirse a un panel
 description: Envíe un panel de forma programada a personas, roles y canales, con captura, cifras clave, PDF, Excel y un resumen de IA. Cada destinatario ve sus propios datos.
 ---
@@ -55,7 +55,7 @@ La fila no aparece si no hay ningún canal en el que usted pueda publicar. Los m
 | **Días laborables** | De lunes a viernes, también si es festivo |
 | **Semanal** | Los días de la semana marcados |
 | **Mensual** | Un día del mes o el último |
-| **Solo manual** | Solo al hacer clic en **Ejecutar ahora**; no se ejecuta por sí sola |
+| **Manual** | Solo al hacer clic en **Ejecutar ahora**; no se ejecuta por sí sola |
 
 Las horas son las de la [zona horaria](/documentation/System/System-Configuration/#time-zone) del inquilino. **Próximo:**, debajo del campo, muestra la siguiente ejecución, con el desfase si el navegador está en otra zona.
 
@@ -66,7 +66,7 @@ Si el servidor estaba parado a la hora programada, la ejecución perdida se recu
 La línea dice *Filtros predeterminados del informe* o enumera los valores que haya cambiado. Con **Cambiar** se define cada filtro:
 
 - **Filtros de miembros** (región, tienda, canal…): una lista desplegable con los miembros del filtro. **Seguir el valor del informe** usa lo que mostraría el propio informe.
-- **Filtros de tiempo**: tienen a la derecha una segunda lista con fechas relativas, agrupadas en **Periodo actual** (por ejemplo, *Este año*), **Período más reciente** (el último que tiene datos, sea cual sea la fecha de hoy) y **Periodo anterior** (*Último año*, *El año anterior*). Una fecha relativa se recalcula en cada envío, así que una suscripción con *Último mes* abarca siempre el mes anterior a la fecha de envío. Al elegir una, se desactiva el valor fijo de la izquierda.
+- **Filtros de tiempo**: tienen a la derecha una segunda lista con fechas relativas, agrupadas en **Periodo actual** (por ejemplo, *Este año*; también **Período más reciente**, el último que tiene datos, sea cual sea la fecha de hoy), **Periodo anterior** (*Último año*, *El año anterior*) y **Últimos** (*Últimos 7 días*). Una fecha relativa se recalcula en cada envío, así que una suscripción con *Último mes* abarca siempre el mes anterior a la fecha de envío. Al elegir una, se desactiva el valor fijo de la izquierda.
 - Los filtros cuyos valores el editor no puede enumerar (algunos componentes de fecha y las listas de miembros muy largas) muestran un cuadro de texto: escriba el valor como aparece en el informe y, si son varios, sepárelos con punto y coma.
 
 ## Más opciones

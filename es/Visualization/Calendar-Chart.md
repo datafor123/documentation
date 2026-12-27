@@ -1,5 +1,5 @@
 ---
-source: c4b9e0cc04
+source: 1b4faf584d
 title: Gráfico de calendario
 description: Muestre una medida diaria en una cuadrícula de calendario. Campos de fecha, diseño, rango mostrado, escala de color según el valor y cómo se dibujan los días vacíos y los ceros.
 ---

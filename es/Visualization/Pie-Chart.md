@@ -1,5 +1,5 @@
 ---
-source: 2d4e42b500
+source: 7d2fbb6566
 title: Pastel
 description: Muestre cómo unas pocas categorías forman un total. Disposición de los datos, ordenación, agrupación de los sectores pequeños, contenido y ajuste de las etiquetas, y cálculo de las proporciones de la información emergente.
 ---

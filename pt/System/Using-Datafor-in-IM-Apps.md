@@ -1,5 +1,5 @@
 ---
-source: 9ec331aeaf
+source: 7c8dcb14a8
 title: Usar o Datafor em aplicativos de mensagens
 description: Abra o Datafor pelo WeCom, DingTalk ou Feishu, vincule a sua conta, faça perguntas ao Agente de IA no chat, gerencie assinaturas e alertas com comandos e veja as contas vinculadas.
 ---
@@ -57,7 +57,7 @@ Se o aplicativo responde que as perguntas de dados não estão habilitadas, o ad
 
 ## Comandos no chat
 
-Os comandos funcionam nos mesmos lugares que as perguntas, mesmo quando elas estão desligadas. Os que agem sobre um item levam o nome de uma assinatura ou de um alerta seu.
+Os comandos funcionam nos mesmos lugares que as perguntas, mesmo quando elas estão desligadas. No lugar de `NAME`, escreva o nome de uma assinatura ou de um alerta seu.
 
 | Comando | Efeito |
 | --- | --- |

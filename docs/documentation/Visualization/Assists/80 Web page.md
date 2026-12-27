@@ -13,7 +13,7 @@ createTime: 2026/10/06 20:53:56
 
 1. In **Components › Assists**, click **Web page**, then click the canvas.
 2. On **Data**, set the address in one of three ways:
-   - **Custom Hyperlink**: type the URL.
+   - **Custom URL**: type the URL.
    - **From repository**: pick a file or report from the repository.
    - **Analysis model** and **URL field**: take the address from data.
 3. **Insert dynamic value** appends a value such as `{{param.Region}}` to the address; values are URL-encoded. See [Dynamic Values](/documentation/Visualization/Dynamic-Values/).
@@ -34,7 +34,7 @@ The page reloads when parameters or filters in the address change. Only `http`, 
 
 ## Actions
 
-**Visibility**, and **Events › Pre-change**, a script that can change the address before the page loads. See [Event Scripts](/documentation/Advanced/Event-Scripts-and-Custom-CSS/#events).
+**Visibility**, and **Events › Before change**, a script that can change the address before the page loads. See [Event Scripts](/documentation/Advanced/Event-Scripts-and-Custom-CSS/#events).
 
 ## If the page stays blank
 

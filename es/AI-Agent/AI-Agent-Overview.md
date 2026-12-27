@@ -1,7 +1,7 @@
 ---
-source: efd64cdc6d
+source: d263c805a0
 title: Introducción al agente de IA
-description: Qué hace el agente de IA de Datafor en la versión 10.00, cómo funciona y qué límites respeta.
+description: Qué hace el agente de IA de Datafor, cómo funciona y qué límites respeta.
 ---
 
 # Introducción al agente de IA
@@ -83,7 +83,7 @@ Esto es lo que el agente todavía no hace, o hace solo en parte. Conocerlo ahorr
 
 | Caso | Hoy | Sugerencia |
 | --- | --- | --- |
-| Mostrar un mapa | No se admite; los resultados por región se muestran como tabla o gráfico | Use un gráfico de mapa en un panel |
+| Mostrar un mapa | Se dibuja sobre el mapa base que usted elija; las regiones que no están en ese mapa se indican debajo. Si el agente está incrustado en otro sitio, las respuestas solo muestran tablas y tarjetas de KPI | Para tener un mapa siempre disponible, use un gráfico de mapa en un panel |
 | Distribuciones de valores e histogramas (por ejemplo, pedidos por tramo de peso) | No se admite | Use un histograma en un panel |
 | Un informe completo con una sola petición | No se admite | Use la acción rápida **Generar informe complejo** o pregunte paso a paso |
 | Previsiones | El agente no hace previsiones | Compare con los datos de plan o de presupuesto que ya haya en el modelo |

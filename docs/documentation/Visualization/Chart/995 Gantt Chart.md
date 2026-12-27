@@ -66,7 +66,7 @@ How the value is read depends on the measure's format:
 | Percentage (shows *60%*) | 60% | 6000%, drawn as 100% |
 | Any other format | 0.6% | 60% |
 
-Values below 0 are drawn as 0%, values above 100% as 100%. If every bar looks full or empty, check the measure's format with **Set data format** in its menu. Group rows show no progress.
+Values below 0 are drawn as 0%, values above 100% as 100%. If every bar looks full or empty, check the measure's format with **Format** in its menu. Group rows show no progress.
 
 ## Time axis
 

@@ -1,5 +1,5 @@
 ---
-source: c460088de9
+source: 56775dc8f0
 title: Análise de uso e impacto
 description: Leia a lista de impacto que o Datafor mostra antes de você excluir um modelo, tabela, campo, fonte de dados ou conjunto de dados, veja quantos campos de um modelo nenhum relatório usa e saiba o que o registro de uso em nível de campo cobre.
 ---
@@ -30,7 +30,7 @@ Cada lista mostra até cinco relatórios, com a quantidade de gráficos, o propr
 - *Mais n relatórios usam este modelo mas não têm registros em nível de campo, então o impacto é desconhecido.* Esses relatórios foram salvos antes da versão 10.01 e não passaram pela reconstrução; podem usar ou não o campo. Um administrador executa **Reconstruir dados de linhagem** em **Configurações › Operações › Verificação de linhagem › Mais (⋯)**; depois, abra a janela de novo.
 - *Com base nos relatórios que você pode ver.* Você não é administrador; por isso, os relatórios das pastas pessoais de outros usuários não entram na contagem.
 
-No lugar da lista, a verificação também pode terminar com *Nenhum relatório ou métrica é afetado.* ou, se o serviço de linhagem não respondeu, com *Não foi possível verificar quais relatórios e métricas são afetados. Confirme que nada depende disso antes de continuar.* Neste segundo caso, a exclusão funciona mesmo assim; confira antes o objeto com **Ver linhagem do item**. A lista de impacto informa, não bloqueia. No modelador, uma exclusão pode ser desfeita com **Ctrl+Z** até você salvar.
+No lugar da lista, a verificação também pode terminar com *Nenhum relatório ou métrica é afetado.* ou, se o serviço de linhagem não respondeu, com *Não foi possível verificar quais relatórios e métricas são afetados. Confirme que nada depende disso antes de continuar.* Neste segundo caso, a exclusão funciona mesmo assim; confira antes o objeto com **Ver linhagem do item**. A lista de impacto informa, não bloqueia. A exceção é um modelo ainda usado por relatórios que você não pode ver: só um administrador pode excluí-lo; veja [Excluir um modelo](/documentation/Model/Managing-Analysis-Models/#deleting-a-model). No modelador, uma exclusão pode ser desfeita com **Ctrl+Z** até você salvar.
 
 ## Encontrar os campos que nenhum relatório usa
 

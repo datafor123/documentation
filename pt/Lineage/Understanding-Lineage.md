@@ -1,5 +1,5 @@
 ---
-source: b7772aecd1
+source: a084b9a463
 title: Entender a linhagem
 description: O que a linhagem do Datafor registra, de onde vêm as informações, quem vê cada parte e o que ela não consegue dizer.
 ---
@@ -59,7 +59,7 @@ Por isso, quem não é administrador nunca pode concluir que um modelo está sem
 
 - Ela não acompanha, até a tabela física, as colunas dentro de views SQL, consultas ou colunas calculadas. Uma tabela está “em uso” quando qualquer medida ou atributo criado sobre ela está em uso.
 - Ela não segue um drill-through por URL para um site externo, só os vínculos entre relatórios deste Datafor.
-- Ela não impede uma exclusão. As listas de impacto dizem o que vai parar de funcionar; a decisão é sua.
+- Ela não impede uma exclusão. As listas de impacto dizem o que vai parar de funcionar; a decisão é sua. A única exceção é um modelo ainda usado por relatórios que você não pode ver: só um administrador pode excluí-lo; veja [Excluir um modelo](/documentation/Model/Managing-Analysis-Models/#deleting-a-model).
 
 ## Veja também
 

@@ -1,5 +1,5 @@
 ---
-source: db8174da75
+source: ac9e4f26b2
 title: Identidade visual (white label)
 description: Troque o logotipo, o nome e as cores do Datafor no console, na página de login, na caixa Sobre, nos e-mails e nas mensagens; entenda como a cor da marca comanda as outras cores, o que os locatários herdam e os relatórios de exemplo da página inicial, e saiba importar, exportar e restaurar.
 ---
@@ -82,7 +82,7 @@ Com a identidade visual ativa, as páginas de cadastro e de senha esquecida usam
 
 **Cores da navegação** define com um clique a barra lateral, a barra superior e o campo de busca: **Claro**, **Escuro** ou **Cor da marca**. Depois de escolher, você ainda pode mudar cores isoladas em **Configurações avançadas (18)**: fundo da barra lateral, texto, títulos de grupo, fundo e texto do item selecionado, ícones, texto ao passar o mouse, tamanho da fonte e o equivalente para a barra superior e o campo de busca. Quando você muda uma delas, o bloco mostra **Cores personalizadas**.
 
-Um logotipo escuro pode sumir em uma barra lateral escura ou na cor da marca. Desative **Mesma imagem**, em **Básico**, e envie uma versão clara para a barra lateral.
+Um logotipo escuro pode sumir em uma barra lateral escura ou na cor da marca. Desative **Mesma imagem na página de login e na barra lateral**, em **Básico**, e envie uma versão clara para a barra lateral.
 
 ## Início
 

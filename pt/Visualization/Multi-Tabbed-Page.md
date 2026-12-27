@@ -1,5 +1,5 @@
 ---
-source: 3fac3f5ef3
+source: e591d19490
 title: Abas
 description: Agrupe o conteúdo em abas, coloque componentes em cada uma, escolha a que abre por padrão ou por regras de usuário, função ou parâmetro e defina o estilo da barra de abas.
 ---

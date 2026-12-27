@@ -1,5 +1,5 @@
 ---
-source: b52f3fab26
+source: 8953bca085
 title: Indicador circular
 description: Muestre en un anillo cuánto ha avanzado una medida hacia su objetivo. Objetivo tomado de una medida o fijo, ajustes del anillo, etiquetas y colores condicionales.
 ---

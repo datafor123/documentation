@@ -1,5 +1,5 @@
 ---
-source: 73efbf8b7a
+source: 9190338d53
 title: Cartão de medida
 description: Mostre um número importante com até duas comparações, cor favorável ou desfavorável conforme a direção da medida, um formato para cada valor e um texto para os valores vazios.
 ---

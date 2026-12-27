@@ -42,7 +42,7 @@ https://bi.example.com/datafor/api/repos/:public:Docs:Regional Sales Statement.p
 | Parameter | Effect |
 | --- | --- |
 | `p_<name>` | Sets a parameter; repeat the key for several values of a multi-select parameter. |
-| `paramPanel=left` / `top` / `collapsed` / `hidden` | Where the parameter panel appears, or none. With `hidden` the report runs at once with the URL values and defaults; a missing required parameter shows a message instead. Combine as `top,collapsed`. |
+| `paramPanel=left` / `top` / `collapsed` / `hidden` | Where the parameter panel appears, or none. With `hidden` the report runs at once with the URL values and defaults; if a required parameter is still empty, the panel opens anyway so the reader can fill it in. Combine as `top,collapsed`. |
 | `toolbar=false` | No toolbar; page navigation moves to the floating bar at the bottom right, and readers cannot export. |
 | `locale=en-US` | Interface language of the viewer. |
 
@@ -50,7 +50,7 @@ Hidden parameters (see [Datasets and Parameters](/documentation/Paginated-Report
 
 Sign-in works as for dashboards: the viewer uses the Datafor session, so embed it behind the same sign-in, or pass a token as described in [Signing In Users](/documentation/Embedded/Signing-In-Users/). Cross-origin iframes need the host added under [Cross-Origin Access](/documentation/System/CORS/).
 
-Exports are also plain URLs: `…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` returns the file directly (synchronously, with the same row limits as the viewer). For scheduled files use a [subscription](/documentation/Paginated-Reports/Subscriptions/).
+Exports are also plain URLs: `…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` returns the file directly (synchronously, up to 200,000 rows for SQL datasets and 100,000 rows for model datasets). For scheduled files use a [subscription](/documentation/Paginated-Reports/Subscriptions/).
 
 ## Not yet available
 

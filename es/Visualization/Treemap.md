@@ -1,5 +1,5 @@
 ---
-source: 2e59a8be6f
+source: 2acf0f65dd
 title: Mapa de árbol
 description: Muestre las proporciones de una jerarquía como rectángulos anidados cuyo tamaño depende del valor. Campos, contenido de las etiquetas, color según el nivel superior y unidades de visualización.
 ---

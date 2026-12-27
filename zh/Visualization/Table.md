@@ -1,5 +1,5 @@
 ---
-source: bc4f9966ae
+source: b332d0db8a
 title: 表格
 description: 用维度和度量做一张表格：设置列、总计和版面，用颜色、数据条和图标突出数值，并让大屏上的长表格自动滚动。
 ---

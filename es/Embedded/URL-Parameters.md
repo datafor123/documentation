@@ -1,5 +1,5 @@
 ---
-source: 54e41f424a
+source: bf1591e771
 title: Pasar parámetros en la URL
 ---
 
@@ -38,7 +38,7 @@ Codifique los nombres y los valores con una herramienta estándar para formar UR
 
 Evite los valores que contienen el signo de porcentaje (`%`). La versión actual hace una descodificación más después de leer la cadena de consulta, y una secuencia con porcentaje que quede puede hacer que falle la inicialización.
 
-No ponga un operador de comparación en el nombre del parámetro. Los operadores, como **es mayor o igual a**, se configuran en el filtro; en la URL va solo el valor:
+No ponga un operador de comparación en el nombre del parámetro. Los operadores, como **Mayor o igual**, se configuran en el filtro; en la URL va solo el valor:
 
 ```text
 ?Minimum%20Sales=1000

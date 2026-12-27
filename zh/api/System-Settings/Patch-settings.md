@@ -1,5 +1,5 @@
 ---
-source: b657de0120
+source: 04755a5bf3
 title: 修改部分系统设置
 description: 修改报表和建模的默认设置，值会先校验，也不会覆盖别人同时做的修改。
 ---
@@ -30,7 +30,7 @@ description: 修改报表和建模的默认设置，值会先校验，也不会�
 | `report-default-empty-text` | 最多 100 个字符。 |
 | `measure-default-number-format` | `#,##0`、`#,##0.0`、`#,##0.00` |
 | `measure-default-percent-format` | `0%`、`0.0%`、`#,##0.00%` |
-| `model-default-cache-expire` | 整数秒，不小于 0（0 表示永不过期）。 |
+| `model-default-cache-expire` | 整数秒，不小于 0（0 表示不缓存）。 |
 | `week-start-day` | `monday`、`sunday` |
 | `chart-default-max-rows` | 100 到 200000 的整数。 |
 | `auto-refresh-min-interval` | 1 到 86400 的整数，单位是秒。 |

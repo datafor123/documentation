@@ -1,5 +1,5 @@
 ---
-source: a57f8dfed2
+source: 9b00f63443
 title: Autenticação SAML2
 description: Permita que os usuários entrem no Datafor por um provedor de identidade SAML 2.0, configurado na página Logon único.
 ---
@@ -29,7 +29,6 @@ Selecione o cartão **SAML 2.0** (“Login por um provedor de identidade SAML”
 | Provedor de identidade (IdP) | **Certificado de assinatura do IdP** * | Certificado X.509 com que o IdP assina as respostas. | Cole-o com as linhas `-----BEGIN CERTIFICATE-----` e `-----END CERTIFICATE-----`. |
 | Provedor de serviços (SP) | **ID de entidade do SP** * | ID de entidade do Datafor cadastrado no IdP, por exemplo `bi`. | Precisa ser igual ao da configuração do IdP. |
 | Provedor de serviços (SP) | **Diferença de Relógio Permitida** * | Diferença de horário tolerada entre o Datafor e o IdP, em minutos, por exemplo `2`. | |
-| Provedor de serviços (SP) | **Tempo de Vida da Mensagem** * | Por quanto tempo uma mensagem SAML é aceita, em segundos, por exemplo `300`. | Protege contra a reutilização de mensagens. |
 | Mapeamento de atributos do usuário | **Atributo de Nome de Usuário** * | Atributo da asserção que traz o nome de usuário, por exemplo `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`. | É lido de qualquer declaração de atributos (attribute statement), como `xs:string` ou texto sem tipo. |
 | Mapeamento de atributos do usuário | **Atributo de E-mail** | Atributo que traz o endereço de e-mail, por exemplo `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress`. | |
 | Mapeamento de atributos do usuário | **Atributo de Nome** | Atributo que traz o nome completo, por exemplo `http://schemas.microsoft.com/identity/claims/displayname`. | |

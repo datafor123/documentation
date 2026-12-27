@@ -1,5 +1,5 @@
 ---
-source: b9b2fdffc7
+source: 87e2136f7c
 title: Configurações da página
 description: Defina o tema, o tamanho da página, o modo de exibição, a fonte padrão, o esquema de cores, o estilo da dica, a mensagem de falta de dados, os filtros da página, o limite de linhas, as interações e a atualização automática dos dados de uma página de relatório.
 ---

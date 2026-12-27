@@ -1,5 +1,5 @@
 ---
-source: 54516a50f2
+source: f1362443e0
 title: 钻取与嵌入
 description: 在仪表板上单击数据打开分页报表，并把单击的值作为参数带过去；用一个地址把查看器嵌入其他页面。
 ---
@@ -41,7 +41,7 @@ https://bi.example.com/datafor/api/repos/:public:Docs:Regional Sales Statement.p
 | 参数 | 作用 |
 | --- | --- |
 | `p_<name>` | 给报表参数赋值。多选参数要传多个值，就重复写参数名。 |
-| `paramPanel=left` / `top` / `collapsed` / `hidden` | 参数面板的位置，或者不显示。`hidden` 直接用地址里的值和默认值运行；缺少必填参数时不运行，先提示填写。可以组合，例如 `top,collapsed`。 |
+| `paramPanel=left` / `top` / `collapsed` / `hidden` | 参数面板的位置，或者不显示。`hidden` 直接用地址里的值和默认值运行；还有必填参数没有值时，面板仍会打开，让读者填写。可以组合，例如 `top,collapsed`。 |
 | `toolbar=false` | 不显示工具栏。翻页按钮移到右下角的浮动条上，读者不能导出。 |
 | `locale=en-US` | 查看器的界面语言。 |
 
@@ -49,7 +49,7 @@ https://bi.example.com/datafor/api/repos/:public:Docs:Regional Sales Statement.p
 
 登录方式和仪表板一样，用的是 Datafor 的会话。可以让两边用同一套登录，也可以按[嵌入报表的用户登录](/documentation/Embedded/Signing-In-Users/)传令牌。iframe 跨域时，要在[跨域访问（CORS）](/documentation/System/CORS/)里添加宿主页面的域名。
 
-导出也有直接的地址：`…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` 同步返回文件，行数上限和查看器导出时相同。要定时生成文件，用[订阅](/documentation/Paginated-Reports/Subscriptions/)。
+导出也有直接的地址：`…/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_region=East%20China` 同步返回文件，SQL 数据集最多 200,000 行，模型数据集最多 100,000 行。要定时生成文件，用[订阅](/documentation/Paginated-Reports/Subscriptions/)。
 
 ## 暂不支持
 

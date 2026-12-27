@@ -1,5 +1,5 @@
 ---
-source: 9f46191f18
+source: 3bda7d837f
 title: IMプラットフォーム
 description: WeCom、DingTalk、Feishu、Slack、Microsoft TeamsのアプリをDataforに接続し、IMからのログイン、ディレクトリの同期、チャットでの質問、購読とアラートのダイレクトメッセージに使う方法と、ユーザーをIMアカウントに紐付ける方法を、管理者向けに説明します。
 ---

@@ -1,5 +1,5 @@
 ---
-source: db8174da75
+source: ac9e4f26b2
 title: Marca blanca
 description: Sustituya el logotipo, el nombre y los colores de Datafor en la consola, la página de inicio de sesión, el cuadro Acerca de, los correos y los mensajes; vea cómo el color de marca determina los demás colores, qué heredan los inquilinos, los informes de ejemplo de Inicio y cómo importar, exportar y restablecer.
 ---

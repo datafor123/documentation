@@ -1,5 +1,5 @@
 ---
-source: 465c2643ae
+source: b2012de8ba
 title: Nuvem de palavras
 description: Dimensione palavras pelo valor para dar uma ideia rápida do peso das categorias. Trata dos campos Palavra e Medida, do intervalo de fontes, da orientação do texto, das formas e dos motivos para faltarem palavras.
 ---

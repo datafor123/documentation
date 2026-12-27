@@ -14,13 +14,13 @@ Compare the composition of several groups using one donut per group, for example
 1. In **Components › Charts › Proportion**, add **Grouped donuts** and choose a model at the top of the **Analysis model** pane.
 2. Fill the field boxes on the **Data** tab, by dragging fields from the **Analysis model** pane or with **+** under a box:
 
-| Slot | Example | Meaning |
-| --- | --- | --- |
-| **Grouping (Donuts)** | Region | One donut per member. Not drillable. |
-| **Details (Slices)** | Product Category | Slices repeated within each donut. |
-| **Measures** | Net Sales | Size of the slices. One measure. |
-| **Color** | Optional | Custom color mapping. |
-| **Tooltips** | Optional quantity or order count | Supporting detail. |
+   | Slot | Example | Meaning |
+   | --- | --- | --- |
+   | **Group** | Region | One donut per member. Not drillable. |
+   | **Details** | Product Category | Slices repeated within each donut. |
+   | **Measures** | Net Sales | Size of the slices. One measure. |
+   | **Color** | Optional | Custom color mapping. |
+   | **Tooltips** | Optional quantity or order count | Supporting detail. |
 
 3. Restrict **Filters** to one comparable period, such as Year = 2025.
 4. Check that each donut represents the intended group. Swapping the two dimension slots changes the question the chart answers.
@@ -39,7 +39,7 @@ All in the **Style** tab.
 
 | Setting | Effect | Default |
 | --- | --- | --- |
-| **Plot area › Center radius** | Hole size as a percentage of the donut radius, 0–90%. | 66% |
+| **Plot area › Inner radius** | Hole size as a percentage of the donut radius, 0–90%. | 66% |
 | **Plot area › Spacing** | Space between donuts, 0–100 px. | 3 px |
 | **Plot area › Merge small slices**, **Merge slices below**, **Merged slice name**, **Merged slice color** | Combines small slices into one slice at the end of each donut, as on [Pie](/documentation/Visualization/Pie-Chart/). A member is merged only if it is below the threshold in **every** donut, so all donuts keep the same slices. | Off; 3%; Others; neutral grey |
 | **Grouping labels › Show**, **Font** | Group name in the centre of each donut. | On |
@@ -50,7 +50,7 @@ All in the **Style** tab.
 | **Data labels › Min. proportion** | Slices below this share, 0–30%, get no label. | 1% |
 | **Tooltip › Show Tooltip** | Turns the hover tooltip on or off. | On |
 
-Grouped donuts have no **Sort slices by value** and no **Percentage decimal places**. There is no Sunburst mode: for a multi-level hierarchy, use the [Sunburst](/documentation/Visualization/Sunburst/) chart.
+Grouped donuts have no **Sort by value** and no **Percent decimals**. There is no Sunburst mode: for a multi-level hierarchy, use the [Sunburst](/documentation/Visualization/Sunburst/) chart.
 
 ## How it behaves
 

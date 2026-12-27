@@ -1,5 +1,5 @@
 ---
-source: f2095c985d
+source: fabc81256f
 title: Crear un modelo de análisis
 description: Cree un modelo de análisis paso a paso, desde elegir la fuente de datos y añadir las tablas hasta relacionarlas, definir el modelo semántico y guardar.
 ---
@@ -53,12 +53,14 @@ En el árbol **Modelo de análisis** y el panel **Atributos**:
 
 ## 5. Revisar y guardar
 
-Si aparece la barra inferior del lienzo, haga clic en su pestaña **Diagnóstico del modelo** y revise los resultados antes de guardar. La barra tiene las pestañas **Diagnóstico del modelo** y **Vinculaciones de métricas**, y se oculta si el modelo no tiene avisos de diagnóstico, medidas vinculadas ni medidas visibles sin vincular.
+Si aparece la barra inferior del lienzo, haga clic en su pestaña **Diagnóstico del modelo** y revise los resultados antes de guardar. La barra tiene las pestañas **Diagnóstico del modelo** y **Vinculaciones de métricas**, además de **Cuestionario de negocio** si tiene **Editar** sobre el modelo y la IA a su disposición. Sin el cuestionario, la barra se oculta cuando el modelo no tiene avisos de diagnóstico, medidas vinculadas ni medidas visibles sin vincular.
 
 - Las advertencias y las sugerencias no impiden guardar.
 - Con errores hay que decidir expresamente si se vuelve al modelo o se sigue guardando.
 - Después del diagnóstico en el navegador, el servidor verifica el modelo.
 - Un modelo sin tablas no se puede guardar.
+
+Si continúa pese a un error del diagnóstico, puede quedar guardado un modelo incompleto o incoherente. Resuelva siempre que pueda los errores estructurales y de referencias.
 
 Haga clic en **Guardar**. La primera vez, escriba el **Nombre del modelo de análisis**. Ese nombre se usa también como **ID del modelo de análisis**, y el cuadro de diálogo avisa de que el ID no se puede cambiar una vez guardado el modelo: *ID del modelo de análisis: … Este ID no se puede cambiar más tarde, Puedes Modificar*. Para poner otro ID, haga clic en **Modificar**. El ID debe ser único; **Guardar** permanece desactivado mientras el ID está vacío, se está comprobando o ya está en uso.
 
@@ -76,8 +78,6 @@ Tras el primer guardado, el engranaje de la barra de herramientas abre **Configu
 | --- | --- |
 | **Aplicar seguridad de datos** | Aplica a las consultas de este modelo la seguridad de datos configurada en la fuente de datos (políticas de filas y de objetos). Está activado de forma predeterminada. Consulte [Seguridad de datos](/documentation/Datasource/Data-Security/). |
 | **Caducidad de la caché** | Durante cuántos segundos se conservan en caché los resultados de las consultas de este modelo. Los modelos nuevos toman el valor de **Configuraciones › General › Configuración del sistema › Caducidad de caché predeterminada de los modelos**; con `0` no hay caché y todas las consultas van a la base de datos. |
-
-Si continúa pese a un error del diagnóstico, puede quedar guardado un modelo incompleto o incoherente. Resuelva siempre que pueda los errores estructurales y de referencias.
 
 ## Temas relacionados
 

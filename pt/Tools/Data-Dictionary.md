@@ -1,5 +1,5 @@
 ---
-source: f1f03f9b6d
+source: 41b1ffe73c
 title: Dicionário de dados
 description: Associe códigos gravados no banco a nomes de exibição com um dicionário baseado em SQL e aplique-o a um atributo como formatador de membro.
 ---
@@ -26,7 +26,7 @@ Os dicionários ficam em **Ferramentas › Dicionário**, disponível para usuá
    | **Nome do dicionário** | Um nome único. Não pode ser mudado depois. |
    | **Conexão ou conjunto de dados** | A fonte de dados em que o SQL roda. |
    | **SQL** | Uma consulta que retorna duas colunas: primeiro a chave, depois o valor de exibição, por exemplo `select product_id, product_name from product`. As demais colunas são ignoradas. Precisa ser uma única instrução `SELECT` somente leitura; qualquer outra coisa é recusada ao salvar. |
-   | **Tempo de cache (segundos)** | Por quantos segundos os valores ficam em cache. Vazio, 0 ou um valor negativo mantém o cache por 1 dia (86.400 segundos), embora a dica do campo diga que vazio nunca expira. |
+   | **Tempo de cache (segundos)** | Por quantos segundos os valores ficam em cache. Vazio, 0 ou um valor negativo mantém o cache por 1 dia (86.400 segundos). |
    | **Valor padrão** | O texto mostrado para os membros cuja chave não está no dicionário. |
 
 3. Clique em **Pré-visualizar** para conferir o resultado. A prévia mostra os primeiros 1.000 registros e avisa “São necessárias duas colunas de dados” se a consulta retornar menos de duas colunas.

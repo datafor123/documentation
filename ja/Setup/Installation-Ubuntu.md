@@ -1,5 +1,5 @@
 ---
-source: 219e98a003
+source: 278a4e21e4
 title: インストールガイド（Ubuntu）
 description: Ubuntuに、DataforとAIエージェントをインストール、起動、停止、アップデートする方法を説明します。
 ---

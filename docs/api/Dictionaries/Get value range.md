@@ -19,8 +19,8 @@ Runs a stored dictionary's SQL and returns its rows, as **Preview** does in the 
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `name` | form | string | `name` or `id` | Dictionary name. |
-| `id` | form | string | `name` or `id` | Dictionary ID. |
+| `name` | form | string | No | Dictionary name. |
+| `id` | form | string | No | Dictionary ID. |
 
 At most the server's maximum preview rows (default 1,000) are returned. Without `name` or `id`, the first dictionary in the list is used.
 

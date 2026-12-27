@@ -79,6 +79,6 @@ In **Style › Data bars › Scale to**:
 - **Parent value** compares children with their parent.
 - **Visible tree maximum** uses a common reference across the visible tree.
 
-These choices change bar lengths, not the measure values. For ratios, averages and distinct counts, child values may not add up to their parent; do not read every bar as an additive contribution. **Data bars** also has **Positive bar**, **Negative bar** and **Conditional color**, which overrides both; see [Conditional colors](/documentation/Visualization/Conditional-Colors/).
+These choices change bar lengths, not the measure values. For ratios, averages and distinct counts, child values may not add up to their parent; do not read every bar as an additive contribution. **Data bars** also has **Positive color**, **Negative color** and **Conditional color**, which overrides both; see [Conditional colors](/documentation/Visualization/Conditional-Colors/).
 
 Use **Tree layout**, **Nodes**, **Connectors**, **Category labels**, **Values**, and **Level headers** to keep the path readable. Leave enough width for category names; a level with more nodes than fit scrolls inside the component.

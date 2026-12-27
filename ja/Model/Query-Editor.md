@@ -1,5 +1,5 @@
 ---
-source: 14375cfd55
+source: 303071e2d0
 title: クエリエディター
 description: 列の削除、型の変更、絞り込み、マージ、グループ化、列の追加といったステップを記録しながら元のテーブルをモデルのテーブルに整える方法、生成されたSQLの確認、SQLの直接入力、リレーションとメジャーを残したままモデルに適用する方法を説明します。
 ---
@@ -194,7 +194,7 @@ SQLを変えて**完了**をクリックすると、ステップの代わりに�
 - 接続に対する**フルコントロール**を持つほかのユーザー。ただし、機密性の高い接続を除きます。機密性の高い接続とは、Dataforの内部で動くエンジン（DuckDBなど）、JNDI接続、そして、Dataforのリポジトリがあるデータベースサーバーへの接続で、そのアカウントがリポジトリにアクセスできるものです。
 - アップロードしたファイルデータセットでは、データセットを管理できるユーザー。ファイルデータセットに対するSQLで読み取れるのは、そのデータセットのテーブルだけです。
 
-`dblink`、`pg_read_file`、`load_file`、`sleep`、`xp_cmdshell`など、禁止されているサーバー側の関数を呼び出すSQLは拒否されます。管理者以外のユーザーは、機密性の高い接続で、クエリエディターで作成したテーブルを含むモデルを保存できません。保存は`SQL_FRAGMENT_FORBIDDEN:<connection>`で失敗します。[データ接続：接続先とカスタムSQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)を参照してください。
+`dblink`、`pg_read_file`、`load_file`、`sleep`、`xp_cmdshell`など、禁止されているサーバー側の関数を呼び出すSQLは拒否されます。管理者以外のユーザーは、機密性の高い接続で、クエリエディターで作成したテーブルを含むモデルを保存できません。保存しようとすると、「このモデルはカスタム SQL（SQL ビュー、計算列、スクリプト）を使用しているため、データソースのカスタム SQL 権限が必要です。」と表示されます。[データ接続：接続先とカスタムSQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)を参照してください。
 
 ## 以前のバージョンのSQLビュー
 

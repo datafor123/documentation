@@ -1,5 +1,5 @@
 ---
-source: 2d4e42b500
+source: 7d2fbb6566
 title: Pizza
 description: Mostre como poucas categorias formam um todo. Trata das formas de preencher os campos, da ordenação, do agrupamento de fatias pequenas, do conteúdo e do ajuste dos rótulos e de como a dica calcula as participações.
 ---

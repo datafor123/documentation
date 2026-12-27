@@ -1,5 +1,5 @@
 ---
-source: 9db75c6d77
+source: 66f9d721b5
 title: 安装指南（RHEL 系 Linux）
 description: 在 RHEL 系 Linux 8 或 9 上安装 Datafor 和 AI 助手，以及启动、停止和更新的方法。
 ---

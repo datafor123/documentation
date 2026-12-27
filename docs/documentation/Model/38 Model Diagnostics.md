@@ -11,7 +11,7 @@ Model diagnostics identify structural, reference, semantic, and metric-governanc
 
 ## Open Diagnostics
 
-A bar at the bottom of the canvas has two tabs, **Model diagnostics** and **Metric bindings**. It appears when the model has diagnostics, bound measures, or visible measures that are not bound to a metric, and it starts collapsed. Click **Model diagnostics** to expand it; the tab badges show the number of errors and warnings.
+A bar at the bottom of the canvas has the tabs **Model diagnostics** and **Metric bindings**, and [**Business questionnaire**](/documentation/Model/Business-Questionnaire/) if you have **Edit** on the model and AI is available to you. It appears when it can show the questionnaire, or when the model has diagnostics, bound measures, or visible measures that are not bound to a metric, and it starts collapsed. Click **Model diagnostics** to expand it; the tab badges show the number of errors and warnings.
 
 <div align="left"><img src="./images/analysis-model-diagnostics-panel.png" alt="Model diagnostics panel showing severity counts, a category filter, and semantic completeness hints" width="440px" /></div>
 

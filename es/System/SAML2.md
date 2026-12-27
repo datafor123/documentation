@@ -1,5 +1,5 @@
 ---
-source: a57f8dfed2
+source: 9b00f63443
 title: Autenticación SAML2
 description: Configure en la página Inicio de sesión único la entrada en Datafor mediante un proveedor de identidad SAML 2.0.
 ---
@@ -31,7 +31,6 @@ Seleccione la tarjeta **SAML 2.0** (*Inicio de sesión mediante un proveedor de 
 | Proveedor de identidad (IdP) | **Certificado de firma del IdP** * | Certificado X.509 con el que el IdP firma sus respuestas. | Péguelo con las líneas `-----BEGIN CERTIFICATE-----` y `-----END CERTIFICATE-----`. |
 | Proveedor de servicios (SP) | **ID de entidad del SP** * | ID de entidad de Datafor registrado en el IdP, por ejemplo `bi`. | Tiene que coincidir con la configuración del IdP. |
 | Proveedor de servicios (SP) | **Desviación de reloj permitida** * | Diferencia de hora que se tolera entre Datafor y el IdP, en minutos, por ejemplo `2`. | |
-| Proveedor de servicios (SP) | **Duración del mensaje** * | Tiempo durante el que se acepta un mensaje SAML, en segundos, por ejemplo `300`. | Protege frente a la reutilización de mensajes. |
 | Asignación de atributos de usuario | **Atributo de nombre de usuario** * | Atributo de la aserción que contiene el nombre de usuario, por ejemplo `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`. | Se lee de cualquier declaración de atributos, como `xs:string` o como texto sin tipo. |
 | Asignación de atributos de usuario | **Atributo de correo electrónico** | Atributo que contiene la dirección de correo electrónico, por ejemplo `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress`. | |
 | Asignación de atributos de usuario | **Atributo de nombre** | Atributo que contiene el nombre completo, por ejemplo `http://schemas.microsoft.com/identity/claims/displayname`. | |

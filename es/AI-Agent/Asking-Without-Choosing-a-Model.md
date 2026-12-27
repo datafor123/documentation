@@ -1,5 +1,5 @@
 ---
-source: e06c185098
+source: 26811daa1a
 title: Preguntar sin elegir modelo
 description: Cómo elige el agente de IA un modelo de análisis con Modelo automático, por qué las vinculaciones de la biblioteca de métricas deciden la mayoría de los casos y qué pueden hacer usuarios, responsables de métricas, autores de modelos y administradores para que acierte a la primera.
 ---

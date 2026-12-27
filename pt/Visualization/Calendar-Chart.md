@@ -1,5 +1,5 @@
 ---
-source: c4b9e0cc04
+source: 1b4faf584d
 title: Calendário
 description: Mostre uma medida diária em uma grade de calendário. Trata dos campos de data, do layout, do intervalo exibido, da escala de cores por valor e de como aparecem os dias vazios e o zero.
 ---

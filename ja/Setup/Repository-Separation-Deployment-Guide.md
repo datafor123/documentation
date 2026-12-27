@@ -1,5 +1,5 @@
 ---
-source: aee9d497c0
+source: 730f087d47
 title: リポジトリ分離構成のデプロイ
 description: Dataforのリポジトリデータベースを組み込みのPostgreSQLから自社のPostgreSQLサーバーへ移し、DataforとAIエージェントの接続先を変更する方法を説明します。
 ---
@@ -40,7 +40,7 @@ Dataforは、リポジトリ（レポート、モデル、ユーザー、権限�
 cd /opt/bi-server
 pgsql/bin/pg_ctl -D pgsql/data start
 for db in hibernate quartz jackrabbit datafor upload; do
-  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f /tmp/$db.dump $db
+  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f $db.dump $db
 done
 pgsql/bin/pg_ctl -D pgsql/data stop
 ```
@@ -77,7 +77,7 @@ CREATE DATABASE datafor OWNER datafor_owner ENCODING 'UTF8';
 
 ### 3.3 ダンプを復元する
 
-3.2で作成したアカウントを所有者にして、ダンプをそれぞれのデータベースに復元します。
+ダンプは`bi-server`フォルダーに保存されています。このフォルダーで、3.2で作成したアカウントを所有者にして、それぞれのデータベースに復元します。
 
 ```bash
 pg_restore -h <database_host> -p <port> -U postgres -d hibernate  --no-owner --role=hibuser       hibernate.dump

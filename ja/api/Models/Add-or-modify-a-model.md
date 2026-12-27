@@ -1,5 +1,5 @@
 ---
-source: a68fbca31e
+source: 4c3b59a4c7
 title: モデルの追加と変更
 description: MondrianスキーマのXMLまたはzipから分析モデルを公開するか、既存のモデルを置き換えます。
 ---
@@ -47,7 +47,7 @@ HTTPステータスは200で、`success: false`、数値の`status`、`msg`を�
 | `status` | 意味 | 主な`msg` |
 | --- | --- | --- |
 | `5` | 権限がない | `Overwrite Denied`（モデルが存在し、`overwrite`が`true`ではない）、`Edit Denied`、`Create Denied`、`Connection READ permission is required: <connection>`、`Connection MANAGE permission is required to disable data policies` |
-| `2` | スキーマファイルが正しくない場合を含む、その他のエラー | `SQL_FRAGMENT_FORBIDDEN:<connection>`（モデルにSQLビューや計算列の式などのSQLがあり、呼び出し元のユーザーが接続でSQLの断片を使えない） |
+| `2` | スキーマファイルが正しくない場合を含む、その他のエラー | `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection`（モデルにSQLビューや計算列の式などのSQLがあり、呼び出し元のユーザーが接続でSQLの断片を使えない） |
 | その他 | プラットフォームのインポート処理から渡されるコード。`6`（データソースの問題）、`8`（スキーマがすでに存在する）など | |
 
 `status`の`3`は成功を表します。

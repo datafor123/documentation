@@ -1,5 +1,5 @@
 ---
-source: d215fb0a05
+source: 0067d9dbf4
 title: Minha conta
 description: Atualize seu perfil e sua senha, escolha o idioma da interface e defina um relatório ou site como página inicial do Datafor.
 ---

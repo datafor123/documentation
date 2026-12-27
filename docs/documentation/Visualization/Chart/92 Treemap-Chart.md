@@ -24,7 +24,7 @@ You can drag a field between **Series** and **Detail**; dropping it on a filled 
 | Option (Style) | Effect | Default |
 | --- | --- | --- |
 | **Series › Font** | Font of the parent (series) labels. | 12 px |
-| **Data labels › Label** | **None**, **Name** or **Name and value** on each block. Parent blocks show the name only. | Name and value for new treemaps; Name in reports from earlier versions |
+| **Data labels › Label content** | **None**, **Name** or **Name and value** on each block. Parent blocks show the name only. | Name and value for new treemaps; Name in reports from earlier versions |
 | **Data labels › Display units**, **Decimal places** | Unit and decimals of the values in the labels; see [Display units and decimal places](/documentation/Visualization/Display-Units/). | Auto for new treemaps; Follow measure format in reports from earlier versions |
 | **Data labels › Color by parent** | Child blocks use shades of their parent's color, from darker to lighter, so you can see which group they belong to. Off: each block takes the next palette color. | On for new treemaps; off in reports from earlier versions |
 | **Data labels › Font** | Font of the block labels. | 10 px, white |

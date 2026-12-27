@@ -1,5 +1,5 @@
 ---
-source: 6690d2a8d6
+source: 1588a987ad
 title: Preparar os dados para a IA
 description: Crie e mantenha o índice de conhecimento de cada modelo de análise, automaticamente ao salvar ou com Preparar dados para IA, e acompanhe tudo em Configurações › Agente de IA › Índices de conhecimento.
 ---
@@ -63,7 +63,7 @@ Abra **Configurações › Agente de IA › Índices de conhecimento**. A págin
 
 | Ação | Efeito |
 | --- | --- |
-| **Detalhes** | Abre o registro da criação: modelo de análise, índice, status, fase, modelo de embedding, vetores, **Início da execução**, **Fim da execução**, **Duração**, **Última atividade**, **Atualizado em** e **Criado em**. Se a criação falhou, há também **Motivo da falha** e **Detalhes de diagnóstico**, com **Copiar**; o log completo está em `logs/app.log`, no serviço de IA. |
+| **Detalhes** | Abre o registro da criação: modelo de análise, índice, status, fase, modelo de embedding, vetores, **Início da execução**, **Fim da execução**, **Duração**, **Última atividade**, **Atualizado em** e **Criado**. Se a criação falhou, há também **Motivo da falha** e **Detalhes de diagnóstico**, com **Copiar**; o log completo está em `logs/app.log`, no serviço de IA. |
 | **Reconstruir índice** | Exclui este índice e o cria de novo, do zero, mesmo que esteja **Inválido**. Não está disponível durante uma criação. Até terminar, os usuários recebem a mensagem de índice em criação (seção 6); por isso, faça isso fora dos horários de pico. |
 | **Agendar atualização** / **Excluir agendamento** | Cria, edita ou remove o agendamento do modelo. Excluir o agendamento não exclui o índice. |
 | **Marcar como falhou** | Só com uma criação **Pendente** ou **Indexando**. Use para uma criação que parou de avançar, por exemplo depois que o serviço de IA foi reiniciado, para poder refazê-la. Se ela ainda estiver rodando, para na próxima vez que informar o progresso e fica como **Falhou**. |

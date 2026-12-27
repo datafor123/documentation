@@ -31,7 +31,7 @@ Each list shows up to five reports with chart count, owner and last change, then
 - *n more reports use this model but have no field-level record, so their impact is unknown.* These reports were saved before 10.01 and not rebuilt; they may or may not use the field. An administrator runs **Rebuild lineage data** under **Settings › Operations › Lineage check › More (⋯)**; then open the dialog again.
 - *Based on the reports you can see.* You are not an administrator, so reports in other users' personal folders are missing from the count.
 
-Instead of a list, the check can also end with *No reports or metrics are affected.*, or *Could not check which reports and metrics are affected. Make sure nothing depends on it before you continue.* when the lineage service did not answer. In the second case the delete still works; check the object with **View item lineage** first. The impact list informs; it does not block. In the modeler a delete can be undone with **Ctrl+Z** until you save.
+Instead of a list, the check can also end with *No reports or metrics are affected.*, or *Could not check which reports and metrics are affected. Make sure nothing depends on it before you continue.* when the lineage service did not answer. In the second case the delete still works; check the object with **View item lineage** first. The impact list informs; it does not block. The exception is a model that reports you cannot see still use: only an administrator can delete it, see [Deleting a model](/documentation/Model/Managing-Analysis-Models/#deleting-a-model). In the modeler a delete can be undone with **Ctrl+Z** until you save.
 
 ## Finding fields no report uses
 

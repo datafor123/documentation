@@ -1,5 +1,5 @@
 ---
-source: b6c54d5a25
+source: 53c20553d5
 title: Obtener los valores de un diccionario
 description: Ejecuta el SQL de un diccionario guardado y devuelve sus filas de clave y valor.
 ---
@@ -15,8 +15,8 @@ Ejecuta el SQL de un diccionario guardado y devuelve sus filas, como **Vista pre
 
 | Nombre | En | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- | --- |
-| `name` | formulario | string | `name` o `id` | Nombre del diccionario. |
-| `id` | formulario | string | `name` o `id` | ID del diccionario. |
+| `name` | formulario | string | No | Nombre del diccionario. |
+| `id` | formulario | string | No | ID del diccionario. |
 
 Se devuelven como máximo las filas de vista previa que admite el servidor (1000 de forma predeterminada). Sin `name` ni `id`, se usa el primer diccionario de la lista.
 

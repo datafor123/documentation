@@ -1,5 +1,5 @@
 ---
-source: 8d209191dd
+source: 9df4ab3a49
 title: Coluna agrupada
 description: Compare valores entre categorias com colunas lado a lado em um eixo que parte do zero. Também é a referência do eixo de valores, dos rótulos de dados e da troca de tipo para todos os gráficos de colunas e de barras.
 ---
@@ -52,14 +52,14 @@ Esta página também descreve o que os seis gráficos de colunas e de barras tê
 | **Rótulos de dados › Contraste automático** | Texto escuro ou claro dentro das colunas, conforme a cor delas. | Ativado nos gráficos novos |
 | **Rótulos de dados › Fonte** | Tamanho, cor, negrito, itálico. | – |
 | **Rótulos de dados › Unidades de exibição**, **Casas decimais** | Formato dos números nos rótulos, por exemplo 1.85M. Veja [Unidades de exibição e casas decimais](/documentation/Visualization/Display-Units/). | **Automático** nos gráficos novos; **Seguir formato da medida** nos relatórios mais antigos |
-| **Eixo X › Tipo** | **Categórico** ou **Contínuo**, para um campo de data ou numérico. Veja [Tipo do eixo X](/documentation/Visualization/X-Axis-Type-Settings/). | Depende do campo |
+| **Eixo X › Tipo** | **Categórico** ou **Contínuo**, para um campo de data ou hora. Veja [Tipo do eixo X](/documentation/Visualization/X-Axis-Type-Settings/). | Depende do campo |
 | **Eixo X › Rotacionar rótulos** | Ângulo dos rótulos de categoria. Se nunca foi definido, os rótulos que não cabem são girados em 30°, 45° ou 60° (o primeiro que deixar um espaço) ou, se nenhum servir, em 90°; o controle deslizante mostra o ângulo aplicado. | Automático |
 | **Eixo X › Mostrar nome do eixo**, **Nome do eixo** | Título do eixo. Vazio = o campo de Eixo X. | Ativado |
 | **Eixo Y › Escala** | Unidade da escala: **Automático**, **K**, **M**, **B**, **T**, **%**. | **Automático** |
 | **Eixo Y › Valor mínimo do eixo Y**, **Valor máximo do eixo Y** | Limites fixos. Vazio = automático. | Vazio |
 | **Eixo Y › Mostrar nome do eixo**, **Nome do eixo** | Título do eixo. Vazio = os nomes das medidas. | Ativado |
 | **Dica de ferramenta** | **Mostrar dica de ferramenta**, **Ordenação**, **Mostrar total**, **Mostrar percentual**, **Destacar a série sob o cursor**. Veja [Dicas de ferramenta](/documentation/Visualization/Tooltips-for-Chart-Components/). | **Mostrar dica de ferramenta** ativado |
-| **Controle deslizante de zoom › Zoom** | Controles para ampliar um eixo contínuo (um eixo X de data ou numérico, o eixo de valores). | Desativado |
+| **Controle deslizante de zoom › Zoom** | Controles para ampliar um eixo contínuo (um eixo X de data ou hora, o eixo de valores). | Desativado |
 
 As opções da legenda (**Mostrar**, **Paginação**, posição) estão em [Legendas](/documentation/Visualization/Legends/); as cores, em [Cores e esquemas de cores](/documentation/Visualization/Colors/) e em [Formatação condicional](/documentation/Visualization/Conditional-Colors/).
 

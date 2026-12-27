@@ -1,5 +1,5 @@
 ---
-source: a6e7508a5c
+source: 0413fb3957
 title: Agente de IA
 description: Pregunte por sus datos al agente de IA, con un modelo de análisis elegido o sin él, y aprenda a leer los desgloses de un cambio, las respuestas parciales y los mensajes.
 ---
@@ -201,7 +201,7 @@ Los nombres son los mismos en todos los idiomas de la interfaz, en las exportaci
 
 ### Gráficos
 
-Los gráficos de una respuesta los dibujan los mismos componentes que los de los paneles, con los mismos nombres. El agente elige el que conviene a los datos: una tendencia por meses es una línea; un resultado con dos agrupaciones, un mapa de calor; una comparación interanual de un solo año, un gráfico combinado. Mientras se dibuja, la tarjeta dice *Dibujando el gráfico...*; si no es posible, *Este gráfico no se puede dibujar aquí; se muestra la tabla en su lugar.*
+Los gráficos de una respuesta los dibujan los mismos componentes que los de los paneles. El agente elige el que conviene a los datos: una tendencia por meses es una línea; un resultado con dos agrupaciones, un mapa de calor; una comparación interanual de un solo año, un gráfico combinado. Mientras se dibuja, la tarjeta dice *Dibujando el gráfico...*; si no es posible, *Este gráfico no se puede dibujar aquí; se muestra la tabla en su lugar.*
 
 - El selector de vista ofrece las que convienen al resultado. **Más gráficos** contiene otros tipos, sin los que no se pueden dibujar en la conversación.
 - Los miembros reciben los colores en el orden en que aparecen en el resultado. Así, los sectores de un gráfico de pastel o las series de uno de líneas no repiten color hasta que se agota la paleta.
@@ -281,7 +281,7 @@ Para construir un índice, consulte [Preparar los datos para la IA](/documentati
 - En **Preguntas frecuentes** se mantienen preguntas reutilizables por modelo de análisis.
 - **Operaciones** muestra el uso y administra las cuotas diarias de preguntas.
 - En **LLM** se administran los perfiles de modelo, las asignaciones y los esquemas.
-- **Connect AI** está disponible para todos los usuarios; los administradores configuran la dirección MCP y los tokens personales como se explica en [Conectar clientes de IA](/documentation/AI-Agent/Connect-AI-Clients/).
+- Para los clientes de IA como Claude y Codex, los administradores configuran la dirección MCP y activan los tokens personales como se explica en [Conectar clientes de IA](/documentation/AI-Agent/Connect-AI-Clients/).
 
 ## Solución de problemas
 

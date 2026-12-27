@@ -1,5 +1,5 @@
 ---
-source: 662e687772
+source: f70b4c2519
 title: Configuración de LLM
 description: Cree perfiles de modelo, asigne las 15 etapas del agente y el modelo de embedding, y cambie de esquema o expórtelo.
 ---
@@ -48,7 +48,7 @@ Para las etapas del agente, use un endpoint OpenAI Responses o un endpoint de ch
 
 Con el proveedor **Qwen**, un perfil de embedding llama a la API de embeddings en el **Endpoint API** del perfil. Una clave de un espacio de trabajo de Alibaba Cloud Model Studio, o del sitio internacional, solo funciona en la dirección de ese espacio o de ese sitio: escriba esa dirección en **Endpoint API**.
 
-El formulario no tiene un selector de capacidad. Un perfil nuevo se clasifica como de embedding si el ID del modelo, el nombre visible o la descripción contienen `embed` o `embedding`; si no, como de chat. Cuando necesite que la capacidad esté definida de forma explícita, es preferible un esquema incluido o un archivo de importación.
+El formulario no tiene un selector de capacidad. Un perfil nuevo se clasifica como de embedding si el nombre del modelo o el nombre visible contienen `embed` o `embedding`; si no, como de chat. Cuando necesite que la capacidad esté definida de forma explícita, es preferible un esquema incluido o un archivo de importación.
 
 ### Orden correcto de activación
 

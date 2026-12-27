@@ -1,5 +1,5 @@
 ---
-source: 2980603135
+source: fe4ce77ff6
 title: Ícone
 description: Adicione um ícone de fonte ou um SVG enviado por você para decorar, destacar ou servir de botão, com uma dica formatada se quiser.
 ---

@@ -1,5 +1,5 @@
 ---
-source: d17d44c15a
+source: 20177f5298
 title: Qué son las suscripciones y alertas
 description: Qué envían las suscripciones y las alertas de métricas, quién puede crearlas, de quién son los datos de cada mensaje, cómo se reciben y qué necesita el servidor para hacer los envíos.
 ---

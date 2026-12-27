@@ -42,7 +42,7 @@ Open `http://<server-ip>:28080/` in a browser. The installation comes with two a
 - **Administrator:** `admin` / `password`
 - **Demo user:** `demo` / `demo`
 
-Change the `admin` password right after the first sign-in (see [Modify Password](/documentation/System/Users/#_6-resetting-a-password)), and change the `demo` password or delete that user if you do not need it.
+Change the `admin` password right after the first sign-in (see [Resetting a password](/documentation/System/Users/#_6-resetting-a-password)), and change the `demo` password or delete that user if you do not need it.
 
 ## Update the system
 

@@ -26,10 +26,10 @@ All in **Style › Plot area**:
 
 | Option | Effect | Default |
 | --- | --- | --- |
-| **Layout type** | **Auto** uses whichever of **Horizontal** and **Vertical** gives larger cells. Vertical places the years side by side. | Auto for new calendars; Horizontal in reports from earlier versions |
+| **Layout** | **Auto** uses whichever of **Horizontal** and **Vertical** gives larger cells. Vertical places the years side by side. | Auto for new calendars; Horizontal in reports from earlier versions |
 | **Display range** | **Whole year** draws each year in full. **Data range** draws from the first to the last day with data: one calendar if the span is a year or less (also across a year boundary), otherwise one row per year. | Data range for new calendars; Whole year in reports from earlier versions |
 | **Month separator** | Line between months. | 1 px, grey, solid |
-| **Cell grid** | Border of each day cell. | 1 px, light grey, solid |
+| **Cell border** | Border of each day cell. | 1 px, light grey, solid |
 | **Cell background color** | Color of days without a value. | Transparent for new calendars; white in reports from earlier versions |
 | **Color by value** | Shades the cells by the measure and shows a color scale; see below. Off: every day with a value has the same color. | On for new calendars; off in reports from earlier versions |
 

@@ -20,12 +20,12 @@ If your hierarchy is stored as separate level columns (category, subcategory, pr
 1. In **Components › Charts › Tables**, click **Parent-child table**, then click the canvas.
 2. Choose a model at the top of the **Analysis model** pane and fill the fields on the **Data** tab. **Parent**, **Child** and **Caption** take one dimension each; the table stays empty until all three are filled.
 
-| Field | Put here | Example |
-| --- | --- | --- |
-| **Parent** | The parent's ID | `manager_id` |
-| **Child** | The record's own ID | `emp_id` |
-| **Caption** | The text shown in the tree column | `emp_name` |
-| **Fields** | Measures and other attributes shown as columns | `title`, `sales_amount` |
+   | Field | Put here | Example |
+   | --- | --- | --- |
+   | **Parent** | The parent's ID | `manager_id` |
+   | **Child** | The record's own ID | `emp_id` |
+   | **Caption** | The text shown in the tree column | `emp_name` |
+   | **Fields** | Measures and other attributes shown as columns | `title`, `sales_amount` |
 
 3. Optional: set **Style › Content › Expand levels** to choose how much of the tree is open when the report loads.
 
@@ -89,7 +89,7 @@ Clicking a name or a measure cell filters the components set in **Actions › In
 
 ## Style and field options
 
-- The **Style** tab has the Table groups **Table style** (see [Table Styles](/documentation/Visualization/Table-Styles/)), **Grid** (including **Row height** and **Fit columns to width**), **Header** and **Grand total**. **Content** has **Text wrap**, **Font**, **Align**, **Hover row**, **Expand levels** and **Indent**. Column size, row numbers and frozen columns are not available.
+- The **Style** tab has the Table groups **Table style** (see [Table Styles](/documentation/Visualization/Table-Styles/)), **Grid** (including **Row height** and **Fit columns to width**), **Header** and **Grand total**. **Content** has **Text wrap**, **Font**, **Alignment**, **Hover row background**, **Expand levels** and **Indent**. Default column width, row numbers and frozen columns are not available.
 - Field menus (**⋮** on a field) offer less than on a Table:
 
 | Field | Menu items |

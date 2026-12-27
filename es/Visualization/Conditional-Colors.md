@@ -1,5 +1,5 @@
 ---
-source: 2a87c8a9a2
+source: c8850b0d78
 title: Formato condicional
 description: Coloree las celdas de una tabla según su valor con degradados o reglas, resalte filas completas y añada barras de datos e iconos a las medidas de Tabla, Tabla dinámica y Tabla padre-hijo.
 ---

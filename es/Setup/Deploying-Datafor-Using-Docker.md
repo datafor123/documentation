@@ -1,5 +1,5 @@
 ---
-source: 7d99c29b46
+source: 4dc7fb8b04
 title: Implementar Datafor con Docker
 description: Ejecute Datafor con la imagen datafor123/datafor-ee y un volumen persistente, publique solo los puertos necesarios y detenga, actualice y proteja el contenedor sin perder datos.
 ---

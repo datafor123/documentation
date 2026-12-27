@@ -1,5 +1,5 @@
 ---
-source: 3bdf37070a
+source: 2e11afaa05
 title: Explosão solar
 description: Mostre participações em vários níveis de uma hierarquia com anéis concêntricos. Trata dos campos, da área de plotagem, da cor pelo nível superior e dos rótulos.
 ---

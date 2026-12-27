@@ -1,5 +1,5 @@
 ---
-source: c52e6b44b6
+source: 6c2e28f2d4
 title: Cómo se evalúan los permisos
 description: Entienda cómo se combinan los tipos de usuario, los roles de negocio, los permisos sobre recursos y la seguridad de datos, qué ocurre cuando hay reglas en conflicto, cómo resolver problemas de acceso y cómo quedan registrados los cambios de permisos.
 ---
@@ -118,12 +118,12 @@ Con Leer sobre una conexión de datos, un usuario puede crear modelos e informes
 | Un servidor de base de datos distinto del que contiene el repositorio de Datafor | Sí | Sí (con la capacidad de crear contenido) | Permitido |
 | El servidor de base de datos que contiene el repositorio de Datafor | Sí | No | Bloqueado si la cuenta de la conexión puede llegar al repositorio |
 | Un motor que se ejecuta dentro de Datafor (DuckDB, SQLite, MS Access, CSV) | Sí | No | Bloqueado |
-| Un conjunto de datos de archivo cargado | Sí | Mediante **Conjuntos de datos de archivo** | Bloqueado |
+| Un conjunto de datos de archivo cargado | Sí | Mediante **Conjuntos de datos de archivo** | Permitido, solo sobre las tablas de ese conjunto (los administradores tienen el mismo límite); consulte [Conjuntos de datos de archivo](/documentation/Datasource/File-Dataset/#permissions) |
 | JNDI, o un destino que Datafor no puede identificar | No | No | Bloqueado |
 
 Una conexión al servidor del repositorio es **sensible** si su cuenta puede llegar a él: por ejemplo, un superusuario de PostgreSQL, una cuenta de MySQL con privilegios globales o que ve la base de datos del repositorio, un sysadmin de SQL Server o un DBA de Oracle. Para las conexiones de los informes, use una cuenta sin esos derechos.
 
-En una conexión sensible, un usuario normal no puede enviar SQL personalizado: ni vistas SQL y su vista previa, ni condiciones `where`, expresiones de columna, condiciones de acceso a filas o SQL dentro de un modelo. Al publicar o validar un modelo así aparece `SQL_FRAGMENT_FORBIDDEN:<connection>` o `SQL_EXECUTE_FORBIDDEN:<connection>`. Los esquemas del repositorio de Datafor quedan ocultos para él.
+En una conexión sensible, un usuario normal no puede enviar SQL personalizado: ni vistas SQL y su vista previa, ni condiciones `where`, expresiones de columna, condiciones de acceso a filas o SQL dentro de un modelo. Al publicar o validar un modelo así aparece `SCHEMA_SQL_FORBIDDEN`; en las demás operaciones, `SQL_FRAGMENT_FORBIDDEN:<connection>` o `SQL_EXECUTE_FORBIDDEN:<connection>`. Los esquemas del repositorio de Datafor quedan ocultos para él.
 
 En cualquier conexión, un usuario normal necesita **Control total** sobre ella para usar SQL directo. Además, se rechaza el SQL que llama a funciones que actúan en el servidor de base de datos o llegan a otras bases de datos, como el acceso a archivos, las conexiones remotas o la ejecución de comandos. También hace falta Control total sobre la conexión para guardar o eliminar con la API permisos de datos y configuraciones de consulta del formato antiguo, y solo los administradores pueden copiar permisos.
 

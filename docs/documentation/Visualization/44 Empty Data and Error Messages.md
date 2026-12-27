@@ -33,11 +33,11 @@ Some charts have their own empty state: a pie whose values are all 0 shows a gre
 
 ![Page Empty data settings](./images/page-empty-data.png)
 
-- **Show empty data message**: when off, the component stays blank for readers (authors still see a faint message).
+- **Show message**: when off, the component stays blank for readers (authors still see a faint message).
 - **Empty data text**: leave empty to use the system text, which the box shows as its placeholder, or *No data* in the reader's language when the system has none. Once the system has a text, a report can show *No data* again only by typing it.
+- **Font**: size and color of the message.
 
 Reports saved between 10.00 and 10.02 while the system message was customised carry that text in the report itself and keep it; clear the page's **Empty data text** to follow the system setting again.
-- **Font**: size and color of the message.
 
 A Measure card can show a placeholder instead: Style › Empty data › **Blank value as**.
 

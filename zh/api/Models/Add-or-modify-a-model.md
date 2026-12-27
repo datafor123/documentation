@@ -1,5 +1,5 @@
 ---
-source: a68fbca31e
+source: 4c3b59a4c7
 title: 新增或修改模型
 description: 用 Mondrian 模式（schema）文件发布分析模型，或者替换已有的模型。
 ---
@@ -48,7 +48,7 @@ curl -u admin:password -X POST \
 | `status` | 含义 | 常见的 `msg` |
 | --- | --- | --- |
 | `5` | 没有权限 | `Overwrite Denied`（模型已存在，`overwrite` 又不是 `true`）、`Edit Denied`、`Create Denied`、`Connection READ permission is required: <connection>`、`Connection MANAGE permission is required to disable data policies` |
-| `2` | 其他错误，包括模式文件无效 | `SQL_FRAGMENT_FORBIDDEN:<connection>`：模型里有 SQL（SQL 视图、计算列表达式），而调用方无权在该连接上使用 SQL 片段 |
+| `2` | 其他错误，包括模式文件无效 | `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection`：模型里有 SQL（SQL 视图、计算列表达式），而调用方无权在该连接上使用 SQL 片段 |
 | 其他 | 平台导入程序直接返回的代码，例如 `6`（数据源有问题）、`8`（模式已存在） | |
 
 `status` 为 `3` 表示成功。

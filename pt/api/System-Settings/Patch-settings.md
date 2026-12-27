@@ -1,5 +1,5 @@
 ---
-source: b657de0120
+source: 04755a5bf3
 title: Alterar parte das configurações do sistema
 description: Altera os padrões de relatórios e modelagem, com validação dos valores e proteção contra edições simultâneas.
 ---
@@ -30,7 +30,7 @@ Chaves e valores aceitos (todos os valores são texto):
 | `report-default-empty-text` | Até 100 caracteres. |
 | `measure-default-number-format` | `#,##0`, `#,##0.0`, `#,##0.00` |
 | `measure-default-percent-format` | `0%`, `0.0%`, `#,##0.00%` |
-| `model-default-cache-expire` | Número inteiro de segundos, 0 ou mais (0 = nunca). |
+| `model-default-cache-expire` | Número inteiro de segundos, 0 ou mais (0 = sem cache). |
 | `week-start-day` | `monday`, `sunday` |
 | `chart-default-max-rows` | Número inteiro de 100 a 200000. |
 | `auto-refresh-min-interval` | Número inteiro de segundos, de 1 a 86400. |

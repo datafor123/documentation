@@ -1,5 +1,5 @@
 ---
-source: fc5d001681
+source: 07c6409be4
 title: Dispersão
 description: Cruze duas medidas para encontrar agrupamentos, valores atípicos e relações. Trata da granularidade do Marcador, do tamanho das bolhas, dos rótulos de dados e da linha de referência diagonal.
 ---

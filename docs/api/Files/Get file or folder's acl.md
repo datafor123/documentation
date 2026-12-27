@@ -38,8 +38,8 @@ curl -u admin:password -G \
   "entriesInheriting": false,
   "aces": [
     { "recipient": "admin", "recipientType": 0, "permissions": [0, 1, 2, 3, 4], "modifiable": true, "tenantPath": null },
-    { "recipient": "Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
-    { "recipient": "Administrator", "recipientType": 1, "permissions": [4], "modifiable": false, "tenantPath": null }
+    { "recipient": "SYS_Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
+    { "recipient": "Administrator", "recipientType": 2, "permissions": [4], "modifiable": false, "tenantPath": null }
   ]
 }
 ```
@@ -49,7 +49,7 @@ curl -u admin:password -G \
 | `owner`, `ownerType` | Owner name; `ownerType` 0 = user, 1 = role. |
 | `entriesInheriting` | `true` when the item uses its parent folder's ACL. The `aces` then show the effective, inherited grants. |
 | `aces[].recipient` | User, role, or user type name. |
-| `aces[].recipientType` | 0 = user, 1 = role, 2 = user type (Administrator, Creator, Reader and similar). |
+| `aces[].recipientType` | 0 = user, 1 = role, 2 = user type (`Administrator`, `SYS_Creator`, `SYS_Reader`). |
 | `aces[].permissions` | 0 = Read, 1 = Edit, 2 = Delete, 3 = Manage permissions, 4 = Full control. |
 | `aces[].modifiable` | `false` for locked grants, such as the Administrator role, that cannot be changed. |
 

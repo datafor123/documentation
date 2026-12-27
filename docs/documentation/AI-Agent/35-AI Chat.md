@@ -200,7 +200,7 @@ The same names are used in every interface language, in exports and when a follo
 
 ### Charts
 
-The charts in an answer are drawn by the same components as dashboards, with the same chart names. The Agent picks a chart that fits the data: a trend over months becomes a line, a result with two groupings a heat map, a single-year year-on-year result a combo chart. While it is drawn the card says *Drawing the chart...*; if it cannot be drawn, it says *This chart could not be drawn here, so the table is shown instead.*
+The charts in an answer are drawn by the same components as dashboards. The Agent picks a chart that fits the data: a trend over months becomes a line, a result with two groupings a heat map, a single-year year-on-year result a combo chart. While it is drawn the card says *Drawing the chart...*; if it cannot be drawn, it says *This chart could not be drawn here, so the table is shown instead.*
 
 - The view selector offers the views that fit the result; **More charts** lists further chart types, without those that cannot be drawn in the conversation.
 - Members get colors in the order they appear in the result, so the slices of a pie or the series of a line chart never share a color until the palette runs out.
@@ -280,7 +280,7 @@ To build an index, see [Preparing Data for AI](/documentation/AI-Agent/Preparing
 - **Common Questions** maintains reusable questions by analysis model.
 - **Ops** shows usage and manages daily question quotas.
 - **LLM** manages model profiles, runtime assignments, and schemes.
-- **Connect AI** is available to every user; administrators set up the MCP address and personal tokens as described in [Connect AI Clients](/documentation/AI-Agent/Connect-AI-Clients/).
+- For AI clients such as Claude and Codex, administrators set up the MCP address and turn on personal tokens as described in [Connect AI Clients](/documentation/AI-Agent/Connect-AI-Clients/).
 
 ## Troubleshooting
 

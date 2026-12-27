@@ -1,5 +1,5 @@
 ---
-source: b898857495
+source: f6d56f23fe
 title: 計算列
 description: クエリエディターの「カスタム列」で、SQLの式による行単位の列をモデルのテーブルに追加し、検証して、属性やメジャーとして使う方法と、以前のバージョンの計算列を編集する方法を説明します。
 ---
@@ -63,9 +63,9 @@ Dataforが式を検証し、`call_time`を日時の型にします。このた�
 計算列の式は、Dataforがデータベースに送るカスタムSQLです。
 
 - クエリエディターも、その中での式の検証も、接続でSQLを実行できるユーザーだけが使えます。ほかのユーザーには、**新しいクエリ**と**クエリの編集**が表示されません。[クエリエディターを使えるユーザー](/documentation/Model/Query-Editor/#who-can-use-the-query-editor)を参照してください。
-- 管理者以外のユーザーは、機密性の高い接続で、列の式を含むモデルを保存できません。保存は`SQL_FRAGMENT_FORBIDDEN:<connection>`で失敗します。
+- 管理者以外のユーザーは、機密性の高い接続で、列の式を含むモデルを保存できません。保存しようとすると、「このモデルはカスタム SQL（SQL ビュー、計算列、スクリプト）を使用しているため、データソースのカスタム SQL 権限が必要です。」と表示されます。
 
-機密性の高い接続とは、Dataforの内部で動くエンジン（DuckDB、アップロードしたファイルデータセットなど）、JNDI接続、そして、Dataforのリポジトリがあるデータベースサーバーへの接続で、そのアカウントがリポジトリにアクセスできるものです。管理者に列の追加を依頼するか、通常のデータベース接続でモデルを作成してください。[データ接続：接続先とカスタムSQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)を参照してください。
+機密性の高い接続とは、Dataforの内部で動くエンジン（DuckDBなど）、JNDI接続、そして、Dataforのリポジトリがあるデータベースサーバーへの接続で、そのアカウントがリポジトリにアクセスできるものです。管理者に列の追加を依頼するか、通常のデータベース接続でモデルを作成してください。[データ接続：接続先とカスタムSQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)を参照してください。
 
 ## 作成するときのポイント
 

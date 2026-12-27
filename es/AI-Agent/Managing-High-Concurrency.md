@@ -1,5 +1,5 @@
 ---
-source: 7009d77aa4
+source: 65e4076991
 title: Atender muchas preguntas a la vez
 description: Aumente los procesos de análisis del agente de IA cuando las preguntas se acumulan en la cola, elija el número midiendo e interprete el endpoint de estado de la cola.
 ---
@@ -192,7 +192,7 @@ La cuota diaria limita cuántas preguntas hace cada usuario al día; no limita l
 | Tras el aumento hay más errores por límite de frecuencia del proveedor o más tiempos de espera agotados | Vuelva al número anterior. Antes de subirlo de nuevo, revise el límite del proveedor y qué más lo consume. No confunda los límites del proveedor con el mensaje de cuota diaria de un usuario. |
 | Los informes de Datafor también se vuelven lentos | Revise los recursos de consulta compartidos y la capacidad de la base de datos. Mantenga un número de procesos que deje margen para los informes. |
 | Las preguntas siguen en la cola y los procesos no muestran actividad | Revise los errores de arranque y los registros recientes de los procesos; use el lanzador incluido para recuperar los que falten. Que se abra la página del agente no demuestra que los procesos estén bien. |
-| Se cambió `.env`, pero solo se inicia un proceso | Revise la carpeta real de la instalación, si el archivo se llama por error `.env.txt`, los valores no válidos, las variables de entorno heredadas, la salida del arranque y si el lanzador de este paquete admite el ajuste. |
+| Se cambió `.env`, pero el número de procesos sigue siendo el de antes | Revise la carpeta real de la instalación, si el archivo se llama por error `.env.txt`, los valores no válidos (con ellos se inician 2), las variables de entorno heredadas, la salida del arranque y si el lanzador de este paquete admite el ajuste. |
 | Se redujo el número, pero los procesos sobrantes siguen en marcha | Aplique el valor menor con `restart agent`; `start agent` solo inicia los que faltan. |
 
 Los registros están en la carpeta `ai-agent/logs/` de la instalación. Empiece por `ai-agent-dispatch-worker.log` y `ai-agent-dispatch-worker-err.log`; la instancia 2 usa `ai-agent-dispatch-worker-2.log` y `ai-agent-dispatch-worker-2-err.log`. Los de enrutamiento son `ai-agent-routing-worker.log` y `ai-agent-routing-worker-err.log`.

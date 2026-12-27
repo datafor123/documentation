@@ -1,5 +1,5 @@
 ---
-source: 27a1b61c9b
+source: 2a96462746
 title: Qué es un modelo de análisis
 description: Qué contiene un modelo de análisis, las zonas del modelador y el orden recomendado para construir un modelo.
 ---
@@ -33,7 +33,7 @@ El modelo de análisis es la capa semántica entre una fuente de datos y los inf
 | **Lienzo** | Revisar las tablas, organizar el modelo y crear o modificar relaciones. |
 | **Modelo de análisis** | Administrar dimensiones, atributos, jerarquías, medidas y medidas calculadas. |
 | **Atributos** | Modificar las propiedades principales del objeto seleccionado, su semántica de negocio, los ajustes avanzados y el gobierno de métricas. |
-| Barra inferior del lienzo | Revisar, en las pestañas **Diagnóstico del modelo** y **Vinculaciones de métricas**, el diagnóstico y las vinculaciones con métricas empresariales. |
+| Barra inferior del lienzo | Revisar, en las pestañas **Diagnóstico del modelo** y **Vinculaciones de métricas**, el diagnóstico y las vinculaciones con métricas empresariales. En **Cuestionario de negocio**, responder a las preguntas de la IA sobre las convenciones de negocio del modelo. |
 
 ## Orden recomendado
 

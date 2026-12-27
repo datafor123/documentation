@@ -1,5 +1,5 @@
 ---
-source: 60411574b4
+source: 2ba45dac14
 title: Implementar Datafor detrás de Nginx
 ---
 
@@ -105,7 +105,7 @@ server {
 ```
 
 ::: tip Implementaciones solo con HTTP
-Si todavía no puede usar HTTPS, deje un único bloque `server { listen 80; ... }` con los mismos encabezados y búferes y los dos bloques `location`. Podrá añadir HTTPS más adelante sin cambiar el resto del archivo.
+Si todavía no puede usar HTTPS, deje un único bloque `server { listen 80; ... }` con los mismos encabezados, búferes y bloques `location`. Podrá añadir HTTPS más adelante sin cambiar el resto del archivo.
 :::
 
 ### Para qué sirven los ajustes importantes

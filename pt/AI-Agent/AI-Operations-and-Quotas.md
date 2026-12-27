@@ -1,5 +1,5 @@
 ---
-source: f0990fa949
+source: cf5a3efe0a
 title: Operação da IA e cotas
 description: Acompanhe o uso do Agente de IA, defina a cota diária opcional de perguntas por usuário e decida por quanto tempo guardar perguntas, registros de diagnóstico e rascunhos de relatório.
 ---
@@ -87,4 +87,4 @@ Cada valor indica de onde vem: **Definido aqui**, **Do .env** (as chaves `AGENT_
 - Uma execução que uma conversa ainda usa para perguntas de acompanhamento é mantida até deixar de ser necessária.
 - O registro de auditoria não é afetado; ele tem retenção própria em **Configurações › Operações › Registro de auditoria**.
 - Uma conversa do **Histórico** cujas execuções foram excluídas pode não mostrar mais as respostas.
-- A limpeza roda em um processo próprio do Agente de IA, que por isso passa a ter seis processos; com a exclusão desativada, esse processo fica ocioso.
+- A limpeza roda em um processo próprio do Agente de IA, que por isso tem seis processos com os dois workers de análise padrão; com a exclusão desativada, esse processo fica ocioso.

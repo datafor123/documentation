@@ -1,5 +1,5 @@
 ---
-source: 1d50d4ef16
+source: b275d3867f
 title: Suscripciones a informes paginados
 description: Genere un informe paginado de forma programada o cuando lo necesite y envíelo a personas, roles y canales, con una copia para todos, una por valor de parámetro o parámetros distintos para cada persona.
 ---
@@ -62,7 +62,7 @@ El informe se genera **con la identidad de usted** y con los parámetros guardad
 
 La tabla admite hasta 1000 filas; si hay más, solo se procesan las primeras 1000 y se le avisa. Para listas largas:
 
-- **Descargar plantilla** guarda un CSV con una columna **Destinatario** seguida de una columna por cada parámetro marcado. Complétela en Excel y cárguela con **Importar xlsx / csv**, que pasa el archivo a la tabla, donde se puede seguir editando. La primera fila contiene los nombres de columna, sin distinguir mayúsculas de minúsculas.
+- **Descargar plantilla** guarda un CSV con una columna **Destinatario (usuario o rol)** seguida de una columna por cada parámetro marcado. Complétela en Excel y cárguela con **Importar xlsx / csv**, que pasa el archivo a la tabla, donde se puede seguir editando. La primera fila contiene los nombres de columna, sin distinguir mayúsculas de minúsculas.
 
   | Columna | Significado |
   | --- | --- |
@@ -73,7 +73,7 @@ La tabla admite hasta 1000 filas; si hay más, solo se procesan las primeras 100
 
   Una columna `subject` se ignora: el asunto sale de la plantilla de mensaje.
 
-  Después de importar, el editor enumera lo que no pudo usar, por fila de la tabla: columnas que no reconoció (*Estas columnas no se reconocieron y se ignoraron: …*), filas sin destinatario (se omiten al guardar), valores que el parámetro no admite y filas idénticas a otra anterior. Corríjalo en la tabla, o en el archivo y vuelva a importarlo.
+  Después de importar, el editor enumera lo que no pudo usar, por número de fila: columnas que no reconoció (*Estas columnas no se reconocieron y se ignoraron: …*), filas sin destinatario (se omiten al guardar), valores que el parámetro no admite y filas idénticas a otra anterior. Corríjalo en la tabla, o en el archivo y vuelva a importarlo.
 
   También avisa de un nombre de columna repetido (*La columna … aparece más de una vez; solo se leyó la última*) y de celdas sin nombre de columna (*Fila …: algunas celdas no tienen nombre de columna … y no se leyeron*); quite las columnas que sobran o añada los nombres. Con unas comillas sin cerrar (*La comilla de la línea … no está cerrada*) o un archivo que no sea xlsx ni CSV en UTF-8 (*No se puede leer esta lista*) no se carga nada. Los números de línea y de fila son los del archivo.
 

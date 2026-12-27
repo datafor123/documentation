@@ -1,5 +1,5 @@
 ---
-source: 3ed73a1247
+source: daf8c9991e
 title: Conjuntos de datos de archivo
 description: Cargue archivos CSV y de Excel como conjunto de datos, compruebe cómo se leen las columnas y las fechas, añada tablas, actualice o anexe datos, cambie tipos de columna y elimine cargas o conjuntos completos.
 ---
@@ -132,7 +132,7 @@ El menú **⋮** de una fila contiene:
 
 Para crear modelos e informes sobre un conjunto basta con **Leer**. En ese caso se aplica la seguridad de filas y columnas. Los datos sin procesar de la pestaña **Datos** se la saltarían, y por eso para verlos hace falta **Editar**.
 
-Solo los administradores pueden escribir SQL personalizado sobre un conjunto de datos de archivo. A los demás usuarios se les rechazan las vistas SQL, las columnas calculadas, las condiciones `where` y las condiciones de acceso a filas con `SQL_FRAGMENT_FORBIDDEN:<connection>`, porque estos conjuntos los sirve una base de datos interna de Datafor. Para todos, administradores incluidos, el SQL sobre un conjunto solo puede leer las tablas de ese conjunto. Esto abarca las vistas SQL, las columnas calculadas, la vista previa de datos y el SQL de los parámetros y diccionarios de datos. Si nombra una tabla de otro conjunto, se rechaza con *El SQL de un conjunto de datos de archivo solo puede consultar las tablas de ese conjunto. No se permite ….* Consulte [Conexiones de datos: destinos y SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
+El SQL personalizado sobre un conjunto de datos de archivo no está reservado a los administradores. Con **Leer** basta para guardar un modelo que contenga vistas SQL o columnas calculadas y para ver datos en la vista previa con una condición `where` o una expresión de columna. Para usar el [editor de consultas](/documentation/Model/Query-Editor/#who-can-use-the-query-editor), ver el resultado de un SQL propio y escribir condiciones de acceso a filas hace falta **Control total**. Un conjunto de datos SQL de un informe paginado no se puede escribir sobre un conjunto de datos de archivo, ni siquiera siendo administrador. Para todos, administradores incluidos, el SQL sobre un conjunto solo puede leer las tablas de ese conjunto. Esto abarca las vistas SQL, las columnas calculadas, las condiciones `where`, las condiciones de acceso a filas, la vista previa de datos y el SQL de los parámetros y diccionarios de datos. Si nombra una tabla de otro conjunto, se rechaza con *El SQL de un conjunto de datos de archivo solo puede consultar las tablas de ese conjunto. No se permite ….* Consulte [Conexiones de datos: destinos y SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
 
 En un inquilino, un conjunto con la marca **Conjunto de datos integrado** procede de la plantilla de inquilino. Los modelos e informes pueden usarlo, pero nadie del inquilino puede cargar datos en él ni modificarlo. Consulte [template0](/documentation/Multi-tenancy/Multi-tenancy/#template0).
 

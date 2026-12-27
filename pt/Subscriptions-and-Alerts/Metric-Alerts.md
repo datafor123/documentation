@@ -1,5 +1,5 @@
 ---
-source: 014da4ed9d
+source: 061ff495f9
 title: Alertas de métricas
 description: Acompanhe uma medida por agendamento e receba uma mensagem quando ela passa de um limite, varia demais, deixa de ser atualizada ou se move de forma incomum, com uma análise opcional da variação feita pela IA.
 ---
@@ -20,7 +20,7 @@ Administradores e Criadores podem criar alertas (20 por Criador, por padrão). O
 
 ## O editor
 
-![Alerta · Net Sales: Nome Net Sales below 2,500,000.00, Período Year · Date Hierarchy com Este ano (até hoje) e Atualmente 2026, Condição Abaixo de 2500000, a verificação na hora com o valor atual 2,051,342.07 (2026) e a indicação de que o alerta dispararia, Gravidade Aviso, Verificar diariamente às 08:00 com a próxima execução, Enviar para administrator (eu), Enviar para canais e Mais configurações](./images/alert-editor.png)
+![Alerta · Net Sales: Nome Net Sales below 400,000.00, Período Year · Date Hierarchy com Este ano (até hoje) e Atualmente 2026, Condição Abaixo de 400000, a verificação na hora com o valor atual 2,051,342.07 (2026) e a indicação de que o alerta não dispararia, Gravidade Aviso, Verificar diariamente às 08:00 com a próxima execução, Enviar para administrator (eu), Enviar para canais e Mais configurações](./images/alert-editor.png)
 
 ### Medida
 

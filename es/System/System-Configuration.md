@@ -1,5 +1,5 @@
 ---
-source: 6550ec13dd
+source: e91e6c8b6a
 title: Configuración del sistema
 description: "Las zonas horarias de la plataforma y del inquilino, los valores predeterminados de informes y modelos, como el tema de los informes, los límites de consulta y actualización, el primer día de la semana, la carpeta de ejemplos que muestra Inicio y dónde se guardan los datos de archivos."
 ---
@@ -44,8 +44,8 @@ Algunos ajustes solo dan el valor inicial a los informes o modelos **nuevos**; o
 | | **Esquema de colores predeterminado**: Predeterminado, Clásico, Apto para daltonismo, Pastel, Emparejado, Oscuro | Predeterminado | Informes nuevos |
 | | **Estilo de información sobre herramientas predeterminado**: Oscuro, Claro | Oscuro | Informes nuevos |
 | | **Mensaje sin datos**: **Mostrar** y **Texto** (hasta 100 caracteres) | Mostrar activado, texto vacío | Todos los informes y componentes sin una configuración propia para cuando no hay datos, al volver a abrirlos. Con el texto vacío se muestra *Sin datos* en el idioma de cada usuario. |
-| **Modelado** | **Formato predeterminado de las medidas**: **Número** (`#,##0`, `#,##0.0`, `#,##0.00`) y **Porcentaje** (`0%`, `0.0%`, `#,##0.00%`) | `#,##0.00` y `#,##0.00%` | Medidas nuevas, al volver a abrir el modelador. **Número** se usa en las medidas y medidas calculadas nuevas; **Porcentaje**, solo en una medida calculada creada a partir de una métrica de la biblioteca de métricas cuya unidad es %. |
-| | **Caducidad de caché predeterminada de los modelos** (segundos, 0 = nunca) | 0 | Modelos nuevos, al volver a abrir el modelador |
+| **Modelado** | **Formato predeterminado de las medidas**: **Número** (`#,##0`, `#,##0.0`, `#,##0.00`) y **Porcentaje** (`0%`, `0.0%`, `#,##0.00%`) | `#,##0.00` y `#,##0.00%` | Medidas nuevas, al volver a abrir el modelador. **Número** se usa en las medidas y medidas calculadas nuevas. **Porcentaje** no se aplica automáticamente: si la unidad de una medida es %, defina usted su formato. |
+| | **Caducidad de caché predeterminada de los modelos** (segundos, 0 = sin caché) | 0 | Modelos nuevos, al volver a abrir el modelador |
 | | **Primer día de la semana**: Lunes, Domingo | Lunes | Todos los informes al volver a abrirlos: “esta semana”, “la semana pasada”, los selectores de fecha y el gráfico de calendario. Debe coincidir con la definición de semana del modelo. |
 | **Consultas y actualización** | **Límite predeterminado de filas de consulta de los gráficos** (100-200.000 filas) | 20.000 | Todos los informes al volver a abrirlos, salvo que la página tenga su propio **Máximo de registros de consulta** |
 | | **Intervalo mínimo de actualización automática** (1-86.400 s) | 2 | Todos los informes, también los compartidos e incrustados: los intervalos más cortos se ejecutan con este valor |
@@ -54,7 +54,7 @@ Algunos ajustes solo dan el valor inicial a los informes o modelos **nuevos**; o
 
 Un informe nuevo guarda la fuente, el tema, el esquema de colores y el estilo de la información emergente la primera vez que se usa **Guardar** o **Guardar como**; los cambios posteriores en esta página no lo modifican. Los informes creados antes de la versión 11.00 usan el tema **Clásico** y se ven como antes.
 
-El **Límite predeterminado de filas de consulta de los gráficos** fija cuántas filas obtiene un gráfico como máximo. Si tiene más puntos de datos, no se dibuja y pide añadir un filtro. El límite protege el navegador, no la base de datos: la consulta que recibe esta es la misma. Hasta la versión 11.00 el valor predeterminado era de 5000, así que los gráficos de entre 5000 y 20.000 puntos que antes pedían un filtro ahora se dibujan. Un informe cuya página tiene su propio **Máximo de registros de consulta** conserva ese valor.
+El **Límite predeterminado de filas de consulta de los gráficos** fija cuántas filas obtiene un gráfico como máximo. Si tiene más puntos de datos, no se dibuja y pide añadir un filtro. El límite protege el navegador, no la base de datos: la consulta que recibe esta es la misma. Antes de la versión 11.00 el valor predeterminado era de 5000, así que los gráficos de entre 5000 y 20.000 puntos que antes pedían un filtro ahora se dibujan. Un informe cuya página tiene su propio **Máximo de registros de consulta** conserva ese valor.
 
 El mensaje sin datos no se guarda en los informes: se lee al abrir cada uno. Los informes nuevos empiezan además con el estilo de tabla **Minimalista**, que no se configura aquí.
 

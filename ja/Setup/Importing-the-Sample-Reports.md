@@ -1,5 +1,5 @@
 ---
-source: 1e38f54113
+source: 7c81f3e6ed
 title: サンプルレポートのインポート
 description: 10.02のサンプルパッケージをダウンロードし、アップグレードした環境にダッシュボード、ページ分割レポート、モデル、データをインポートする方法を説明します。
 ---
@@ -30,16 +30,17 @@ SHA-256：`1542675c123da2c519defb800882b8c648ab6e7694958d0bc7e247b9e14646e3`
 
 - **先に10.02へアップグレードします。** Dataforが動作していて、ログインできることも確認してください。[Dataforのアップグレード](/documentation/Setup/Upgrading-Datafor/)を参照してください。以前のバージョンで実行すると、インポートツールはその旨を表示し、何も変更せずに終了します。
 - **管理者アカウントが必要です。** テナントにインポートするには、そのテナントの管理者を使い、テナントIDを控えておきます。
-- **実行する場所を決めます。** インポートツールはDataforにHTTPで接続するため、サーバーにインターネット接続は要りません。Dataforサーバーで実行すれば、Dataforに付属するJava（`bi-server/jre`）が自動的に使われます。サーバーに接続できる別のコンピューターで実行するには、Java 8以降が必要です。`PATH`に含めるか、`java`プログラムのフルパスを`DATAFOR_JAVA`に設定します。
+- **実行する場所を決めます。** インポートツールはDataforにHTTPで接続するため、サーバーにインターネット接続は要りません。Dataforサーバーでは、Dataforに付属するJavaを使って実行できます。Windowsでは、付属のJava（`bi-server\jre`）が自動的に使われます。Linuxでは、付属のJavaは`bi-server/java`にあり、インポートツールはこの場所を探しません。下の手順2のとおり、`DATAFOR_JAVA`を設定してください。サーバーに接続できる別のコンピューターで実行するには、Java 8以降が必要です。`PATH`に含めるか、`java`プログラムのフルパスを`DATAFOR_JAVA`に設定します。
 
 ## インポートする
 
 1. サーバー上などで、パッケージを展開します。
 2. インポートツールを起動します。
    - **Windows**：`import.bat`をダブルクリックするか、コマンドプロンプトで実行します。
-   - **Linux**：展開したフォルダーで、次のコマンドを実行します。
+   - **Linux**：展開したフォルダーで、次のコマンドを実行します。Dataforを別の場所にインストールした場合は、`/opt/bi-server`を置き換えてください。このページのほかの`sh import.sh`コマンドでも、同じ`DATAFOR_JAVA`が必要です。
 
      ```bash
+     export DATAFOR_JAVA=/opt/bi-server/java/bin/java
      sh import.sh
      ```
 
@@ -123,7 +124,7 @@ template0には、名前の末尾に` Template`が付いた専用のデータセ
 | `This address is not a Datafor server` | アドレスに応答はありますが、Dataforではありません。`/datafor`まで含めて指定してください。 |
 | `Sign-in failed. Check the account, password and tenant ID.` | アカウント、パスワード、テナントIDをすべて確認します。テナント管理者には、テナントIDが必要です。 |
 | `This account is not an administrator.` | 管理者アカウントを使ってください。 |
-| `Java was not found. Enter the Datafor bi-server folder` | `jre`のあるフォルダー（例：`/opt/bi-server`）を入力します。または、`DATAFOR_JAVA`に`java`のフルパスを設定して、もう一度実行します。 |
+| `Java was not found. Enter the Datafor bi-server folder` | **Windows**：`jre`のあるフォルダー（例：`D:\datafor-server\bi-server`）を入力します。**Linux**：Javaは`jre`ではなく`java`にあるため、フォルダーを入力しても見つかりません。`DATAFOR_JAVA`に`java`のフルパス（例：`/opt/bi-server/java/bin/java`）を設定して、もう一度実行します。 |
 | `[NOTE] … read access for SYS_Reader and SYS_Creator could not be added to its database connection …` | データセットはインポートされましたが、それを使うサンプルを開けるのは管理者だけです。メッセージに表示されたデータベース接続に、**SYS_Reader**と**SYS_Creator**の読み取り権限を付与してください。 |
 | `[NOTE] … the model's permissions could not be set …` | モデルはインポートされ、権限は継承したままになっています。継承を解除し、**SYS_Reader**と**SYS_Creator**に読み取り、**Administrator**にフルコントロールを設定してください。 |
 | `[FAIL] Model query failed` または `Paginated report does not render` | パッケージのフォルダーにあるログを開き、サーバーの応答を確認します。原因を取り除いてから、もう一度実行してください。インポート済みのものはスキップされます。 |

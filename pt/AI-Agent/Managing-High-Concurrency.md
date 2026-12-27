@@ -1,5 +1,5 @@
 ---
-source: 7009d77aa4
+source: 65e4076991
 title: Atender muitas perguntas ao mesmo tempo
 description: Aumente o número de workers de análise do Agente de IA quando as perguntas formam fila, escolha a quantidade medindo e interprete o endpoint de integridade da fila.
 ---
@@ -145,7 +145,7 @@ Se os relatórios e a IA dividem a mesma infraestrutura, inclua no teste de capa
 | **Tempo de resposta / p95** | Compare a duração registrada das execuções em cargas parecidas. O valor principal é a mediana, ou p50. |
 | **Total de tokens** | Acompanhe o consumo de modelos, com entrada e saída separadas. Para o custo real, use as ferramentas de cobrança do provedor. |
 
-**Meça à parte a espera do usuário.** O cartão Tempo de resposta é calculado com a duração registrada no rastreamento das execuções. Ele não mede todo o intervalo entre clicar em Enviar e ver a resposta, com a espera na fila. Em um teste de capacidade, cronometre esse intervalo e compare-o com o que você observa na fila, como descrito abaixo. A aba Uso também não mostra o número de workers.
+**Meça à parte a espera do usuário.** O cartão Tempo de resposta é calculado com a duração registrada no rastreamento das execuções. Ele não mede todo o intervalo entre clicar em **Enviar** e ver a resposta, com a espera na fila. Em um teste de capacidade, cronometre esse intervalo e compare-o com o que você observa na fila, como descrito abaixo. A aba Uso também não mostra o número de workers.
 
 ### Consultar a fila no servidor
 
@@ -192,7 +192,7 @@ A cota diária limita quantas perguntas cada usuário faz por dia; não limita p
 | Depois do aumento, crescem os erros de limite de taxa ou os tempos esgotados no provedor | Volte à quantidade anterior. Antes de aumentar de novo, verifique a cota no provedor e que outros usos a dividem. Não confunda os limites do provedor com a mensagem de cota diária do usuário. |
 | Os relatórios do Datafor também ficam lentos | Verifique os recursos de consulta compartilhados e a capacidade do banco de dados. Mantenha uma quantidade de workers que deixe folga para os relatórios. |
 | As perguntas ficam na fila e os workers não mostram atividade | Examine falhas de inicialização e logs recentes dos workers; use o iniciador fornecido para restaurar os processos que faltam. O fato de a página do agente abrir não prova que os workers estejam saudáveis. |
-| O `.env` foi alterado, mas só um worker inicia | Verifique se é essa a pasta da instalação, se o arquivo não virou `.env.txt`, se há valores inválidos ou variáveis de ambiente herdadas, a saída da inicialização e se este pacote tem um iniciador que aceita a configuração. |
+| O `.env` foi alterado, mas o número de workers continua o mesmo | Verifique se é essa a pasta da instalação, se o arquivo não virou `.env.txt`, se há valores inválidos (que iniciam 2 workers) ou variáveis de ambiente herdadas, a saída da inicialização e se este pacote tem um iniciador que aceita a configuração. |
 | Diminuir a quantidade não parou os workers a mais | Aplique o valor menor com `restart agent`; `start agent` só inicia os processos que faltam. |
 
 Os logs ficam em `ai-agent/logs/`, na pasta da instalação. Comece por `ai-agent-dispatch-worker.log` e `ai-agent-dispatch-worker-err.log`; o worker 2 usa `ai-agent-dispatch-worker-2.log` e `ai-agent-dispatch-worker-2-err.log`. O roteamento usa `ai-agent-routing-worker.log` e `ai-agent-routing-worker-err.log`.

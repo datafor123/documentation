@@ -1,5 +1,5 @@
 ---
-source: 14375cfd55
+source: 303071e2d0
 title: Editor de consultas
 description: Transforme uma tabela de origem em tabela do modelo com etapas registradas (remover colunas, mudar tipos, filtrar, mesclar, agrupar, adicionar colunas), leia o SQL gerado, escreva SQL à mão e aplique o resultado sem perder relacionamentos e medidas.
 ---
@@ -194,7 +194,7 @@ Cada prévia e cada verificação executa SQL na fonte de dados. Por isso, **Nov
 - Outros usuários com **Controle total** na conexão, se ela não for sensível. São sensíveis as conexões com mecanismos que rodam dentro do Datafor (DuckDB e semelhantes), as conexões JNDI e as conexões com o servidor de banco de dados que hospeda o repositório do Datafor, quando a conta usada alcança o repositório.
 - Em um conjunto de dados de arquivo, os usuários que podem gerenciá-lo. O SQL sobre ele só pode ler as tabelas desse mesmo conjunto.
 
-O Datafor recusa SQL que chame funções de servidor bloqueadas, como `dblink`, `pg_read_file`, `load_file`, `sleep` ou `xp_cmdshell`. Quem não é administrador não consegue salvar um modelo que tenha uma tabela criada no editor de consultas em uma conexão sensível: o salvamento falha com `SQL_FRAGMENT_FORBIDDEN:<connection>`. Veja [Conexões de dados: destinos e SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
+O Datafor recusa SQL que chame funções de servidor bloqueadas, como `dblink`, `pg_read_file`, `load_file`, `sleep` ou `xp_cmdshell`. Quem não é administrador não consegue salvar um modelo que tenha uma tabela criada no editor de consultas em uma conexão sensível: o salvamento falha com *Este modelo usa SQL personalizado (visões SQL, colunas calculadas ou scripts), o que exige permissão de SQL personalizado na fonte de dados.* Veja [Conexões de dados: destinos e SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
 
 ## Views SQL de versões anteriores
 

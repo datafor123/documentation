@@ -183,7 +183,7 @@ For a worked example, what you can ask for and tips, see [Build Dashboards from 
 Ask the client to turn the answers into a report, for example *Make a one-page report of these results for the regional managers*. It may first ask who reads the report and what it should focus on. It then calls `compose_report` with the `run_id`s of the results, in order of importance, and a title, and Datafor returns a link:
 
 1. Open the link (`<Site address>/plugin/datafor/api/createDo?agent_draft=rd_…`). Datafor builds the report in the dashboard editor from the draft: *Building the report from the AI results…*. Sign in first if the browser asks.
-2. Adjust it, and click **Save**. The file name is filled in from the title. Until you save, the report exists only as a draft in the AI Agent; close the tab and nothing is kept.
+2. Adjust it, and click **Save**. The file name is filled in from the title. Until you save, the report exists only as a draft in the AI Agent: closing the tab leaves nothing in your folders, and the link opens the draft again.
 3. To change a saved report, ask the client for the change in the same conversation. It calls `compose_report` again with the same draft, and the link opens your saved report with the change applied: *AI changes applied to this report: 1 updated, 1 added, 0 removed. Save the report to keep them.* Components that did not change keep your own edits, and components you added stay.
 
 - **Only results Datafor computed.** The report is built from results of your own `ask_datafor` calls in the conversation, not from numbers the client wrote. Each component runs its own governed query when the report opens, so it shows current data under the reader's permissions.

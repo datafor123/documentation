@@ -106,7 +106,7 @@ server {
 ```
 
 ::: tip HTTP-only deployments
-If you cannot use HTTPS yet, keep a single `server { listen 80; ... }` block with the same headers, buffers, and both `location` blocks. Add HTTPS later without changing the rest of the file.
+If you cannot use HTTPS yet, keep a single `server { listen 80; ... }` block with the same headers, buffers, and `location` blocks. Add HTTPS later without changing the rest of the file.
 :::
 
 ### What the important settings do

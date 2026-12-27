@@ -1,5 +1,5 @@
 ---
-source: 6690d2a8d6
+source: 1588a987ad
 title: Preparar los datos para la IA
 description: Construya y mantenga el índice de conocimiento de cada modelo de análisis, de forma automática al guardar o con Agregar al índice, y siga su estado en Configuraciones › Agente de IA › Índices de conocimiento.
 ---

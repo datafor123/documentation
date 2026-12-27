@@ -1,5 +1,5 @@
 ---
-source: 69c73d3ee7
+source: 005935071a
 title: Botón de acción
 description: Añada un botón que abre un informe, cambia de pestaña, restablece los filtros o ejecuta otra acción, con estados, iconos y reglas de desactivación y visibilidad.
 ---

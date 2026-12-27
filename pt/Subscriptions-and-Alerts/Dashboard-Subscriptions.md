@@ -1,5 +1,5 @@
 ---
-source: 0017ac30bd
+source: 0059e6e4ad
 title: Assinar um painel
 description: Envie um painel por agendamento a pessoas, funções e canais, com captura de tela, números principais, PDF, Excel e resumo de IA. Cada destinatário vê os próprios dados.
 ---
@@ -55,7 +55,7 @@ Quando não há nenhum canal em que você possa publicar, a linha não aparece. 
 | **Dias úteis** | De segunda a sexta. Os feriados não são pulados. |
 | **Semanal** | Nos dias da semana que você marcar |
 | **Mensal** | Em um dia do mês ou no último dia |
-| **Somente manual** | Nunca por conta própria; só quando você clica em **Executar agora** |
+| **Manual** | Nunca por conta própria; só quando você clica em **Executar agora** |
 
 Os horários estão no [fuso horário](/documentation/System/System-Configuration/#time-zone) do seu locatário. Abaixo do campo, **Próximo:** mostra a próxima execução, com o deslocamento do fuso quando o do seu navegador é outro.
 
@@ -66,7 +66,7 @@ Se o servidor estava parado na hora marcada, uma execução perdida há menos de
 A linha mostra *Filtros padrão do relatório* ou a lista dos valores que você mudou. Clique em **Alterar** para definir cada filtro:
 
 - **Filtros de membros** (região, loja, canal…) são uma lista suspensa com os membros do filtro. **Seguir o relatório** usa o que o próprio relatório mostraria.
-- **Filtros de tempo** têm à direita uma segunda lista, com datas relativas em três grupos: **Período atual** (por exemplo, *Este ano*), **Período mais recente** (o último período com dados, sem contar a partir de hoje) e **Período anterior** (*Ano passado*, *Ano retrasado*). A data relativa é recalculada a cada envio: uma assinatura com *Mês passado* sempre cobre o mês anterior à data do envio. Ao escolher uma data relativa, o valor fixo à esquerda fica desativado.
+- **Filtros de tempo** têm à direita uma segunda lista, com datas relativas em três grupos: **Período atual** (por exemplo, *Este ano*; também **Período mais recente**, o último período com dados, sem contar a partir de hoje), **Período anterior** (*Ano passado*, *Ano retrasado*) e **Últimos** (*Últimos 7 dias*). A data relativa é recalculada a cada envio: uma assinatura com *Mês passado* sempre cobre o mês anterior à data do envio. Ao escolher uma data relativa, o valor fixo à esquerda fica desativado.
 - Os filtros cujos valores o editor não consegue listar (alguns componentes de data, listas de membros muito longas) mostram um campo de texto. Digite o valor como ele aparece no relatório; para informar vários, separe com ponto e vírgula.
 
 ## Mais configurações

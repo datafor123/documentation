@@ -74,7 +74,7 @@ A binding says, in Datafor's own governed records, *this model computes this met
 | **Evidence** | The binding, maintained by a model author | Names, descriptions and index search results |
 | **Nature** | Exact: the model computes the metric, or it does not | Similarity: the closest field is not necessarily the right one |
 | **Two similar models** | Separated by dimensions, recent use or a question to you | Often indistinguishable, so the Agent asks |
-| **Basis on the answer card** | "the governed metric … is bound to this model" | "the models' fields, descriptions and your recent use" |
+| **Basis on the answer card** | "a governed metric matching the question is bound to this model" | "the models' fields, descriptions and your recent use" |
 | **Consistent across users and weeks** | Yes, as long as the bindings do not change | Can vary with recent use and with what is indexed |
 
 Two consequences follow:

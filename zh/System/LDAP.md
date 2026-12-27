@@ -1,5 +1,5 @@
 ---
-source: 6893c9786d
+source: ad24ca69df
 title: LDAP
 description: 在单点登录设置页面配置 LDAP，让用户用公司目录里的账号和密码登录 Datafor。
 ---

@@ -1,5 +1,5 @@
 ---
-source: c446e85c73
+source: b3169d3aed
 title: Unidades de exibição e casas decimais
 description: Formate uma medida em um componente pela janela de formato de dados (unidade, casas decimais, prefixo, sufixo) e use as unidades de exibição da aba Estilo para compactar rótulos de dados, eixos e linhas de referência.
 ---

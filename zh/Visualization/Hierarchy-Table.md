@@ -1,5 +1,5 @@
 ---
-source: ea2dbc4c58
+source: 272fecabc0
 title: 层级树表格
 description: 把一级类目、二级类目、产品这样的层级做成可以逐级展开和收起的表格，并显示各级的度量。
 ---

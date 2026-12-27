@@ -24,7 +24,7 @@ Use a dashboard when people explore numbers on a screen. Use a paginated report 
 | **Data** | Analysis models | Analysis models, or your own SQL on a connection |
 | **Filtering** | Filter components, cross-filtering, drill down | Parameters set before the report runs |
 | **Output** | Screen; PDF of the page; Excel or CSV of one component | Viewer pages; PDF, Excel, Word; flat Excel and CSV; print |
-| **Delivery** | Share links, embedding | Also scheduled email and repository folders, one copy per recipient or parameter value |
+| **Delivery** | Share links, embedding | Also scheduled sending to people, roles and channels, one copy per recipient or parameter value |
 | **Best at** | Interactive analysis, monitoring | Documents, long listings, statements, batch delivery |
 
 A paginated report can be the target of a dashboard's drill-through, so the two work together: the dashboard shows the trend, and a click opens the detailed statement for the clicked region or month. See [Drill Through to a Paginated Report](/documentation/Paginated-Reports/Drill-Through-and-Embedding/).
@@ -35,7 +35,7 @@ A paginated report can be the target of a dashboard's drill-through, so the two 
 
 **Datasets** return rows. A **model dataset** takes fields from an analysis model, in the same way a dashboard chart does, and the query is generated from the fields you place on the report; row-level security applies as usual. An **SQL dataset** runs SQL you write on a database connection, with `#{parameter}` placeholders bound as query parameters; writing SQL needs raw SQL permission on the connection. Model datasets suit summaries; SQL datasets suit long detail lists.
 
-**Parameters** are the values a reader sets before the report runs: a date range, a region, a customer. A parameter filters a model dataset by a level, or is bound in SQL. It can be typed in, offer a list of choices from a dataset, come from a global parameter in Parameter Management, or take the signed-in user's value; it can default to a relative date such as *first day of last month*, cascade from another parameter, or be hidden and set only by a URL or a distribution.
+**Parameters** are the values a reader sets before the report runs: a date range, a region, a customer. A parameter filters a model dataset by a level, or is bound in SQL. It can be typed in, offer a list of choices from a dataset, come from a global parameter (**Tools › Parameters**), or take the signed-in user's value; it can default to a relative date such as *first day of last month*, cascade from another parameter, or be hidden and set only by a URL or a subscription.
 
 **The page** has a fixed paper size, orientation and margins. The **header** and **footer** bands repeat on every page and hold text, images, page numbers and field values. The **body** holds text blocks and any number of data blocks: **tables** (columns, groups with subtotals, a grand total) and **crosstabs** (row and column dimensions with measures and totals). **Sections** repeat a set of blocks for every value of a field, for example one page per store; see [Sections and Multiple Tables](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/). Tables and crosstabs take their look from a style template, the same templates as the dashboard pivot table.
 
@@ -49,7 +49,7 @@ A paginated report can be the target of a dashboard's drill-through, so the two 
 - **Manage:** rename, move, copy, share, set permissions and delete like any other file. Deleted reports go to **Trash** and can be restored. Paginated reports appear in [lineage](/documentation/Lineage/Understanding-Lineage/) with their models and the connections of their SQL datasets.
 - **Downloads:** files generated in the background wait under **My account › Report downloads**.
 
-Permissions follow the folder: you need write permission on a folder to save a report there, and read permission on a report to view or export it. Readers also need read permission on the model a model dataset uses, and view permission on the connection of an SQL dataset; otherwise the report fails to run for them. Writing or changing the SQL of a dataset needs raw SQL permission on the connection (see [SQL dataset](/documentation/Paginated-Reports/Datasets-and-Parameters/#sql-dataset)). Creating distributions needs the platform's *manage schedules* permission.
+Permissions follow the folder: you need write permission on a folder to save a report there, and read permission on a report to view or export it. Readers also need read permission on the model a model dataset uses, and view permission on the connection of an SQL dataset; otherwise the report fails to run for them. Writing or changing the SQL of a dataset needs raw SQL permission on the connection (see [SQL dataset](/documentation/Paginated-Reports/Datasets-and-Parameters/#sql-dataset)). Creating subscriptions needs the platform's *manage schedules* permission.
 
 ## Limits in this release
 

@@ -63,7 +63,7 @@ The report is generated **as you**, with the parameters stored in the subscripti
 
 The table holds up to 1,000 rows; beyond that only the first 1,000 are processed and you are told. For long lists:
 
-- **Download template** saves a CSV with a **Recipient** column followed by one column per ticked parameter. Fill it in Excel and read it back with **Import from xlsx / csv**, which loads the file into the table, where you can keep editing. The first row holds column names; case does not matter.
+- **Download template** saves a CSV with a **Recipient (user or role)** column followed by one column per ticked parameter. Fill it in Excel and read it back with **Import from xlsx / csv**, which loads the file into the table, where you can keep editing. The first row holds column names; case does not matter.
 
   | Column | Meaning |
   | --- | --- |
@@ -74,7 +74,7 @@ The table holds up to 1,000 rows; beyond that only the first 1,000 are processed
 
   A `subject` column is ignored: subjects come from the message template.
 
-  After the import, the editor lists what it could not use, by table row: columns it did not recognize (*These columns were not recognized and were ignored: …*), rows without a recipient (skipped when saving), values that are not allowed values of the parameter, and rows identical to an earlier one. Fix them in the table or in the file and import again.
+  After the import, the editor lists what it could not use, by row number: columns it did not recognize (*These columns were not recognized and were ignored: …*), rows without a recipient (skipped when saving), values that are not allowed values of the parameter, and rows identical to an earlier one. Fix them in the table or in the file and import again.
 
   It also reports a column name used twice (*Column … appears more than once; only the last one was read*) and cells with no column name above them (*Row …: some cells have no column name … and were not read*); remove the extra columns or add the names. A quote that is never closed (*The quote on line … is not closed*) or a file that is neither xlsx nor UTF-8 CSV (*This list cannot be read*) loads nothing. Line and row numbers refer to the file.
 

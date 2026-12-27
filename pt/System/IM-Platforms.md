@@ -1,5 +1,5 @@
 ---
-source: 9f46191f18
+source: 3bda7d837f
 title: Plataformas de mensagens
 description: Para administradores. Conecte ao Datafor aplicativos do WeCom, DingTalk, Feishu, Slack e Microsoft Teams para login a partir do aplicativo de mensagens, sincronização do diretório, perguntas no chat e mensagens diretas de assinaturas e alertas, e vincule as pessoas às contas delas.
 ---

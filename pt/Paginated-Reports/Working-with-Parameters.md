@@ -1,5 +1,5 @@
 ---
-source: 3299abd9e0
+source: 20bc4cf490
 title: Trabalhar com parâmetros
 description: "Guia prático dos parâmetros de relatório: como o valor é decidido, quando usar Manual, Dados, Global ou Usuário, o que faz o padrão currentUser e por que ele não é um filtro de segurança, e qual configuração serve para cada tarefa comum."
 ---
@@ -33,7 +33,7 @@ Com conjuntos de dados de modelo, em geral não há o que escolher: clique em **
 | --- | --- | --- |
 | **Manual** | Um campo para digitar; um seletor de data para datas; **Todos / Sim / Não** para sim/não. | Valores sem lista fixa ou com uma lista longa demais para escolher. |
 | **Dados** | Uma lista suspensa preenchida por um campo de um conjunto de dados deste relatório. | Uma lista própria deste relatório: regiões, famílias de produtos, lojas. |
-| **Global** | Uma lista suspensa preenchida por um parâmetro global do gerenciamento de parâmetros. | Uma lista que muitos relatórios compartilham e que um administrador mantém em um só lugar. |
+| **Global** | Uma lista suspensa preenchida por um parâmetro global de **Ferramentas › Parâmetros**. | Uma lista que muitos relatórios compartilham e que um administrador mantém em um só lugar. |
 | **Usuário** | Nada; o parâmetro fica oculto. | Filtrar por quem está lendo: nome de login, departamento, funções. |
 
 ### Manual: o leitor digita
@@ -61,7 +61,7 @@ Um parâmetro criado a partir de um campo do modelo já vem com essa origem. Par
 
 ### Global: a mesma lista em vários relatórios
 
-Escolha um parâmetro global do gerenciamento de parâmetros (veja [Criar parâmetros](/documentation/Analysis/Creating-Parameters/#global-parameters)). O parâmetro assume o tipo dele, as opções aparecem abaixo do seletor, e um **Valor padrão** vazio usa o padrão global. Quando a lista muda no gerenciamento de parâmetros, muda em todos os relatórios que a usam.
+Escolha um parâmetro global de **Ferramentas › Parâmetros** (veja [Criar parâmetros](/documentation/Analysis/Creating-Parameters/#global-parameters)). O parâmetro assume o tipo dele, as opções aparecem abaixo do seletor, e um **Valor padrão** vazio usa o padrão global. Quando a lista muda ali, muda em todos os relatórios que a usam.
 
 ![Origem do valor Global, com o seletor Escolha um parâmetro global do gerenciamento de parâmetros, seguido do campo Valor padrão](./images/parameter-source-global.png)
 

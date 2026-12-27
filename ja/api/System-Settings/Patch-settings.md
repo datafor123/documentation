@@ -1,5 +1,5 @@
 ---
-source: b657de0120
+source: 04755a5bf3
 title: システム設定の部分更新
 description: レポートとモデリングの既定値を変更します。値を検証し、同時に行われた変更の上書きを防ぎます。
 ---
@@ -30,7 +30,7 @@ description: レポートとモデリングの既定値を変更します。値�
 | `report-default-empty-text` | 100文字まで。 |
 | `measure-default-number-format` | `#,##0`、`#,##0.0`、`#,##0.00` |
 | `measure-default-percent-format` | `0%`、`0.0%`、`#,##0.00%` |
-| `model-default-cache-expire` | 0以上の整数（秒）。0は期限なし。 |
+| `model-default-cache-expire` | 0以上の整数（秒）。0はキャッシュなし。 |
 | `week-start-day` | `monday`、`sunday` |
 | `chart-default-max-rows` | 100〜200000の整数。 |
 | `auto-refresh-min-interval` | 1〜86400の整数（秒）。 |

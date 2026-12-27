@@ -1,5 +1,5 @@
 ---
-source: 6893c9786d
+source: ad24ca69df
 title: Autenticación LDAP
 description: Configure en la página Inicio de sesión único la entrada en Datafor con la cuenta del directorio LDAP.
 ---

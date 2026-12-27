@@ -1,5 +1,5 @@
 ---
-source: 6627bb3d41
+source: e31099d527
 title: Análisis exploratorio
 description: "Qué puede hacer un lector con un gráfico: filtrar otros gráficos, profundizar, abrir el detalle, ver las condiciones que hay detrás de una cifra y pasar a otros informes."
 ---
@@ -21,7 +21,7 @@ Los lectores exploran un informe con los propios componentes: con clics, con el 
 | **Saltar** (Drill through) | Hay una perforación configurada | Abre el informe o la URL de destino. Consulte [Perforación: abrir otro informe desde un dato](/documentation/Analysis/Drill-through/). |
 | **Copiar valor** | Siempre | Copia el valor tal como se muestra. |
 
-El menú está disponible en los gráficos, tanto en el informe como en el editor, pero no en los mapas GIS ni en teléfonos. El elemento *Otros* de un límite de filas y los [grupos de miembros](/documentation/Analysis/Member-Groups/) solo ofrecen **Copiar valor**. Las tablas y las tablas dinámicas tienen su propio menú de celda, que se describe a continuación.
+El menú está disponible en los gráficos, tanto en el informe como en el editor, pero no en los mapas GIS ni en teléfonos. El elemento *Otros* de un límite de filas solo ofrece **Copiar valor**; los [grupos de miembros](/documentation/Analysis/Member-Groups/) ofrecen lo mismo que cualquier otro miembro. Las tablas y las tablas dinámicas tienen su propio menú de celda, que se describe a continuación.
 
 ### Ver detalle
 
@@ -40,7 +40,7 @@ Sitúe el puntero sobre un componente (o tóquelo, en una pantalla táctil) para
 | Botón | Qué hace |
 | --- | --- |
 | **Subir un nivel**, profundizar, perforación | Botones de exploración, en los gráficos que la admiten. Solo puede estar activado uno de los dos modos, profundizar o perforación; con ambos desactivados, el clic filtra otros gráficos. |
-| **Condiciones** (un embudo con un número) | Enumera todas las condiciones que hay detrás de las cifras: **Vínculo**, **Filtro**, **Recibido**, **Propio**. Es azul si un clic en otro gráfico está filtrando este. |
+| **Condiciones** (un embudo con un número) | Enumera todas las condiciones que hay detrás de las cifras: **Vínculo**, **Filtro**, **Recibido**, **Página**, **Propio**. Es azul si un clic en otro gráfico está filtrando este. |
 | **Ampliar** | Abre el componente en grande. |
 | **⋮** | **Exportar**, **Vista previa de los datos**, **Coste de ejecución**. |
 

@@ -1,5 +1,5 @@
 ---
-source: 1f406f4fe1
+source: 7aacb91936
 title: ファイルとフォルダーのACLの取得
 description: レポート、ファイル、フォルダーのアクセス制御リストを取得します。
 ---
@@ -35,8 +35,8 @@ curl -u admin:password -G \
   "entriesInheriting": false,
   "aces": [
     { "recipient": "admin", "recipientType": 0, "permissions": [0, 1, 2, 3, 4], "modifiable": true, "tenantPath": null },
-    { "recipient": "Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
-    { "recipient": "Administrator", "recipientType": 1, "permissions": [4], "modifiable": false, "tenantPath": null }
+    { "recipient": "SYS_Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
+    { "recipient": "Administrator", "recipientType": 2, "permissions": [4], "modifiable": false, "tenantPath": null }
   ]
 }
 ```
@@ -46,7 +46,7 @@ curl -u admin:password -G \
 | `owner`、`ownerType` | 所有者の名前。`ownerType`は、0がユーザー、1がロールです。 |
 | `entriesInheriting` | 親フォルダーのACLを使っているときに`true`。この場合の`aces`は、継承によって実際に有効な権限です。 |
 | `aces[].recipient` | ユーザー、ロール、ユーザー種別の名前。 |
-| `aces[].recipientType` | 0はユーザー、1はロール、2はユーザー種別（管理者、作成者、閲覧者など）。 |
+| `aces[].recipientType` | 0はユーザー、1はロール、2はユーザー種別（`Administrator`、`SYS_Creator`、`SYS_Reader`）。 |
 | `aces[].permissions` | 0は読み取り、1は編集、2は削除、3は権限の管理、4はフルコントロール。 |
 | `aces[].modifiable` | Administratorロールなど、ロックされていて変更できない権限では`false`。 |
 

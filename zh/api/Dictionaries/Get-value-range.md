@@ -1,5 +1,5 @@
 ---
-source: b6c54d5a25
+source: 53c20553d5
 title: 查询字典值
 description: 执行已保存字典的 SQL，返回键和显示值。
 ---
@@ -16,8 +16,8 @@ description: 执行已保存字典的 SQL，返回键和显示值。
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `name` | form | string | 和 `id` 至少传一个 | 字典名称。 |
-| `id` | form | string | 和 `name` 至少传一个 | 字典 ID。 |
+| `name` | form | string | 否 | 字典名称。 |
+| `id` | form | string | 否 | 字典 ID。 |
 
 返回的行数不超过服务器设置的最大预览行数，默认 1,000 行。`name` 和 `id` 都不传，返回的是列表中第一个字典的值。
 

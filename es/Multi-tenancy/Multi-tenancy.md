@@ -1,5 +1,5 @@
 ---
-source: c2fc8040a2
+source: 36aebf8f6a
 title: Arquitectura multiinquilino
 description: Para el administrador de la plataforma. Cree inquilinos con su contraseña de administrador, sus límites de plazas y de usuarios de IA y su fecha de fin, permita que un inquilino guarde los datos de archivos en su propio PostgreSQL, restablezca la contraseña del administrador de un inquilino, repare permisos, deshabilite y elimine inquilinos, y sepa qué puede cambiar el administrador de un inquilino y qué no.
 ---
@@ -90,7 +90,7 @@ Dentro del inquilino, el límite de usuarios de IA se comprueba cada vez que un 
 
 ### Fecha de fin
 
-**Cambiar fecha de caducidad** ofrece **Fijar fecha de fin** y **Sin fecha propia (sigue la licencia de la plataforma)**; antes de quitar una fecha se pide confirmación. Después de la fecha de fin, los usuarios del inquilino ya no pueden ver ni analizar datos: la comprobación de la licencia del inquilino falla con *La licencia ha vencido.* a partir del día siguiente (un día de gracia por las zonas horarias). Para recuperar el acceso, ponga una fecha posterior.
+**Cambiar fecha de caducidad** ofrece **Fijar fecha de fin** y **Sin fecha propia (sigue la licencia de la plataforma)**; antes de quitar una fecha se pide confirmación. El inquilino se puede usar hasta la fecha de fin inclusive. A partir del día siguiente, sus usuarios ya no pueden ver ni analizar datos: la comprobación de la licencia del inquilino falla con *La licencia ha vencido.* Para recuperar el acceso, ponga una fecha posterior.
 
 ### Contraseña del administrador
 
@@ -113,7 +113,7 @@ Las filas de los [conjuntos de datos de archivo](/documentation/Datasource/File-
 
 Al desactivar el interruptor de un inquilino que usa su propia base de datos, se pregunta *¿Dejar de permitir que este inquilino use su propia base de datos?*. Después de hacer clic en **Desactivar**, los conjuntos de datos de archivo nuevos del inquilino van otra vez a la base de datos integrada. Los que ya están en la del inquilino se quedan allí y siguen funcionando, y el administrador del inquilino puede seguir cambiando la cuenta y la contraseña de esa base de datos.
 
-**En el inquilino.** El administrador del inquilino abre **Configuraciones › Configuración del sistema**. En la sección **Datos de archivos**, la fila **Almacenamiento de datos de archivos** (*Los nuevos conjuntos de datos de archivos se guardan aquí.*) muestra el lugar actual, que es **Base de datos integrada de Datafor** o la base de datos y la cuenta del inquilino, y **Cambiar**.
+**En el inquilino.** El administrador del inquilino abre **Configuraciones › General › Configuración del sistema**. En la sección **Datos de archivos**, la fila **Almacenamiento de datos de archivos** (*Los nuevos conjuntos de datos de archivos se guardan aquí.*) muestra el lugar actual, que es **Base de datos integrada de Datafor** o la base de datos y la cuenta del inquilino, y **Cambiar**.
 
 1. Haga clic en **Cambiar**, elija **Nuestro propio PostgreSQL** e indique **Host**, **Puerto** (5432 de forma predeterminada), **Base de datos**, **Usuario** y **Contraseña**. Con **Añadir parámetro** se agregan **Parámetros de conexión** JDBC, como `sslmode`.
 2. Haga clic en **Guardar**. Datafor prueba antes la base de datos: crea un esquema temporal y una tabla en él, escribe, lee, añade una columna y lo borra todo. Por eso la cuenta necesita permiso para crear esquemas en esa base de datos. Si falla un paso, no se guarda nada y el cuadro de diálogo dice cuál, por ejemplo *No se guardó: falló el paso «Crear esquema»*, con el mensaje de la base de datos debajo. Los pasos son **Conectar con la base de datos**, **Identificar la base de datos (solo PostgreSQL)**, **Crear esquema**, **Crear tabla**, **Escribir**, **Leer**, **Añadir columna** y **Quitar el esquema temporal**. La base de datos que contiene el repositorio de Datafor se rechaza: *No se puede usar el repositorio de Datafor. Use una base de datos y una cuenta propias.*

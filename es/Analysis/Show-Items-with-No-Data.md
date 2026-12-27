@@ -1,5 +1,5 @@
 ---
-source: b3857c91a6
+source: b95ce2f87e
 title: Mostrar ítems sin datos
 description: Conserve en un gráfico o una tabla los miembros de una dimensión que no tienen valor en la medida. Qué efecto tiene la opción en todo el eje y qué otros ajustes hay para los valores vacíos.
 ---
@@ -17,7 +17,7 @@ El campo muestra entonces en **Datos** un icono con la información emergente *A
 
 Normalmente, la consulta elimina las filas y columnas vacías. **Mostrar ítems sin datos** lo evita en todo el eje en el que está el campo, no solo en ese campo: al activarla en un campo de las filas aparecen también los miembros vacíos de los demás campos de las filas, y la opción se ve marcada en todos ellos.
 
-Con dos o más campos en el eje se devuelven todas las combinaciones de sus miembros, incluidas las que nunca se dan. Por ejemplo, Region × Product con 8 regiones y 2000 productos da 16.000 filas, aunque la mayoría de los productos se venda en una sola región. Una consulta así puede detenerse en el **Máximo de registros de consulta** de la página (Página → **Configuraciones** › **Rendimiento**, 5000 de forma predeterminada) y mostrar *Solo se muestran las primeras … de … filas*. Use la opción con un solo campo en el eje, o acote los demás con filtros. Consulte [Configuración de la página](/documentation/Visualization/Size-Display/).
+Con dos o más campos en el eje se devuelven todas las combinaciones de sus miembros, incluidas las que nunca se dan. Por ejemplo, Region × Product con 8 regiones y 3000 productos da 24.000 filas, aunque la mayoría de los productos se venda en una sola región. Una consulta así puede detenerse en el **Máximo de registros de consulta** de la página (Página → **Configuraciones** › **Rendimiento**, 20.000 de forma predeterminada) y mostrar *Solo se muestran las primeras … de … filas*. Use la opción con un solo campo en el eje, o acote los demás con filtros. Consulte [Configuración de la página](/documentation/Visualization/Size-Display/).
 
 Un filtro sobre el propio campo se sigue aplicando: un miembro excluido no vuelve a aparecer. Un filtro sobre otro campo, como Year = 2025, solo deja vacíos los valores, así que se muestran los miembros sin datos de 2025. La opción tampoco añade miembros que no existen en el modelo, como un mes que falta en la tabla de fechas.
 

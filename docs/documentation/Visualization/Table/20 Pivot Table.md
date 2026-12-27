@@ -53,9 +53,9 @@ To leave one measure blank in all subtotal and total rows, choose **⋮ › Show
 | Setting | Where | Notes |
 | --- | --- | --- |
 | **Merge rows** | Style → Content | Shows a repeated outer row value once per group. |
-| **Row headers**, **Row headers background** | Style → Content | Font and fill of the row-field columns. The background can be transparent. |
-| **Row number** | Style → Content | Adds a numbering column (60 px wide). |
-| **Column size**, **Row height** | Style → Grid | Default widths; drag a header border to resize one column. |
+| **Row headers font**, **Row headers background** | Style → Content | Font and fill of the row-field columns. The background can be transparent. |
+| **Row numbers** | Style → Content | Adds a numbering column (60 px wide). |
+| **Default column width**, **Row height** | Style → Grid | Default widths; drag a header border to resize one column. |
 | **Column alignment** | Style → Content | Per column, listed with the full header path such as *2025 › Net Sales*. |
 
 The row-field columns stay frozen while readers scroll sideways, as long as they fit in the component. **Fit columns to width** is not available on Pivot tables.

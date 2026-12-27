@@ -1,5 +1,5 @@
 ---
-source: 6550ec13dd
+source: e91e6c8b6a
 title: Configuração do sistema
 description: Fusos horários da plataforma e dos locatários, padrões de cada locatário para relatórios e modelos, como o tema padrão dos relatórios, limites de consulta e de atualização, primeiro dia da semana, pasta de exemplos da página inicial e local onde ficam os dados de arquivos.
 ---
@@ -44,8 +44,8 @@ Algumas configurações só servem de ponto de partida para relatórios ou model
 | | **Esquema de cores padrão**: Padrão, Clássico, Amigável ao daltonismo, Pastel, Em pares, Escuro | Padrão | Relatórios novos |
 | | **Estilo padrão da dica**: Escuro, Claro | Escuro | Relatórios novos |
 | | **Mensagem sem dados**: **Mostrar** e **Texto** (até 100 caracteres) | Mostrar ativado, texto vazio | Todos os relatórios e componentes que não têm configuração própria para a falta de dados, depois de reabertos. Com o texto vazio, aparece *Sem dados* no idioma de cada pessoa. |
-| **Modelagem** | **Formato padrão das medidas**: **Número** (`#,##0`, `#,##0.0`, `#,##0.00`) e **Porcentagem** (`0%`, `0.0%`, `#,##0.00%`) | `#,##0.00` e `#,##0.00%` | Medidas novas, depois de reabrir o modelador. **Número** é usado nas medidas e nas medidas calculadas novas; **Porcentagem**, só em uma medida calculada criada a partir de uma métrica da biblioteca cuja unidade seja %. |
-| | **Expiração de cache padrão dos modelos** (segundos, 0 = nunca) | 0 | Modelos novos, depois de reabrir o modelador |
+| **Modelagem** | **Formato padrão das medidas**: **Número** (`#,##0`, `#,##0.0`, `#,##0.00`) e **Porcentagem** (`0%`, `0.0%`, `#,##0.00%`) | `#,##0.00` e `#,##0.00%` | Medidas novas, depois de reabrir o modelador. **Número** é usado nas medidas e nas medidas calculadas novas. **Porcentagem** não é aplicada automaticamente: se a unidade de uma medida for %, defina você mesmo o formato. |
+| | **Expiração de cache padrão dos modelos** (segundos, 0 = sem cache) | 0 | Modelos novos, depois de reabrir o modelador |
 | | **Primeiro dia da semana**: Segunda-feira, Domingo | Segunda-feira | Todos os relatórios depois de reabertos: “esta semana”, “semana passada”, seletores de data, gráfico de calendário. Use a mesma definição de semana do modelo. |
 | **Consultas e atualização** | **Limite padrão de linhas das consultas de gráficos** (de 100 a 200.000 linhas) | 20.000 | Todos os relatórios depois de reabertos, a menos que a página defina **Máx. registros de consulta** |
 | | **Intervalo mínimo de atualização automática** (de 1 a 86.400 s) | 2 | Todos os relatórios, inclusive os compartilhados e os incorporados: intervalos menores passam a este valor |
@@ -54,7 +54,7 @@ Algumas configurações só servem de ponto de partida para relatórios ou model
 
 Os relatórios novos guardam a fonte, o tema, o esquema de cores e o estilo da dica quando são salvos pela primeira vez, com **Salvar** ou **Salvar como**; mudanças feitas aqui depois não os alteram. Os relatórios criados antes da versão 11.00 usam o tema **Clássico** e continuam com a mesma aparência.
 
-O **Limite padrão de linhas das consultas de gráficos** restringe as linhas que um gráfico busca. Se há mais pontos de dados do que o limite, o gráfico não é desenhado e pede que se adicione um filtro. O limite protege o navegador, não o banco de dados: a consulta enviada ao banco é a mesma. Até a versão 11.00 o padrão era 5.000; por isso, gráficos com 5.000 a 20.000 pontos, que antes pediam um filtro, agora são desenhados. Um relatório cuja página define **Máx. registros de consulta** mantém esse valor.
+O **Limite padrão de linhas das consultas de gráficos** restringe as linhas que um gráfico busca. Se há mais pontos de dados do que o limite, o gráfico não é desenhado e pede que se adicione um filtro. O limite protege o navegador, não o banco de dados: a consulta enviada ao banco é a mesma. Antes da versão 11.00 o padrão era 5.000; por isso, gráficos com 5.000 a 20.000 pontos, que antes pediam um filtro, agora são desenhados. Um relatório cuja página define **Máx. registros de consulta** mantém esse valor.
 
 A mensagem sem dados não fica guardada nos relatórios: é lida quando cada um é aberto. Os relatórios novos também começam com o estilo de tabela **Minimalista**, que não pode ser configurado aqui.
 

@@ -1,5 +1,5 @@
 ---
-source: 84772c9dd1
+source: 4228473a75
 title: Criar o primeiro relatório de análise
 description: Monte um gráfico de vendas por região a partir de um modelo de análise, filtre um ano e salve seu primeiro relatório no Datafor.
 ---
@@ -12,7 +12,7 @@ Você vai montar um gráfico de colunas **Net Sales por Region**, filtrá-lo par
 
 ## 1. Escolher o modelo
 
-1. Na página inicial, clique em **Criar relatório**. O editor se abre com uma página vazia, e o painel **Modelo de análise**, à direita, avisa: *Este relatório ainda não tem modelo de análise*.
+1. Na página inicial, clique em **Criar relatório**. O editor se abre com uma página vazia, e o painel **Modelo de análise**, à direita, avisa: *Este relatório ainda não tem modelo de análise. Escolha um primeiro*.
 2. Clique em **Escolher modelo**. Aparece a lista de modelos, separada por grupo, com um campo de busca.
 3. Digite `Retail Chain` e clique em **Retail Chain Operations**.
 
@@ -22,7 +22,7 @@ O painel passa a listar os campos do modelo: **Dimensão**, com grupos como Chan
 
 ## 2. Criar o gráfico com dois campos
 
-1. No painel Modelo de análise, expanda **Medida › Sales** e clique em **Net Sales**. Quando nada está selecionado na página, um clique em uma medida cria um gráfico **Coluna agrupada** com ela, e o painel Visualizações, à esquerda dele, mostra a aba **Dados** do gráfico.
+1. No painel Modelo de análise, expanda **Medida › Sales** e clique em **Net Sales**. Quando nada está selecionado na página, um clique em uma medida cria um gráfico **Coluna agrupada** com ela, e o painel Visualizações, à esquerda do painel Modelo de análise, mostra a aba **Dados** do gráfico.
 2. Em **Pesquisar campos**, no alto do painel, digite `Region` e clique em **Region**, em **Store › Store Hierarchy**. Como o gráfico continua selecionado, o campo vai para a primeira caixa que o aceita, **Eixo X**.
 
 ![Gráfico de colunas agrupadas com o título Net Sales by Region; na aba Dados, Region está no Eixo X e Net Sales em Medidas; no painel Modelo de análise, Region está marcado](./images/tutorial-net-sales-by-region.png)

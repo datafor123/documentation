@@ -1,5 +1,5 @@
 ---
-source: c8fc3a342e
+source: f0124558e7
 title: Listar os agendamentos de backup
 description: Lista os agendamentos de backup, com o conteúdo, a frequência e a próxima execução de cada um.
 ---
@@ -39,8 +39,8 @@ curl -u admin:password -X POST \
       "cron": "{\"complexJobTrigger\":{\"uiPassParam\":\"DAILY\",\"startTime\":\"2026-10-01T02:00:00.000+08:00\",\"endTime\":null,\"repeatInterval\":86400}}",
       "jobid": "<scheduler job ID>",
       "state": "NORMAL",
-      "lastRun": 1760032800000,
-      "nextRun": 1760119200000,
+      "lastRun": 1791568800000,
+      "nextRun": 1791655200000,
       "add_by": "admin",
       "add_time": "2026-10-01 01:30:00.0"
     }

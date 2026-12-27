@@ -1,7 +1,7 @@
 ---
-source: efd64cdc6d
+source: d263c805a0
 title: Visão geral do Agente de IA
-description: O que o Agente de IA do Datafor faz na versão 10.00, como funciona e quais limites respeita.
+description: O que o Agente de IA do Datafor faz, como funciona e quais limites respeita.
 ---
 
 # Visão geral do Agente de IA
@@ -83,7 +83,7 @@ Para você não insistir à toa, isto é o que o agente ainda não faz, ou faz s
 
 | Situação | Hoje | Sugestão |
 | --- | --- | --- |
-| Mapas | Não há suporte; resultados por região aparecem em tabelas ou gráficos | Use um gráfico de mapa em um painel |
+| Mapas | São desenhados sobre um mapa base que você mesmo escolhe; as regiões que não estão nesse mapa são indicadas abaixo dele. Quando o Agente de IA está incorporado em outro site, as respostas mostram só tabelas e cartões de KPI | Para ter um mapa sempre à mão, use um gráfico de mapa em um painel |
 | Distribuição de valores e histogramas (por exemplo, pedidos por faixa de peso) | Não há suporte | Use um histograma em um painel |
 | Um relatório completo a partir de um único pedido | Não há suporte | Use a ação rápida **Gerar relatório complexo** ou pergunte passo a passo |
 | Previsão | O agente não faz previsões | Compare com dados de plano ou orçamento que já existam no modelo |

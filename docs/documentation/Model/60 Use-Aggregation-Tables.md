@@ -150,7 +150,7 @@ Check that:
 - Report filters do not require a column outside the aggregation grain.
 - The model was saved after the mapping changed.
 
-If the mapping appears correct, ask an administrator to confirm that `mondrian.rolap.aggregates.Use` and `mondrian.rolap.aggregates.Read` are both `true` and that the server was restarted afterwards (see [Before you begin](#enable-aggregation-tables-on-the-server)).
+If the mapping appears correct, ask an administrator to confirm that `mondrian.rolap.aggregates.Use` and `mondrian.rolap.aggregates.Read` are both `true` and that the model cache was cleared or the server restarted afterwards (see [Enable aggregation tables on the server](#enable-aggregation-tables-on-the-server)).
 
 ### Aggregated results differ from detail results
 

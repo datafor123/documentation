@@ -1,5 +1,5 @@
 ---
-source: 3fac3f5ef3
+source: e591d19490
 title: Pestañas
 description: Reparta el contenido en pestañas, coloque componentes en ellas, decida cuál se abre de forma predeterminada o según el usuario, el rol o un parámetro, y dé estilo a la barra de pestañas.
 ---

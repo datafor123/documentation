@@ -51,7 +51,7 @@ HTTP 200 with `success: false`, a numeric `status` and a `msg`.
 | `status` | Meaning | Typical `msg` |
 | --- | --- | --- |
 | `5` | Permission denied | `Overwrite Denied` (model exists and `overwrite` is not `true`), `Edit Denied`, `Create Denied`, `Connection READ permission is required: <connection>`, `Connection MANAGE permission is required to disable data policies` |
-| `2` | Any other error, including an invalid schema file | `SQL_FRAGMENT_FORBIDDEN:<connection>` when the model contains SQL (SQL views, calculated column expressions) and the caller may not use SQL fragments on the connection |
+| `2` | Any other error, including an invalid schema file | `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` when the model contains SQL (SQL views, calculated column expressions) and the caller may not use SQL fragments on the connection |
 | Other | Codes passed through from the platform importer, for example `6` (data source problem) or `8` (schema already exists) | |
 
 `status` `3` means success.

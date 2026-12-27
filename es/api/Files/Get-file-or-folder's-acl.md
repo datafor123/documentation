@@ -1,5 +1,5 @@
 ---
-source: 1f406f4fe1
+source: 7aacb91936
 title: Obtener la ACL de un archivo o una carpeta
 description: Devuelve la lista de control de acceso de un informe, un archivo o una carpeta.
 ---
@@ -34,8 +34,8 @@ curl -u admin:password -G \
   "entriesInheriting": false,
   "aces": [
     { "recipient": "admin", "recipientType": 0, "permissions": [0, 1, 2, 3, 4], "modifiable": true, "tenantPath": null },
-    { "recipient": "Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
-    { "recipient": "Administrator", "recipientType": 1, "permissions": [4], "modifiable": false, "tenantPath": null }
+    { "recipient": "SYS_Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
+    { "recipient": "Administrator", "recipientType": 2, "permissions": [4], "modifiable": false, "tenantPath": null }
   ]
 }
 ```
@@ -45,7 +45,7 @@ curl -u admin:password -G \
 | `owner`, `ownerType` | Nombre del propietario; `ownerType`: 0 = usuario, 1 = rol. |
 | `entriesInheriting` | `true` si el elemento usa la ACL de la carpeta superior. En ese caso, `aces` contiene los permisos efectivos, que son los heredados. |
 | `aces[].recipient` | Nombre del usuario, rol o tipo de usuario. |
-| `aces[].recipientType` | 0 = usuario, 1 = rol, 2 = tipo de usuario (Administrator, Creator, Reader y similares). |
+| `aces[].recipientType` | 0 = usuario, 1 = rol, 2 = tipo de usuario (`Administrator`, `SYS_Creator`, `SYS_Reader`). |
 | `aces[].permissions` | 0 = Leer, 1 = Editar, 2 = Eliminar, 3 = Administrar permisos, 4 = Control total. |
 | `aces[].modifiable` | `false` en los permisos bloqueados, que no se pueden cambiar, como los del rol Administrator. |
 

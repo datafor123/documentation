@@ -1,5 +1,5 @@
 ---
-source: c166f26fb6
+source: 01f9a9351b
 title: Indicador
 description: Muestre un valor sobre una escala, con un objetivo si lo hay. Cómo se elige el rango, cómo se dibuja el objetivo y las opciones de formato numérico, marcas e información emergente.
 ---
@@ -57,10 +57,10 @@ Como el cálculo incluye los objetivos, el objetivo queda siempre dentro del arc
 - Una línea corta cruza el arco en el objetivo, con el color definido en **Valor objetivo › Fuente**.
 - El valor del objetivo se escribe justo fuera del arco, en su mismo ángulo. Si no hay sitio, todos los indicadores se reducen hasta un 15&nbsp;%; si tampoco basta, la etiqueta pasa al interior del arco.
 - Un objetivo fuera del rango se dibuja en el extremo del arco como una línea atenuada, y su etiqueta lleva › (por encima del máximo) o ‹ (por debajo del mínimo).
-
-![Indicador en Vista previa: Gross Margin Rate de 40.85% en una escala fija de 0 a 60 %, con la línea del objetivo de 45 % y su etiqueta fuera del arco](../images/current/gauge-target.jpg)
 - Un objetivo escrito en **Estilo** toma el formato del valor principal: junto a 40.97%, un objetivo de 0.3 se muestra como 30.00%.
 - Si hay un objetivo, su etiqueta se muestra siempre.
+
+![Indicador en Vista previa: Gross Margin Rate de 40.85% en una escala fija de 0 a 60 %, con la línea del objetivo de 45 % y su etiqueta fuera del arco](../images/current/gauge-target.jpg)
 
 ## Dar formato al indicador
 

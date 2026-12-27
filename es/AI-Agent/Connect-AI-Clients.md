@@ -1,5 +1,5 @@
 ---
-source: 5c42a3f9de
+source: 3558065d56
 title: Conectar clientes de IA (MCP)
 description: Pregunte a Datafor desde Claude, claude.ai, ChatGPT, Codex, Cursor y otros clientes MCP con sus propios permisos, inicie sesión con un token personal de Mi cuenta y, si es administrador, prepare el servidor.
 ---
@@ -182,7 +182,7 @@ En [Crear paneles desde Claude y ChatGPT](/documentation/AI-Agent/Build-Dashboar
 Pida al cliente que convierta las respuestas en un informe, por ejemplo: *Necesito un informe de una página con estos resultados para los gerentes regionales*. Puede que antes pregunte quién lo va a leer y en qué debe centrarse. Después llama a `compose_report` con los `run_id` de los resultados, por orden de importancia, y un título, y Datafor devuelve un enlace:
 
 1. Abra el enlace (`<Site address>/plugin/datafor/api/createDo?agent_draft=rd_…`). Datafor crea el informe en el editor a partir del borrador: *Creando el informe a partir de los resultados de la IA…*. Si el navegador lo pide, inicie sesión antes.
-2. Ajústelo y haga clic en **Guardar**. El nombre de archivo propuesto es el título. Hasta que lo guarde, el informe existe solo como borrador en el agente de IA; si cierra la pestaña no se conserva nada.
+2. Ajústelo y haga clic en **Guardar**. El nombre de archivo propuesto es el título. Hasta que lo guarde, el informe existe solo como borrador en el agente de IA: si cierra la pestaña, no queda nada en sus carpetas, y el enlace vuelve a abrir el borrador.
 3. Para cambiar un informe guardado, pídaselo al cliente en la misma conversación. Llama otra vez a `compose_report` con el mismo borrador, y el enlace abre su informe guardado con el cambio aplicado: *Cambios de IA aplicados a este informe: 1 actualizados, 1 añadidos, 0 eliminados. Guarde el informe para conservarlos.* Los componentes que no cambiaron conservan las modificaciones de usted, y los que añadió siguen ahí.
 
 - **Solo resultados calculados por Datafor.** El informe se crea con los resultados de sus propias llamadas a `ask_datafor` en la conversación, no con números que haya escrito el cliente. Cada componente ejecuta su propia consulta gobernada al abrir el informe, así que muestra los datos actuales según los permisos de quien lo lee.

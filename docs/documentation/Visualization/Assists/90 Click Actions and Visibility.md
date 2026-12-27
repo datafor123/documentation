@@ -1,7 +1,7 @@
 ---
 title: Click Actions and Visibility
 permalink: /documentation/Visualization/Click-Actions-and-Visibility/
-description: Make text, images, icons, shapes and buttons do something when clicked, and show or hide them by parameter, user or role.
+description: Make images, icons, shapes and buttons do something when clicked, and show or hide components by parameter, user or role.
 createTime: 2026/10/09 16:00:00
 ---
 
@@ -9,12 +9,12 @@ createTime: 2026/10/09 16:00:00
 
 ## Click actions
 
-Image, Icon and Shape have **Actions › Click action › On click** (Text and Rich text do not). The Action button has the same actions, with the same names, under **Actions › Action › Click action**.
+Image, Icon and Shape have **Actions › Click action › On click** (Text and Rich text do not). The Action button has the same actions, with the same names, under **Actions › Click action › On click**.
 
 | Action | What it does | Settings |
 | --- | --- | --- |
-| **Go to report** | Opens another report page | **Jump settings**: target page, how it opens (current tab, new tab, tooltip, pop-up), **Pass filters** with the target field for each page filter, and **Pass report parameters** |
-| **Open link** | Opens a web address | **Link URL**, **Open in**: Current tab, New tab (default), Tooltip, Pop-up |
+| **Go to report** | Opens another report page | **Jump settings**: target page, how it opens (current tab, new tab, pop-up at click, pop-up), **Pass filters** with the target field for each page filter, and **Pass report parameters** |
+| **Open link** | Opens a web address | **Link URL**, **Open in**: Current tab, New tab (default), Pop-up at click, Pop-up |
 | **Switch tab** | Shows a tab of a Tabs component | **Tabs component**, **Switch to** |
 | **Reset filters** | Returns all filters to their opening values | – |
 | **Clear filters** | Sets clearable filters to All | – |

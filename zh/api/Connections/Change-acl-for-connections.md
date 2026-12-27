@@ -1,5 +1,5 @@
 ---
-source: 4d5cc6d836
+source: e9e374b468
 title: 修改连接权限
 description: 查询或替换数据库连接的权限：谁能使用、编辑、删除和管理它。
 ---
@@ -55,14 +55,17 @@ curl -u admin:password -X PUT \
 { "Sales DW": "200", "Finance": "500" }
 ```
 
+在这里，调用方对某个连接没有完全控制权限时，状态也是 `"500"`。
+
 ## 错误码
 
-出错时 HTTP 状态码仍是 200，响应里有 `responseCode`（数字），没有 `success: true`。
+出错时 HTTP 状态码仍是 200，响应里是 `success: false`；除了请求体无效的情况，还有 `responseCode`（数字）。
 
 | 响应 | 原因 |
 | --- | --- |
 | `{"success": false, "msg": "invalid format"}` | 请求体不是有效的 ACL。 |
 | `{"responseCode": 410}` | 连接不存在。 |
-| `{"responseCode": 500}` | 调用方没有完全控制权限，或者修改失败。 |
+| `{"responseCode": 403}` | 调用方没有完全控制权限。 |
+| `{"responseCode": 500}` | 修改失败。 |
 
 相关页面：[访问控制列表（ACL）](/documentation/System/Access-Control-List/)、[数据连接：目标与自定义 SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)

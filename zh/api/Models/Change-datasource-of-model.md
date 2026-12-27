@@ -1,5 +1,5 @@
 ---
-source: 57d441cf32
+source: e9a80c37f2
 title: 更换模型的数据源
 description: 让分析模型改用另一个数据库连接，或者修改模型的其他设置。
 ---
@@ -41,6 +41,6 @@ curl -u admin:password -X POST \
 | `Edit Denied` | 调用方对模型没有可编辑权限。 |
 | `Connection READ permission is required: <connection>` | 调用方对新连接没有查看权限。 |
 | `Connection MANAGE permission is required to disable data policies` | 对连接没有完全控制权限却设置了 `useAuth=false`。 |
-| `SQL_FRAGMENT_FORBIDDEN:<connection>` | 模型里有 SQL，而调用方无权在新连接上使用 SQL 片段。 |
+| `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` | 模型里有 SQL，而调用方无权在新连接上使用 SQL 片段。 |
 
 相关页面：[查询模型](/api/Models/Get%20models/)、[分析模型：默认 ACL 与数据源查看权限](/documentation/System/Permission-Evaluation-Overview/#analysis-models-default-acl-and-data-source-read)

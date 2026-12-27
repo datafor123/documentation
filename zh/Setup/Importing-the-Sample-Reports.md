@@ -1,5 +1,5 @@
 ---
-source: 1e38f54113
+source: 7c81f3e6ed
 title: 导入示例报表
 description: 从旧版本升级后没有新示例时，下载 10.02 示例包，把里面的仪表板、分页报表、模型和数据导入进来。
 ---
@@ -30,16 +30,17 @@ SHA-256：`1542675c123da2c519defb800882b8c648ab6e7694958d0bc7e247b9e14646e3`
 
 - **先升级到 10.02**，见[升级 Datafor](/documentation/Setup/Upgrading-Datafor/)，并确认 Datafor 正在运行、可以登录。版本低于 10.02 时，导入程序会提示并停止，不做任何改动。
 - **准备管理员账号。** 要导入到某个租户，就用这个租户的管理员，并记下租户 ID。
-- **选好在哪台电脑上运行。** 建议直接在 Datafor 服务器上运行，导入程序会自动找到 Datafor 自带的 Java（`bi-server/jre`）。也可以在能访问服务器的其他电脑上运行，那台电脑要有 Java 8 或更高版本：加入 `PATH`，或者把 `java` 程序的完整路径写进 `DATAFOR_JAVA`。导入程序通过 HTTP 访问 Datafor，服务器不需要联网。
+- **选好在哪台电脑上运行。** 建议直接在 Datafor 服务器上运行，用 Datafor 自带的 Java。Windows 上导入程序会自动找到它（`bi-server\jre`）。Linux 上它在 `bi-server/java`，导入程序不会去那里找，要按下面第 2 步设置 `DATAFOR_JAVA`。也可以在能访问服务器的其他电脑上运行，那台电脑要有 Java 8 或更高版本：加入 `PATH`，或者把 `java` 程序的完整路径写进 `DATAFOR_JAVA`。导入程序通过 HTTP 访问 Datafor，服务器不需要联网。
 
 ## 导入
 
 1. 解压示例包，例如解压到服务器上。
 2. 启动导入程序：
    - **Windows：** 双击 `import.bat`，或在命令提示符里运行。
-   - **Linux：** 在解压后的文件夹里执行
+   - **Linux：** 在解压后的文件夹里执行下面的命令。Datafor 没装在 `/opt/bi-server` 的，把路径换成实际位置。本页其他 `sh import.sh` 命令也要先设置 `DATAFOR_JAVA`。
 
      ```bash
+     export DATAFOR_JAVA=/opt/bi-server/java/bin/java
      sh import.sh
      ```
 
@@ -138,7 +139,7 @@ template0 会有自己的一份数据集，名称末尾加上 ` Template`，例�
 | `这个地址不是 Datafor 服务器`（`This address is not a Datafor server`） | 地址有响应，但不是 Datafor。检查地址里有没有带上 `/datafor` 路径。 |
 | `登录失败，请检查账号、密码和租户 ID。`（`Sign-in failed. Check the account, password and tenant ID.`） | 三项都检查一遍。租户管理员必须填写租户 ID。 |
 | `这个账号不是管理员，不能导入。`（`This account is not an administrator.`） | 换成管理员账号。 |
-| `Java was not found. Enter the Datafor bi-server folder`（中文系统上也显示英文） | 意思是没有找到 Java。输入包含 `jre` 的文件夹，例如 `/opt/bi-server`；或者把 `DATAFOR_JAVA` 设为 `java` 的完整路径，重新运行。 |
+| `Java was not found. Enter the Datafor bi-server folder`（中文系统上也显示英文） | 意思是没有找到 Java。**Windows：** 输入包含 `jre` 的文件夹，例如 `D:\datafor-server\bi-server`。**Linux：** 自带的 Java 在 `java` 文件夹，不在 `jre`，输入文件夹没有用。把 `DATAFOR_JAVA` 设为 `java` 的完整路径，例如 `/opt/bi-server/java/bin/java`，重新运行。 |
 | `[注意] …没能给它的数据库连接加“只读用户、创作者可读”…`（`[NOTE] … read access for SYS_Reader and SYS_Creator could not be added to its database connection …`） | 数据集已经导入，但用到它的示例只有管理员能打开。请把提示里那个数据库连接的查看权限授予 **SYS_Reader** 和 **SYS_Creator**。 |
 | `[注意] …没能把模型权限设成“SYS_Reader、SYS_Creator 只读，管理员完全控制，不继承”…`（`[NOTE] … the model's permissions could not be set …`） | 模型已经导入，但用的是继承来的权限。请手工设置：**SYS_Reader** 和 **SYS_Creator** 查看，**Administrator** 完全控制，不继承。 |
 | `[失败] 模型查询出错`（`[FAIL] Model query failed`）或 `分页报表打不开`（`Paginated report does not render`） | 打开示例包文件夹里的日志，里面有服务器返回的内容。解决之后重新运行导入程序，已经导入的会跳过。 |

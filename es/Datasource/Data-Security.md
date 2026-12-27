@@ -1,5 +1,5 @@
 ---
-source: 24086ba2f2
+source: 0d376a6c0f
 title: Seguridad de datos
 description: Configure el acceso a filas, tablas y columnas de una fuente de datos y compruebe después el acceso efectivo de cada sujeto.
 ---

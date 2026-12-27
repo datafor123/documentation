@@ -1,5 +1,5 @@
 ---
-source: b15123d81c
+source: 10ed8638c1
 title: Sin datos y mensajes de error
 description: Qué muestra un componente cuando su consulta no devuelve nada, falla o queda cortada, y cómo definir el mensaje de falta de datos.
 ---
@@ -34,9 +34,9 @@ Algunos gráficos tienen su propia forma de mostrarlo: un pastel con todos los v
 
 - **Mostrar mensaje**: si está desactivado, los lectores ven el componente en blanco (los autores siguen viendo un mensaje tenue).
 - **Texto sin datos**: déjelo vacío para usar el texto del sistema, que el cuadro muestra en gris, o, si el sistema no tiene ninguno, *Sin datos* en el idioma del lector. Si el sistema tiene un texto, la única manera de que un informe vuelva a mostrar *Sin datos* es escribirlo.
+- **Fuente**: tamaño y color del mensaje.
 
 Los informes guardados con una versión de la 10.00 a la 10.02 mientras el mensaje del sistema estaba personalizado llevan ese texto dentro del propio informe y lo conservan; borre el **Texto sin datos** de la página para que vuelvan a seguir la configuración del sistema.
-- **Fuente**: tamaño y color del mensaje.
 
 Una Tarjeta de medida puede mostrar en su lugar un texto de sustitución: Estilo › Datos vacíos › **Valor vacío como**.
 

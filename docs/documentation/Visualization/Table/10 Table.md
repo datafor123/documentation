@@ -48,10 +48,10 @@ The **Style** tab starts with **Table style**, which sets the whole look in one 
 
 | Group | Main settings |
 | --- | --- |
-| **Grid** | **Grid line direction** (All, Horizontal only, Vertical only, None), **Top and bottom rules**, odd and even row background, hover color, **Row height**, **Column size**, **Fit columns to width** |
-| **Header** | **Headers alignment**, background, font, **Header divider**, **Text wrap** |
-| **Content** | Font, **Text wrap**, **Column alignment**, **Row number**, **Freeze columns** |
-| **Grand total** | **Grand total** on or off, **Caption** (default *Grand total*), background, font, **Total divider** |
+| **Grid** | **Grid line direction** (All, Horizontal only, Vertical only, None), **Top and bottom rules**, odd and even row background, hover color, **Row height**, **Default column width**, **Fit columns to width** |
+| **Header** | **Header alignment**, background, font, **Header divider**, **Text wrap** |
+| **Content** | Font, **Text wrap**, **Column alignment**, **Row numbers**, **Freeze columns** |
+| **Grand total** | **Grand total** on or off, **Grand total name** (default *Grand total*), background, font, **Total divider** |
 | **Empty data** | The message shown when the query returns no rows |
 | **Tooltip** | **Show full text on hover**: shows the complete cell text when it is cut off |
 

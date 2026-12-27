@@ -1,5 +1,5 @@
 ---
-source: 3299abd9e0
+source: 20bc4cf490
 title: Trabajar con parámetros
 description: "Guía práctica de los parámetros de un informe: cómo se decide un valor, cuándo usar Manual, Datos, Global o Usuario, qué hace el valor predeterminado currentUser y por qué no es un filtro de seguridad, y qué configuración conviene en los casos habituales."
 ---

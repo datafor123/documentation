@@ -1,5 +1,5 @@
 ---
-source: 21aaca282f
+source: 2a0d9984fa
 title: Biblioteca de métricas
 description: Busque, cree, certifique y vincule métricas empresariales, genérelas en bloque desde un modelo de análisis y revise cómo las implementan los modelos.
 ---
@@ -151,7 +151,7 @@ Una comparación completada lleva además la vinculación a la versión actual d
 | **Sin comparar** | Haga la comparación antes de aprobar la métrica. |
 | **Coincide con la definición** | La implementación examinada respalda la definición. |
 | **Posible desviación** | Es probable que la implementación contradiga la definición; el motivo, en una línea, dice en qué. Acuerde con el responsable de la métrica si hay que cambiar la fórmula o la definición, y compare de nuevo. |
-| **Requiere comparación** | La definición tiene una versión nueva o la implementación cambió. Haga clic en **Comparar con la nueva definición**. |
+| **Requiere comparación (cambió la definición de la métrica)** o **Requiere comparación (implementación del modelo modificada)** | La definición tiene una versión nueva o la implementación cambió. Haga clic en **Comparar con la nueva definición**. |
 | **Evidencia insuficiente** | No se pudo leer parte de la implementación, por ejemplo un miembro de tipo desconocido o una fórmula cortada. Revise la medida a mano; el resultado no demuestra que la implementación esté mal. |
 
 ## 6. Preguntar al agente de IA por una métrica empresarial

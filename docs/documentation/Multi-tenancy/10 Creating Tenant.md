@@ -91,7 +91,7 @@ Inside the tenant, the AI user limit is checked whenever an administrator turns 
 
 ### End date
 
-**Change Expiration Date** offers **Set an end date** or **No separate end date (follows the platform license)**; removing a date asks for confirmation first. After the end date, users of the tenant can no longer view or analyze data: the license check of the tenant fails with *License has expired.* from the day after the date (one day of grace for time zones). Set a later date to restore access.
+**Change Expiration Date** offers **Set an end date** or **No separate end date (follows the platform license)**; removing a date asks for confirmation first. The tenant can be used through the end date. From the next day, its users can no longer view or analyze data: the license check of the tenant fails with *License has expired.* Set a later date to restore access.
 
 ### Admin password
 
@@ -114,7 +114,7 @@ The rows of a tenant's [file datasets](/documentation/Datasource/File-Dataset/) 
 
 Turning the switch off for a tenant that uses its own database asks *Stop allowing this tenant to use its own database?*. After **Turn off**, new file datasets of the tenant go to the built-in database again. Datasets already in the tenant's database stay there and keep working, and the tenant administrator can still change the account and password for that database.
 
-**In the tenant.** The tenant administrator opens **Settings › System configuration**. The **File data** section has the row **File data storage** (*New file datasets are stored here.*) with the current place, **Datafor built-in database** or the tenant's database and account, and **Change**.
+**In the tenant.** The tenant administrator opens **Settings › General › System configuration**. The **File data** section has the row **File data storage** (*New file datasets are stored here.*) with the current place, **Datafor built-in database** or the tenant's database and account, and **Change**.
 
 1. Click **Change**, choose **Our own PostgreSQL**, and enter **Host**, **Port** (5432 by default), **Database**, **User name** and **Password**. Add JDBC **Connection parameters**, such as `sslmode`, with **Add parameter**.
 2. Click **Save**. Datafor first tests the database: it creates a temporary schema, creates a table in it, writes, reads, adds a column and drops everything again. The account therefore needs the right to create schemas in that database. If a step fails, nothing is saved and the dialog names the step, for example *Not saved: the “Create schema” step failed*, with the database's message below. The steps are **Connect to the database**, **Identify the database (PostgreSQL only)**, **Create schema**, **Create table**, **Write**, **Read**, **Add column** and **Remove the temporary schema**. The database that holds the Datafor repository is refused: *The Datafor repository cannot be used. Use a separate database and account.*

@@ -34,7 +34,7 @@ An Analysis Model is the semantic layer between a data source and Datafor report
 | **Canvas** | Inspect tables, arrange the model, and create or edit relationships. |
 | **Analysis model** | Manage Dimensions, Attributes, Hierarchies, Measures, and calculated measures. |
 | **Attributes** | Edit the selected object's core properties, business semantics, advanced settings, and metric governance. |
-| Bottom bar of the canvas | **Model diagnostics** and **Metric bindings** tabs: review diagnostics and enterprise metric bindings. |
+| Bottom bar of the canvas | **Model diagnostics** and **Metric bindings** tabs: review diagnostics and enterprise metric bindings. **Business questionnaire** tab: answer AI's questions about the business conventions behind the model. |
 
 ## Recommended modeling sequence
 

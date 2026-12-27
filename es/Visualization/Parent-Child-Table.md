@@ -1,5 +1,5 @@
 ---
-source: 16afc3dd8e
+source: b4cb2bba20
 title: Tabla padre-hijo
 description: Cree un árbol desplegable a partir de una columna de ID y otra de ID del padre, como los empleados y sus responsables o las cuentas y sus cuentas superiores.
 ---
@@ -19,12 +19,12 @@ Si la jerarquía está guardada en columnas separadas, una por nivel (categoría
 1. En **Componentes › Gráficos › Tablas**, haga clic en **Tabla padre-hijo** y después en el lienzo.
 2. Elija un modelo en la parte superior del panel **Modelo de análisis** y complete los cuadros de la pestaña **Datos**. **Padre**, **Hijo** y **Título** admiten una dimensión cada uno; la tabla queda vacía hasta que estén los tres.
 
-| Cuadro | Qué poner | Ejemplo |
-| --- | --- | --- |
-| **Padre** | El ID del padre | `manager_id` |
-| **Hijo** | El ID del propio registro | `emp_id` |
-| **Título** | El texto de la columna del árbol | `emp_name` |
-| **Campos** | Medidas y otros atributos que se muestran como columnas | `title`, `sales_amount` |
+   | Cuadro | Qué poner | Ejemplo |
+   | --- | --- | --- |
+   | **Padre** | El ID del padre | `manager_id` |
+   | **Hijo** | El ID del propio registro | `emp_id` |
+   | **Título** | El texto de la columna del árbol | `emp_name` |
+   | **Campos** | Medidas y otros atributos que se muestran como columnas | `title`, `sales_amount` |
 
 3. De forma opcional, elija en **Estilo › Contenido › Niveles de expansión** qué parte del árbol aparece desplegada al cargar el informe.
 

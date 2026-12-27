@@ -1,5 +1,5 @@
 ---
-source: 364bd99976
+source: 0a519e6cf7
 title: Árbol de descomposición
 description: Divida una medida por varias dimensiones, nivel a nivel, de forma manual o con División inteligente, y use la ruta seleccionada para filtrar otros componentes.
 ---

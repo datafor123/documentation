@@ -1,5 +1,5 @@
 ---
-source: 1789a9f84f
+source: 4d31ee9914
 title: Medidas calculadas rápidas
 description: Crie comparações de períodos, participações, totais acumulados, médias móveis e posições a partir de modelos prontos, sem escrever MDX.
 ---
@@ -50,7 +50,7 @@ Em um modelo de análise sem horas, compare os dias com **Valor comparável sequ
 | Sem filtro de data | O período da própria linha, deslocado: com meses nas linhas, cada mês é comparado com o mesmo mês do ano anterior (YOY) ou com o mês anterior (MOM). |
 | Um filtro de intervalo de datas e um nível de tempo mais fino nas linhas | A parte do intervalo que cabe a cada linha, deslocada. Antes da versão 10.00, todas as linhas eram comparadas com o total deslocado do intervalo inteiro. |
 | Um filtro de intervalo de datas e nenhum nível de tempo nas linhas | O intervalo inteiro, deslocado. |
-| Os modelos **sequencial** e **entre períodos** | A janela imediatamente anterior à atual, com a mesma duração em períodos do calendário: abril a agosto é comparado com novembro a março. |
+| Os modelos **Valor comparável sequencial**, **Taxa de variação entre períodos** e **Valor absoluto da variação entre períodos** | A janela imediatamente anterior à atual, com a mesma duração em períodos do calendário: abril a agosto é comparado com novembro a março. |
 | Uma janela de meses inteiros | Meses inteiros: fevereiro é comparado com janeiro inteiro, e não com 1º a 28 de janeiro. |
 
 Uma linha sem período comparável recebe um valor vazio. As funções por trás dos modelos estão em [Funções MDX](/documentation/Advanced/MDX-Functions/), na seção sobre comparações de períodos.

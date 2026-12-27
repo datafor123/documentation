@@ -48,7 +48,7 @@ HTTP 200 with `success: false`.
 | `code` | When |
 | --- | --- |
 | `400` | The schema loaded with warnings, listed in `msg`. |
-| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`, or `SQL_FRAGMENT_FORBIDDEN:<connection>` when the schema contains SQL the caller may not use on this connection. |
+| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`, or `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` when the schema contains SQL the caller may not use on this connection. |
 | `500` | The schema is invalid; `msg` describes the error. |
 
 Related: [Model Diagnostics](/documentation/Model/Model-Diagnostics/)

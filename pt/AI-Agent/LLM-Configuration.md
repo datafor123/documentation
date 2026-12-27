@@ -1,5 +1,5 @@
 ---
-source: 662e687772
+source: f70b4c2519
 title: Configuração dos modelos de linguagem
 description: Crie perfis de modelos de linguagem, atribua-os às 15 etapas do agente, defina o modelo de embedding e troque ou exporte esquemas.
 ---
@@ -48,7 +48,7 @@ Para as etapas do agente, use um endpoint OpenAI Responses ou um endpoint Chat c
 
 Com o provedor **Qwen**, um perfil de embedding chama a API de embeddings no **Endpoint da API** do próprio perfil. Uma chave de um workspace do Alibaba Cloud Model Studio, ou do site internacional, só funciona no endereço daquele workspace ou site; informe esse endereço em **Endpoint da API**.
 
-O formulário não tem um campo para dizer se o modelo é de chat ou de embedding. Um perfil novo é classificado como de embedding quando o ID do modelo, o nome exibido ou a descrição contém `embed` ou `embedding`; nos outros casos, como de chat. Se você precisa definir isso de forma explícita, prefira um esquema pronto ou um arquivo de importação.
+O formulário não tem um campo para dizer se o modelo é de chat ou de embedding. Um perfil novo é classificado como de embedding quando o nome do modelo ou o nome exibido contém `embed` ou `embedding`; nos outros casos, como de chat. Se você precisa definir isso de forma explícita, prefira um esquema pronto ou um arquivo de importação.
 
 ### Ordem certa de ativação
 

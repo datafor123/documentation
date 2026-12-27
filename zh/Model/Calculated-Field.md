@@ -1,5 +1,5 @@
 ---
-source: b898857495
+source: f6d56f23fe
 title: 计算列
 description: 用 SQL 表达式给模型表加一列，检查公式，把结果用作属性或度量，以及怎样修改 11.00 之前建的计算列。
 ---
@@ -65,9 +65,9 @@ CAST([job_time] AS TIMESTAMP)
 计算列的表达式，是由 Datafor 发给数据库执行的自定义 SQL，所以权限有两条限制：
 
 - 查询编辑器（包括公式检查）只给有权在这个连接上执行 SQL 的用户用，其他人看不到**新建查询**和**编辑查询**，见[谁可以使用查询编辑器](/documentation/Model/Query-Editor/#who-can-use-the-query-editor)。
-- 模型用的是敏感连接，又带有列表达式，非管理员保存不了，报错 `SQL_FRAGMENT_FORBIDDEN:<connection>`。
+- 模型用的是敏感连接，又带有列表达式，非管理员保存不了，会提示“这个模型用到了自定义 SQL（SQL 视图、计算列或脚本），需要对它的数据源有自定义 SQL 权限。”
 
-敏感连接有三种：在 Datafor 内部运行的引擎（DuckDB、上传的文件数据集等）；JNDI 连接；连到 Datafor 资料库（repository）所在的数据库服务器，而且所用账号能访问资料库的连接。遇到这种情况，请管理员来加这一列，或者改用普通的数据库连接建模型。详见[数据连接：目标与自定义 SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)。
+敏感连接有三种：在 Datafor 内部运行的引擎（DuckDB 等）；JNDI 连接；连到 Datafor 资料库（repository）所在的数据库服务器，而且所用账号能访问资料库的连接。遇到这种情况，请管理员来加这一列，或者改用普通的数据库连接建模型。详见[数据连接：目标与自定义 SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)。
 
 ## 使用建议
 

@@ -1,5 +1,5 @@
 ---
-source: 48dca12a96
+source: a1e1ca53f1
 title: Resumen de las configuraciones
 description: Dónde está cada página de administración en Configuraciones, dentro de la consola.
 ---
@@ -42,4 +42,4 @@ Las páginas con formulario se guardan todas igual: Configuración del sistema, 
 
 En las páginas que se modifican con cuadros de diálogo o interruptores (Licencia, Tokens de inserción, Canales de entrega, Controladores de base de datos, Índices de conocimiento, Copia de seguridad y Multitenencia), cada cambio se guarda por separado. En **Comprobación de linaje** no hay nada que guardar.
 
-Algunos nombres cambiaron en la versión 10.00: *Marca blanca* es ahora **Marca**; *Índices* (Vector indexes), **Índices de conocimiento**; la página OLAP, **Motor de consultas**, y la de JDBC, **Controladores de base de datos**. LDAP, OAuth2, SAML2 y CAS son pestañas de **Inicio de sesión único**, y *Jobs* (Vector jobs) es la columna **Programación** de Índices de conocimiento.
+Algunos nombres cambiaron en la versión 10.00: *Marca blanca* es ahora **Marca**; *Índices* (Vector indexes), **Índices de conocimiento**; la página OLAP, **Motor de consultas**, y la de JDBC, **Controladores de base de datos**. LDAP, OAuth2, SAML2 y CAS son tarjetas de la página **Inicio de sesión único**, y *Jobs* (Vector jobs) es la columna **Programación** de Índices de conocimiento.

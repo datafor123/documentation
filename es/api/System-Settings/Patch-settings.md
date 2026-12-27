@@ -1,5 +1,5 @@
 ---
-source: b657de0120
+source: 04755a5bf3
 title: Modificar en parte la configuración del sistema
 description: Cambia los valores predeterminados de informes y modelado, con validación y protección frente a cambios simultáneos.
 ---
@@ -30,7 +30,7 @@ Claves y valores admitidos (todos los valores son cadenas):
 | `report-default-empty-text` | Hasta 100 caracteres. |
 | `measure-default-number-format` | `#,##0`, `#,##0.0`, `#,##0.00` |
 | `measure-default-percent-format` | `0%`, `0.0%`, `#,##0.00%` |
-| `model-default-cache-expire` | Número entero de segundos, 0 o mayor (0 = nunca). |
+| `model-default-cache-expire` | Número entero de segundos, 0 o mayor (0 = sin caché). |
 | `week-start-day` | `monday`, `sunday` |
 | `chart-default-max-rows` | Número entero de 100 a 200000. |
 | `auto-refresh-min-interval` | Número entero de segundos, de 1 a 86400. |

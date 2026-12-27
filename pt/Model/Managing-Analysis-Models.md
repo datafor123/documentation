@@ -1,5 +1,5 @@
 ---
-source: a51ca85087
+source: a8f0b2ad92
 title: Gerenciar modelos de análise
 description: Agrupe, carregue, baixe, copie, renomeie, aponte para outra fonte, compartilhe e exclua modelos de análise na lista Modelos, e veja a permissão que cada ação exige.
 ---

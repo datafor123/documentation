@@ -1,5 +1,5 @@
 ---
-source: 251c408cb1
+source: a2961bf8ee
 title: Combinado
 description: Combine columnas y líneas sobre las mismas categorías con dos ejes de valores, por ejemplo ventas y tasa de margen. Alineación y fusión de los ejes, apilamiento y etiquetas.
 ---
@@ -75,7 +75,7 @@ Escriba los límites en las unidades en que está guardada la medida. En una tas
 
 ## Zoom, información emergente y clics
 
-- **Deslizador de zoom › Zoom**, con **Dirección del zoom** en **Ambas**, **Solo horizontal** o **Solo vertical** (en los gráficos nuevos, **Solo horizontal**; en informes anteriores, **Ambas**). El deslizador horizontal aparece solo con un eje X continuo, de fecha o numérico: con un eje X de categorías, como Region, **Solo horizontal** no muestra nada; **Ambas** o **Solo vertical** añaden deslizadores para los ejes de valores.
+- **Deslizador de zoom › Zoom**, con **Dirección del zoom** en **Ambas**, **Solo horizontal** o **Solo vertical** (en los gráficos nuevos, **Solo horizontal**; en informes anteriores, **Ambas**). El deslizador horizontal aparece solo con un eje X continuo, es decir, de fecha u hora: con un eje X de categorías, como Region, **Solo horizontal** no muestra nada; **Ambas** o **Solo vertical** añaden deslizadores para los ejes de valores.
 - La información emergente aparece también en el espacio en blanco entre las columnas y por encima de ellas, para la categoría que está bajo el puntero. Las filas sin valor muestran “-” o el texto definido en **Valores vacíos como**, en la medida. **Estilo › Información emergente** tiene solo **Mostrar información emergente**.
 - El clic en un punto de una línea, o a menos de 8 px de él, aplica el filtro cruzado, profundiza, salta o abre el menú del punto de datos para ese punto. Con un filtro cruzado, también las líneas se atenúan y el punto seleccionado queda opaco.
 

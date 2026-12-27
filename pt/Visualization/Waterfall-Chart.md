@@ -1,5 +1,5 @@
 ---
-source: fef3fed5d6
+source: fcf94c2169
 title: Cascata
 description: Mostre como etapas com sinal formam um acumulado. Trata da ordem do campo, da barra de total, das cores, das linhas de conexão, da legenda, dos rótulos e da dica.
 ---

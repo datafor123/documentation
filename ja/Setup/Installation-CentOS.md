@@ -1,5 +1,5 @@
 ---
-source: 9db75c6d77
+source: 66f9d721b5
 title: インストールガイド（RHEL互換Linux）
 description: RHEL互換Linuxのバージョン8または9に、DataforとAIエージェントをインストール、起動、停止、アップデートする方法を説明します。
 ---

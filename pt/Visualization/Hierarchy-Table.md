@@ -1,5 +1,5 @@
 ---
-source: ea2dbc4c58
+source: 272fecabc0
 title: Tabela hierárquica
 description: Mostre medidas de uma hierarquia de níveis, como categoria → subcategoria → produto, em linhas que quem lê expande e recolhe.
 ---
@@ -24,7 +24,7 @@ O cabeçalho da coluna da árvore lista os níveis, por exemplo *Category L1 / C
 
 As tabelas hierárquicas usam os mesmos [Estilos de tabela](/documentation/Visualization/Table-Styles/) e as mesmas configurações de **Grade**, **Cabeçalho** e **Total geral** da Tabela. **Ajustar colunas à largura** vem ativado nas tabelas hierárquicas novas. A maioria das mudanças de estilo mantém abertos os nós expandidos; as que refazem a consulta, como ativar **Total geral**, recolhem a árvore.
 
-Não existem na Tabela hierárquica: **Cor da fonte**, **Cor de fundo**, **Barras de dados**, **Ícones** e **Valores vazios como** nas medidas, **Congelar colunas**, **Números de linha** e **Largura da coluna**. Se você precisa deles, use uma [Tabela](/documentation/Visualization/Table/) ou uma [Tabela dinâmica](/documentation/Visualization/Pivot-Table/).
+Não existem na Tabela hierárquica: **Cor da fonte**, **Cor de fundo**, **Barras de dados**, **Ícones** e **Valores vazios como** nas medidas, **Congelar colunas**, **Números de linha** e **Largura padrão da coluna**. Se você precisa deles, use uma [Tabela](/documentation/Visualization/Table/) ou uma [Tabela dinâmica](/documentation/Visualization/Pivot-Table/).
 
 ## Exportar
 

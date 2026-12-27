@@ -1,5 +1,5 @@
 ---
-source: 7cb557d221
+source: 9d98d2b239
 title: Introducción a la API REST
 description: URL base, autenticación, formato de las respuestas y una primera llamada a la API REST de Datafor.
 ---
@@ -109,7 +109,7 @@ Los endpoints de Datafor responden con HTTP 200 e indican el resultado en el cue
 | `code` | Una cadena. `"200"` si todo va bien. En caso de error, normalmente `"400"` (parámetro no válido), `"401"` (sin sesión iniciada o sin autorización), `"403"` (sin permiso), `"404"` (no encontrado), `"409"` (conflicto, por ejemplo un nombre que ya existe), `"500"` (error del servidor) o `"503"` (falta una configuración necesaria). Algunos endpoints usan códigos propios, que se enumeran en su página. |
 | `msg` | Texto del error, en inglés. |
 | `data` | El resultado. Su estructura depende del endpoint. |
-| `type` | En caso de error: `"1"` si es un error, `"2"` si es una advertencia y la operación se realizó de todos modos. |
+| `type` | `"1"` si la llamada falló; `"2"` si se realizó, pero con una advertencia, que va en `msg`. |
 
 No todos los endpoints envuelven así el resultado. Algunos devuelven `success` y sus campos en el primer nivel, un array JSON sin más o un archivo. En cada página se muestra la respuesta real.
 

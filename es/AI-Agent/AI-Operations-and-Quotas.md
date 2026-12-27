@@ -1,5 +1,5 @@
 ---
-source: f0990fa949
+source: cf5a3efe0a
 title: Uso y cuotas de la IA
 description: Consulte el uso del agente de IA, fije si lo necesita una cuota diaria de preguntas por usuario y decida cuánto tiempo se conservan las preguntas, los diagnósticos y los borradores de informe.
 ---
@@ -89,4 +89,4 @@ Junto a cada valor se ve de dónde sale: **Definido aquí**, **Desde .env** (las
 - Una ejecución que una conversación todavía usa para las preguntas de seguimiento se conserva hasta que deja de hacer falta.
 - El registro de auditoría no se ve afectado; tiene su propia retención en **Configuraciones › Operaciones › Registro de auditoría**.
 - Una conversación del **Historial** cuyas ejecuciones se hayan eliminado puede dejar de mostrar las respuestas.
-- La limpieza tiene su propio proceso dentro del agente de IA, que ahora ejecuta seis procesos; con la eliminación desactivada, ese proceso queda inactivo.
+- La limpieza tiene su propio proceso dentro del agente de IA, que con los dos procesos de análisis predeterminados ejecuta seis en total; con la eliminación desactivada, ese proceso queda inactivo.

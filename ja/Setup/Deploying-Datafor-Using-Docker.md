@@ -1,5 +1,5 @@
 ---
-source: 7d99c29b46
+source: 4dc7fb8b04
 title: Dockerを使ったDataforのデプロイ
 description: datafor123/datafor-eeイメージと永続ボリュームでDataforを実行し、必要なポートだけを公開して、コンテナを安全に停止、更新、バックアップする方法を説明します。
 ---

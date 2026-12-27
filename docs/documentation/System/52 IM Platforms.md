@@ -141,7 +141,7 @@ The app is ready when the editor shows *The app package is in your organization'
 ### Direct messages and channels
 
 - **Slack and Teams.** Saving a new app also creates its direct-message delivery channel (**Slack direct message** or **Teams direct message**), so people can choose it under **How I receive** right away. **Let users choose channels** (on by default) lets everyone who can create subscriptions and alerts pick the app's public channels in **Post to channels**; when off, only administrators can. Private channels are always for administrators only, and a private Slack channel must invite the bot first. **Destinations** in the editor lists the channels that subscriptions and alerts send to, who uses them and the last delivery; to stop sending to a channel, disable or edit those subscriptions and alerts.
-- **WeCom, DingTalk and Feishu.** Create a delivery channel of type **WeCom app message**, **DingTalk app message** or **Feishu app message** and choose the app, see [Setting Up Delivery](/documentation/Subscriptions-and-Alerts/Delivery-Channels/#direct-message-channels).
+- **WeCom, DingTalk and Feishu.** Create a delivery channel of type **WeCom app message**, **DingTalk app message** or **Feishu app message** and choose the app, see [Delivery Channels](/documentation/Subscriptions-and-Alerts/Delivery-Channels/#direct-message-channels).
 
 ## Addresses to enter in the platform
 

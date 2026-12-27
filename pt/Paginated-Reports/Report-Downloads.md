@@ -1,5 +1,5 @@
 ---
-source: c655acc06f
+source: 5ba2641ae5
 title: Downloads de relatórios
 description: As exportações e impressões de relatórios paginados são executadas como tarefas em segundo plano. Veja onde ficam os arquivos, quais são os limites por usuário e por tarefa e o que significam as mensagens de falha.
 ---
@@ -52,7 +52,7 @@ Os conjuntos de modelo são calculados pelo mesmo mecanismo de análise dos pain
 | *Os dados excedem o limite de exportação. Use parâmetros para restringir o intervalo.* | Um conjunto SQL devolveu mais linhas do que `export-max-rows`. | Acrescente parâmetros, restrinja os que já existem ou divida o relatório. |
 | *Os dados do modelo excedem o limite de exportação…* | Um conjunto de modelo devolveu mais linhas do que `model-export-max-rows`. | Restrinja o intervalo; para listagens de detalhes, use um conjunto SQL. |
 | *Seções demais para exportar.* | O relatório teria mais seções do que `list-max-sections`. | Restrinja-o com parâmetros ou deixe que uma [assinatura](/documentation/Paginated-Reports/Subscriptions/) gere um arquivo por valor de parâmetro. |
-| *O resultado da consulta excede o limite do mecanismo de análise.* | O mecanismo de análise recusou a consulta (mais de 500.000 linhas de resultado). | O mesmo que acima. |
+| *O resultado da consulta excede o limite do mecanismo de análise.* | O mecanismo de análise recusou a consulta (mais de 500.000 linhas de resultado). | Restrinja o intervalo ou use um conjunto de dados SQL. |
 | *A consulta excedeu o tempo limite.* | O banco de dados ou o mecanismo de análise não respondeu dentro do tempo limite da consulta. | Restrinja o intervalo ou peça a um administrador que aumente `query-timeout-seconds`. |
 | *A tarefa excedeu o tempo máximo e foi interrompida.* | A tarefa passou de `task-timeout-minutes`. | Restrinja o intervalo ou escolha uma exportação de dados, mais rápida que o PDF. |
 | *Você já tem várias tarefas na fila ou em execução.* | Você chegou a `task-max-queued-per-user`. | Espere uma tarefa terminar ou cancele uma. |

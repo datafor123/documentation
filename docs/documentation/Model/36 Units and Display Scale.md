@@ -136,7 +136,7 @@ Leave **Display scale** at **None** for percentages. Percentage number formats a
 
 Standard units are stored as common codes and their labels follow the user's interface language. A different label does not mean the unit or the data has changed. Custom units remain as typed.
 
-Available scale choices also depend on language. Some interfaces offer **10k** or **100M** in addition to thousands, millions, and billions. English reports do not apply those two fixed model defaults; existing report formatting and chart-axis behavior remain in control.
+Available scale choices also depend on language. Chinese and Japanese interfaces also offer ten thousand (**万**) and hundred million (**亿**, in Japanese **億**), in addition to thousands, millions, and billions. English reports do not apply those two fixed model defaults; existing report formatting and chart-axis behavior remain in control.
 
 For reports used across languages, prefer **K**, **M**, or **B**, and review the result in the intended viewing language. Avoid putting an abbreviation such as “million dollars” into a new unit definition when you can select **USD** and **M** separately.
 

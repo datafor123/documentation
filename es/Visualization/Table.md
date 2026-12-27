@@ -1,5 +1,5 @@
 ---
-source: bc4f9966ae
+source: b332d0db8a
 title: Tabla
 description: Cree una tabla con dimensiones y medidas, configure las columnas, los totales y el diseño, destaque valores con colores, barras de datos e iconos, y haga que una tabla larga se desplace sola en una pantalla de pared.
 ---

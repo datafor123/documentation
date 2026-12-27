@@ -1,5 +1,5 @@
 ---
-source: 4d5cc6d836
+source: e9e374b468
 title: 接続のACLの変更
 description: データ接続を使用、編集、削除、管理できるユーザーの設定を取得、または置き換えます。
 ---
@@ -55,14 +55,17 @@ curl -u admin:password -X PUT \
 { "Sales DW": "200", "Finance": "500" }
 ```
 
+このレスポンスでは、呼び出し元のユーザーにフルコントロールがない接続も`"500"`になります。
+
 ## エラー
 
-HTTPステータスは200です。失敗したときのレスポンスには`responseCode`（数値）が入り、`success: true`は入りません。
+HTTPステータスは200です。失敗したときのレスポンスは`success: false`で、ボディが無効な場合を除き、`responseCode`（数値）も入ります。
 
 | レスポンス | 発生する条件 |
 | --- | --- |
 | `{"success": false, "msg": "invalid format"}` | ボディが有効なACLではない。 |
 | `{"responseCode": 410}` | 接続が存在しない。 |
-| `{"responseCode": 500}` | 呼び出し元のユーザーにフルコントロールがない、または変更に失敗した。 |
+| `{"responseCode": 403}` | 呼び出し元のユーザーにフルコントロールがない。 |
+| `{"responseCode": 500}` | 変更に失敗した。 |
 
 関連ページ：[アクセス制御リスト](/documentation/System/Access-Control-List/)、[データ接続：接続先とカスタムSQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)

@@ -1,5 +1,5 @@
 ---
-source: 07bd0fce47
+source: 9d31e9804d
 title: Acciones al hacer clic y visibilidad
 description: Haga que imágenes, iconos, formas y botones respondan a un clic, y muestre u oculte componentes según un parámetro, el usuario o el rol.
 ---
@@ -8,7 +8,7 @@ description: Haga que imágenes, iconos, formas y botones respondan a un clic, y
 
 ## Acciones al hacer clic
 
-Imagen, Icono y Forma tienen **Acciones › Acción al hacer clic › Al hacer clic**; Texto y Texto enriquecido, no. El Botón de acción tiene las mismas acciones, con los mismos nombres, en **Acciones › Acción › Acción al hacer clic**.
+Imagen, Icono y Forma tienen **Acciones › Acción al hacer clic › Al hacer clic**; Texto y Texto enriquecido, no. El Botón de acción tiene las mismas acciones, con los mismos nombres, en **Acciones › Acción al hacer clic › Al hacer clic**.
 
 | Acción | Qué hace | Ajustes |
 | --- | --- | --- |

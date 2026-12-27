@@ -1,5 +1,5 @@
 ---
-source: 60411574b4
+source: 2ba45dac14
 title: Implantar o Datafor atrás do Nginx
 ---
 
@@ -105,7 +105,7 @@ server {
 ```
 
 ::: tip Implantação só com HTTP
-Se ainda não for possível usar HTTPS, mantenha um único bloco `server { listen 80; ... }` com os mesmos cabeçalhos, buffers e os dois blocos `location`. Depois você inclui o HTTPS sem mudar o resto do arquivo.
+Se ainda não for possível usar HTTPS, mantenha um único bloco `server { listen 80; ... }` com os mesmos cabeçalhos, buffers e blocos `location`. Depois você inclui o HTTPS sem mudar o resto do arquivo.
 :::
 
 ### O que fazem as configurações importantes

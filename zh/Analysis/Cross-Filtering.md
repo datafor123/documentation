@@ -1,5 +1,5 @@
 ---
-source: 5ff1439b71
+source: fdf3dd8ec5
 title: 联动筛选
 description: 单击柱子、扇区或行来筛选联动组件，按住 Ctrl 组合多个选择，并查看和清除联动条件。
 ---

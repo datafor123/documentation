@@ -1,5 +1,5 @@
 ---
-source: 14375cfd55
+source: 303071e2d0
 title: 查询编辑器
 description: 不写 SQL 也能把源表整理成模型需要的样子：删列、改类型、筛选、合并、分组、加列。也可以查看或手写 SQL，改完应用回模型，原有的关联和度量都还在。
 ---
@@ -215,7 +215,7 @@ SampleData 连接里的 `ORDERFACT` 表，一行是一条订单明细，共 16 �
 
 敏感连接有三种：在 Datafor 内部运行的引擎（DuckDB 等）；JNDI 连接；连到 Datafor 资料库（repository）所在的数据库服务器，而且所用账号能访问资料库的连接。
 
-SQL 里调用了禁用的服务器端函数，例如 `dblink`、`pg_read_file`、`load_file`、`sleep`、`xp_cmdshell`，Datafor 会拒绝执行。敏感连接上的模型只要包含这样做出来的表，非管理员就保存不了，报错 `SQL_FRAGMENT_FORBIDDEN:<connection>`。详见[数据连接：目标与自定义 SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)。
+SQL 里调用了禁用的服务器端函数，例如 `dblink`、`pg_read_file`、`load_file`、`sleep`、`xp_cmdshell`，Datafor 会拒绝执行。敏感连接上的模型只要包含用查询编辑器做出来的表，非管理员就保存不了，会提示“这个模型用到了自定义 SQL（SQL 视图、计算列或脚本），需要对它的数据源有自定义 SQL 权限。”详见[数据连接：目标与自定义 SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)。
 
 ## 早期版本的 SQL 视图
 

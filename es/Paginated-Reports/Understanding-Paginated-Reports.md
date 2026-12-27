@@ -1,5 +1,5 @@
 ---
-source: 59c5139798
+source: fc55ceaa29
 title: Qué son los informes paginados
 description: Qué es un informe paginado, en qué se diferencia de un panel, cómo se compone de conjuntos de datos, parámetros y bandas de página, y en qué formatos se obtiene.
 ---
@@ -23,7 +23,7 @@ Use un panel para explorar las cifras en pantalla, y un informe paginado cuando 
 | **Datos** | Modelos de análisis | Modelos de análisis, o SQL propio sobre una conexión |
 | **Filtros** | Componentes de filtro, filtro cruzado, exploración por niveles | Parámetros que se fijan antes de generar el informe |
 | **Salida** | Pantalla; PDF de la página; Excel o CSV de un componente | Páginas del visor; PDF, Excel, Word; Excel plano y CSV; impresión |
-| **Envío** | Enlaces compartidos, incrustación | También envío programado por correo y a carpetas del repositorio, con una copia por destinatario o por valor de parámetro |
+| **Envío** | Enlaces compartidos, incrustación | También envío programado a personas, roles y canales, con una copia por destinatario o por valor de parámetro |
 | **Indicado para** | Análisis interactivo, seguimiento | Documentos, listados largos, estados, envíos por lotes |
 
 El panel y el informe paginado se complementan mediante la perforación, es decir, abrir otro informe desde un dato: el panel muestra la tendencia, y un clic en una región o un mes abre su estado detallado. Consulte [Perforación e incrustación](/documentation/Paginated-Reports/Drill-Through-and-Embedding/).

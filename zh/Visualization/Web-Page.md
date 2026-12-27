@@ -1,5 +1,5 @@
 ---
-source: 9d46e70df7
+source: 37f71c3dc1
 title: 网页
 description: 按网址把网页嵌入报表，在地址里带上参数和筛选值，并设置定时刷新、滚动条和点击方式。
 ---

@@ -1,5 +1,5 @@
 ---
-source: bf28496ee0
+source: 7cad073c9b
 title: Bullet
 description: Compare en poco espacio los valores reales con un objetivo y con rangos de valoración. Medidas y porcentajes para los umbrales, comportamiento de la escala y colores.
 ---

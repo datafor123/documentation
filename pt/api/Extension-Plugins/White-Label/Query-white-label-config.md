@@ -1,5 +1,5 @@
 ---
-source: 7594b9635d
+source: 7ea3e6ae30
 title: Consultar a configuração da identidade visual
 description: Consulta as configurações atuais de identidade visual da página de login e do console.
 ---
@@ -48,15 +48,16 @@ curl -X POST "http://localhost:28080/datafor/plugin/datafor/api/core/wl/query"
 }
 ```
 
-A resposta acima está resumida. As chaves seguem as seções do editor de identidade visual:
+A resposta acima está resumida. As chaves correspondem a estas configurações do editor de identidade visual:
 
-| Início da chave | Seção |
+| Chaves | Configuração |
 | --- | --- |
-| `whiteLabelEnabled` | A chave principal, **Ativado / Desativado**. Com `false`, valem os padrões do produto. |
+| `whiteLabelEnabled` | **Usar marca personalizada**. Com `false`, valem os padrões do produto. |
+| `productName`, `consolePrimaryColor`, `otherFontFamily`, `homePageTitle` | **Nome do produto**, **Cor da marca**, **Fonte da interface** e **Título do navegador**. |
 | `login...`, `allowRegister`, `allowGoogleLogin` | Página de login: tamanho do logotipo, mensagem de boas-vindas, fundo, cartão, campos de entrada, botões, botão do Google, visibilidade de **Lembrar de mim**, **Cadastro**, **Esqueci a senha** e da área de SSO, e o rodapé legal. |
-| `console...` | Console: nome do software, barra superior, barra lateral, campo de busca, menu de ajuda. |
-| `homePageTitle`, `cards` | Título da página inicial e os cartões de relatório mostrados nela. |
-| `otherFontFamily` | Fonte padrão. |
+| `console...` | Título e subtítulo da página inicial (`consoleSoftwareName...`), barra superior, barra lateral, campo de busca e **Mostrar menu de ajuda**. |
+| `docUrl`, `supportEmail`, `aboutShowVersion` | **Endereço da documentação**, **E-mail de suporte** e **Mostrar a versão em Sobre**. |
+| `cards` | Cartões de relatório da página inicial salvos em uma versão anterior. |
 | `wl_*.png`, `wl_favicon.ico`, `loginBgImage.png` | URLs das imagens; para obtê-las, use [Baixar uma imagem da identidade visual](/api/Extension%20Plugins/White%20Label/Get%20a%20branding%20image/). |
 
 Veja também: [Identidade visual (white label)](/documentation/Console/Branding/), [Salvar a configuração da identidade visual](/api/Extension%20Plugins/White%20Label/Save%20white%20label%20config/)

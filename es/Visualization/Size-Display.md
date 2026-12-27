@@ -1,5 +1,5 @@
 ---
-source: b9b2fdffc7
+source: 87e2136f7c
 title: Configuración de la página
 description: Defina el tema, el tamaño de la página, el modo de visualización, la fuente predeterminada, el esquema de colores, la información emergente, el mensaje sin datos, los filtros de página, el límite de filas, las interacciones y la actualización automática de los datos.
 ---

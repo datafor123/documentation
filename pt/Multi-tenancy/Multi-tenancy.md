@@ -1,5 +1,5 @@
 ---
-source: c2fc8040a2
+source: 36aebf8f6a
 title: Multilocação
 description: Para o administrador da plataforma. Crie locatários com a senha do administrador, os limites de licenças e de usuários de IA e a data de término, permita que um locatário guarde os dados de arquivos no próprio PostgreSQL, redefina a senha do administrador de um locatário, repare permissões, desative e exclua locatários e saiba o que o administrador de um locatário pode ou não mudar.
 ---
@@ -90,7 +90,7 @@ Dentro do locatário, o limite de usuários de IA é verificado sempre que um ad
 
 ### Data de término
 
-**Alterar data de expiração** oferece **Definir data de término** ou **Sem data própria (segue a licença da plataforma)**; remover uma data pede confirmação antes. Passada a data de término, os usuários do locatário não podem mais ver nem analisar dados: a verificação de licença do locatário falha com *A licença expirou* a partir do dia seguinte à data (um dia de tolerância, por causa dos fusos horários). Para restabelecer o acesso, defina uma data posterior.
+**Alterar data de expiração** oferece **Definir data de término** ou **Sem data própria (segue a licença da plataforma)**; remover uma data pede confirmação antes. O locatário pode ser usado até a data de término, inclusive. A partir do dia seguinte, seus usuários não podem mais ver nem analisar dados: a verificação de licença do locatário falha com *A licença expirou*. Para restabelecer o acesso, defina uma data posterior.
 
 ### Senha do administrador
 
@@ -113,7 +113,7 @@ As linhas dos [conjuntos de dados de arquivo](/documentation/Datasource/File-Dat
 
 Desativar a chave de um locatário que usa o próprio banco abre a pergunta *Deixar de permitir que este locatário use o próprio banco de dados?*. Depois de **Desativar**, os novos conjuntos de dados de arquivo do locatário voltam a ser guardados no banco de dados integrado. Os que já estão no banco do locatário continuam lá e funcionando, e o administrador do locatário ainda pode mudar a conta e a senha desse banco.
 
-**No locatário.** O administrador do locatário abre **Configurações › Configuração do sistema**. A seção **Dados de arquivos** tem a linha **Armazenamento dos dados de arquivos** (*Os novos conjuntos de dados de arquivos são guardados aqui.*), com o local atual, que é **Banco de dados integrado do Datafor** ou o banco e a conta do locatário, e **Alterar**.
+**No locatário.** O administrador do locatário abre **Configurações › Geral › Configuração do sistema**. A seção **Dados de arquivos** tem a linha **Armazenamento dos dados de arquivos** (*Os novos conjuntos de dados de arquivos são guardados aqui.*), com o local atual, que é **Banco de dados integrado do Datafor** ou o banco e a conta do locatário, e **Alterar**.
 
 1. Clique em **Alterar**, escolha **Nosso próprio PostgreSQL** e informe **Host**, **Porta** (5432 por padrão), **Banco de dados**, **Usuário** e **Senha**. Acrescente **Parâmetros de conexão** JDBC, como `sslmode`, com **Adicionar parâmetro**.
 2. Clique em **Salvar**. O Datafor testa antes o banco: cria um esquema temporário, cria nele uma tabela, grava, lê, adiciona uma coluna e, no fim, apaga tudo o que criou. Por isso, a conta precisa ter o direito de criar esquemas nesse banco. Se uma etapa falha, nada é salvo, e a janela diz qual foi, por exemplo *Não salvo: a etapa “Criar esquema” falhou*, com a mensagem do banco abaixo. As etapas são **Conectar ao banco de dados**, **Identificar o banco de dados (somente PostgreSQL)**, **Criar esquema**, **Criar tabela**, **Gravar**, **Ler**, **Adicionar coluna** e **Remover o esquema temporário**. O banco em que está o repositório do Datafor é recusado: *O repositório do Datafor não pode ser usado. Use um banco e uma conta próprios.*

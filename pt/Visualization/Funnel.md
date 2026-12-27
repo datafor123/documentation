@@ -1,5 +1,5 @@
 ---
-source: ac6565beaf
+source: 9b1b5b269f
 title: Funil
 description: Mostre volumes e conversão nas etapas ordenadas de um processo. Trata da ordem das etapas, da disposição, dos percentuais e do conteúdo dos rótulos.
 ---

@@ -74,7 +74,7 @@ In **Style › Comparison color**:
 | Setting | Effect |
 | --- | --- |
 | **Layout › Layout** | **Default**, **Right** (comparisons beside the main value) or **Bottom** (comparisons side by side below it). In **Right** and **Bottom**, a comparison name that does not fit wraps to the next line; numbers stay on one line. |
-| **Data colors › Color** | Color rules for the main value, including a value of 0. The rules have no value/percent switch because the card has a single value. See [Conditional colors](/documentation/Visualization/Conditional-Colors/). |
+| **Data colors › Main value** | Color rules for the main value, including a value of 0. The rules have no value/percent switch because the card has a single value. See [Conditional colors](/documentation/Visualization/Conditional-Colors/). |
 | **Empty data › Blank value as** | Text shown when the main value is blank, such as — or 0, also when the query returns no rows. The card is then drawn with this text and blank comparisons instead of the empty-data message. Leave it empty to show the message. It is the same setting as **Empty values as** in the measure's field menu. |
 
 The other **Empty data** options are described in [Empty data and errors](/documentation/Visualization/Empty-Data-and-Errors/).

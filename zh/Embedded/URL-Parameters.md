@@ -1,5 +1,5 @@
 ---
-source: 54e41f424a
+source: bf1591e771
 title: 通过 URL 传递参数
 description: 在报表的打开地址或嵌入地址后面加上参数值，让报表一打开就按指定的条件显示数据。
 ---

@@ -44,7 +44,7 @@ All in the **Style** tab.
 | **Data labels › Show**, **Font** | Shows each point's Marker name. Labels are placed where they cover no other bubble and stay inside the plot. | Off |
 | **Bubble › Size type** | How the Size measure maps to bubble size: **Linear**, **Square** or **Logarithmic**. | Linear |
 | **Bubble › Size** | Overall bubble scale, 2–90%. | 10% |
-| **Bubble › Show bubble dimension** | Note in the top-right corner naming the Size measure, for example *Bubble size: Orders*. | On |
+| **Bubble › Bubble size legend** | Note in the top-right corner naming the Size measure, for example *Bubble size: Orders*. | On |
 | **X axis**, **Y axis** | Labels, names and bounds of the two value axes. The automatic range follows the data and does not have to include 0. | — |
 | **Gridlines** | X and Y gridlines and their style. | On |
 | **Zoom slider › Zoom** | Zoom into a dense area. | Off |

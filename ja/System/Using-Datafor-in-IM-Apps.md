@@ -1,5 +1,5 @@
 ---
-source: 9ec331aeaf
+source: 7c8dcb14a8
 title: IMアプリでのDataforの利用
 description: WeCom、DingTalk、FeishuからDataforを開く方法、IMアカウントの紐付け、チャットでのAIエージェントへの質問、コマンドによる購読とアラートの管理、紐付けたアカウントの確認を説明します。
 ---

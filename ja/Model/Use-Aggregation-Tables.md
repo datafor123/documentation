@@ -1,5 +1,5 @@
 ---
-source: 5d80ac2d21
+source: e924c5a821
 title: 集計テーブルの利用
 ---
 
@@ -149,7 +149,7 @@ Dataforは物理テーブルを更新しません。明細データが変わっ�
 - レポートの絞り込みに、集計の粒度に含まれない列を使っていない。
 - マッピングを変更したあとに、モデルを保存した。
 
-マッピングに問題がなければ、`mondrian.rolap.aggregates.Use`と`mondrian.rolap.aggregates.Read`がどちらも`true`で、設定後にサーバーを再起動したかどうかを、管理者に確認してもらってください（[始める前に](#enable-aggregation-tables-on-the-server)を参照）。
+マッピングに問題がなければ、`mondrian.rolap.aggregates.Use`と`mondrian.rolap.aggregates.Read`がどちらも`true`で、設定後にモデルのキャッシュを消去したか、サーバーを再起動したかを、管理者に確認してもらってください（[サーバーで集計テーブルを有効にする](#enable-aggregation-tables-on-the-server)を参照）。
 
 ### 集計の結果が明細の結果と違う
 

@@ -31,7 +31,7 @@ The **Stage order** dialog lists the stages in their current order. **Not in cur
 
 ## Choose arrangement before interpreting percentages
 
-Under **Style › Plot area › Arrangement**:
+Under **Style › Funnel shape › Arrangement**:
 
 | Arrangement | Result |
 | --- | --- |
@@ -49,7 +49,7 @@ This settings example ranks regional sales and uses **No percentages**. Regions 
 
 ## Configure stage percentages
 
-**Style › Plot area › Stage percentages** controls whether ratios are calculated:
+**Style › Funnel shape › Stage percentages** controls whether ratios are calculated:
 
 | Option | Effect |
 | --- | --- |

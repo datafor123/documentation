@@ -1,5 +1,5 @@
 ---
-source: 3bdf37070a
+source: 2e11afaa05
 title: Sunburst
 description: Muestre en anillos concéntricos las proporciones de varios niveles de una jerarquía. Campos, área de trazado, color según el nivel superior y etiquetas.
 ---

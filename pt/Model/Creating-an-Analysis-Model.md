@@ -1,5 +1,5 @@
 ---
-source: f2095c985d
+source: fabc81256f
 title: Criar um modelo de análise
 description: Crie um modelo de análise passo a passo, da escolha da fonte de dados e das tabelas até os relacionamentos, o modelo semântico e o salvamento.
 ---
@@ -53,12 +53,14 @@ Na árvore **Modelo de análise** e no painel **Atributos**:
 
 ## 5. Revisar e salvar
 
-Se a barra na parte de baixo da tela do modelo estiver visível, abra a aba **Diagnóstico do modelo** e revise os resultados antes de salvar. A barra tem as abas **Diagnóstico do modelo** e **Vinculações de métricas** e fica oculta quando o modelo não tem problemas de diagnóstico, nem medidas vinculadas, nem medidas visíveis sem vinculação.
+Se a barra na parte de baixo da tela do modelo estiver visível, abra a aba **Diagnóstico do modelo** e revise os resultados antes de salvar. A barra tem as abas **Diagnóstico do modelo** e **Vinculações de métricas** e também **Questionário de negócio**, se você tem **Editar** no modelo e acesso à IA. Sem o questionário, a barra fica oculta quando o modelo não tem problemas de diagnóstico, nem medidas vinculadas, nem medidas visíveis sem vinculação.
 
 - Avisos e dicas não impedem o salvamento.
 - Com erros, você precisa escolher entre voltar ao modelo e continuar salvando.
 - Depois do diagnóstico no navegador, o servidor também verifica o modelo.
 - Um modelo sem tabelas não pode ser salvo.
+
+Continuar apesar de um erro de diagnóstico pode salvar um modelo incompleto ou inconsistente. Sempre que possível, resolva os erros de estrutura e de referência.
 
 Clique em **Salvar**. Na primeira vez, informe o **Nome do modelo de análise**. O nome digitado também preenche o **ID do modelo de análise**, e a caixa de diálogo avisa: “ID do modelo de análise: … Este ID não pode ser alterado posteriormente”. Para usar outro ID, clique em **Modificar** nesse aviso. O ID precisa ser único; **Salvar** fica indisponível enquanto o ID estiver vazio, em verificação ou já em uso.
 
@@ -76,8 +78,6 @@ Depois do primeiro salvamento, o botão de engrenagem na barra de ferramentas ab
 | --- | --- |
 | **Aplicar segurança de dados** | Aplica às consultas deste modelo a segurança configurada na fonte de dados (políticas de linha e de objeto). Vem ativada. Veja [Segurança de dados](/documentation/Datasource/Data-Security/). |
 | **Expiração do cache** | Por quanto tempo, em segundos, os resultados das consultas deste modelo ficam em cache. Os modelos novos começam com o valor de **Configurações › Geral › Configuração do sistema › Expiração de cache padrão dos modelos**; `0` desliga o cache, e toda consulta vai ao banco de dados. |
-
-Continuar apesar de um erro de diagnóstico pode salvar um modelo incompleto ou inconsistente. Sempre que possível, resolva os erros de estrutura e de referência.
 
 ## Veja também
 

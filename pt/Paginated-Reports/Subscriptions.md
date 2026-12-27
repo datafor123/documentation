@@ -1,5 +1,5 @@
 ---
-source: 1d50d4ef16
+source: b275d3867f
 title: Assinaturas de relatórios paginados
 description: Gere um relatório paginado por agendamento ou sob demanda e envie-o a pessoas, funções e canais, com uma cópia para todos, uma por valor de parâmetro ou parâmetros diferentes para cada pessoa.
 ---
@@ -73,7 +73,7 @@ A tabela aceita até 1.000 linhas; acima disso, só as primeiras 1.000 são proc
 
   Uma coluna `subject` é ignorada: o assunto vem do modelo de mensagem.
 
-  Depois da importação, o editor lista o que não pôde usar, pela linha da tabela: colunas que não reconheceu (*Estas colunas não foram reconhecidas e foram ignoradas: …*), linhas sem destinatário (ignoradas ao salvar), valores que o parâmetro não permite e linhas idênticas a uma anterior. Corrija na tabela ou no arquivo e importe de novo.
+  Depois da importação, o editor lista o que não pôde usar, pelo número da linha: colunas que não reconheceu (*Estas colunas não foram reconhecidas e foram ignoradas: …*), linhas sem destinatário (ignoradas ao salvar), valores que o parâmetro não permite e linhas idênticas a uma anterior. Corrija na tabela ou no arquivo e importe de novo.
 
   Ele também avisa quando um nome de coluna se repete (*A coluna … aparece mais de uma vez; só a última foi lida*) e quando há células sem nome de coluna acima (*Linha …: algumas células não têm nome de coluna … e não foram lidas*); remova as colunas a mais ou acrescente os nomes. Aspas que não se fecham (*A aspa da linha … não foi fechada*) ou um arquivo que não é xlsx nem CSV em UTF-8 (*Não é possível ler esta lista*) fazem com que nada seja carregado. Os números de linha dessas mensagens são os do arquivo.
 

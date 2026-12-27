@@ -39,7 +39,7 @@ In the packaged installation, where the AI Agent runs on the Datafor server, bot
 
 1. Click **Save**. The button is enabled only after you change a value.
 2. Click **AI Agent** in the left navigation, directly below **Home**.
-3. Confirm that the **AI Agent** page loads and that its toolbar shows **New Chat**, **History**, **Connect AI**, **Common Questions**, **Ops**, and **LLM**. **Common Questions**, **Ops**, and **LLM** are shown to administrators only.
+3. Confirm that the **AI Agent** page loads and that its toolbar shows **New Chat**, **History**, **Common Questions**, **Ops**, and **LLM**. **Common Questions**, **Ops**, and **LLM** are shown to administrators only.
 
 Then:
 

@@ -52,15 +52,16 @@ curl -X POST "http://localhost:28080/datafor/plugin/datafor/api/core/wl/query"
 }
 ```
 
-The response is abridged. The keys follow the sections of the branding editor:
+The response is abridged. What the keys set in the branding editor:
 
-| Keys start with | Section |
+| Keys | Setting |
 | --- | --- |
-| `whiteLabelEnabled` | The main **Enabled / Disabled** switch. When `false`, the product defaults are used. |
+| `whiteLabelEnabled` | **Use custom branding**. When `false`, the product defaults are used. |
+| `productName`, `consolePrimaryColor`, `otherFontFamily`, `homePageTitle` | **Product name**, **Brand color**, **Interface font** and **Browser title**. |
 | `login...`, `allowRegister`, `allowGoogleLogin` | Login page: logo size, welcome message, background, card, inputs, buttons, Google button, visibility of **Remember me**, **Sign up**, **Forgot password** and the SSO area, and the legal footer. |
-| `console...` | Console: software name, top bar, sidebar, search box, help menu. |
-| `homePageTitle`, `cards` | Home page title and the report cards shown on Home. |
-| `otherFontFamily` | Default font. |
+| `console...` | Title and subtitle of Home (`consoleSoftwareName...`), top bar, sidebar, search box, **Show help menu**. |
+| `docUrl`, `supportEmail`, `aboutShowVersion` | **Documentation address**, **Support email** and **Show version in About**. |
+| `cards` | Report cards on Home that were saved in an earlier version. |
 | `wl_*.png`, `wl_favicon.ico`, `loginBgImage.png` | Image URLs; fetch the images with [Get a branding image](/api/Extension%20Plugins/White%20Label/Get%20a%20branding%20image/). |
 
 Related: [Branding](/documentation/Console/Branding/), [Save branding configuration](/api/Extension%20Plugins/White%20Label/Save%20white%20label%20config/)

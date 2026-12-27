@@ -1,5 +1,5 @@
 ---
-source: 27a1b61c9b
+source: 2a96462746
 title: Visão geral do modelo de análise
 description: O que um modelo de análise contém, quais são as áreas do modelador e em que ordem convém montar um modelo.
 ---
@@ -33,7 +33,7 @@ O modelo de análise é a camada semântica entre a fonte de dados e os relatór
 | **Tela do modelo** | Examinar as tabelas, organizar o modelo e criar ou editar relacionamentos. |
 | **Modelo de análise** | Gerenciar dimensões, atributos, hierarquias, medidas e medidas calculadas. |
 | **Atributos** | Editar as propriedades principais, a semântica de negócio, as configurações avançadas e a governança de métricas do objeto selecionado. |
-| Barra na parte de baixo da tela | Abas **Diagnóstico do modelo** e **Vinculações de métricas**: revisar os problemas encontrados e as vinculações a métricas corporativas. |
+| Barra na parte de baixo da tela | Abas **Diagnóstico do modelo** e **Vinculações de métricas**: revisar os problemas encontrados e as vinculações a métricas corporativas. Aba **Questionário de negócio**: responder às perguntas da IA sobre as convenções de negócio do modelo. |
 
 ## Ordem recomendada
 

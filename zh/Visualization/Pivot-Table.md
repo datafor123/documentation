@@ -1,5 +1,5 @@
 ---
-source: 3dd411b19f
+source: dd869002c0
 title: 透视表
 description: 按行字段和列字段交叉汇总度量，添加小计和总计，并设置表头、合并单元格和锁定列。
 ---

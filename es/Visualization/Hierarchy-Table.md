@@ -1,5 +1,5 @@
 ---
-source: ea2dbc4c58
+source: 272fecabc0
 title: Tabla jerárquica
 description: Muestre medidas por los niveles de una jerarquía, como categoría → subcategoría → producto, en filas que los lectores despliegan y contraen.
 ---
@@ -24,7 +24,7 @@ El encabezado de la columna del árbol enumera los niveles, por ejemplo *Categor
 
 La tabla jerárquica tiene los mismos [estilos de tabla](/documentation/Visualization/Table-Styles/) y los mismos ajustes de **Cuadrícula**, **Encabezado** y **Total general** que la Tabla. **Ajustar columnas al ancho** está activado en las tablas jerárquicas nuevas. Casi todos los cambios de estilo dejan desplegados los nodos que lo estaban; los que obligan a consultar de nuevo los datos, como activar **Total general**, contraen el árbol.
 
-No están disponibles en la tabla jerárquica: **Color de fuente**, **Color de fondo**, **Barras de datos**, **Iconos** y **Valores vacíos como** en las medidas, **Fijar columnas**, **Números de fila** y **Ancho de columna**. Si los necesita, use una [Tabla](/documentation/Visualization/Table/) o una [Tabla dinámica](/documentation/Visualization/Pivot-Table/).
+No están disponibles en la tabla jerárquica: **Color de fuente**, **Color de fondo**, **Barras de datos**, **Iconos** y **Valores vacíos como** en las medidas, **Fijar columnas**, **Números de fila** y **Ancho de columna predeterminado**. Si los necesita, use una [Tabla](/documentation/Visualization/Table/) o una [Tabla dinámica](/documentation/Visualization/Pivot-Table/).
 
 ## Exportar
 

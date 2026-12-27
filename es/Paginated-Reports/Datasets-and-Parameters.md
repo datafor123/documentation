@@ -1,5 +1,5 @@
 ---
-source: a3b6ec4c7f
+source: d569e67e6c
 title: Conjuntos de datos y parámetros
 description: "Conjuntos de datos de modelo y SQL, sintaxis #{} y ${} de los parámetros en SQL, cómo filtran los parámetros, de dónde salen sus valores, fechas relativas predeterminadas, listas de opciones, cascadas, parámetros ocultos y marcadores que se pueden poner en el texto."
 ---
@@ -60,10 +60,10 @@ Los parámetros se escriben igual que en las vistas SQL de un modelo:
 
 Si el SQL usa un parámetro que el informe todavía no tiene, aparece en **Parámetros** como *Usados en SQL, aún sin definir*; haga clic en él para crearlo.
 
-Al guardar se comprueban estas reglas:
+Al guardar se comprueban estas reglas. Si no se cumple alguna, el informe se guarda, pero no se puede abrir en el visor hasta que se corrija:
 
-- Un parámetro solo puede ocupar el lugar de un valor. Ninguna de las dos sintaxis reemplaza un nombre de tabla o de columna, y se rechaza un parámetro escrito justo después de `order by` o `group by`, o seguido de `asc`/`desc`.
-- `#{name}` entre comillas se rechaza.
+- Un parámetro solo puede ocupar el lugar de un valor. Ninguna de las dos sintaxis reemplaza un nombre de tabla o de columna, y no se admite un parámetro escrito justo después de `order by` o `group by`, o seguido de `asc`/`desc`.
+- `#{name}` entre comillas no se admite.
 - Todos los parámetros usados deben estar definidos en el informe; si un nombre difiere solo en mayúsculas o minúsculas, el mensaje indica la forma correcta.
 - La instrucción debe ser un único `select` de solo lectura: sin `select … into`, sin `for update` y, para quien no es administrador, sin funciones que lean o escriban archivos del servidor o que se ejecuten en otras bases de datos. Además, la consulta se ejecuta en una transacción de solo lectura que después se revierte.
 - Los parámetros dentro de comentarios no cuentan, y `[[ ]]` entre comillas o en un comentario es texto normal.
@@ -120,7 +120,7 @@ Un parámetro creado a partir de un campo filtra **todos** los conjuntos de dato
 | **Tipo** | **Texto**, **Número**, **Fecha**, **Fecha y hora** o **Sí/No**. Aparece cuando el tipo no se deduce del campo o del origen. Al cambiarlo, se borra el valor predeterminado que ya no encaje. |
 | **Selección múltiple** | Se pueden elegir varios valores. |
 | **Selección** | Para fechas: **Fecha única** o **Rango de fechas**, con inicio y fin. Un rango son dos parámetros, `<name>_from` y `<name>_to`, cada uno con su valor predeterminado (**Predeterminado · desde**, **Predeterminado · hasta**); en el SQL se usan por separado, cada uno con su nombre. |
-| **Valor predeterminado** | El valor que se usa cuando no se pasa ninguno. Debe ser del tipo del parámetro; si no, no se puede guardar. Las fechas admiten una fecha relativa (se explican más abajo) o una fija como `2026-01-31`; el texto admite `currentUser`; si hay opciones, se elige entre ellas. |
+| **Valor predeterminado** | El valor que se usa cuando no se pasa ninguno. Debe ser del tipo del parámetro; si no, el informe se guarda, pero no se puede abrir en el visor hasta que se corrija. Las fechas admiten una fecha relativa (se explican más abajo) o una fija como `2026-01-31`; el texto admite `currentUser`; si hay opciones, se elige entre ellas. |
 | **Obligatorio** | El informe no se genera hasta que el parámetro tiene un valor. Se comprueba en el visor y de nuevo en el servidor para vistas previas, exportaciones y suscripciones. |
 | **Ocultar en el panel de parámetros** | El parámetro no se muestra. Su valor viene de la URL (`p_name`), de una suscripción o del valor predeterminado, y no aparece en `{_filters}`. Un parámetro oculto y obligatorio sin valor predeterminado da una advertencia al validar. |
 | **Origen del valor** | De dónde salen las opciones; se explica más abajo. |
@@ -165,7 +165,8 @@ La semana empieza el lunes. En un parámetro de fecha y hora, `today` es el mome
 - **No pasar un valor y borrarlo no es lo mismo.** Un parámetro que no se pasa toma su valor predeterminado; uno que el lector borra queda vacío. Así, un parámetro con valor predeterminado se puede volver a poner en **Todos**. Las cadenas vacías, las listas vacías y los elementos vacíos de una lista cuentan como falta de valor.
 - Los parámetros **Sí/No** ofrecen **Todos / Sí / No**; los obligatorios, solo **Sí / No**.
 - Los de **selección múltiple con opciones** tienen **Seleccionar todo** y **Borrar**; después de buscar, **Seleccionar coincidencias (n)** selecciona lo encontrado. Vacíos muestran **Todos** y no filtran.
-- Los **rangos de fechas** ofrecen junto al calendario **Esta semana**, **Semana pasada**, **Este mes**, **Mes pasado** y lo mismo para el trimestre y el año. Se cargan 1000 opciones como máximo; cuando la lista está completa, indica *Solo se muestran los primeros 1000; puede escribir otros valores*, y no aparece **Seleccionar todo**.
+- Los **rangos de fechas** ofrecen junto al calendario **Esta semana**, **Semana pasada**, **Este mes**, **Mes pasado** y lo mismo para el trimestre y el año.
+- **Listas largas.** Se cargan 1000 opciones como máximo; cuando la lista está completa, indica *Solo se muestran los primeros 1000; puede escribir otros valores*, y no aparece **Seleccionar todo**.
 - **Cascada.** Las opciones de un parámetro solo dependen de los que están por encima en la lista. Cuando cambia un valor anterior, la lista se vuelve a cargar y se quitan los valores seleccionados que ya no se ofrecen; los demás permanecen.
 - **Valores no válidos.** Un valor de la URL que no es del tipo del parámetro se descarta con un mensaje. Uno que no figura entre las opciones se conserva con la marca *No está entre las opciones*. Si el inicio de un rango es posterior al fin, se intercambian.
 - En una URL, repita la clave para pasar varios valores de una lista: `p_region=East&p_region=North`.
@@ -183,7 +184,7 @@ Los bloques de texto y los textos del encabezado o del pie pueden mostrar valore
 | `{=Now()}` | La fecha y la hora en que se genera el informe, en la zona horaria del inquilino, `yyyy-MM-dd HH:mm`. |
 | `{=Format(Sum(amount), "#,##0.00")}` | Un valor con formato; también existen `If(cond, a, b)`, `Param("name")`, `Field("name")` y `User()`. |
 
-Un total sin nada más se muestra como `#,##0.##`, y un `Now()` sin nada más, como `yyyy-MM-dd HH:mm`; para otros formatos, use `Format()`. Una expresión que no se puede interpretar aparece al validar y se imprime tal como está escrita. Los nombres de campo se escriben como figuran en el conjunto de datos, sin corchetes ni comillas, también los que tienen espacios o caracteres no latinos: `{=Sum(Net Sales)}`, `Field(Store Name)`. Un nombre no puede contener paréntesis, comas ni comillas.
+Un total sin nada más se muestra como `#,##0.##`, y un `Now()` sin nada más, como `yyyy-MM-dd HH:mm`; para otros formatos, use `Format()`. Una expresión que no se puede interpretar aparece al validar y se imprime tal como está escrita. Los nombres de campo se escriben como figuran en el conjunto de datos, sin corchetes ni comillas, también los que tienen espacios o caracteres no latinos: `{=Sum(Net Sales)}`, `Field(Store Name)`. Un nombre no puede contener paréntesis, comas ni comillas dobles.
 
 Si una expresión falla al generar el informe, por ejemplo por una división por cero o un valor de tipo incorrecto, esa parte `{=…}` no imprime nada; el resto del texto y las demás expresiones se imprimen con normalidad. Antes de la 10.02, toda la línea mostraba un error como `LibFormulaErrorValue{…}`. Para imprimir otra cosa, compruebe el caso en la propia expresión: `{=If(Sum(sales_ly) > 0, Format(Sum(sales) / Sum(sales_ly) - 1, "+0.0%"), "n/a")}`.
 

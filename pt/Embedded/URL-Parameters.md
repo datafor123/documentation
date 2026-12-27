@@ -1,5 +1,5 @@
 ---
-source: 54e41f424a
+source: bf1591e771
 title: Passar parâmetros pela URL
 ---
 
@@ -38,7 +38,7 @@ Monte os nomes e valores com um construtor de URLs padrão ou com `encodeURIComp
 
 Evite valores que contenham um sinal de porcentagem literal (`%`). A versão atual decodifica o valor mais uma vez depois de ler a query string, e uma sequência com porcentagem que sobre pode fazer a inicialização falhar.
 
-Não ponha um operador de comparação na chave da URL. Configure no filtro operadores como **é maior ou igual a** e passe só o valor do parâmetro:
+Não ponha um operador de comparação na chave da URL. Configure no filtro operadores como **Maior ou igual** e passe só o valor do parâmetro:
 
 ```text
 ?Minimum%20Sales=1000

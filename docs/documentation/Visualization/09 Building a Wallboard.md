@@ -39,7 +39,7 @@ Tabs, some charts, tables, text and the Scroll list can move through their conte
 | [Text](/documentation/Visualization/Text/#scrolling-text) | **Scrolling text** | Off | Moves the text in a loop, for example a notice. |
 | | **Direction**, **Speed** | Left, Medium | **Left** for one line, **Up** for several lines that do not fit; **Slow**, **Medium** or **Fast**. |
 | [Scroll list](#scroll-list) | **Auto scroll** | On | Moves the list up and loops back to the top. |
-| | **Seconds per step** | 3 | At least 1. |
+| | **Interval (s)** | 3 | At least 1. |
 | | **Scroll by** | Row | **Row** moves one row at a time, **Page** a full screen. |
 
 Playback runs when the report is viewed, previewed or shown in TV mode. It does not run in the editor (use **Preview** to see it), in the mobile layout, or in exported images and subscriptions. It pauses, and carries on where it stopped, while:
@@ -60,7 +60,7 @@ The **Clock** shows the current date and time and updates every second. It needs
 | Setting | Default | Options |
 | --- | --- | --- |
 | **Format** | `23:04:05` | `23:04:05`, `2026-12-11 23:04:05`, the full date and time in the language of the user interface (for example *Friday, December 11, 2026 at 11:04 PM*), or **Custom** |
-| **Custom format** | | Shown when **Format** is **Custom**. See the table below. |
+| **Pattern** | | Shown when **Format** is **Custom**. See the table below. |
 | **Time zone** | **Display device** | Any time zone, for example a head office in another country |
 | **Font** | 32 px | Font, size and color |
 | **Alignment** | Center | Left, center or right |

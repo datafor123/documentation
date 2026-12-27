@@ -56,7 +56,7 @@ The row is hidden when there is nothing you may post to. Channel messages are re
 | **Workdays** | Monday to Friday. Public holidays are not skipped. |
 | **Weekly** | On the weekdays you tick |
 | **Monthly** | On a day of the month, or the last day |
-| **Manual only** | Never on its own; only when you click **Run now** |
+| **Manual** | Never on its own; only when you click **Run now** |
 
 Times are in your tenant's [time zone](/documentation/System/System-Configuration/#time-zone). **Next:** under the field shows the next run, with the zone offset when your browser is elsewhere.
 
@@ -67,7 +67,7 @@ If the server was down at a scheduled time, a run missed by less than an hour is
 The line reads *Using the report's default filters* or lists the values you changed. Click **Change** to set each filter:
 
 - **Member filters** (region, store, channel…) are a drop-down of the filter's members. **Follow report default** uses whatever the report itself would show.
-- **Time filters** have a second drop-down on the right with relative dates, grouped as **Current period** (for example *This Year*), **Latest period** (the most recent period that has data, not counted from today) and **Previous period** (*Last Year*, *The Year Before Last*). A relative date is recalculated at every send, so a subscription set to *Last Month* always covers the month before the send date. Choosing one disables the fixed value on the left.
+- **Time filters** have a second drop-down on the right with relative dates, grouped as **Current period** (for example *This Year*; also **Latest period**, the most recent period that has data, not counted from today), **Previous period** (*Last Year*, *The Year Before Last*) and **Rolling** (*Last 7 Days*). A relative date is recalculated at every send, so a subscription set to *Last Month* always covers the month before the send date. Choosing one disables the fixed value on the left.
 - Filters the editor cannot list values for (some date components, very long member lists) show a text box: type the value as it is displayed in the report, several separated by semicolons.
 
 ## More settings

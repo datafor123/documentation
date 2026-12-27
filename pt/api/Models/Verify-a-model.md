@@ -1,5 +1,5 @@
 ---
-source: 70bf33ba40
+source: 6e33827a07
 title: Validar um modelo
 description: Valida o esquema de um modelo na conexão de dados dele, sem publicá-lo.
 ---
@@ -45,7 +45,7 @@ HTTP 200 com `success: false`.
 | `code` | Quando |
 | --- | --- |
 | `400` | O esquema carregou com avisos, listados em `msg`. |
-| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`, ou `SQL_FRAGMENT_FORBIDDEN:<connection>` quando o esquema contém SQL que quem faz a chamada não pode usar nesta conexão. |
+| `403` | `CONNECTION_READ_FORBIDDEN:<connection>`, ou `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` quando o esquema contém SQL que quem faz a chamada não pode usar nesta conexão. |
 | `500` | O esquema é inválido; `msg` descreve o erro. |
 
 Veja também: [Diagnóstico do modelo](/documentation/Model/Model-Diagnostics/)

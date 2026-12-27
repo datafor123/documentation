@@ -1,5 +1,5 @@
 ---
-source: e13f630918
+source: f9583a5481
 title: Layout para celular
 description: Monte um layout de celular para um relatório, formate-o para telas pequenas e leve-o aos celulares.
 ---

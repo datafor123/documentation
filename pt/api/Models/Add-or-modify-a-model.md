@@ -1,5 +1,5 @@
 ---
-source: a68fbca31e
+source: 4c3b59a4c7
 title: Adicionar ou alterar um modelo
 description: Publica um modelo de análise a partir de um esquema Mondrian em XML ou zip, ou substitui um que já existe.
 ---
@@ -48,7 +48,7 @@ HTTP 200 com `success: false`, um número em `status` e um `msg`.
 | `status` | Significado | `msg` típico |
 | --- | --- | --- |
 | `5` | Permissão negada | `Overwrite Denied` (o modelo existe, e `overwrite` não é `true`), `Edit Denied`, `Create Denied`, `Connection READ permission is required: <connection>`, `Connection MANAGE permission is required to disable data policies` |
-| `2` | Qualquer outro erro, inclusive um arquivo de esquema inválido | `SQL_FRAGMENT_FORBIDDEN:<connection>` quando o modelo contém SQL (views SQL, expressões de colunas calculadas) e quem faz a chamada não pode usar fragmentos de SQL na conexão |
+| `2` | Qualquer outro erro, inclusive um arquivo de esquema inválido | `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` quando o modelo contém SQL (views SQL, expressões de colunas calculadas) e quem faz a chamada não pode usar fragmentos de SQL na conexão |
 | Outro | Códigos repassados do importador da plataforma, por exemplo `6` (problema na fonte de dados) ou `8` (o esquema já existe) | |
 
 `status` `3` indica sucesso.

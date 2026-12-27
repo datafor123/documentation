@@ -1,5 +1,5 @@
 ---
-source: 251c408cb1
+source: a2961bf8ee
 title: Combinado
 description: Reúna colunas e linhas nas mesmas categorias com dois eixos de valores, por exemplo vendas e taxa de margem. Trata do alinhamento e da mesclagem dos eixos, do empilhamento e dos rótulos.
 ---
@@ -75,7 +75,7 @@ Informe os limites na unidade em que a medida é guardada. Para uma taxa guardad
 
 ## Zoom, dica e cliques
 
-- **Controle deslizante de zoom › Zoom**, com **Direção do zoom** em **Ambas**, **Somente horizontal** ou **Somente vertical** (gráficos novos: **Somente horizontal**; relatórios antigos: **Ambas**). O controle horizontal só aparece com um eixo X contínuo (de data ou numérico). Com um eixo X categórico, como Region, **Somente horizontal** não mostra nada; **Ambas** e **Somente vertical** acrescentam controles para os eixos de valores.
+- **Controle deslizante de zoom › Zoom**, com **Direção do zoom** em **Ambas**, **Somente horizontal** ou **Somente vertical** (gráficos novos: **Somente horizontal**; relatórios antigos: **Ambas**). O controle horizontal só aparece com um eixo X contínuo (um campo de data ou hora). Com um eixo X categórico, como Region, **Somente horizontal** não mostra nada; **Ambas** e **Somente vertical** acrescentam controles para os eixos de valores.
 - A dica também aparece no espaço vazio entre as colunas e acima delas, para a categoria sob o mouse. Nela, as linhas sem valor mostram "-" ou o texto definido em **Valores vazios como**, na medida. **Estilo › Dica de ferramenta** só tem **Mostrar dica de ferramenta**.
 - Um clique em um ponto da linha, ou a até 8 px dele, aplica o filtro cruzado, detalha, faz o drill-through ou abre o menu do ponto de dados daquele ponto. Durante o filtro cruzado, as linhas também ficam esmaecidas, e o ponto selecionado continua opaco.
 

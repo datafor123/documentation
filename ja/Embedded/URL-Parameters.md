@@ -1,5 +1,5 @@
 ---
-source: 54e41f424a
+source: bf1591e771
 title: URLによるパラメーターの受け渡し
 ---
 

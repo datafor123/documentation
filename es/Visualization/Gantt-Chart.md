@@ -1,5 +1,5 @@
 ---
-source: ffc2db6c44
+source: e291459838
 title: Diagrama de Gantt
 description: Dibuje cada tarea como una barra desde su fecha de inicio hasta la de fin, para planes de proyecto, producción y turnos. Los campos, cómo se leen las fechas y el avance, los hitos, los grupos, la escala de tiempo y el zoom.
 ---

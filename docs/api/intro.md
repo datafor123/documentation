@@ -113,7 +113,7 @@ Datafor endpoints answer with HTTP 200 and report the outcome in the body:
 | `code` | A string. `"200"` on success. On failure usually `"400"` (invalid parameter), `"401"` (not signed in, or not allowed), `"403"` (no permission), `"404"` (not found), `"409"` (conflict, for example a name that already exists), `"500"` (server error) or `"503"` (a required configuration is missing). Some endpoints use their own codes; their pages list them. |
 | `msg` | Error text, in English. |
 | `data` | The result. Its shape depends on the endpoint. |
-| `type` | On failures: `"1"` for an error, `"2"` for a warning that still succeeded. |
+| `type` | `"1"` on a failure, `"2"` when the call succeeded with a warning; `msg` then holds the warning. |
 
 Not every endpoint wraps its result. Some return `success` and their fields at the top level, a plain JSON array, or a file. Each page shows the actual response.
 

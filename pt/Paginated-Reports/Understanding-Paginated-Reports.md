@@ -1,5 +1,5 @@
 ---
-source: 59c5139798
+source: fc55ceaa29
 title: Entender os relatórios paginados
 description: O que é um relatório paginado, em que ele difere de um painel, como conjuntos de dados, parâmetros e faixas da página se combinam e quais saídas ele gera.
 ---
@@ -23,7 +23,7 @@ Use um painel quando as pessoas vão explorar os números na tela. Use um relat�
 | **Dados** | Modelos de análise | Modelos de análise ou o seu próprio SQL em uma conexão |
 | **Filtragem** | Componentes de filtro, filtro cruzado, detalhamento | Parâmetros definidos antes da execução |
 | **Saída** | Tela; PDF da página; Excel ou CSV de um componente | Páginas no visualizador; PDF, Excel, Word; Excel plano e CSV; impressão |
-| **Entrega** | Links de compartilhamento, incorporação | Também e-mail agendado e pastas do repositório, com uma cópia por destinatário ou por valor de parâmetro |
+| **Entrega** | Links de compartilhamento, incorporação | Também envio agendado a pessoas, funções e canais, com uma cópia por destinatário ou por valor de parâmetro |
 | **Melhor para** | Análise interativa, acompanhamento | Documentos, listagens longas, demonstrativos, envio em lote |
 
 Os dois trabalham juntos: um relatório paginado pode ser o destino do drill-through de um painel. O painel mostra a tendência, e um clique abre o demonstrativo detalhado da região ou do mês clicado. Veja [Drill-through e incorporação](/documentation/Paginated-Reports/Drill-Through-and-Embedding/).
@@ -34,7 +34,7 @@ Os dois trabalham juntos: um relatório paginado pode ser o destino do drill-thr
 
 Os **conjuntos de dados** devolvem as linhas. Um **conjunto de dados de modelo** usa campos de um modelo de análise, como um gráfico de painel: a consulta é gerada a partir dos campos que você põe no relatório, e a segurança em nível de linha vale normalmente. Um **conjunto de dados SQL** executa o SQL que você escreve sobre uma conexão com o banco de dados, com marcadores `#{parameter}` vinculados como parâmetros da consulta; para escrever SQL é preciso ter permissão de SQL nativo na conexão. Os conjuntos de modelo servem para resumos; os conjuntos SQL, para listas longas de detalhes.
 
-Os **parâmetros** são os valores que o leitor define antes de o relatório ser executado: um período, uma região, um cliente. O parâmetro filtra um conjunto de modelo por um nível ou entra no SQL. O valor pode ser digitado, escolhido em uma lista que vem de um conjunto de dados, obtido de um parâmetro global do gerenciamento de parâmetros ou tirado do usuário conectado. O parâmetro pode ter como padrão uma data relativa, como *Primeiro dia do mês passado*, depender de outro em cascata ou ficar oculto e ser definido só pela URL ou por uma assinatura.
+Os **parâmetros** são os valores que o leitor define antes de o relatório ser executado: um período, uma região, um cliente. O parâmetro filtra um conjunto de modelo por um nível ou entra no SQL. O valor pode ser digitado, escolhido em uma lista que vem de um conjunto de dados, obtido de um parâmetro global (**Ferramentas › Parâmetros**) ou tirado do usuário conectado. O parâmetro pode ter como padrão uma data relativa, como *Primeiro dia do mês passado*, depender de outro em cascata ou ficar oculto e ser definido só pela URL ou por uma assinatura.
 
 A **página** tem tamanho de papel, orientação e margens fixos. As faixas do **cabeçalho** e do **rodapé** se repetem em todas as páginas e contêm textos, imagens, números de página e valores de campos. O **corpo** tem blocos de texto e quantos blocos de dados você quiser: **tabelas** (colunas, grupos com subtotais, total geral) e **tabelas cruzadas** (dimensões de linha e de coluna, com medidas e totais). As **seções** repetem um conjunto de blocos para cada valor de um campo, por exemplo uma página por loja; veja [Seções e várias tabelas](/documentation/Paginated-Reports/Sections-and-Multiple-Tables/). A aparência das tabelas e tabelas cruzadas vem de um modelo de estilo, os mesmos da tabela dinâmica dos painéis.
 

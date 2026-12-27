@@ -1,5 +1,5 @@
 ---
-source: 27179f7064
+source: 61dd2b21ce
 title: Lista de controle de acesso (ACL)
 description: Conceda Leitura, Editar, Excluir ou Controle total em fontes de dados, modelos, relatórios e pastas a usuários, funções e tipos de usuário, e veja que acesso ainda falta a quem recebeu a permissão.
 ---
@@ -11,7 +11,7 @@ Para entender como os tipos de usuário, as funções de negócio, as ACLs, a RL
 
 ## 1. O que é a ACL
 
-A ACL é a lista de quem pode fazer o quê em cada recurso. No Datafor, os recursos são as fontes de dados, os modelos, os relatórios e as pastas, e cabe aos administradores definir as permissões deles. Os níveis são:
+A ACL é a lista de quem pode fazer o quê em cada recurso. No Datafor, os recursos são as fontes de dados, os modelos, os relatórios e as pastas, e quem define as permissões deles são os administradores e os usuários com **Controle total** sobre o recurso. Os níveis são:
 
 - **Leitura**: ver o conteúdo do recurso.
 - **Editar**: modificar o recurso. Não permite excluí-lo.
@@ -26,7 +26,7 @@ O acesso pode ser concedido a usuários, a funções de negócio (todos os membr
 
 ### 2.1 Conceder permissões
 
-As permissões são concedidas recurso por recurso (relatório, fonte de dados, modelo), sempre de forma explícita, a usuários, funções ou tipos de usuário:
+As permissões de um recurso (relatório, fonte de dados, modelo) são concedidas a usuários, funções ou tipos de usuário. Um relatório ou uma subpasta com **Herdar do pai** ativado usa as permissões da pasta acima e não precisa de permissões próprias (veja [Herança de permissões](#_4-permission-inheritance)). Siga estas etapas:
 
 1. Em **Público**, ou em outra pasta que você gerencia, abra o menu da linha do relatório ou da pasta e clique em **Permissões**.
 
@@ -42,7 +42,7 @@ As permissões são concedidas recurso por recurso (relatório, fonte de dados, 
 
 4. Clique em **Salvar**.
 
-5. Se aparecer o aviso **Permissões salvas**, algum dos usuários ou funções que você autorizou não tem **Leitura** naquilo de que o conteúdo depende: a fonte de dados de um modelo, ou os modelos e as fontes de dados que um relatório ou os relatórios de uma pasta usam. Conceda esse acesso nas listas **Modelos** e **Fontes de dados** e clique em **Entendi**. O aviso não altera nenhuma permissão. A mesma verificação é feita em **Permissões de modelo** e **Permissões de arquivo**, nas páginas **Usuários** e **Funções**. Veja [Verificar o que ainda falta a quem recebeu acesso](/documentation/System/Permission-Evaluation-Overview/#check-what-grantees-still-need).
+5. Se aparecer o aviso **Permissões salvas**, algum dos usuários ou funções que você autorizou não tem **Leitura** naquilo de que o conteúdo depende: a fonte de dados de um modelo, ou os modelos e as fontes de dados que um relatório ou os relatórios de uma pasta usam. Conceda esse acesso nas listas **Modelos** e **Fontes de dados** e clique em **Entendi**. O aviso não altera nenhuma permissão. A mesma verificação é feita em **Permissões de modelo** e **Permissões de arquivo**, nas abas **Usuários** e **Funções** da página **Usuários**. Veja [Verificar o que ainda falta a quem recebeu acesso](/documentation/System/Permission-Evaluation-Overview/#check-what-grantees-still-need).
 
 ### 2.2 Permissões por tipo de usuário
 

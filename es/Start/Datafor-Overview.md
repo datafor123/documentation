@@ -1,5 +1,5 @@
 ---
-source: 8980140794
+source: f173d9b646
 title: Introducción a Datafor
 description: Qué es Datafor, dónde está cada parte en la consola y por qué página empezar según lo que necesite hacer.
 ---

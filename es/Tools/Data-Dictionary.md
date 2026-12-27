@@ -1,5 +1,5 @@
 ---
-source: f1f03f9b6d
+source: 41b1ffe73c
 title: Diccionario de datos
 description: Convierta códigos almacenados en nombres para mostrar con un diccionario definido en SQL y aplíquelo a un atributo como formateador de miembros.
 ---
@@ -26,7 +26,7 @@ Los diccionarios se administran en **Herramientas › Diccionario**, disponible 
    | **Nombre del diccionario** | Un nombre único. No se puede cambiar después. |
    | **Conexión o Conjunto de Datos** | La fuente de datos en la que se ejecuta el SQL. |
    | **SQL** | Una consulta que devuelva dos columnas, primero la clave y después el valor que se muestra, por ejemplo `select product_id, product_name from product`. Las demás columnas se ignoran. Debe ser una sola instrucción `SELECT` de solo lectura; cualquier otra se rechaza al guardar. |
-   | **Tiempo de caché (segundos)** | Cuánto tiempo se conservan los valores en la caché, en segundos. Vacío, 0 o un valor negativo equivale a 1 día (86.400 segundos), aunque la indicación del campo diga que vacío nunca caduca. |
+   | **Tiempo de caché (segundos)** | Cuánto tiempo se conservan los valores en la caché, en segundos. Vacío, 0 o un valor negativo equivale a 1 día (86.400 segundos). |
    | **Valor predeterminado** | Texto que se muestra para los miembros cuya clave no está en el diccionario. |
 
 3. Haga clic en **Vista previa** para comprobar el resultado. Se muestran los primeros 1000 registros, y si la consulta devuelve menos de dos columnas aparece *Se requieren dos columnas de datos*.

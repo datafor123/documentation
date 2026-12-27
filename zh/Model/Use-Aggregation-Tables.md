@@ -1,5 +1,5 @@
 ---
-source: 5d80ac2d21
+source: e924c5a821
 title: 使用聚集表
 description: 在服务器上启用聚集表，把聚集表的列映射到明细模型，再到报表中验证查询有没有读取聚集表、结果对不对。
 ---
@@ -150,7 +150,7 @@ Datafor 不刷新聚集表里的数据。明细数据有变化，就要重新加
 - 报表的筛选条件是否用到了聚集粒度以外的列。
 - 改完映射后有没有保存模型。
 
-这些都没有问题，就请管理员确认 `mondrian.rolap.aggregates.Use` 和 `mondrian.rolap.aggregates.Read` 都是 `true`，并且改完之后重启过服务器，见[在服务器上启用聚集表](#enable-aggregation-tables-on-the-server)。
+这些都没有问题，就请管理员确认 `mondrian.rolap.aggregates.Use` 和 `mondrian.rolap.aggregates.Read` 都是 `true`，并且改完之后清除过模型缓存或重启过服务器，见[在服务器上启用聚集表](#enable-aggregation-tables-on-the-server)。
 
 ### 聚集结果与明细结果对不上
 

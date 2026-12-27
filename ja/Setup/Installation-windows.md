@@ -1,5 +1,5 @@
 ---
-source: ce867c5e81
+source: c513d3feda
 title: インストールガイド（Windows）
 description: Windowsで、DataforとAIエージェントを起動、停止、アップデートする方法を説明します。
 ---

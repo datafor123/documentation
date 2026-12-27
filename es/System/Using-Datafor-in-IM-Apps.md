@@ -1,5 +1,5 @@
 ---
-source: 9ec331aeaf
+source: 7c8dcb14a8
 title: Usar Datafor en aplicaciones de mensajería
 description: Abra Datafor desde WeCom, DingTalk o Feishu, vincule su cuenta de mensajería, haga preguntas al agente de IA en el chat, administre suscripciones y alertas con comandos y consulte sus cuentas vinculadas.
 ---
@@ -45,6 +45,8 @@ También puede recibir estas respuestas:
 - *No se puede responder la pregunta así:* seguido del motivo que da el agente, por ejemplo que el modelo no tiene ese campo. Reformule la pregunta o nombre en ella el modelo (*en Retail Chain Operations, …*): se usa el modelo que nombre aunque la aplicación tenga uno predeterminado.
 - *El análisis tarda más; esta vez no hubo resultado.* después de 2 minutos. Vuelva a preguntar más tarde o en el agente de IA.
 
+Al preguntar, tenga en cuenta:
+
 - **Preguntas de seguimiento.** Responda en los 30 minutos siguientes para partir de la respuesta anterior, por ejemplo *Desglosar por producto*.
 - **Aclaraciones.** Si el agente necesita más información, enumera las opciones; responda con el número o el nombre.
 - **Permisos.** Las respuestas usan siempre los permisos de usted. En un grupo, la respuesta a su pregunta la ven todos.
@@ -55,7 +57,7 @@ Si la aplicación responde que las preguntas de datos no están habilitadas, el 
 
 ## Comandos de chat
 
-Estos comandos funcionan en los mismos lugares que las preguntas, también cuando estas están desactivadas. Cada uno lleva el nombre de una de sus suscripciones o alertas.
+Estos comandos funcionan en los mismos lugares que las preguntas, también cuando estas están desactivadas. Sustituya `NAME` por el nombre de una de sus suscripciones o alertas.
 
 | Comando | Efecto |
 | --- | --- |

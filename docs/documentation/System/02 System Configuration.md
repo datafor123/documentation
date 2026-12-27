@@ -45,8 +45,8 @@ Some settings only seed **new** reports or models; others apply to **all** repor
 | | **Default color scheme**: Default, Classic, Color-blind friendly, Pastel, Paired, Dark | Default | New reports |
 | | **Default tooltip style**: Dark, Light | Dark | New reports |
 | | **Empty data message**: **Show** and **Text** (up to 100 characters) | Show on, text empty | All reports and components without their own empty-data setting, after they are reopened. Empty text shows *No data* in each viewer's language. |
-| **Modeling** | **Default measure format**: **Number** (`#,##0`, `#,##0.0`, `#,##0.00`) and **Percentage** (`0%`, `0.0%`, `#,##0.00%`) | `#,##0.00` and `#,##0.00%` | New measures, after reopening the modeler. **Number** is used for new measures and calculated measures; **Percentage** only for a calculated measure created from a Metrics Library metric whose unit is %. |
-| | **Default model cache expiration** (seconds, 0 = never) | 0 | New models, after reopening the modeler |
+| **Modeling** | **Default measure format**: **Number** (`#,##0`, `#,##0.0`, `#,##0.00`) and **Percentage** (`0%`, `0.0%`, `#,##0.00%`) | `#,##0.00` and `#,##0.00%` | New measures, after reopening the modeler. **Number** is used for new measures and calculated measures. **Percentage** is not applied automatically: for a measure whose unit is %, set its format yourself. |
+| | **Default model cache expiration** (seconds, 0 = no cache) | 0 | New models, after reopening the modeler |
 | | **First day of the week**: Monday, Sunday | Monday | All reports after reopening: "this week", "last week", date pickers, calendar chart. Match the model's week definition. |
 | **Queries and refresh** | **Default chart query row limit** (100–200,000 rows) | 20,000 | All reports after reopening, unless the page sets its own **Max query records** |
 | | **Minimum auto-refresh interval** (1–86,400 s) | 2 | All reports, including shared and embedded ones: shorter refresh intervals run at this value |
@@ -55,7 +55,7 @@ Some settings only seed **new** reports or models; others apply to **all** repor
 
 New reports store the font, theme, color scheme and tooltip style on their first **Save** or **Save as**; changing them here later does not change those reports. Reports created before 11.00 use the **Classic** theme and look as before.
 
-**Default chart query row limit** caps the rows a chart fetches. A chart with more data points than the limit is not drawn and asks the reader to add a filter. The limit protects the browser, not the database: the query sent to the database is the same. Until 11.00 the default was 5,000, so charts with 5,000 to 20,000 points that used to ask for a filter now draw. A report whose page sets its own **Max query records** keeps that value. The empty data message is not stored in reports: it is read when a report opens. New reports also start with the table style **Minimal**, which is not configurable here.
+**Default chart query row limit** caps the rows a chart fetches. A chart with more data points than the limit is not drawn and asks the reader to add a filter. The limit protects the browser, not the database: the query sent to the database is the same. Before 11.00 the default was 5,000, so charts with 5,000 to 20,000 points that used to ask for a filter now draw. A report whose page sets its own **Max query records** keeps that value. The empty data message is not stored in reports: it is read when a report opens. New reports also start with the table style **Minimal**, which is not configurable here.
 
 Query timeout and concurrency are on the [Query engine](/documentation/System/Query-Engine/) page, linked from **Queries and refresh** for administrators of the default tenant; tenant administrators cannot change them. Reports wait for a query for the engine's query timeout plus 10 seconds.
 

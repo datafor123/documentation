@@ -1,5 +1,5 @@
 ---
-source: aee9d497c0
+source: 730f087d47
 title: 资料库分离部署指南
 description: 把 Datafor 的资料库从内置 PostgreSQL 迁移到自己管理的 PostgreSQL 服务器，并让 Datafor 和 AI 助手改连新服务器。
 ---
@@ -42,7 +42,7 @@ Datafor 的报表、模型、用户、权限、定时任务和 AI 助手数据�
 cd /opt/bi-server
 pgsql/bin/pg_ctl -D pgsql/data start
 for db in hibernate quartz jackrabbit datafor upload; do
-  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f /tmp/$db.dump $db
+  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f $db.dump $db
 done
 pgsql/bin/pg_ctl -D pgsql/data stop
 ```
@@ -81,7 +81,7 @@ CREATE DATABASE datafor OWNER datafor_owner ENCODING 'UTF8';
 
 ### 3.3 导入新服务器
 
-把导出的文件分别恢复到同名数据库，所有者用 3.2 创建的账号：
+导出的文件在 `bi-server` 目录下。在这个目录里把它们分别恢复到同名数据库，所有者用 3.2 创建的账号：
 
 ```bash
 pg_restore -h <database_host> -p <port> -U postgres -d hibernate  --no-owner --role=hibuser       hibernate.dump

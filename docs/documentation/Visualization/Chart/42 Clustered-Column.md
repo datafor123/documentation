@@ -50,17 +50,17 @@ This page also describes the behavior that all six column and bar charts share: 
 | **Bar › Round corners** | **None**, 2px … 64px. All four corners of each column. | **None** |
 | **Data labels › Show** | Values on the columns. | Off |
 | **Data labels › Position** | **Auto**, **Top**, **Inside top**, **Center**, **Inside bottom**. | **Top** |
-| **Data labels › Auto label contrast** | Dark or light text inside the columns to suit their color. | On for new charts |
+| **Data labels › Auto contrast** | Dark or light text inside the columns to suit their color. | On for new charts |
 | **Data labels › Font** | Size, color, bold, italic. | – |
 | **Data labels › Display units**, **Decimal places** | Label number format, for example 1.85M. See [Display Units](/documentation/Visualization/Display-Units/). | **Auto** for new charts; **Follow measure format** in older reports |
-| **X axis › Type** | **Categorical** or **Continuous** for a date or numeric field. See [X axis type](/documentation/Visualization/X-Axis-Type-Settings/). | Depends on the field |
+| **X axis › Type** | **Categorical** or **Continuous** for a date or time field. See [X axis type](/documentation/Visualization/X-Axis-Type-Settings/). | Depends on the field |
 | **X axis › Rotate labels** | Angle of the category labels. When never set, labels that do not fit are rotated 30°, 45° or 60° (the first that leaves a gap), otherwise 90°; the slider shows the applied angle. | Automatic |
 | **X axis › Show axis name**, **X-axis name** | Axis title. Empty = the X-axis field. | On |
 | **Y axis › Scale** | Tick unit: **Auto**, **K**, **M**, **B**, **T**, **%**. | **Auto** |
 | **Y axis › Y-axis min value**, **Y-axis max value** | Fixed bounds. Empty = automatic. | Empty |
 | **Y axis › Show axis name**, **Axis name** | Axis title. Empty = the measure names. | On |
 | **Tooltip** | **Show Tooltip**, **Sort**, **Show total**, **Show percentage**, **Highlight hovered series**. See [Tooltips](/documentation/Visualization/Tooltips-for-Chart-Components/). | **Show Tooltip** on |
-| **Zoom slider › Zoom** | Sliders for zooming into a continuous axis (a date or numeric X axis, the value axis). | Off |
+| **Zoom slider › Zoom** | Sliders for zooming into a continuous axis (a date or time X axis, the value axis). | Off |
 
 Legend options (**Show**, **Pagination**, position) are described in [Legends](/documentation/Visualization/Legends/); colors in [Colors](/documentation/Visualization/Colors/) and [Conditional colors](/documentation/Visualization/Conditional-Colors/).
 
@@ -90,7 +90,7 @@ Turn on **Style › Data labels › Show**. The **Position** options depend on t
 **Negative values.** A label outside a negative column (**Top**, or **Auto** when the label does not fit inside) is written below the end of the column. The automatic value axis leaves one line of space below the lowest column for it, so the label no longer covers the category names. With a fixed **Y-axis min value**, no space is added; set the minimum a little lower if labels touch the category names. On bar charts, the label of a negative bar with **Right** is written to the left of the bar's end.
 
 - **Labels that do not fit are hidden.** A label inside a column or segment (every position except **Top** and **Right**) is not drawn when its text is wider or taller than the column. It reappears when the chart is enlarged. Use **Display units** for shorter numbers, or **Top** / **Right** to place labels outside.
-- **Auto label contrast.** With **Style › Data labels › Auto label contrast** on, labels inside columns and bars are written in dark or light text to suit the bar color, and the **Font** color is used only for labels outside the bars. With it off, every label uses the **Font** color. It is on for new charts; reports saved before 10.03 look as before until you turn it on, which fixes dark labels that are hard to read on dark bars.
+- **Auto contrast.** With **Style › Data labels › Auto contrast** on, labels inside columns and bars are written in dark or light text to suit the bar color, and the **Font** color is used only for labels outside the bars. With it off, every label uses the **Font** color. It is on for new charts; reports saved before 10.03 look as before until you turn it on, which fixes dark labels that are hard to read on dark bars.
 - **Units per measure.** **Display units** picks one unit per measure. With a unit and **Decimal places** = **Auto**, labels get about three significant digits (1.85M, 0.97M, 0.50M).
 - Stacked column and Stacked bar add **Show total** and **Hide labels below (%)**; see [Stacked column](/documentation/Visualization/Stacked-Column-Chart/#totals-and-segment-labels).
 - 100% stacked charts show shares and have no **Display units**; see [100% stacked column](/documentation/Visualization/100-Stacked-Column-Chart/#labels-tooltips-and-copied-values).

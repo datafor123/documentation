@@ -1,5 +1,5 @@
 ---
-source: 1e38f54113
+source: 7c81f3e6ed
 title: Importar os relatórios de exemplo
 description: Baixe o pacote de exemplos da versão 10.02 e importe os painéis, relatórios paginados, modelos e dados em uma instalação atualizada.
 ---
@@ -30,16 +30,17 @@ Todas as empresas e pessoas dos dados são fictícias. O pacote não inclui exem
 
 - **Atualize antes para a versão 10.02** e verifique se o Datafor está em execução e se você consegue entrar. Veja [Atualizar o Datafor](/documentation/Setup/Upgrading-Datafor/). Em uma versão anterior, o importador avisa e para antes de alterar qualquer coisa.
 - **Uma conta de administrador.** Para importar em um locatário, use um administrador desse locatário e tenha em mãos o ID do locatário.
-- **Onde executar.** O importador se comunica com o Datafor por HTTP; por isso, o servidor não precisa de acesso à internet. Execute-o no servidor do Datafor, onde ele encontra o Java que vem com a instalação (`bi-server/jre`). Em outro computador que alcance o servidor, ele precisa do Java 8 ou posterior no `PATH` ou em `DATAFOR_JAVA` (o caminho completo do programa `java`).
+- **Onde executar.** O importador se comunica com o Datafor por HTTP; por isso, o servidor não precisa de acesso à internet. Execute-o no servidor do Datafor, com o Java que vem com a instalação. No Windows, o importador encontra esse Java sozinho (`bi-server\jre`); no Linux, ele fica em `bi-server/java`, onde o importador não procura. Por isso, defina `DATAFOR_JAVA` como mostra a etapa 2 abaixo. Em outro computador que alcance o servidor, ele precisa do Java 8 ou posterior no `PATH` ou em `DATAFOR_JAVA` (o caminho completo do programa `java`).
 
 ## Importar
 
 1. Descompacte o pacote, por exemplo no servidor.
 2. Inicie o importador:
    - **Windows:** clique duas vezes em `import.bat` ou execute-o no Prompt de Comando.
-   - **Linux:** na pasta descompactada, execute
+   - **Linux:** na pasta descompactada, execute os comandos a seguir. Se o Datafor estiver instalado em outro lugar, troque `/opt/bi-server`. Os outros comandos `sh import.sh` desta página precisam da mesma variável `DATAFOR_JAVA`.
 
      ```bash
+     export DATAFOR_JAVA=/opt/bi-server/java/bin/java
      sh import.sh
      ```
 
@@ -123,7 +124,7 @@ O template0 recebe uma cópia própria dos conjuntos de dados, com ` Template` n
 | `This address is not a Datafor server` | O endereço responde, mas não é do Datafor. Inclua o caminho `/datafor`. |
 | `Sign-in failed. Check the account, password and tenant ID.` | Confira os três. Um administrador de locatário precisa informar o ID do locatário. |
 | `This account is not an administrator.` | Use uma conta de administrador. |
-| `Java was not found. Enter the Datafor bi-server folder` | Informe a pasta que contém `jre`, por exemplo `/opt/bi-server`, ou defina `DATAFOR_JAVA` com o caminho completo de `java` e execute de novo. |
+| `Java was not found. Enter the Datafor bi-server folder` | **Windows:** informe a pasta que contém `jre`, por exemplo `D:\datafor-server\bi-server`. **Linux:** informar a pasta não resolve, porque o Java fica em `java`, e não em `jre`. Defina `DATAFOR_JAVA` com o caminho completo de `java`, por exemplo `/opt/bi-server/java/bin/java`, e execute de novo. |
 | `[NOTE] … read access for SYS_Reader and SYS_Creator could not be added to its database connection …` | O conjunto de dados foi importado, mas só administradores conseguem abrir os exemplos que o usam. Dê a **SYS_Reader** e **SYS_Creator** acesso de leitura à conexão com o banco de dados citada na mensagem. |
 | `[NOTE] … the model's permissions could not be set …` | O modelo foi importado com as permissões que herda. Defina-as você: leitura para **SYS_Reader** e **SYS_Creator**, controle total para **Administrator**, sem herança. |
 | `[FAIL] Model query failed` ou `Paginated report does not render` | Abra o log na pasta do pacote; ele traz a resposta do servidor. Corrija a causa e execute o importador de novo: o que já foi importado é ignorado. |

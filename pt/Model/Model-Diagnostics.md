@@ -1,5 +1,5 @@
 ---
-source: 19bb8a5ba0
+source: ee60113f4f
 title: Diagnóstico do modelo
 description: Entenda os problemas de estrutura, de semântica e de governança de métricas que o diagnóstico do modelo aponta e revise as vinculações de métricas antes de usar um modelo.
 ---
@@ -10,7 +10,7 @@ O diagnóstico aponta problemas de estrutura, de referência, de semântica e de
 
 ## Abrir o diagnóstico
 
-A barra na parte de baixo da tela do modelo tem duas abas, **Diagnóstico do modelo** e **Vinculações de métricas**. Ela aparece quando o modelo tem problemas de diagnóstico, medidas vinculadas ou medidas visíveis sem vinculação a uma métrica, e começa recolhida. Clique em **Diagnóstico do modelo** para expandi-la; os selos da aba mostram o número de erros e de avisos.
+A barra na parte de baixo da tela do modelo tem as abas **Diagnóstico do modelo** e **Vinculações de métricas** e também [**Questionário de negócio**](/documentation/Model/Business-Questionnaire/), se você tem **Editar** no modelo e acesso à IA. Ela aparece quando pode mostrar o questionário ou quando o modelo tem problemas de diagnóstico, medidas vinculadas ou medidas visíveis sem vinculação a uma métrica, e começa recolhida. Clique em **Diagnóstico do modelo** para expandi-la; os selos da aba mostram o número de erros e de avisos.
 
 <div align="left"><img src="./images/analysis-model-diagnostics-panel.png" alt="Painel Diagnóstico do modelo com as contagens por gravidade, um filtro de categoria e dicas de completude semântica" width="440px" /></div>
 

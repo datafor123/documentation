@@ -1,5 +1,5 @@
 ---
-source: a3766fd49c
+source: 4cd06fb75b
 title: Segurança em nível de linha nas análises
 description: Entenda o que a segurança em nível de linha do Datafor faz por padrão, como as políticas se combinam, as exceções que liberam todas as linhas e os limites de identidade, e valide o acesso com um exemplo completo.
 ---
@@ -78,7 +78,7 @@ Use uma fonte de dados descartável e contas de teste comuns. Os dados abaixo s�
 
 Crie as funções de negócio `North`, `South` e `Executive` e atribua-as aos usuários de teste comuns conforme a tabela de resultados esperados, mais abaixo. Dê a esses usuários acesso, pela ACL, ao mesmo relatório de teste e aos recursos de que ele precisa. Ative **Aplicar segurança de dados** nas configurações do modelo. Neste exemplo, suponha que nenhuma outra política de linha, exclusão de OLS ou filtro de relatório afeta a tabela.
 
-Para gerenciar as políticas, você precisa de **Controle total** na fonte de dados. Abra **Fontes de dados → Fontes de banco de dados → selecione a fonte de dados → Ações → Segurança de dados → Acesso a linhas**. Com **Nova política**, crie as políticas abaixo, sempre com o mesmo esquema e a tabela `sales`:
+Para gerenciar as políticas, você precisa de **Controle total** na fonte de dados. Abra **Fontes de dados → Fontes de banco de dados**, clique em **⋮** no fim da linha da fonte de dados, escolha **Segurança de dados** e abra a aba **Acesso a linhas**. Com **Nova política**, crie as políticas abaixo, sempre com o mesmo esquema e a tabela `sales`:
 
 | Nome da política | Aplica-se a: função | Regra de acesso | Campo / operador / valor |
 | --- | --- | --- | --- |

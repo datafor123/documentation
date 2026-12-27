@@ -1,5 +1,5 @@
 ---
-source: 9db75c6d77
+source: 66f9d721b5
 title: Guia de instalação (Linux compatível com RHEL)
 description: Instale, inicie, pare e atualize o Datafor e o Agente de IA em um Linux compatível com RHEL, versão 8 ou 9.
 ---

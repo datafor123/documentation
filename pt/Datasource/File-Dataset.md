@@ -1,5 +1,5 @@
 ---
-source: 3ed73a1247
+source: daf8c9991e
 title: Conjunto de dados de arquivo
 description: Envie arquivos CSV e Excel como conjunto de dados, confira como colunas e datas são lidas, adicione tabelas, atualize ou anexe dados, mude tipos de coluna e exclua envios ou conjuntos inteiros.
 ---
@@ -131,7 +131,7 @@ O menu **⋮** de cada linha tem:
 
 **Leitura** basta para criar modelos e relatórios sobre um conjunto de dados. Nesse caso valem as regras de linha e de coluna, que os dados brutos da aba **Dados** não respeitariam; é por isso que as linhas brutas exigem **Editar**.
 
-Só administradores podem escrever SQL personalizado sobre um conjunto de dados de arquivo. Para os demais usuários, views SQL, colunas calculadas, condições `where` e condições de acesso a linhas são recusadas com `SQL_FRAGMENT_FORBIDDEN:<connection>`, porque esses conjuntos ficam em um banco de dados dentro do Datafor. E, para todos, inclusive administradores, o SQL sobre um conjunto de dados de arquivo só pode ler as tabelas desse mesmo conjunto. Isso vale para views SQL, colunas calculadas, a prévia dos dados e o SQL de parâmetros e dicionários de dados. Um SQL que cita a tabela de outro conjunto é recusado com *O SQL de um conjunto de dados de arquivo só pode consultar as tabelas desse conjunto. … não é permitido.* Veja [Conexões de dados: destinos e SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
+O SQL personalizado sobre um conjunto de dados de arquivo não é exclusivo dos administradores. **Leitura** basta para salvar um modelo com views SQL ou colunas calculadas e para ver a prévia dos dados com uma condição `where` ou uma expressão de coluna. Usar o [editor de consultas](/documentation/Model/Query-Editor/#who-can-use-the-query-editor), ver a prévia do seu próprio SQL e escrever condições de acesso a linhas exige **Controle total**. Um conjunto de dados SQL de um relatório paginado não pode ser escrito sobre um conjunto de dados de arquivo, nem por administradores. Para todos, inclusive administradores, o SQL sobre um conjunto de dados de arquivo só pode ler as tabelas desse mesmo conjunto. Isso vale para views SQL, colunas calculadas, condições `where`, condições de acesso a linhas, a prévia dos dados e o SQL de parâmetros e dicionários de dados. Um SQL que cita a tabela de outro conjunto é recusado com *O SQL de um conjunto de dados de arquivo só pode consultar as tabelas desse conjunto. … não é permitido.* Veja [Conexões de dados: destinos e SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
 
 Em um locatário, um conjunto marcado como **Conjunto de dados integrado** vem do locatário-modelo. Modelos e relatórios podem usá-lo, mas ninguém no locatário pode enviar dados para ele nem alterá-lo. Veja [template0](/documentation/Multi-tenancy/Multi-tenancy/#template0).
 

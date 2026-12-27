@@ -44,6 +44,6 @@ HTTP 200 with `success: false` and `msg` starting with `error occured:`.
 | `Edit Denied` | The caller lacks Edit on the model. |
 | `Connection READ permission is required: <connection>` | The caller cannot read the new connection. |
 | `Connection MANAGE permission is required to disable data policies` | `useAuth=false` without Full control on the connection. |
-| `SQL_FRAGMENT_FORBIDDEN:<connection>` | The model contains SQL and the caller may not use SQL fragments on the new connection. |
+| `SCHEMA_SQL_FORBIDDEN: element <name> requires custom SQL permission on this connection` | The model contains SQL and the caller may not use SQL fragments on the new connection. |
 
 Related: [Get models](/api/Models/Get%20models/), [Analysis models: default ACL and data source Read](/documentation/System/Permission-Evaluation-Overview/#analysis-models-default-acl-and-data-source-read)

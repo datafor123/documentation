@@ -1,5 +1,5 @@
 ---
-source: d17d44c15a
+source: 20177f5298
 title: Entender as assinaturas e os alertas
 description: O que as assinaturas e os alertas de métricas enviam, quem pode criá-los, de quem são os dados de cada mensagem, como as pessoas as recebem e o que o servidor precisa ter para que algo seja entregue.
 ---

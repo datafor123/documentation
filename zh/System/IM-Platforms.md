@@ -1,5 +1,5 @@
 ---
-source: 9f46191f18
+source: 3bda7d837f
 title: IM 平台
 description: 供管理员使用。把企业微信、钉钉、飞书、Slack 和 Microsoft Teams 应用接入 Datafor，用来免登、同步通讯录、在聊天里问数和发送订阅与预警私信，并把用户和 IM 账号绑定起来。
 ---

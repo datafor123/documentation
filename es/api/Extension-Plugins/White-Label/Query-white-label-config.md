@@ -1,5 +1,5 @@
 ---
-source: 7594b9635d
+source: 7ea3e6ae30
 title: Obtener la configuración de marca
 description: Devuelve la configuración de marca actual de la página de inicio de sesión y de la consola.
 ---
@@ -47,15 +47,16 @@ curl -X POST "http://localhost:28080/datafor/plugin/datafor/api/core/wl/query"
 }
 ```
 
-La respuesta está abreviada. Las claves siguen las secciones del editor de marca:
+La respuesta está abreviada. Las claves corresponden a estos ajustes del editor de marca:
 
-| Inicio de la clave | Sección |
+| Claves | Ajuste |
 | --- | --- |
-| `whiteLabelEnabled` | El interruptor principal, **Activado / Desactivado**. Con `false` se usan los valores predeterminados del producto. |
+| `whiteLabelEnabled` | **Usar marca personalizada**. Con `false` se usan los valores predeterminados del producto. |
+| `productName`, `consolePrimaryColor`, `otherFontFamily`, `homePageTitle` | **Nombre del producto**, **Color de marca**, **Fuente de la interfaz** y **Título del navegador**. |
 | `login...`, `allowRegister`, `allowGoogleLogin` | Página de inicio de sesión: tamaño del logotipo, mensaje de bienvenida, fondo, tarjeta, campos de entrada, botones, botón de Google, visibilidad de **Recordarme**, **Registrarse**, **Olvidé mi contraseña** y el área de inicio de sesión único, y pie de página legal. |
-| `console...` | Consola: nombre del software, barra superior, barra lateral, cuadro de búsqueda y menú de ayuda. |
-| `homePageTitle`, `cards` | Título de la página Inicio y tarjetas de informes que se muestran en ella. |
-| `otherFontFamily` | Fuente predeterminada. |
+| `console...` | Título y subtítulo de Inicio (`consoleSoftwareName...`), barra superior, barra lateral, cuadro de búsqueda y **Mostrar menú de ayuda**. |
+| `docUrl`, `supportEmail`, `aboutShowVersion` | **Dirección de la documentación**, **Correo de soporte** y **Mostrar la versión en Acerca de**. |
+| `cards` | Tarjetas de informes de Inicio guardadas en una versión anterior. |
 | `wl_*.png`, `wl_favicon.ico`, `loginBgImage.png` | URL de las imágenes; descárguelas con [Obtener una imagen de marca](/api/Extension%20Plugins/White%20Label/Get%20a%20branding%20image/). |
 
 Ver también: [Marca blanca](/documentation/Console/Branding/), [Guardar la configuración de marca](/api/Extension%20Plugins/White%20Label/Save%20white%20label%20config/)

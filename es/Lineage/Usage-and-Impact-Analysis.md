@@ -1,5 +1,5 @@
 ---
-source: c460088de9
+source: 56775dc8f0
 title: Análisis de uso e impacto
 description: Lea la lista de impacto que muestra Datafor antes de eliminar un modelo, una tabla, un campo, una fuente de datos o un conjunto de datos, vea cuántos campos de un modelo no usa ningún informe y conozca qué abarca el registro de uso a nivel de campo.
 ---
@@ -30,7 +30,7 @@ Cada lista muestra hasta cinco informes, con el número de gráficos, el propiet
 - *n informes más usan este modelo pero no tienen registros a nivel de campo, por lo que su impacto es desconocido.* Esos informes se guardaron antes de la versión 10.01 y no se han reconstruido; pueden usar el campo o no. Un administrador debe ejecutar **Reconstruir datos de linaje** en **Configuraciones › Operaciones › Comprobación de linaje › Más (⋯)**; después, abra otra vez el cuadro de diálogo.
 - *Según los informes que puede ver.* Usted no es administrador, así que en el recuento faltan los informes de las carpetas personales de otros usuarios.
 
-En lugar de una lista, la comprobación puede terminar con *Ningún informe ni métrica se ve afectado.*, o con *No se pudo comprobar qué informes y métricas se ven afectados. Asegúrese de que nada dependa de ello antes de continuar.* si el servicio de linaje no respondió. En este segundo caso la eliminación funciona igualmente; mire antes el objeto con **Ver linaje del elemento**. La lista de impacto informa, no bloquea. En el modelador, una eliminación se deshace con **Ctrl+Z** hasta que guarda.
+En lugar de una lista, la comprobación puede terminar con *Ningún informe ni métrica se ve afectado.*, o con *No se pudo comprobar qué informes y métricas se ven afectados. Asegúrese de que nada dependa de ello antes de continuar.* si el servicio de linaje no respondió. En este segundo caso la eliminación funciona igualmente; mire antes el objeto con **Ver linaje del elemento**. La lista de impacto informa, no bloquea. La excepción es un modelo que todavía usan informes que usted no puede ver: solo un administrador puede eliminarlo; consulte [Eliminar un modelo](/documentation/Model/Managing-Analysis-Models/#deleting-a-model). En el modelador, una eliminación se deshace con **Ctrl+Z** hasta que guarda.
 
 ## Encontrar los campos que ningún informe usa
 

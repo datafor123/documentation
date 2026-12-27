@@ -1,5 +1,5 @@
 ---
-source: b15123d81c
+source: 10ed8638c1
 title: Mensagens de erro e de falta de dados
 description: O que um componente mostra quando a consulta não retorna nada, falha ou é cortada, e como definir a mensagem de falta de dados.
 ---
@@ -34,9 +34,9 @@ Alguns gráficos têm um estado vazio próprio: uma pizza cujos valores são tod
 
 - **Mostrar mensagem**: desativado, o componente fica em branco para quem lê (os autores ainda veem uma mensagem discreta).
 - **Texto de dados vazios**: deixe em branco para usar o texto do sistema, que aparece na caixa como exemplo, ou *Sem dados*, no idioma de quem lê, se o sistema não tem um. Depois que o sistema passa a ter um texto, um relatório só volta a mostrar *Sem dados* se você digitar isso.
+- **Fonte**: tamanho e cor da mensagem.
 
 Os relatórios salvos entre as versões 10.00 e 10.02 enquanto a mensagem do sistema estava personalizada guardam esse texto no próprio relatório e continuam com ele; para voltar a seguir a configuração do sistema, limpe o **Texto de dados vazios** da página.
-- **Fonte**: tamanho e cor da mensagem.
 
 Um Cartão de medida pode mostrar outro texto no lugar do valor: Estilo › Dados vazios › **Valor vazio como**.
 

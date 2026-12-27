@@ -1,5 +1,5 @@
 ---
-source: 14375cfd55
+source: 303071e2d0
 title: Editor de consultas
 description: Convierta una tabla de origen en una tabla del modelo con pasos registrados (quitar columnas, cambiar tipos, filtrar, combinar, agrupar, añadir columnas), vea el SQL que generan, escriba SQL a mano y aplique el resultado sin perder relaciones ni medidas.
 ---
@@ -194,7 +194,7 @@ Cada vista previa y cada comprobación ejecuta SQL en la fuente de datos. Por es
 - Los demás usuarios con **Control total** sobre la conexión, si no es sensible. Son sensibles los motores que se ejecutan dentro de Datafor (DuckDB y similares), las conexiones JNDI y las conexiones al servidor de base de datos donde está el repositorio de Datafor si su cuenta puede llegar a él.
 - En un conjunto de datos de archivo cargado, quienes pueden administrar el conjunto. El SQL sobre un conjunto de datos de archivo solo puede leer las tablas de ese conjunto.
 
-Datafor rechaza el SQL que llama a funciones del servidor bloqueadas, como `dblink`, `pg_read_file`, `load_file`, `sleep` o `xp_cmdshell`. Quien no es administrador no puede guardar un modelo que tenga una tabla de este tipo sobre una conexión sensible: el guardado falla con `SQL_FRAGMENT_FORBIDDEN:<connection>`. Consulte [Conexiones de datos: destinos y SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
+Datafor rechaza el SQL que llama a funciones del servidor bloqueadas, como `dblink`, `pg_read_file`, `load_file`, `sleep` o `xp_cmdshell`. Quien no es administrador no puede guardar un modelo que tenga una tabla creada en el editor de consultas sobre una conexión sensible: el guardado falla con *Este modelo usa SQL personalizado (vistas SQL, columnas calculadas o scripts), que requiere permiso de SQL personalizado en su origen de datos.* Consulte [Conexiones de datos: destinos y SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
 
 ## Vistas SQL de versiones anteriores
 

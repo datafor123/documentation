@@ -1,5 +1,5 @@
 ---
-source: b7772aecd1
+source: a084b9a463
 title: Qué es el linaje
 description: Qué registra el linaje de Datafor, de dónde sale la información, quién ve cada parte y qué no puede decirle.
 ---
@@ -59,7 +59,7 @@ Por eso, quien no es administrador no puede concluir nunca que un modelo no se u
 
 - No sigue las columnas de las vistas SQL, las consultas ni las columnas calculadas hasta la tabla física. Una tabla “se usa” cuando se usa alguna medida o algún atributo construido sobre ella.
 - No sigue una perforación por URL hasta un sitio externo, solo los enlaces entre informes de este Datafor.
-- No impide eliminar nada. Las listas de impacto dicen qué dejará de funcionar; la decisión es de usted.
+- No impide eliminar nada. Las listas de impacto dicen qué dejará de funcionar; la decisión es de usted. La única excepción es un modelo que todavía usan informes que usted no puede ver: solo un administrador puede eliminarlo; consulte [Eliminar un modelo](/documentation/Model/Managing-Analysis-Models/#deleting-a-model).
 
 ## Temas relacionados
 

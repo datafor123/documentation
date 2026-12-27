@@ -1,5 +1,5 @@
 ---
-source: 9d46e70df7
+source: 37f71c3dc1
 title: Página web
 description: Incruste una página web a partir de su URL, pase parámetros y valores de filtros en la dirección y controle la actualización, las barras de desplazamiento y los clics.
 ---

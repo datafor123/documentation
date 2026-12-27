@@ -1,5 +1,5 @@
 ---
-source: 3dd411b19f
+source: dd869002c0
 title: Tabla dinámica
 description: Cruce medidas por campos de fila y de columna, añada subtotales y un total general, y configure los encabezados, la combinación de celdas y las columnas fijas.
 ---

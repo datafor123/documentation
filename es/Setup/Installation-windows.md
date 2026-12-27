@@ -1,5 +1,5 @@
 ---
-source: ce867c5e81
+source: c513d3feda
 title: Instalación en Windows
 description: Inicie, detenga y actualice Datafor y su agente de IA en Windows.
 ---

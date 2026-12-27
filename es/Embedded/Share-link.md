@@ -1,5 +1,5 @@
 ---
-source: 2fe50f8076
+source: 15b71850d1
 title: Enlaces compartidos
 description: Cree enlaces que abren un panel o un informe paginado sin iniciar sesión, de solo lectura o editables, con fecha de vencimiento y con o sin barra de herramientas.
 ---

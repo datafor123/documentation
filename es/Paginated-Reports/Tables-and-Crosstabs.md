@@ -1,5 +1,5 @@
 ---
-source: ca7288ba3c
+source: 7045470da6
 title: Tablas y tablas cruzadas
 description: Columnas, grupos, subtotales y total general de una tabla; tablas padre-hijo para balances y otros estados con sangría, también en forma de cuenta; filas, columnas, medidas y totales de una tabla cruzada; cómo se calculan los totales, en especial “Calculado por el modelo”; formatos condicionales y plantillas de estilo.
 ---
@@ -37,7 +37,7 @@ Un grupo divide las filas según un campo. El orden de los grupos es el de la fr
 
 | Propiedad | Observaciones |
 | --- | --- |
-| **Encabezado del grupo** | Una fila `Region: East China` antes de las filas del grupo. La forma de los dos puntos depende del idioma de la interfaz. |
+| **Encabezado del grupo** | Una fila `Region: East China` antes de las filas del grupo. La forma de los dos puntos depende del idioma del informe. |
 | **Mostrar también en el encabezado del grupo** | Más campos en esa fila, tomados de la primera fila del grupo: `Customer: Ann Lee • Account: 1042 • Address: …`. Para campos cuyo valor no cambia dentro del grupo. |
 | **Fila de subtotal**, **Etiqueta del subtotal** | Una fila después del grupo con los totales de las columnas que tienen **Agregación**. Etiqueta predeterminada: *Subtotal*. |
 | **Salto de página tras el grupo** | Cada grupo empieza en una página nueva; en Excel con formato, cada grupo es una hoja con el nombre del valor del grupo. |
@@ -51,8 +51,8 @@ Una tabla de detalle sin grupos es una tabla con la franja vacía.
 ### Total general y aviso de falta de datos
 
 - **Fila de total general** añade una última fila con los totales de toda la tabla; **Etiqueta del total general** cambia su texto (de forma predeterminada, *Total*). Si la primera columna tiene total, la etiqueta y el valor comparten la primera celda.
-- **Mostrar un aviso cuando no haya datos** imprime un texto en lugar de una tabla vacía cuando el conjunto de datos no devuelve filas; el texto predeterminado depende del idioma de la interfaz.
-- **Repetir el encabezado en cada página** está activado en todas las tablas: los encabezados de columna se imprimen al principio de cada página en la que continúa la tabla.
+- **Mostrar un aviso cuando no haya datos** imprime un texto en lugar de una tabla vacía cuando el conjunto de datos no devuelve filas; el texto predeterminado depende del idioma del informe.
+- **Repetir el encabezado en cada página**, en la pestaña **Estilo**, está activado de forma predeterminada: los encabezados de columna se imprimen al principio de cada página en la que continúa la tabla.
 
 ### Totales
 

@@ -1,5 +1,5 @@
 ---
-source: d215fb0a05
+source: 0067d9dbf4
 title: Mi cuenta
 description: Actualice su perfil y su contraseña, elija el idioma de la interfaz y ponga un informe o un sitio web como página de inicio de Datafor.
 ---
@@ -22,7 +22,7 @@ Elija una sección en el menú de la cuenta. Cada una se guarda por separado:
 
 ## Actualizar el perfil
 
-Abra **Información personal**, modifique sus datos y haga clic en **Guardar**. El mensaje **Guardado con éxito** confirma que el perfil se guardó.
+Abra **Información personal**, modifique sus datos y haga clic en **Guardar**. El mensaje **Guardado exitosamente** confirma que el perfil se guardó.
 
 | Campo | Qué indicar o comprobar |
 | --- | --- |

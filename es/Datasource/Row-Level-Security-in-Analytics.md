@@ -1,5 +1,5 @@
 ---
-source: a3766fd49c
+source: 4cd06fb75b
 title: Seguridad a nivel de fila en los análisis
 description: Conozca el comportamiento predeterminado de la seguridad a nivel de fila en Datafor, cómo se combinan las políticas, las excepciones con todas las filas y los límites de la identidad, y valide el acceso con un ejemplo completo.
 ---
@@ -78,7 +78,7 @@ Use una fuente de datos desechable y cuentas de prueba normales. Los datos sigui
 
 Cree los roles de negocio `North`, `South` y `Executive`, y asígnelos a los usuarios de prueba normales como indica la tabla de resultados esperados. Dé a esos usuarios acceso por ACL al mismo informe de prueba y a los recursos que necesita. Active **Aplicar seguridad de datos** en la configuración del modelo. En este ejemplo se supone que no afectan a la tabla otras políticas de filas, exclusiones de OLS ni filtros del informe.
 
-Para administrar las políticas necesita **Control total** sobre la fuente de datos. Abra **Conexión de datos → Fuentes de base de datos → seleccione la fuente de datos → Acciones → Seguridad de datos → Acceso a filas**. Cree con **Nueva política** las siguientes, siempre con el mismo esquema y la tabla `sales`:
+Para administrar las políticas necesita **Control total** sobre la fuente de datos. Abra **Conexión de datos → Fuentes de base de datos**, haga clic en **⋮** al final de la fila de la fuente de datos, elija **Seguridad de datos** y abra la pestaña **Acceso a filas**. Cree con **Nueva política** las siguientes, siempre con el mismo esquema y la tabla `sales`:
 
 | Nombre de la política | Se aplica a: rol | Regla de acceso | Campo / operador / valor |
 | --- | --- | --- | --- |

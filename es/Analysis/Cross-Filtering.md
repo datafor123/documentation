@@ -1,5 +1,5 @@
 ---
-source: 5ff1439b71
+source: fdf3dd8ec5
 title: Filtro cruzado
 description: Haga clic en una barra, un sector o una fila para filtrar los componentes vinculados, combine selecciones con Ctrl y vea o quite las condiciones de los vínculos.
 ---

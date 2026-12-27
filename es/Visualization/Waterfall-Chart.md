@@ -1,5 +1,5 @@
 ---
-source: fef3fed5d6
+source: fcf94c2169
 title: Cascada
 description: Muestre cómo unos pasos con signo forman un total acumulado. Orden del campo, barra del total, colores, líneas de conexión, leyenda, etiquetas e información emergente.
 ---

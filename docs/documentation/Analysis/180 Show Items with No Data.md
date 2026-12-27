@@ -20,7 +20,7 @@ The field in **Data** then shows an icon whose tooltip reads *Data settings chan
 
 Normally the query drops empty rows and columns. **Show items with no data** turns this off for the whole axis the field is on, not for that field alone: switching it on for one row field also shows empty members of the other row fields, and the item shows as checked on all of them.
 
-With two or more fields on the axis, every combination of their members is returned, including combinations that never occur together. For example, Region × Product with 8 regions and 2,000 products gives 16,000 rows even if most products sell in only one region. Such a query can stop at the page's **Max query records** (Page → **Settings** › **Performance**, default 5,000) and show *Showing the first … of … rows*. Use it with one field on the axis, or narrow the other fields with filters. See [Page Settings](/documentation/Visualization/Size-Display/).
+With two or more fields on the axis, every combination of their members is returned, including combinations that never occur together. For example, Region × Product with 8 regions and 3,000 products gives 24,000 rows even if most products sell in only one region. Such a query can stop at the page's **Max query records** (Page → **Settings** › **Performance**, default 20,000) and show *Showing the first … of … rows*. Use it with one field on the axis, or narrow the other fields with filters. See [Page Settings](/documentation/Visualization/Size-Display/).
 
 A filter on the field itself still applies: an excluded member does not come back. A filter on another field, such as Year = 2025, only empties the values, so members without 2025 data are shown. The switch also cannot add members that do not exist in the model, such as a month missing from the date table.
 
@@ -37,7 +37,7 @@ In this chart a component filter keeps Region = East China, and **Show items wit
 | --- | --- |
 | **Show items with no data** (dimension) | Members without results stay in the chart or table. |
 | **Empty values as** (measure, Table, Pivot table and Measure card) | Empty cells show a placeholder such as `-`. |
-| **Empty data message** (Style → Empty data) | The whole result is empty. See [Empty Data and Error Messages](/documentation/Visualization/Empty-Data-and-Errors/). |
-| **Show blank main value as** (Measure card) | The card has no value. |
+| **Empty data text** (Style → Empty data) | The whole result is empty. See [Empty Data and Error Messages](/documentation/Visualization/Empty-Data-and-Errors/). |
+| **Blank value as** (Measure card) | The card has no value. |
 
 On a continuous date axis, missing periods are already visible as gaps; see [X Axis Type Settings](/documentation/Visualization/X-Axis-Type-Settings/).

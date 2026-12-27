@@ -1,5 +1,5 @@
 ---
-source: c52e6b44b6
+source: 6c2e28f2d4
 title: 权限判定概览
 description: 讲清用户类型、业务角色、文件权限和数据安全放在一起怎么判定，冲突时以谁为准，并给出常见的权限设计方案、排查顺序和权限变更的审计方法。
 ---
@@ -118,12 +118,12 @@ description: 讲清用户类型、业务角色、文件权限和数据安全放�
 | 数据库服务器，和存放 Datafor 资料库的不是同一台 | 能 | 能（需要创建内容的能力） | 允许 |
 | 存放 Datafor 资料库的数据库服务器 | 能 | 不能 | 连接的账号能访问资料库时禁止 |
 | 在 Datafor 内部运行的引擎（DuckDB、SQLite、MS Access、CSV） | 能 | 不能 | 禁止 |
-| 上传的文件数据集 | 能 | 在**文件数据集**里创建 | 禁止 |
+| 上传的文件数据集 | 能 | 在**文件数据集**里创建 | 允许，但只能查本数据集里的表（管理员也一样），见[文件数据集](/documentation/Datasource/File-Dataset/#permissions) |
 | JNDI，或 Datafor 识别不了的目标 | 不能 | 不能 | 禁止 |
 
 连接指向资料库所在的服务器，而且账号能访问资料库的，属于**敏感连接**。例如 PostgreSQL 的超级用户，有全局权限或能看到资料库数据库的 MySQL 账号，SQL Server 的 sysadmin，Oracle 的 DBA。做报表用的连接，请换成没有这些权限的账号。
 
-在敏感连接上，普通用户不能提交自定义 SQL，包括 SQL 视图和 SQL 预览、`where` 条件、列表达式、行访问条件，以及模型里的 SQL。发布或校验带有这些内容的模型会失败，报错 `SQL_FRAGMENT_FORBIDDEN:<connection>` 或 `SQL_EXECUTE_FORBIDDEN:<connection>`。普通用户也看不到 Datafor 资料库的模式。
+在敏感连接上，普通用户不能提交自定义 SQL，包括 SQL 视图和 SQL 预览、`where` 条件、列表达式、行访问条件，以及模型里的 SQL。发布或校验带有这些内容的模型会失败，报错 `SCHEMA_SQL_FORBIDDEN`；其他操作报错 `SQL_FRAGMENT_FORBIDDEN:<connection>` 或 `SQL_EXECUTE_FORBIDDEN:<connection>`。普通用户也看不到 Datafor 资料库的模式。
 
 以下规则对所有连接都适用：
 

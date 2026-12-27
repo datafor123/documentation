@@ -1,5 +1,5 @@
 ---
-source: 1789a9f84f
+source: 4d31ee9914
 title: 快捷计算度量
 description: 用模板创建同比环比、占比、累计、移动平均和排名，不用写 MDX。
 ---

@@ -1,5 +1,5 @@
 ---
-source: aee9d497c0
+source: 730f087d47
 title: Llevar el repositorio a otro PostgreSQL
 description: Traslade las bases de datos del repositorio de Datafor del PostgreSQL integrado a su propio servidor PostgreSQL y conecte a él Datafor y el agente de IA.
 ---
@@ -40,7 +40,7 @@ Inicie solo la base de datos integrada y vuelque las cinco bases de datos con la
 cd /opt/bi-server
 pgsql/bin/pg_ctl -D pgsql/data start
 for db in hibernate quartz jackrabbit datafor upload; do
-  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f /tmp/$db.dump $db
+  pgsql/bin/pg_dump -h 127.0.0.1 -p 25432 -U postgres -Fc -f $db.dump $db
 done
 pgsql/bin/pg_ctl -D pgsql/data stop
 ```
@@ -77,7 +77,7 @@ No ejecute los scripts de `bi-server/data/postgresql/` en un servidor que ya con
 
 ### 3.3 Restaurar los volcados
 
-Restaure cada volcado en su base de datos, con la cuenta de la sección 3.2 como propietaria:
+Los volcados están en la carpeta `bi-server`. Desde esa carpeta, restaure cada uno en su base de datos, con la cuenta de la sección 3.2 como propietaria:
 
 ```bash
 pg_restore -h <database_host> -p <port> -U postgres -d hibernate  --no-owner --role=hibuser       hibernate.dump

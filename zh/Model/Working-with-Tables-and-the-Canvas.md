@@ -1,5 +1,5 @@
 ---
-source: daba4a4907
+source: a6b194ee31
 title: 使用表与画布
 description: 在模型编辑器里添加和预览表、更换数据源、使用表菜单、搜索模型树，以及在大画布上快速定位。
 ---

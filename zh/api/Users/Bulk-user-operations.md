@@ -1,5 +1,5 @@
 ---
-source: 2bdeebc393
+source: 3b72a4ed45
 title: 批量操作用户
 description: 一次启用、停用或删除多个用户，用 Excel 文件导出和导入用户。
 ---
@@ -102,7 +102,7 @@ curl -u admin:password -o user-template.xlsx "http://localhost:28080/datafor/plu
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
-| `file` | form | file | 是 | `.xlsx` 文件，格式和模板或导出文件相同：第一行是列名，数据从第 2 行开始。 |
+| `file` | form | file | 是 | `.xls` 或 `.xlsx` 文件，格式和模板或导出文件相同：第一行是列名，数据从第 2 行开始。 |
 
 每行对应一个用户，按登录名判断是否已存在：
 

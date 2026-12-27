@@ -1,5 +1,5 @@
 ---
-source: a57f8dfed2
+source: 9b00f63443
 title: SAML2認証
 description: SAML 2.0のIDプロバイダー経由でDataforにログインできるようにする、シングルサインオン画面での設定を説明します。
 ---
@@ -31,7 +31,6 @@ Dataforは、`pentaho-solutions/system/server.properties`の`fully-qualified-ser
 | ID プロバイダー (IdP) | **IdP 署名証明書** * | IdPがレスポンスの署名に使うX.509証明書。 | `-----BEGIN CERTIFICATE-----`と`-----END CERTIFICATE-----`の行も含めて貼り付けます。 |
 | サービスプロバイダー (SP) | **SP エンティティ ID** * | IdPに登録したDataforのエンティティID。例：`bi` | IdPの設定と一致させます。 |
 | サービスプロバイダー (SP) | **許容する時刻のずれ** * | DataforとIdPの時刻のずれをどこまで許容するか（分）。例：`2` | |
-| サービスプロバイダー (SP) | **メッセージの有効期間** * | SAMLメッセージを受け付ける時間（秒）。例：`300` | メッセージの再送による攻撃を防ぎます。 |
 | ユーザー属性のマッピング | **ユーザー名属性** * | ユーザー名が入っているアサーションの属性。例：`http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name` | どの属性ステートメントからも読み取ります。`xs:string`型でも型なしのテキストでもかまいません。 |
 | ユーザー属性のマッピング | **メール属性** | メールアドレスが入っている属性。例：`http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` | |
 | ユーザー属性のマッピング | **名前属性** | 氏名が入っている属性。例：`http://schemas.microsoft.com/identity/claims/displayname` | |

@@ -1,5 +1,5 @@
 ---
-source: 08edbcf25d
+source: a086c82ba6
 title: Usuários e tipos de usuário
 description: Crie e importe usuários, escolha o tipo de usuário e as funções de negócio, desative contas, redefina senhas, exclua usuários e transfira os arquivos privados deles, e veja o que acontece depois de várias senhas erradas.
 ---
@@ -81,7 +81,7 @@ Os administradores redefinem a senha de outro usuário no formulário dele. Para
 
    <div align="left"><img src="./images/users-list-login-name.png" alt="Lista de usuários com o nome de login admin como link" width="692px" /></div>
 
-3. No formulário **Editar**, digite a nova senha em **Senha**. O campo aparece vazio, com o texto de ajuda “Deixe em branco para manter a senha atual”; se você só vai mudar outros campos, deixe-o assim.
+3. No formulário **Editar usuário**, digite a nova senha em **Senha**. O campo aparece vazio, com o texto de ajuda “Deixe em branco para manter a senha atual”; se você só vai mudar outros campos, deixe-o assim.
 
    <div align="left"><img src="./images/user-edit-password-field.png" alt="Formulário de edição de usuário com o campo Senha vazio e o texto Deixe em branco para manter a senha atual" width="70%" /></div>
 

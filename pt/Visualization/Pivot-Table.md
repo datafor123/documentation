@@ -1,5 +1,5 @@
 ---
-source: 3dd411b19f
+source: dd869002c0
 title: Tabela dinâmica
 description: Cruze medidas por campos de linha e de coluna, acrescente subtotais e um total geral e controle cabeçalhos, mesclagem e congelamento.
 ---

@@ -1,5 +1,5 @@
 ---
-source: b52f3fab26
+source: 8953bca085
 title: Indicador circular
 description: Mostre em um anel o progresso de uma medida até a meta. Trata da medida de meta e da meta fixa, das configurações do anel, dos rótulos e das cores condicionais.
 ---

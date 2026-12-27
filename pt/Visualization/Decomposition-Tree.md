@@ -1,5 +1,5 @@
 ---
-source: 364bd99976
+source: 0a519e6cf7
 title: Árvore de decomposição
 description: Divida uma medida por várias dimensões, nível a nível, à mão ou com a Divisão inteligente, e use o caminho selecionado para aplicar o filtro cruzado a outros componentes.
 ---

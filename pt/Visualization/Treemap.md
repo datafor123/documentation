@@ -1,5 +1,5 @@
 ---
-source: 2e59a8be6f
+source: 2acf0f65dd
 title: Treemap
 description: Mostre participações hierárquicas em retângulos aninhados, dimensionados pelo valor. Trata dos campos, do conteúdo dos rótulos, da cor pelo nível superior e das unidades de exibição.
 ---

@@ -1,5 +1,5 @@
 ---
-source: de9270a7a4
+source: 35faf3615b
 title: Scripts de eventos y CSS personalizado
 description: Ejecute su propio JavaScript cuando un lector hace clic en un gráfico o cambia un filtro, y dé otro aspecto a una página con CSS. Todos los eventos con su función, los valores que pasa un clic y ejemplos probados.
 ---
@@ -40,7 +40,7 @@ Los eventos disponibles dependen del tipo de componente.
 | **Valor cambiado** | Desplegable, Cuadro de lista | `changedEvent(value, old)` | Después de cambiar la selección. |
 | **Antes del cambio** | Algunos filtros | `preChange(value)` | Antes de que cambie el valor seleccionado. |
 | **Acción de parámetro › Respuesta** | Algunos filtros | `preLink(value, selected, requestor, parameterName)` | Cuando otro componente lee el filtro como parámetro. Se transmite el valor devuelto en lugar de `value`. |
-| **Pre-change** | Página web | `preChange(value)` | Antes de cargar la página. `value` contiene los parámetros de la URL; devuelva el objeto modificado. |
+| **Antes del cambio** | Página web | `preChange(value)` | Antes de cargar la página. `value` contiene los parámetros de la URL; devuelva el objeto modificado. |
 | **Evento de pre-ejecución** | La mayoría de los componentes de datos | `shouldExecute(require, options)` | Antes de que se actualice el componente. `return false` cancela la actualización. |
 | **Evento de pre-fetch** | La mayoría de los componentes de datos | `shouldFetch(query)` | Antes de enviar la consulta. Tiene que devolver la consulta. |
 | **Evento posterior a la consulta** | Algunos componentes de datos | `fetched(data)` | Con los datos ya recibidos y todavía sin dibujar. Devuelva `data`. |

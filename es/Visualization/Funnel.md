@@ -1,5 +1,5 @@
 ---
-source: ac6565beaf
+source: 9b1b5b269f
 title: Embudo
 description: Muestre los volúmenes y la conversión en las etapas ordenadas de un proceso. Orden de las etapas, disposición, porcentajes y contenido de las etiquetas.
 ---

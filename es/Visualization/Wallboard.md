@@ -1,5 +1,5 @@
 ---
-source: 01b5b6e3f4
+source: ade1453900
 title: Crear una pantalla mural
 description: Prepare un informe para una pantalla de pared, haga que las pestañas, la información emergente, las tablas, las listas y los textos avancen solos, y añada un reloj y una lista desplazable.
 ---

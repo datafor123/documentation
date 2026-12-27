@@ -1,5 +1,5 @@
 ---
-source: ea41a0b2b9
+source: ce6b9d3c21
 title: MDX 函数
 description: 在哪里写 MDX，常用 MDX 函数速查，以及 Datafor 自带的沿行计算、同期对比和参数函数的用法。
 ---

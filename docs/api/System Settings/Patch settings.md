@@ -34,7 +34,7 @@ Accepted keys and values (all values are strings):
 | `report-default-empty-text` | Up to 100 characters. |
 | `measure-default-number-format` | `#,##0`, `#,##0.0`, `#,##0.00` |
 | `measure-default-percent-format` | `0%`, `0.0%`, `#,##0.00%` |
-| `model-default-cache-expire` | Whole number of seconds, 0 or more (0 = never). |
+| `model-default-cache-expire` | Whole number of seconds, 0 or more (0 = no caching). |
 | `week-start-day` | `monday`, `sunday` |
 | `chart-default-max-rows` | Whole number from 100 to 200000. |
 | `auto-refresh-min-interval` | Whole number of seconds from 1 to 86400. |

@@ -1,5 +1,5 @@
 ---
-source: 7594b9635d
+source: 7ea3e6ae30
 title: 查询品牌配置
 description: 读取登录页和控制台当前的品牌设置。
 ---
@@ -48,15 +48,16 @@ curl -X POST "http://localhost:28080/datafor/plugin/datafor/api/core/wl/query"
 }
 ```
 
-以上响应有删节。键按品牌编辑器的分区命名：
+以上响应有删节。各个键对应品牌编辑器里的这些设置：
 
-| 键的开头 | 分区 |
+| 键 | 设置 |
 | --- | --- |
-| `whiteLabelEnabled` | 总开关（**已启用 / 已关闭**）。为 `false` 时使用产品默认外观。 |
+| `whiteLabelEnabled` | **启用自定义品牌**。为 `false` 时使用产品默认外观。 |
+| `productName`、`consolePrimaryColor`、`otherFontFamily`、`homePageTitle` | **产品名称**、**品牌色**、**界面字体**和**浏览器标题**。 |
 | `login...`、`allowRegister`、`allowGoogleLogin` | 登录页：Logo 大小、欢迎语、背景、卡片、输入框、按钮、Google 按钮，**记住我**、**注册**、**忘记密码**和单点登录区域是否显示，以及法律页脚。 |
-| `console...` | 控制台：软件名称、顶部栏、侧边栏、搜索框、帮助菜单。 |
-| `homePageTitle`、`cards` | 首页标题，以及首页上的报表卡片。 |
-| `otherFontFamily` | 默认字体。 |
+| `console...` | 首页的标题和副标题（`consoleSoftwareName...`）、顶部栏、侧边栏、搜索框、**显示帮助菜单**。 |
+| `docUrl`、`supportEmail`、`aboutShowVersion` | **文档地址**、**支持邮箱**和 **“关于”里显示版本号**。 |
+| `cards` | 以前版本保存的首页报表卡片。 |
 | `wl_*.png`、`wl_favicon.ico`、`loginBgImage.png` | 图片地址，图片本身用[获取品牌图片](/api/Extension%20Plugins/White%20Label/Get%20a%20branding%20image/)下载。 |
 
 相关页面：[品牌与外观（白标）](/documentation/Console/Branding/)、[保存品牌配置](/api/Extension%20Plugins/White%20Label/Save%20white%20label%20config/)

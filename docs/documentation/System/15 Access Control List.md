@@ -13,7 +13,7 @@ For the complete relationship between User Types, Business Roles, ACLs, RLS, and
 
 ## 1. What is ACL?
 
-ACL is a permission control mechanism used to define access rights for resources. In Datafor, resources include data sources, models, report files, and folders. ACL allows administrators to set permissions for these resources. The available permission levels are:
+ACL is a permission control mechanism used to define access rights for resources. In Datafor, resources include data sources, models, report files, and folders. Administrators, and users with **Full control** on a resource, set its permissions. The available permission levels are:
 
 - **Read**: The user can view the resource content.
 - **Edit**: The user can modify the resource. Edit does not allow deleting it.
@@ -28,7 +28,7 @@ You can grant access to individual users, to business roles (every member receiv
 
 ### 2.1 Assigning Permissions
 
-Permissions must be explicitly granted to users, roles, or user types for each resource (such as reports, data sources, or models). Follow these steps to assign permissions:
+Permissions on a resource (such as a report, data source, or model) are granted to users, roles, or user types. A report or subfolder with **Inherit parent** enabled uses the permissions of its parent and needs no grants of its own (see [Permission Inheritance](#_4-permission-inheritance)). Follow these steps to assign permissions:
 
 1. In **Public** (or another folder you manage), open the row menu of the report or folder and click **Permissions**.
 
@@ -44,7 +44,7 @@ Permissions must be explicitly granted to users, roles, or user types for each r
 
 4. Click **Save**.
 
-5. If the notice **Permissions saved** appears, some of the users or roles you granted lack **Read** on what the content depends on: the data source of a granted model, or the models and data sources used by a granted report or folder. Grant that access in the **Models** and **Data sources** lists, then click **Got it**. The notice does not change any permissions. The same check runs after **Model permissions** and **File permissions** on the **Users** and **Roles** pages. See [Check what grantees still need](/documentation/System/Permission-Evaluation-Overview/#check-what-grantees-still-need).
+5. If the notice **Permissions saved** appears, some of the users or roles you granted lack **Read** on what the content depends on: the data source of a granted model, or the models and data sources used by a granted report or folder. Grant that access in the **Models** and **Data sources** lists, then click **Got it**. The notice does not change any permissions. The same check runs after **Model permissions** and **File permissions** on the **Users** and **Roles** tabs of the **Users** page. See [Check what grantees still need](/documentation/System/Permission-Evaluation-Overview/#check-what-grantees-still-need).
 
 ### 2.2 User-Type-Based Authorization
 

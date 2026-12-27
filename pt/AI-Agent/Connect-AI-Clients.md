@@ -1,5 +1,5 @@
 ---
-source: 5c42a3f9de
+source: 3558065d56
 title: Conectar clientes de IA (MCP)
 description: Pergunte ao Datafor no Claude, claude.ai, ChatGPT, Codex, Cursor e em outros clientes MCP com as suas próprias permissões, entre com um token pessoal criado em Minha conta e, se você é administrador, prepare o servidor.
 ---
@@ -182,7 +182,7 @@ Um exemplo completo, o que você pode pedir e dicas estão em [Montar painéis n
 Peça ao cliente que transforme as respostas em um relatório, por exemplo *Faça um relatório de uma página com estes resultados para os gerentes regionais*. Ele pode perguntar antes quem vai ler e em que o relatório deve se concentrar. Depois, chama `compose_report` com os `run_id` dos resultados, em ordem de importância, e um título, e o Datafor devolve um link:
 
 1. Abra o link (`<Site address>/plugin/datafor/api/createDo?agent_draft=rd_…`). O Datafor monta o relatório no editor a partir do rascunho: *Criando o relatório a partir dos resultados da IA…*. Se o navegador pedir, entre antes.
-2. Ajuste o relatório e clique em **Salvar**. O nome do arquivo já vem preenchido com o título. Até você salvar, o relatório existe só como rascunho no Agente de IA; se você fechar a aba, nada é guardado.
+2. Ajuste o relatório e clique em **Salvar**. O nome do arquivo já vem preenchido com o título. Até você salvar, o relatório existe só como rascunho no Agente de IA: se você fechar a aba, nada fica nas suas pastas, e o link abre o rascunho de novo.
 3. Para mudar um relatório já salvo, peça a mudança ao cliente na mesma conversa. Ele chama `compose_report` de novo com o mesmo rascunho, e o link abre o relatório salvo com a mudança aplicada: *Alterações da IA aplicadas a este relatório: 1 atualizadas, 1 adicionadas, 0 removidas. Salve o relatório para mantê-las.* Os componentes que não mudaram conservam as suas edições, e os que você acrescentou permanecem.
 
 - **Só resultados calculados pelo Datafor.** O relatório é montado com os resultados das suas próprias chamadas a `ask_datafor` na conversa, não com números que o cliente escreveu. Cada componente executa a própria consulta governada quando o relatório é aberto; assim, mostra os dados atuais, de acordo com as permissões de quem lê.

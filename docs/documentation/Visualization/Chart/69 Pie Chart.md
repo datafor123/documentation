@@ -27,7 +27,7 @@ There are two data arrangements:
 
 With a Legend field the chart accepts one measure. Do not add revenue and profit as slices of one total: they overlap. To color slices through **Color**, put the same category field there.
 
-A new pie is placed at 400 × 300 px with **Label contents** *Name & percentage*, **Sort slices by value** and **Merge small slices** on, and data-label **Display units** set to **Auto**. Pies in reports from earlier versions keep *Name*, no sorting, no merging and **Follow measure format**.
+A new pie is placed at 400 × 300 px with **Label contents** *Name & percentage*, **Sort by value** and **Merge small slices** on, and data-label **Display units** set to **Auto**. Pies in reports from earlier versions keep *Name*, no sorting, no merging and **Follow measure format**.
 
 ## Settings that matter
 
@@ -39,8 +39,8 @@ All in the **Style** tab.
 | --- | --- | --- |
 | **Plot area › Diameter** | Pie size as a percentage of the component's shorter side, 10–100%. | 75% |
 | **Plot area › Ring width** | Ring width as a percentage of the radius, 5–100%. Smaller values make a thinner doughnut; 100% is a solid pie. | 100% |
-| **Type › Chart style** | **Conventional/Doughnut**, **Radius rose** or **Area rose**. Rose styles also vary the radius, so do not read them like equal-radius slices. | Conventional/Doughnut |
-| **Type › Sort slices by value** | Largest slice first. A sort order or row limit set in the Data panel takes precedence; the merged slice is always last. Off = query order. | On for new pies |
+| **Type › Pie type** | **Conventional/Doughnut**, **Radius rose** or **Area rose**. Rose styles also vary the radius, so do not read them like equal-radius slices. | Conventional/Doughnut |
+| **Type › Sort by value** | Largest slice first. A sort order or row limit set in the Data panel takes precedence; the merged slice is always last. Off = query order. | On for new pies |
 | **Type › Merge small slices** | Combines slices below the threshold into one slice at the end. | On for new pies |
 | **Type › Merge slices below** | Threshold share, 1–20%. | 3% |
 | **Type › Merged slice name** | Name of the merged slice. Empty = *Others*. | Others |
@@ -49,7 +49,7 @@ All in the **Style** tab.
 | **Data labels › Position** | **Outer** or **Inner**. Inner labels are white unless you set a font color. | Outer |
 | **Data labels › Label contents** | **Name**, **Value**, **Percentage**, **Name & value**, **Name & percentage**, **Value & percentage**, **Name & value & percentage**. | Name & percentage for new pies, otherwise Name |
 | **Data labels › Display units**, **Decimal places** | Format of the value. See [Display Units and Decimal Places](/documentation/Visualization/Display-Units/). | Auto for new pies |
-| **Data labels › Percentage decimal places** | **Auto** (2) or 0–4. Applies to labels and tooltips. | Auto |
+| **Data labels › Percent decimals** | **Auto** (2) or 0–4. Applies to labels and tooltips. | Auto |
 | **Data labels › Min. proportion** | Slices below this share, 0–30%, get no label. The slice itself stays. | 1% |
 
 ## Merging small slices

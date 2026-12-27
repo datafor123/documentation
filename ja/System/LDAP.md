@@ -1,5 +1,5 @@
 ---
-source: 6893c9786d
+source: ad24ca69df
 title: LDAP
 description: LDAPディレクトリのアカウントでDataforにログインできるようにする、シングルサインオン画面での設定を説明します。
 ---

@@ -1,5 +1,5 @@
 ---
-source: b898857495
+source: f6d56f23fe
 title: Columnas calculadas
 description: Añada a una tabla del modelo una columna con una expresión SQL por fila mediante Columna personalizada, en el editor de consultas; compruébela, úsela como atributo o medida y modifique las columnas calculadas de versiones anteriores.
 ---
@@ -63,9 +63,9 @@ Las columnas calculadas creadas con **Nueva columna** antes de la versión 11.00
 La expresión de una columna calculada es SQL personalizado que Datafor envía a la base de datos.
 
 - El editor de consultas, y con él la comprobación de la fórmula, solo está disponible para quienes pueden ejecutar SQL en la conexión; los demás no ven **Nueva consulta** ni **Editar consulta**. Consulte [Quién puede usar el editor de consultas](/documentation/Model/Query-Editor/#who-can-use-the-query-editor).
-- Quien no es administrador no puede guardar un modelo que contenga una expresión de columna sobre una conexión sensible; el guardado falla con `SQL_FRAGMENT_FORBIDDEN:<connection>`.
+- Quien no es administrador no puede guardar un modelo que contenga una expresión de columna sobre una conexión sensible; el guardado falla con *Este modelo usa SQL personalizado (vistas SQL, columnas calculadas o scripts), que requiere permiso de SQL personalizado en su origen de datos.*
 
-Son sensibles los motores que se ejecutan dentro de Datafor (DuckDB, los conjuntos de datos de archivo cargados y otros similares), las conexiones JNDI y las conexiones al servidor de base de datos donde está el repositorio de Datafor si su cuenta puede llegar a él. Pida a un administrador que añada la columna, o construya el modelo sobre una conexión de base de datos normal. Consulte [Conexiones de datos: destinos y SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
+Son sensibles los motores que se ejecutan dentro de Datafor (DuckDB y similares), las conexiones JNDI y las conexiones al servidor de base de datos donde está el repositorio de Datafor si su cuenta puede llegar a él. Pida a un administrador que añada la columna, o construya el modelo sobre una conexión de base de datos normal. Consulte [Conexiones de datos: destinos y SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
 
 ## Recomendaciones prácticas
 

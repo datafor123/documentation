@@ -39,7 +39,7 @@ Select the **LDAP** card ("Sign in with a directory account and password"). Fiel
 
 Users type their directory user name and password on the Datafor sign-in page. Datafor builds the user's DN from **User DN pattern** and binds to the directory as that DN with the typed password, using the **Authentication method**. Then:
 
-- **The Datafor account decides the permissions.** Datafor looks up the user with the same login name in the tenant the sign-in page belongs to, and the user gets that account's user type and roles. Roles are not read from the directory. In a tenant, each tenant's LDAP settings and accounts are used.
+- **The Datafor account decides the permissions.** Datafor looks up the user with the same login name in the tenant the sign-in page belongs to, and the user gets that account's user type and roles. Roles are not read from the directory. Each tenant uses its own LDAP settings and accounts.
 - **A disabled account is refused**, even when the directory accepts the password.
 - **A user without a Datafor account** is created when **Create users on first sign-in** is selected, with **Default user type** and **Default role**. Since 11.00 such an account does not keep the directory password as its Datafor password: it gets a random one, so the person signs in through LDAP only. Without automatic creation the sign-in fails; create the account in advance with the same login name.
 - **When the directory rejects the password**, Datafor tries the account's own Datafor password instead. Accounts created by Datafor, such as `admin`, can therefore still sign in with their Datafor password.

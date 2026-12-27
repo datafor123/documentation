@@ -7,7 +7,7 @@ createTime: 2026/10/10 10:00:00
 
 # Managing Analysis Models
 
-Open **Data > Models**. The list shows each model's **Name**, **ID**, **Data source**, **Last modified**, **Modified by**, **Created** and **Created by**. An error icon in the **Datasource** column means the model's connection has a problem; hover over it for the reason.
+Open **Data > Models**. The list shows each model's **Name**, **ID**, **Data source**, **Last modified**, **Modified by**, **Created** and **Created by**. An error icon in the **Data source** column means the model's connection has a problem; hover over it for the reason.
 
 - **New** creates a model (see [Creating an Analysis Model](/documentation/Model/Creating-an-Analysis-Model/)).
 - **Upload** imports models from a ZIP file created by **Download**.

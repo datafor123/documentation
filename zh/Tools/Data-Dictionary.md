@@ -1,5 +1,5 @@
 ---
-source: f1f03f9b6d
+source: 41b1ffe73c
 title: 数据字典
 description: 用一条 SQL 建立编码和显示名称的对照，再绑定到属性上，让报表显示名称而不是编码。
 ---

@@ -1,5 +1,5 @@
 ---
-source: 219e98a003
+source: 278a4e21e4
 title: Instalación en Ubuntu
 description: Instale, inicie, detenga y actualice Datafor y su agente de IA en Ubuntu.
 ---

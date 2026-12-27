@@ -40,8 +40,8 @@ Open **Style › Y axis**.
 | Setting | Effect | Default |
 | --- | --- | --- |
 | **Merge left and right axis** | Draws columns and lines on one shared value axis. When the measures use different units (amount and percentage), the axis shows plain numbers without %, and the smaller measure stays close to zero. Merge only when the measures share a unit and scale. | Off |
-| **Y-axis (line chart) position** | **Left** or **Right**: side of the line axis. Switching moves the axis name, minimum, maximum and unit with the measures, in one undo step. | **Right** |
-| **Left Y-axis min value**, **Left Y-axis max value**, **Right Y-axis min value**, **Right Y-axis max value** | Fixed bounds, in the measure's stored units. Empty = automatic. If a minimum is not less than its maximum, both are ignored. | Empty |
+| **Line axis side** | **Left** or **Right**: side of the line axis. Switching moves the axis name, minimum, maximum and unit with the measures, in one undo step. | **Right** |
+| **Left axis min**, **Left axis max**, **Right axis min**, **Right axis max** | Fixed bounds, in the measure's stored units. Empty = automatic. If a minimum is not less than its maximum, both are ignored. | Empty |
 | **Show axis name**, **Left axis name**, **Right axis name** | Axis titles. Empty = the names of the measures on that side. | On |
 | **Left axis unit**, **Right axis unit** | Tick unit: **Auto**, **K**, **M**, **B**, **T**, **%**. On a merged axis **Left axis unit** applies. | **Auto** |
 
@@ -62,9 +62,9 @@ Enter bounds in the measure's stored units. For a rate stored as a decimal, **0.
 
 | Group › option | Effect | Default |
 | --- | --- | --- |
-| **Column type › Stacked** | Stacks the column measures; lines are not stacked. The column axis then covers the per-category sums of positive and negative values. | Off |
-| **Column type › Space (%)**, **Round corners** | Gap between columns; with **Stacked**, only the outer end of each stack is rounded. | 20, **None** |
-| **Line › Line width**, **Marker size**, **Line type** | Line appearance: **Straight**, **Smooth** or **Step**. | 2, 1, **Straight** |
+| **Columns › Stacked** | Stacks the column measures; lines are not stacked. The column axis then covers the per-category sums of positive and negative values. | Off |
+| **Columns › Bar spacing (%)**, **Round corners** | Gap between columns; with **Stacked**, only the outer end of each stack is rounded. | 20, **None** |
+| **Lines › Line width**, **Marker size**, **Line type** | Line appearance: **Straight**, **Smooth** or **Step**. | 2, 1, **Straight** |
 | **Data labels › Show** | Values on columns and points. | Off |
 | **Data labels › Data labels on** | **All**, **Columns** or **Lines**: which measures show labels. | **All** |
 | **Data labels › Display units**, **Decimal places** | Label number format; one unit per measure, so a quantity of 35 next to sales of 2.5M is written readably. See [Display Units](/documentation/Visualization/Display-Units/). | **Auto** for new charts |
@@ -76,7 +76,7 @@ Enter bounds in the measure's stored units. For a rate stored as a decimal, **0.
 
 ## Zoom, tooltip and clicks
 
-- **Zoom slider › Zoom** with **Zoom direction** **Both**, **Horizontal only** or **Vertical only** (new charts: **Horizontal only**; older reports: **Both**). A horizontal slider appears only on a continuous (date or numeric) X axis: with a categorical X axis such as Region, **Horizontal only** shows nothing; **Both** or **Vertical only** add sliders for the value axes.
+- **Zoom slider › Zoom** with **Zoom direction** **Both**, **Horizontal only** or **Vertical only** (new charts: **Horizontal only**; older reports: **Both**). A horizontal slider appears only on a continuous X axis (a date or time field): with a categorical X axis such as Region, **Horizontal only** shows nothing; **Both** or **Vertical only** add sliders for the value axes.
 - The tooltip also appears in the blank space between and above columns, for the category under the pointer. Rows without a value show "-", or the text set in the measure's **Empty values as**. **Style › Tooltip** has only **Show Tooltip**.
 - Clicking a line point, or within 8 px of it, cross-filters, drills, jumps or opens the data point menu for that point. During cross-filtering, lines are dimmed too and the selected point stays opaque.
 
@@ -93,7 +93,7 @@ Enter bounds in the measure's stored units. For a rate stored as a decimal, **0.
 
 ::: details Opening reports made before 10.00
 - Column axes now include 0 unless the old **Align Column Zeros** was saved off; zero lines of the two axes may now be aligned.
-- The **Stacked** switch was missing from the panel; it is back under **Column type**.
+- The **Stacked** switch was missing from the panel; it is back under **Columns**.
 - A merged axis no longer shows values such as 35000000% when an amount and a rate are merged.
 :::
 

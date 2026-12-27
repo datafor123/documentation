@@ -1,5 +1,5 @@
 ---
-source: ffc2db6c44
+source: e291459838
 title: Gantt
 description: Desenhe cada tarefa como uma barra da data de início à data de fim, para planos de projeto e programações de produção e de turnos. Trata das caixas de campos, da leitura das datas e do progresso, dos marcos, dos grupos, da escala de tempo e do zoom.
 ---

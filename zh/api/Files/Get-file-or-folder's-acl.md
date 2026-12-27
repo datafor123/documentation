@@ -1,5 +1,5 @@
 ---
-source: 1f406f4fe1
+source: 7aacb91936
 title: 查询文件或文件夹的权限
 description: 读取报表、文件或文件夹的访问控制列表（ACL）。
 ---
@@ -35,8 +35,8 @@ curl -u admin:password -G \
   "entriesInheriting": false,
   "aces": [
     { "recipient": "admin", "recipientType": 0, "permissions": [0, 1, 2, 3, 4], "modifiable": true, "tenantPath": null },
-    { "recipient": "Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
-    { "recipient": "Administrator", "recipientType": 1, "permissions": [4], "modifiable": false, "tenantPath": null }
+    { "recipient": "SYS_Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
+    { "recipient": "Administrator", "recipientType": 2, "permissions": [4], "modifiable": false, "tenantPath": null }
   ]
 }
 ```
@@ -46,7 +46,7 @@ curl -u admin:password -G \
 | `owner`、`ownerType` | 所有者的名称和类型。`ownerType`：0 = 用户，1 = 角色。 |
 | `entriesInheriting` | `true` 表示沿用上级文件夹的 ACL，这时 `aces` 列出的是继承来的、实际生效的授权。 |
 | `aces[].recipient` | 用户、角色或用户类型的名称。 |
-| `aces[].recipientType` | 0 = 用户，1 = 角色，2 = 用户类型（Administrator、Creator、Reader 等）。 |
+| `aces[].recipientType` | 0 = 用户，1 = 角色，2 = 用户类型（`Administrator`、`SYS_Creator`、`SYS_Reader`）。 |
 | `aces[].permissions` | 0 = 查看，1 = 可编辑，2 = 可删除，3 = 管理权限，4 = 完全控制。 |
 | `aces[].modifiable` | `false` 表示这条授权已锁定，不能修改，例如给 Administrator 角色的授权。 |
 

@@ -1,5 +1,5 @@
 ---
-source: 782185039c
+source: 112c149a5c
 title: Melhorar as respostas do Agente de IA
 description: O que usuários de negócio, autores de modelos, responsáveis por métricas e administradores podem fazer para que o Agente de IA responda com mais precisão, e como confirmar que uma mudança funcionou.
 ---

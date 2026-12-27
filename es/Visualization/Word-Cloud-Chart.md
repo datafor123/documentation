@@ -1,5 +1,5 @@
 ---
-source: 465c2643ae
+source: b2012de8ba
 title: Nube de palabras
 description: Dé a cada palabra un tamaño según su valor para ver de un vistazo el peso de las categorías. Los campos Palabra y Medida, el rango de fuentes, la orientación del texto, las formas y por qué faltan palabras.
 ---

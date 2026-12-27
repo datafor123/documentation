@@ -1,5 +1,5 @@
 ---
-source: ce867c5e81
+source: c513d3feda
 title: Guia de instalação (Windows)
 description: Inicie, pare e atualize o Datafor e o Agente de IA no Windows.
 ---

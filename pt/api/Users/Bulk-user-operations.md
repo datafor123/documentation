@@ -1,5 +1,5 @@
 ---
-source: 2bdeebc393
+source: 3b72a4ed45
 title: Operações com vários usuários
 description: Ativa, desativa ou exclui vários usuários de uma vez, e exporta ou importa usuários em um arquivo do Excel.
 ---
@@ -100,7 +100,7 @@ A resposta é um arquivo do Excel, `user-template.xlsx`, só com a linha de cabe
 
 | Nome | Onde | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- | --- |
-| `file` | form | file | Sim | Um arquivo `.xlsx` com o mesmo formato do modelo ou da exportação. Os dados começam na linha 2; a linha de cabeçalho dá o nome das colunas. |
+| `file` | form | file | Sim | Um arquivo `.xls` ou `.xlsx` com o mesmo formato do modelo ou da exportação. Os dados começam na linha 2; a linha de cabeçalho dá o nome das colunas. |
 
 Uma linha com um nome de login que ainda não existe cria o usuário, com o `usertype` e as `roles` do arquivo, como em [Adicionar ou alterar um usuário](/api/Users/Add%20or%20modify%20a%20user/). Um usuário novo precisa de `password`.
 

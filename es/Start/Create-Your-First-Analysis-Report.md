@@ -1,5 +1,5 @@
 ---
-source: 84772c9dd1
+source: 4228473a75
 title: Crear su primer informe de análisis
 description: Cree un gráfico de ventas por región a partir de un modelo de análisis, fíltrelo por un año y guarde su primer informe de Datafor.
 ---
@@ -12,7 +12,7 @@ Hacen falta permiso para crear informes y acceso a un modelo de análisis. El ej
 
 ## 1. Elegir el modelo
 
-1. En la página de inicio, haga clic en **Crear informe**. El editor se abre con una página vacía, y el panel **Modelo de análisis**, a la derecha, indica *Este informe aún no tiene modelo de análisis*.
+1. En la página de inicio, haga clic en **Crear informe**. El editor se abre con una página vacía, y el panel **Modelo de análisis**, a la derecha, indica *Este informe aún no tiene modelo de análisis. Elija uno primero*.
 2. Haga clic en **Elegir modelo**. Se abre la lista de modelos, ordenada por grupos y con un cuadro de búsqueda.
 3. Escriba `Retail Chain` y haga clic en **Retail Chain Operations**.
 
@@ -22,7 +22,7 @@ El panel muestra entonces los campos del modelo: **Dimensión**, con grupos como
 
 ## 2. Crear el gráfico con dos campos
 
-1. En el panel Modelo de análisis, despliegue **Medida › Sales** y haga clic en **Net Sales**. Como no hay nada seleccionado en la página, se crea un gráfico de **Columnas agrupadas** con esa medida, y el panel Visualizaciones, a la izquierda, muestra su pestaña **Datos**.
+1. En el panel Modelo de análisis, despliegue **Medida › Sales** y haga clic en **Net Sales**. Como no hay nada seleccionado en la página, se crea un gráfico de **Columnas agrupadas** con esa medida, y el panel Visualizaciones, a la izquierda del panel Modelo de análisis, muestra su pestaña **Datos**.
 2. En **Buscar campos**, arriba en el panel, escriba `Region` y haga clic en **Region**, dentro de **Store › Store Hierarchy**. El gráfico sigue seleccionado, así que el campo va al primer cuadro que lo admite: **Eje X**.
 
 ![Gráfico de columnas agrupadas titulado Net Sales by Region, con Region en Eje X y Net Sales en Medidas en la pestaña Datos; en el panel Modelo de análisis, Region lleva una marca](./images/tutorial-net-sales-by-region.png)

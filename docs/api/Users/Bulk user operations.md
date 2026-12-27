@@ -104,7 +104,7 @@ The response is an Excel file `user-template.xlsx` with the header row only: the
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `file` | form | file | Yes | An `.xlsx` file in the layout of the template or the export. Rows start on line 2; the header row names the columns. |
+| `file` | form | file | Yes | An `.xls` or `.xlsx` file in the layout of the template or the export. Rows start on line 2; the header row names the columns. |
 
 A row whose login name does not exist yet creates the user, with the `usertype` and `roles` in the file as in [Add or modify a user](/api/Users/Add%20or%20modify%20a%20user/). A new user needs a `password`.
 

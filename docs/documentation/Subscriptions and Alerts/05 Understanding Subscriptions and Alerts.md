@@ -39,7 +39,7 @@ Recipients who could not see the data themselves are skipped, not given access: 
 
 ## How people receive messages
 
-Recipients do not depend on the person who created the subscription for the delivery method. Each person chooses in **My account › My subscriptions & alerts › How I receive**: email, a direct message in an IM app the administrator has connected (Microsoft Teams, Slack, WeCom, DingTalk, Feishu), or both. People who never chose get the administrator's default, which is **Email only** unless it has been changed. If none of a person's chosen ways can reach them (for example they ticked Slack but are not linked to it), email is used instead.
+How a message reaches someone is not decided by the person who created the subscription. Each person chooses in **My account › My subscriptions & alerts › How I receive**: email, a direct message in an IM app the administrator has connected (Microsoft Teams, Slack, WeCom, DingTalk, Feishu), or both. People who never chose get the administrator's default, which is **Email only** unless it has been changed. If none of a person's chosen ways can reach them (for example they ticked Slack but are not linked to it), email is used instead.
 
 Recipients can also opt out: under **Sent to me** each person sees what others send them and can turn off **Receive** for any of it. The owner sees who stopped, but cannot turn it back on for them.
 

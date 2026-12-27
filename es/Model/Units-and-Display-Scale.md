@@ -1,5 +1,5 @@
 ---
-source: 686f844f76
+source: 87ddcde228
 title: Unidades y escala de visualización
 description: Defina la unidad y la escala de visualización predeterminada de las medidas, entienda cuándo prevalece el formato del informe y use las mismas definiciones en varios idiomas.
 ---
@@ -135,7 +135,7 @@ En los porcentajes, deje la **Escala de visualización** en **Ninguna**. La esca
 
 Las unidades estándar se guardan como códigos comunes, y sus etiquetas siguen el idioma de la interfaz del usuario. Una etiqueta distinta no significa que hayan cambiado la unidad o los datos. Las unidades personalizadas quedan como se escribieron.
 
-Las escalas disponibles dependen también del idioma. Algunas interfaces ofrecen **10k** (decenas de miles) o **100M** (cientos de millones) además de los miles, los millones y los miles de millones. Los informes en inglés no aplican esas dos escalas fijas predeterminadas del modelo; en ellos siguen mandando el formato existente del informe y el comportamiento de los ejes.
+Las escalas disponibles dependen también del idioma. Las interfaces en chino y japonés ofrecen también diez mil (**万**) y cien millones (**亿**, en japonés **億**), además de los miles, los millones y los miles de millones. Los informes en inglés no aplican esas dos escalas fijas predeterminadas del modelo; en ellos siguen mandando el formato existente del informe y el comportamiento de los ejes.
 
 En los informes que se usan en varios idiomas son preferibles **mil**, **M** o **mil M**; revise el resultado en el idioma en que se van a leer. No ponga una expresión como “millones de dólares” en una unidad nueva si puede elegir **USD** y **M** por separado.
 

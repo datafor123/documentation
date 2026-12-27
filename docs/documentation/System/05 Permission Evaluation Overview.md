@@ -124,12 +124,12 @@ Read on a data connection lets a user build models and reports on it, but not on
 | A database server other than the one holding the Datafor repository | Yes | Yes (with the Create capability) | Allowed |
 | The database server holding the Datafor repository | Yes | No | Blocked when the connection's account can reach the repository |
 | An engine running inside Datafor (DuckDB, SQLite, MS Access, CSV) | Yes | No | Blocked |
-| An uploaded file dataset | Yes | Through **File datasets** | Blocked |
+| An uploaded file dataset | Yes | Through **File datasets** | Allowed, on that dataset's own tables only (administrators have the same limit); see [File Datasets](/documentation/Datasource/File-Dataset/#permissions) |
 | JNDI, or a target Datafor cannot identify | No | No | Blocked |
 
 A connection on the repository's server is **sensitive** when its account can reach the repository, for example a PostgreSQL superuser, a MySQL account with global privileges or one that can see the repository database, a SQL Server sysadmin, or an Oracle DBA. Use an account without those rights for reporting connections.
 
-On a sensitive connection, an ordinary user cannot submit custom SQL: SQL views and SQL preview, `where` conditions, column expressions, row access conditions, or SQL inside a model. Publishing or validating such a model fails with `SQL_FRAGMENT_FORBIDDEN:<connection>` or `SQL_EXECUTE_FORBIDDEN:<connection>`. The schemas of the Datafor repository are hidden from them.
+On a sensitive connection, an ordinary user cannot submit custom SQL: SQL views and SQL preview, `where` conditions, column expressions, row access conditions, or SQL inside a model. Publishing or validating such a model fails with `SCHEMA_SQL_FORBIDDEN`; the other operations fail with `SQL_FRAGMENT_FORBIDDEN:<connection>` or `SQL_EXECUTE_FORBIDDEN:<connection>`. The schemas of the Datafor repository are hidden from them.
 
 On any connection, raw SQL from an ordinary user needs **Full control** on the connection, and SQL that calls functions that run on the database server or reach other databases, such as file access, remote connections or command execution, is rejected. Saving or deleting legacy data permissions and query configurations through the API also needs Full control on the connection, and copying permissions is limited to administrators.
 

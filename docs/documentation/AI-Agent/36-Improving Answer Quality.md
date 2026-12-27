@@ -33,7 +33,7 @@ If your organization has registered enterprise metrics in Metrics Library (for e
 - "How is net sales defined?" returns the business definition, its caveats, unit, and direction from Metrics Library, and says which model currently implements it. No query is executed. If the answer contains a business definition and an owner, the term is registered.
 - When one word matches two metrics (for example **Profit Rate** as a synonym of both **Gross Margin Rate** and **Contribution Margin Rate**), the Agent lists the candidates and asks you to choose. It never picks one silently.
 
-With **Auto-select model**, the metric name also picks the model: the answer card says "Basis: the governed metric … is bound to this model." See [AI Agent](/documentation/AI-Agent/AI-Chat/).
+With **Auto-select model**, the metric name also picks the model: the answer card says "Basis: a governed metric matching the question is bound to this model." See [AI Agent](/documentation/AI-Agent/AI-Chat/).
 
 ### 1.2 Read the governance notes in an answer
 

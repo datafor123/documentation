@@ -86,7 +86,7 @@ With branding on, the sign-up and forgot-password pages use the same logo, backg
 
 **Navigation colors** sets the sidebar, top bar and search box in one click: **Light**, **Dark** or **Brand color**. After picking one you can still change single colors in **Advanced settings (18)**: sidebar background, text, group titles, selected background and text, icons, hover text, font size, and the same for the top bar and search box. Once you change one of them the tile shows **Custom colors**.
 
-A dark logo can disappear on a dark or brand-colored sidebar. Turn off **Use the same image** under **Basics** and upload a light version for the sidebar.
+A dark logo can disappear on a dark or brand-colored sidebar. Turn off **Use the same image on the sign-in page and the sidebar** under **Basics** and upload a light version for the sidebar.
 
 ## Home
 
@@ -148,4 +148,4 @@ With branding on, four things do change on upgrade: the About dialog shows your 
 - Send yourself a test from a [delivery channel](/documentation/Subscriptions-and-Alerts/Delivery-Channels/) or a subscription to see the email with your name and button color.
 - In a multi-tenant installation, open a tenant that has no branding of its own.
 
-Branding changes the surroundings of reports only. Report colors and fonts are set per report and in [System Configuration](/documentation/System/System-Configuration/); embedding and sign-in need their own setup, see [SDK Embedding](/documentation/Embedded/SDK-Embedding/) and [SSO for Embedded Analytics](/documentation/Embedded/Signing-In-Users/).
+Branding changes the surroundings of reports only. Report colors and fonts are set per report and in [System Configuration](/documentation/System/System-Configuration/); embedding and sign-in need their own setup, see [SDK Embedding](/documentation/Embedded/SDK-Embedding/) and [Signing In Users of Embedded Reports](/documentation/Embedded/Signing-In-Users/).

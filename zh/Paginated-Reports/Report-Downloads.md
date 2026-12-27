@@ -1,5 +1,5 @@
 ---
-source: c655acc06f
+source: 5ba2641ae5
 title: 报表下载
 description: 找到分页报表在后台导出、打印生成的文件，了解每人和每个任务的限制，并按失败原因处理。
 ---

@@ -1,5 +1,5 @@
 ---
-source: 08edbcf25d
+source: a086c82ba6
 title: Usuarios y tipos de usuario
 description: Cree e importe usuarios, elija su tipo y sus roles de negocio, desactive cuentas, restablezca contraseñas, elimine usuarios y transfiera sus archivos privados, y sepa qué ocurre tras varias contraseñas incorrectas.
 ---

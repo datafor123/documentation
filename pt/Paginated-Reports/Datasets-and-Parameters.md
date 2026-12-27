@@ -1,5 +1,5 @@
 ---
-source: a3b6ec4c7f
+source: d569e67e6c
 title: Conjuntos de dados e parâmetros
 description: "Conjuntos de dados de modelo e SQL, a sintaxe de parâmetros #{} e ${} no SQL, como os parâmetros filtram os conjuntos, de onde vêm os valores, datas relativas como padrão, listas de opções, dependência em cascata, parâmetros ocultos e os marcadores que podem entrar nos textos."
 ---
@@ -60,10 +60,10 @@ Os parâmetros são escritos como nas views SQL de um modelo:
 
 Um parâmetro que o SQL usa, mas que o relatório ainda não tem, aparece em **Parâmetros** como *Usados no SQL, ainda não definidos*; clique nele para criá-lo.
 
-Regras verificadas ao salvar:
+Regras verificadas ao salvar. Se alguma não for cumprida, o relatório é salvo, mas não pode ser aberto no visualizador até ser corrigido:
 
-- Um parâmetro só pode ficar onde caberia um valor. Nenhuma das duas sintaxes substitui o nome de uma tabela ou coluna, e um parâmetro logo depois de `order by` ou `group by`, ou seguido de `asc`/`desc`, é recusado.
-- `#{name}` dentro de aspas é recusado.
+- Um parâmetro só pode ficar onde caberia um valor. Nenhuma das duas sintaxes substitui o nome de uma tabela ou coluna, e um parâmetro logo depois de `order by` ou `group by`, ou seguido de `asc`/`desc`, não é permitido.
+- `#{name}` dentro de aspas não é permitido.
 - Todo parâmetro usado precisa estar definido no relatório. Se o nome só difere em maiúsculas e minúsculas, a mensagem mostra a grafia certa.
 - A instrução precisa ser um único `select` somente leitura: sem `select … into`, sem `for update` e, para quem não é administrador, sem funções que leiam ou gravem arquivos do servidor ou executem algo em outros bancos. Além disso, a consulta roda em uma transação somente leitura, que é desfeita no fim.
 - Parâmetros dentro de comentários são ignorados, e `[[ ]]` dentro de aspas ou comentários é texto comum.
@@ -120,7 +120,7 @@ Um parâmetro criado a partir de um campo filtra **todos** os conjuntos de model
 | **Tipo** | **Texto**, **Número**, **Data**, **Data e hora** ou **Sim/Não**. Aparece quando o tipo não decorre do campo ou da origem. Mudá-lo apaga um valor padrão que deixe de servir. |
 | **Seleção múltipla** | O leitor pode escolher vários valores. |
 | **Seleção** | Para datas: **Data única** ou **Intervalo de datas**, com início e fim. Um intervalo são dois parâmetros, `<name>_from` e `<name>_to`, cada um com o seu padrão (**Padrão · de**, **Padrão · até**); no SQL, use cada um pelo próprio nome. |
-| **Valor padrão** | O valor usado quando nenhum é passado. Precisa servir para o tipo; caso contrário, o salvamento falha. Para datas, use uma data relativa (abaixo) ou fixa, como `2026-01-31`; texto aceita `currentUser`; se há opções, escolha o padrão entre elas. |
+| **Valor padrão** | O valor usado quando nenhum é passado. Precisa servir para o tipo; caso contrário, o relatório é salvo, mas não pode ser aberto no visualizador até ser corrigido. Para datas, use uma data relativa (abaixo) ou fixa, como `2026-01-31`; texto aceita `currentUser`; se há opções, escolha o padrão entre elas. |
 | **Obrigatório** | O relatório só é executado quando o parâmetro tem valor. A verificação é feita no visualizador e de novo no servidor, em visualizações, exportações e assinaturas. |
 | **Ocultar no painel de parâmetros** | O parâmetro não aparece; o valor vem da URL (`p_name`), de uma assinatura ou do padrão, e ele fica fora de `{_filters}`. Um parâmetro oculto e obrigatório sem valor padrão gera um aviso na validação. |
 | **Origem do valor** | De onde vêm as opções do leitor; veja abaixo. |
@@ -136,7 +136,7 @@ Se você excluir um parâmetro que ainda é usado, o designer primeiro lista ond
 | --- | --- |
 | **Manual** | Um campo para digitar o valor. Datas, com ou sem hora, têm sempre um seletor de data. |
 | **Dados** | Uma lista suspensa preenchida por um conjunto de dados: **Conjunto de dados**, **Valor armazenado** (o campo cujo valor é passado adiante) e, se quiser, **Exibido como** (o campo que o leitor vê). |
-| **Global** | Um parâmetro do gerenciamento de parâmetros. O padrão e as opções dele valem quando o relatório não define os próprios; um parâmetro global do tipo consulta executa o SQL somente leitura dele (primeira coluna, o valor; segunda, o rótulo). |
+| **Global** | Um parâmetro global de **Ferramentas › Parâmetros**. O padrão e as opções dele valem quando o relatório não define os próprios; um parâmetro global do tipo consulta executa o SQL somente leitura dele (primeira coluna, o valor; segunda, o rótulo). |
 | **Usuário** | Uma variável do sistema, sempre com o valor do usuário conectado. O parâmetro não aparece no visualizador, e valores passados em uma URL, requisição ou assinatura são ignorados, para que ninguém se passe por outra pessoa. Os downloads em segundo plano usam o valor de quem os executa; as assinaturas, o do proprietário, exceto com **Parâmetros por pessoa**, que usa o nome de usuário de cada destinatário. |
 
 Para restringir os dados à pessoa que vê o relatório, use **Usuário**. Um parâmetro visível com o padrão `currentUser` apenas *sugere* o nome de usuário, e o leitor pode trocá-lo; o designer avisa quando um parâmetro assim alimenta um conjunto de dados. Já um parâmetro oculto com o padrão `currentUser` também só aceita o usuário conectado.
@@ -183,7 +183,7 @@ Os blocos de texto e os textos do cabeçalho ou do rodapé podem mostrar valores
 | `{=Now()}` | Data e hora da geração, no fuso horário do locatário, `yyyy-MM-dd HH:mm`. |
 | `{=Format(Sum(amount), "#,##0.00")}` | Um valor formatado; também estão disponíveis `If(cond, a, b)`, `Param("name")`, `Field("name")` e `User()`. |
 
-Um total sozinho aparece como `#,##0.##`, e um `Now()` sozinho, como `yyyy-MM-dd HH:mm`; para outro formato, use `Format()`. Uma expressão com erro de sintaxe é apontada na validação e impressa como foi escrita. Escreva os nomes de campos como estão no conjunto de dados, sem colchetes nem aspas, mesmo quando têm espaços ou caracteres não latinos: `{=Sum(Net Sales)}`, `Field(Store Name)`. O nome não pode conter parênteses, colchetes, vírgulas nem aspas.
+Um total sozinho aparece como `#,##0.##`, e um `Now()` sozinho, como `yyyy-MM-dd HH:mm`; para outro formato, use `Format()`. Uma expressão com erro de sintaxe é apontada na validação e impressa como foi escrita. Escreva os nomes de campos como estão no conjunto de dados, sem colchetes nem aspas, mesmo quando têm espaços ou caracteres não latinos: `{=Sum(Net Sales)}`, `Field(Store Name)`. O nome não pode conter parênteses, vírgulas nem aspas duplas.
 
 Se uma expressão falha durante a execução, por exemplo por uma divisão por zero ou um valor do tipo errado, essa parte `{=…}` não imprime nada; o resto do texto e as outras expressões dele saem normalmente. Antes da versão 10.02, a linha inteira mostrava um erro como `LibFormulaErrorValue{…}`. Para imprimir outra coisa, trate o caso você mesmo: `{=If(Sum(sales_ly) > 0, Format(Sum(sales) / Sum(sales_ly) - 1, "+0.0%"), "n/a")}`.
 

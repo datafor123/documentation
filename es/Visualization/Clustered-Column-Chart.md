@@ -1,5 +1,5 @@
 ---
-source: 8d209191dd
+source: 9df4ab3a49
 title: Columnas agrupadas
 description: Compare valores entre categorías con columnas contiguas sobre un eje que parte de cero. Es también la referencia del eje de valores, las etiquetas de datos y el cambio de tipo, comunes a todos los gráficos de columnas y barras.
 ---
@@ -52,14 +52,14 @@ Esta página describe también lo que tienen en común los seis gráficos de col
 | **Etiquetas de datos › Contraste automático** | Texto oscuro o claro dentro de las columnas, según su color. | Activado en los gráficos nuevos |
 | **Etiquetas de datos › Fuente** | Tamaño, color, negrita, cursiva. | – |
 | **Etiquetas de datos › Unidades de visualización**, **Decimales** | Formato numérico de las etiquetas, por ejemplo 1.85M. Consulte [Unidades de visualización y decimales](/documentation/Visualization/Display-Units/). | **Automático** en los gráficos nuevos; **Según el formato de la medida** en informes anteriores |
-| **Eje X › Tipo** | **Categórico** o **Continuo**, con un campo de fecha o numérico. Consulte [Tipo de eje X](/documentation/Visualization/X-Axis-Type-Settings/). | Depende del campo |
+| **Eje X › Tipo** | **Categórico** o **Continuo**, con un campo de fecha u hora. Consulte [Tipo de eje X](/documentation/Visualization/X-Axis-Type-Settings/). | Depende del campo |
 | **Eje X › Rotar etiquetas** | Ángulo de las etiquetas de categoría. Mientras no se defina, las que no caben se giran 30°, 45° o 60° (el primero que deje separación) o, si no basta, 90°; el control deslizante muestra el ángulo aplicado. | Automático |
 | **Eje X › Mostrar nombre del eje**, **Nombre del eje** | Título del eje. Vacío = el campo de Eje X. | Activado |
 | **Eje Y › Escala** | Unidad de las marcas: **Automático**, **K**, **M**, **B**, **T**, **%**. | **Automático** |
 | **Eje Y › Valor mínimo del eje Y**, **Valor máximo del eje Y** | Límites fijos. Vacío = automático. | Vacío |
 | **Eje Y › Mostrar nombre del eje**, **Nombre del eje** | Título del eje. Vacío = los nombres de las medidas. | Activado |
 | **Información emergente** | **Mostrar información emergente**, **Orden**, **Mostrar total**, **Mostrar porcentaje**, **Resaltar la serie señalada**. Consulte [Información emergente](/documentation/Visualization/Tooltips-for-Chart-Components/). | **Mostrar información emergente** activado |
-| **Deslizador de zoom › Zoom** | Deslizadores para ampliar un eje continuo (un eje X de fecha o numérico, o el eje de valores). | Desactivado |
+| **Deslizador de zoom › Zoom** | Deslizadores para ampliar un eje continuo (un eje X de fecha u hora, o el eje de valores). | Desactivado |
 
 Las opciones de la leyenda (**Mostrar**, **Paginación**, posición) se explican en [Leyendas](/documentation/Visualization/Legends/); los colores, en [Colores y esquemas de colores](/documentation/Visualization/Colors/) y [Formato condicional](/documentation/Visualization/Conditional-Colors/).
 

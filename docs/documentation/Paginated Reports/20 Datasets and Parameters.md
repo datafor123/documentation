@@ -61,10 +61,10 @@ Parameters are written the same way as in a model's SQL views:
 
 A parameter that the SQL uses but the report does not have yet is listed under **Parameters** as *Referenced in SQL, not yet defined*; click it to create it.
 
-Rules that are checked when you save:
+Rules that are checked when you save. A report that breaks one is saved, but it cannot be opened in the viewer until you fix it:
 
-- A parameter may only stand where a value can stand. Neither syntax can replace a table or column name, and a parameter directly after `order by` or `group by`, or followed by `asc`/`desc`, is refused.
-- `#{name}` inside quotes is refused.
+- A parameter may only stand where a value can stand. Neither syntax can replace a table or column name, and a parameter directly after `order by` or `group by`, or followed by `asc`/`desc`, is not allowed.
+- `#{name}` inside quotes is not allowed.
 - Every parameter used must be defined in the report; a name that differs only in case is reported with the correct spelling.
 - The statement must be a single read-only `select`: no `select … into`, no `for update`, and for non-administrators no functions that read or write server files or run on other databases. The query also runs in a read-only transaction that is rolled back.
 - Parameters inside comments are ignored, and `[[ ]]` inside quotes or comments is ordinary text.
@@ -121,7 +121,7 @@ A parameter made from a field filters **every** model dataset of the report that
 | **Type** | **Text**, **Number**, **Date**, **Date time** or **Yes/No**. Shown when the type does not follow from the field or the source. Changing it clears a default that no longer fits. |
 | **Multi-select** | Readers can choose several values. |
 | **Selection** | For dates: **Single date**, or **Date range** with a start and an end. A range is two parameters, `<name>_from` and `<name>_to`, with a default each (**Default · from**, **Default · to**); in SQL, use each by its own name. |
-| **Default** | The value used when none is passed. It must fit the type, or the save fails. Dates take a relative date (below) or a fixed date such as `2026-01-31`; text accepts `currentUser`; with choices, pick the default from them. |
+| **Default** | The value used when none is passed. It must fit the type; otherwise the report is saved but cannot be opened in the viewer until you fix it. Dates take a relative date (below) or a fixed date such as `2026-01-31`; text accepts `currentUser`; with choices, pick the default from them. |
 | **Required** | The report does not run until the parameter has a value. Checked in the viewer and again on the server for previews, exports and subscriptions. |
 | **Hide in the parameter panel** | The parameter is not shown; its value comes from the URL (`p_name`), a subscription or the default, and it is left out of `{_filters}`. A hidden required parameter without a default produces a validation warning. |
 | **Value source** | Where readers' choices come from; see below. |
@@ -137,7 +137,7 @@ Deleting a parameter that is still referenced first lists the references. Saving
 | --- | --- |
 | **Manual** | A field to type the value in. Dates and date-times always get a date picker. |
 | **Dataset** | A drop-down filled from a dataset: **Dataset**, **Stored value** (the field whose value is passed on) and optionally **Shown as** (the field readers see). |
-| **Global** | A parameter from **Parameter Management**. Its default and choices are used when the report sets none; a query-type global parameter runs its read-only SQL (first column the value, second column the label). |
+| **Global** | A global parameter from **Tools › Parameters**. Its default and choices are used when the report sets none; a query-type global parameter runs its read-only SQL (first column the value, second column the label). |
 | **User** | A system variable, always the signed-in user's value. The parameter is not shown in the viewer, and values passed in a URL, a request or a subscription are ignored, so readers cannot impersonate someone else. Background downloads use the value of the person who runs them; subscriptions use the owner's value, except **Different parameters per person**, which uses each recipient's user name. |
 
 To restrict data to the person viewing the report, use **User**. A visible parameter with the default `currentUser` only *suggests* the user name and can be changed by readers; the designer warns when such a parameter feeds a dataset. A hidden parameter with the default `currentUser` also accepts only the signed-in user.
@@ -166,7 +166,8 @@ Weeks start on Monday. For a date-time parameter, `today` is the current moment,
 - **Not passed and cleared are different.** A parameter that is not passed gets its default. A parameter the reader cleared stays empty, so a parameter with a default can still be set back to **All**. Empty strings, empty lists and empty items in a list all count as no value.
 - **Yes/No** parameters offer **All / Yes / No**; required ones only **Yes / No**.
 - **Multi-select parameters with choices** get **Select all** and **Clear**; after a search, **Select matches (n)** selects what was found. Left empty they show **All** and do not filter.
-- **Date ranges** offer **This week**, **Last week**, **This month**, **Last month** and the same for quarter and year next to the calendar. At most 1,000 choices are loaded; when the list is full it says *Only the first 1000 are listed; you can type other values*, and **Select all** is not offered.
+- **Date ranges** offer **This week**, **Last week**, **This month**, **Last month** and the same for quarter and year next to the calendar.
+- **Long choice lists.** At most 1,000 choices are loaded; when the list is full it says *Only the first 1000 are listed; you can type other values*, and **Select all** is not offered.
 - **Cascading.** A parameter's choices depend only on parameters listed above it. When an upstream value changes, the list is reloaded and selected values that are no longer offered are removed; the others stay.
 - **Invalid values.** A URL value that does not fit the type is dropped with a message. A value that is not among the choices is kept and marked *Not among the choices*. A date range whose start is after its end is swapped.
 - In a URL, repeat the key for several values of a list: `p_region=East&p_region=North`.
@@ -184,7 +185,7 @@ Text blocks and header or footer text can show parameter values and totals. **In
 | `{=Now()}` | Date and time of rendering in the tenant's time zone, `yyyy-MM-dd HH:mm`. |
 | `{=Format(Sum(amount), "#,##0.00")}` | A formatted value; `If(cond, a, b)`, `Param("name")`, `Field("name")`, `User()` are also available. |
 
-A lone total is shown as `#,##0.##` and a lone `Now()` as `yyyy-MM-dd HH:mm`; use `Format()` for anything else. An expression that does not parse is reported by validation and printed as written. Field names are written as they appear in the dataset, without brackets or quotes, including names with spaces or non-Latin characters: `{=Sum(Net Sales)}`, `Field(Store Name)`. A name may not contain brackets, commas or quotes.
+A lone total is shown as `#,##0.##` and a lone `Now()` as `yyyy-MM-dd HH:mm`; use `Format()` for anything else. An expression that does not parse is reported by validation and printed as written. Field names are written as they appear in the dataset, without brackets or quotes, including names with spaces or non-Latin characters: `{=Sum(Net Sales)}`, `Field(Store Name)`. A name may not contain parentheses, commas or double quotes.
 
 An expression that fails while the report runs, such as a division by zero or a value of the wrong type, prints nothing for that `{=…}` part; the rest of the text and other expressions in it are printed as usual. Before 10.02 the whole line showed an error such as `LibFormulaErrorValue{…}`. To print something else, test the case yourself: `{=If(Sum(sales_ly) > 0, Format(Sum(sales) / Sum(sales_ly) - 1, "+0.0%"), "n/a")}`.
 

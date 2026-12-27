@@ -1,5 +1,5 @@
 ---
-source: b898857495
+source: f6d56f23fe
 title: Colunas calculadas
 description: Adicione a uma tabela do modelo uma coluna com expressão SQL por linha, com Coluna personalizada no editor de consultas; confira, use-a como atributo ou medida e edite colunas calculadas de versões anteriores.
 ---
@@ -63,9 +63,9 @@ As colunas calculadas criadas com **Nova coluna** antes da versão 11.00 continu
 A expressão de uma coluna calculada é SQL personalizado que o Datafor envia ao banco de dados.
 
 - O editor de consultas, e com ele a verificação da fórmula, só está disponível para quem pode executar SQL na conexão; os demais não veem **Nova consulta** nem **Editar consulta**. Veja [Quem pode usar o editor de consultas](/documentation/Model/Query-Editor/#who-can-use-the-query-editor).
-- Quem não é administrador não consegue salvar um modelo que tenha uma expressão de coluna em uma conexão sensível; o salvamento falha com `SQL_FRAGMENT_FORBIDDEN:<connection>`.
+- Quem não é administrador não consegue salvar um modelo que tenha uma expressão de coluna em uma conexão sensível; o salvamento falha com *Este modelo usa SQL personalizado (visões SQL, colunas calculadas ou scripts), o que exige permissão de SQL personalizado na fonte de dados.*
 
-São sensíveis as conexões com mecanismos que rodam dentro do Datafor (DuckDB, conjuntos de dados de arquivo e semelhantes), as conexões JNDI e as conexões com o servidor de banco de dados que hospeda o repositório do Datafor, quando a conta usada alcança o repositório. Peça a um administrador que adicione a coluna ou monte o modelo sobre uma conexão de banco de dados comum. Veja [Conexões de dados: destinos e SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
+São sensíveis as conexões com mecanismos que rodam dentro do Datafor (DuckDB e semelhantes), as conexões JNDI e as conexões com o servidor de banco de dados que hospeda o repositório do Datafor, quando a conta usada alcança o repositório. Peça a um administrador que adicione a coluna ou monte o modelo sobre uma conexão de banco de dados comum. Veja [Conexões de dados: destinos e SQL personalizado](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql).
 
 ## Cuidados práticos
 

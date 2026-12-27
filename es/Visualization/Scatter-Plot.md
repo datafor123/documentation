@@ -1,5 +1,5 @@
 ---
-source: fc5d001681
+source: 07c6409be4
 title: Diagrama de dispersión
 description: Represente una medida frente a otra para encontrar grupos, valores atípicos y relaciones. La granularidad de Marcador, el tamaño de las burbujas, las etiquetas de datos y la línea de referencia diagonal.
 ---

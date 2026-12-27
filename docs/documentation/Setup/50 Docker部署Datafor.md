@@ -78,7 +78,7 @@ docker ps
 docker logs -f datafor-ee
 ```
 
-The log shows the Tomcat output; Datafor is ready when it prints `Server startup in [...] milliseconds`. Press Ctrl+C to leave the log. Then open `http://localhost:28080` and sign in with `admin` / `password`. Change that password right away (see [Modify Password](/documentation/System/Users/#_6-resetting-a-password)), and change the password of the `demo` user (`demo` / `demo`) or delete that user.
+The log shows the Tomcat output; Datafor is ready when it prints `Server startup in [...] milliseconds`. Press Ctrl+C to leave the log. Then open `http://localhost:28080` and sign in with `admin` / `password`. Change that password right away (see [Resetting a password](/documentation/System/Users/#_6-resetting-a-password)), and change the password of the `demo` user (`demo` / `demo`) or delete that user.
 
 `start-server.sh` also starts the AI Agent. Check that it is ready with:
 

@@ -1,5 +1,5 @@
 ---
-source: 27179f7064
+source: 61dd2b21ce
 title: Lista de control de acceso (ACL)
 description: Conceda Leer, Editar, Eliminar o Control total sobre fuentes de datos, modelos, informes y carpetas a usuarios, roles y tipos de usuario, y compruebe qué permisos les faltan todavía.
 ---
@@ -11,7 +11,7 @@ La relación completa entre tipos de usuario, roles de negocio, ACL, RLS y OLS e
 
 ## 1. Qué es una ACL
 
-Una ACL define los derechos de acceso a un recurso, que en Datafor puede ser una fuente de datos, un modelo, un informe o una carpeta. Los administradores los asignan con estos niveles:
+Una ACL define los derechos de acceso a un recurso, que en Datafor puede ser una fuente de datos, un modelo, un informe o una carpeta. Los asignan los administradores y los usuarios con **Control total** sobre el recurso, con estos niveles:
 
 - **Leer**: ver el contenido del recurso.
 - **Editar**: modificar el recurso, pero no eliminarlo.
@@ -26,7 +26,7 @@ Los permisos se conceden a usuarios concretos, a roles de negocio (los recibe ca
 
 ### 2.1 Asignar permisos
 
-En cada recurso, ya sea un informe, una fuente de datos o un modelo, los permisos se conceden de forma expresa a usuarios, roles o tipos de usuario:
+Los permisos sobre un recurso, ya sea un informe, una fuente de datos o un modelo, se conceden a usuarios, roles o tipos de usuario. Un informe o una subcarpeta con **Heredar de los padres** activado usa los permisos de su carpeta superior y no necesita permisos propios (consulte [Herencia de permisos](#_4-permission-inheritance)). Pasos:
 
 1. En **Público**, o en otra carpeta que administre, abra el menú de la fila del informe o la carpeta y haga clic en **Permisos**.
 
@@ -42,7 +42,7 @@ En cada recurso, ya sea un informe, una fuente de datos o un modelo, los permiso
 
 4. Haga clic en **Guardar**.
 
-5. Si aparece el aviso **Permisos guardados**, a alguno de los usuarios o roles les falta **Leer** sobre algo de lo que depende el contenido: la fuente de datos del modelo concedido, o los modelos y fuentes de datos que usa el informe o la carpeta. Conceda ese acceso en las listas **Modelos** y **Conexión de datos** y haga clic en **Entendido**. El aviso no cambia ningún permiso. La misma comprobación se hace después de guardar **Permisos de modelo** y **Permisos de archivo** en las páginas **Usuarios** y **Roles**. Consulte [Comprobar qué les falta a quienes reciben el permiso](/documentation/System/Permission-Evaluation-Overview/#check-what-grantees-still-need).
+5. Si aparece el aviso **Permisos guardados**, a alguno de los usuarios o roles les falta **Leer** sobre algo de lo que depende el contenido: la fuente de datos del modelo concedido, o los modelos y fuentes de datos que usa el informe o la carpeta. Conceda ese acceso en las listas **Modelos** y **Conexión de datos** y haga clic en **Entendido**. El aviso no cambia ningún permiso. La misma comprobación se hace después de guardar **Permisos de modelo** y **Permisos de archivo** en las pestañas **Usuarios** y **Roles** de la página **Usuarios**. Consulte [Comprobar qué les falta a quienes reciben el permiso](/documentation/System/Permission-Evaluation-Overview/#check-what-grantees-still-need).
 
 ### 2.2 Permisos por tipo de usuario
 

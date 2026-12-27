@@ -1,5 +1,5 @@
 ---
-source: 6893c9786d
+source: ad24ca69df
 title: LDAP
 description: Permita que os usuários entrem no Datafor com a conta que têm no diretório LDAP. A configuração fica na página Logon único.
 ---

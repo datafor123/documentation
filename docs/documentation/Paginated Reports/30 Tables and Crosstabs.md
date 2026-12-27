@@ -38,7 +38,7 @@ A group breaks the rows by a field, in the order of the **Groups** strip above t
 
 | Property | Notes |
 | --- | --- |
-| **Group header** | A row `Region: East China` before the group's rows. The colon follows the interface language. |
+| **Group header** | A row `Region: East China` before the group's rows. The colon follows the report language. |
 | **Also show in group header** | More fields in the same row, taken from the group's first row: `Customer: Ann Lee • Account: 1042 • Address: …`. For fields that are the same within a group. |
 | **Subtotal row**, **Subtotal label** | A row after the group with the totals of the columns that have an **Aggregation**. Default label *Subtotal*. |
 | **Page break after group** | Each group starts a new page; in a formatted Excel export each group becomes its own sheet, named after the group value. |
@@ -52,8 +52,8 @@ A detail table without groups is simply a table with no entries in the strip.
 ### Grand total and no-data message
 
 - **Grand total row** adds a final row with the totals of the whole table; **Grand total label** changes its text (default *Total*). When the first column itself has a total, the label and the value share the first cell.
-- **Show a message when there is no data** prints a text instead of an empty table when the dataset returns no rows; the default text follows the interface language.
-- **Repeat header on each page** is on for every table: column headers are printed at the top of each page the table continues on.
+- **Show a message when there is no data** prints a text instead of an empty table when the dataset returns no rows; the default text follows the report language.
+- **Repeat header on each page**, on the **Style** tab, is on by default: column headers are printed at the top of each page the table continues on.
 
 ### Totals
 

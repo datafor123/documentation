@@ -1,5 +1,5 @@
 ---
-source: 24086ba2f2
+source: 0d376a6c0f
 title: 数据安全
 description: 在数据源上配置谁能看到哪些行、哪些表和列，并逐个核对用户实际能看到什么。
 ---

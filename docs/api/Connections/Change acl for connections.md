@@ -58,14 +58,17 @@ curl -u admin:password -X PUT \
 { "Sales DW": "200", "Finance": "500" }
 ```
 
+Here `"500"` also stands for a connection on which the caller lacks Full control.
+
 ## Errors
 
-HTTP 200. On failure the response has a `responseCode` (a number) and no `success: true`.
+HTTP 200. On failure the response has `success: false` and, unless the body was invalid, a `responseCode` (a number).
 
 | Response | When |
 | --- | --- |
 | `{"success": false, "msg": "invalid format"}` | The body is not a valid ACL. |
 | `{"responseCode": 410}` | The connection does not exist. |
-| `{"responseCode": 500}` | The caller lacks Full control, or the change failed. |
+| `{"responseCode": 403}` | The caller lacks Full control. |
+| `{"responseCode": 500}` | The change failed. |
 
 Related: [Access Control List](/documentation/System/Access-Control-List/), [Data connections: targets and custom SQL](/documentation/System/Permission-Evaluation-Overview/#data-connections-targets-and-custom-sql)

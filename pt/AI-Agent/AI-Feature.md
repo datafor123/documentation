@@ -1,5 +1,5 @@
 ---
-source: 69356c1667
+source: 7bc0f41af4
 title: Ativar os recursos de IA
 description: Ative o serviço do Agente de IA em Configurações › Agente de IA › Serviço de IA, defina as URLs pública e interna e confira se o Agente de IA abre.
 ---
@@ -38,7 +38,7 @@ Na instalação padrão, em que o Agente de IA roda no servidor do Datafor, os d
 
 1. Clique em **Salvar**. O botão só fica disponível depois que você altera algum valor.
 2. Clique em **Agente de IA** no menu lateral, logo abaixo de **Início**.
-3. Confira se a página **Agente de IA** abre e se a barra de ferramentas mostra **Novo Chat**, **Histórico**, **Connect AI**, **Perguntas frequentes**, **Operações** e **LLM**. **Perguntas frequentes**, **Operações** e **LLM** só aparecem para administradores.
+3. Confira se a página **Agente de IA** abre e se a barra de ferramentas mostra **Novo Chat**, **Histórico**, **Perguntas frequentes**, **Operações** e **LLM**. **Perguntas frequentes**, **Operações** e **LLM** só aparecem para administradores.
 
 Depois:
 

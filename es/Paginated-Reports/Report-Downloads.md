@@ -1,5 +1,5 @@
 ---
-source: c655acc06f
+source: 5ba2641ae5
 title: Descargas de informes
 description: Las exportaciones e impresiones de informes paginados se ejecutan como tareas en segundo plano; dónde encontrar los archivos, qué límites hay por usuario y por tarea y qué significan los mensajes de error.
 ---
@@ -52,7 +52,7 @@ Los conjuntos de datos de modelo los calcula el mismo motor de análisis que los
 | *Los datos superan el límite de exportación. Use parámetros para acotar el rango.* | Un conjunto de datos SQL devolvió más filas que `export-max-rows`. | Añada parámetros o hágalos más estrictos, o divida el informe. |
 | *Los datos del modelo superan el límite de exportación…* | Un conjunto de datos de modelo devolvió más filas que `model-export-max-rows`. | Acote el rango; para listados de detalle, use un conjunto de datos SQL. |
 | *Demasiadas secciones para exportar.* | El informe tendría más secciones que `list-max-sections`. | Acótelo con parámetros, o use una [suscripción](/documentation/Paginated-Reports/Subscriptions/) que genere un archivo por valor de parámetro. |
-| *El resultado de la consulta supera el límite del motor de análisis.* | El motor de análisis rechazó la consulta (más de 500.000 filas de resultado). | Lo mismo que en el caso anterior. |
+| *El resultado de la consulta supera el límite del motor de análisis.* | El motor de análisis rechazó la consulta (más de 500.000 filas de resultado). | Acote el rango o use un conjunto de datos SQL. |
 | *La consulta superó el tiempo de espera.* | La base de datos o el motor de análisis no respondieron dentro del tiempo de espera de la consulta. | Acote el rango, o pida a un administrador que aumente `query-timeout-seconds`. |
 | *La tarea superó el tiempo máximo y se detuvo.* | La tarea pasó de `task-timeout-minutes`. | Acote el rango o elija una exportación de solo datos, más rápida que el PDF. |
 | *Ya tiene varias tareas en cola o en curso.* | Llegó a `task-max-queued-per-user`. | Espere a que termine una tarea o cancele alguna. |

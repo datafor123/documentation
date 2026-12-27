@@ -1,5 +1,5 @@
 ---
-source: 1f406f4fe1
+source: 7aacb91936
 title: Consultar a ACL de um arquivo ou pasta
 description: Consulta a lista de controle de acesso de um relatório, arquivo ou pasta.
 ---
@@ -35,8 +35,8 @@ curl -u admin:password -G \
   "entriesInheriting": false,
   "aces": [
     { "recipient": "admin", "recipientType": 0, "permissions": [0, 1, 2, 3, 4], "modifiable": true, "tenantPath": null },
-    { "recipient": "Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
-    { "recipient": "Administrator", "recipientType": 1, "permissions": [4], "modifiable": false, "tenantPath": null }
+    { "recipient": "SYS_Reader", "recipientType": 2, "permissions": [0], "modifiable": true, "tenantPath": null },
+    { "recipient": "Administrator", "recipientType": 2, "permissions": [4], "modifiable": false, "tenantPath": null }
   ]
 }
 ```
@@ -46,7 +46,7 @@ curl -u admin:password -G \
 | `owner`, `ownerType` | Nome do proprietário; em `ownerType`, 0 = usuário, 1 = função. |
 | `entriesInheriting` | `true` quando o item usa a ACL da pasta superior. Nesse caso, `aces` mostra as concessões efetivas, herdadas. |
 | `aces[].recipient` | Nome do usuário, da função ou do tipo de usuário. |
-| `aces[].recipientType` | 0 = usuário, 1 = função, 2 = tipo de usuário (Administrador, Criador, Leitor e semelhantes). |
+| `aces[].recipientType` | 0 = usuário, 1 = função, 2 = tipo de usuário (`Administrator`, `SYS_Creator`, `SYS_Reader`). |
 | `aces[].permissions` | 0 = Leitura, 1 = Editar, 2 = Excluir, 3 = Gerenciar permissões, 4 = Controle total. |
 | `aces[].modifiable` | `false` nas concessões bloqueadas, como a da função Administrator, que não podem ser alteradas. |
 

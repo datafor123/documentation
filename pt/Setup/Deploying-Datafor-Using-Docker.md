@@ -1,5 +1,5 @@
 ---
-source: 7d99c29b46
+source: 4dc7fb8b04
 title: Implantar o Datafor com Docker
 description: Execute o Datafor a partir da imagem datafor123/datafor-ee com um volume persistente, publique só as portas necessárias e pare, atualize e faça backup do contêiner com segurança.
 ---

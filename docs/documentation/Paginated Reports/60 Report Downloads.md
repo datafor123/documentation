@@ -53,7 +53,7 @@ Model datasets are calculated by the same analysis engine as dashboards and are 
 | *The data exceeds the export limit. Use parameters to narrow the range.* | An SQL dataset returned more rows than `export-max-rows`. | Add or tighten parameters, or split the report. |
 | *The model data exceeds the export limit…* | A model dataset returned more rows than `model-export-max-rows`. | Narrow the range; for detail listings use an SQL dataset instead. |
 | *Too many sections to export.* | The report would have more sections than `list-max-sections`. | Narrow it with parameters, or let a [subscription](/documentation/Paginated-Reports/Subscriptions/) produce one file per parameter value. |
-| *The query result exceeds the analysis engine's limit.* | The analysis engine refused the query (more than 500,000 result rows). | Same as above. |
+| *The query result exceeds the analysis engine's limit.* | The analysis engine refused the query (more than 500,000 result rows). | Narrow the range, or use an SQL dataset instead. |
 | *The query timed out.* | The database or the analysis engine did not answer within the query timeout. | Narrow the range, or ask an administrator to raise `query-timeout-seconds`. |
 | *The task ran longer than allowed and was stopped.* | The task exceeded `task-timeout-minutes`. | Narrow the range or choose a data export, which is faster than PDF. |
 | *You already have several tasks queued or running.* | You reached `task-max-queued-per-user`. | Wait for a task to finish or cancel one. |
@@ -63,7 +63,7 @@ Model datasets are calculated by the same analysis engine as dashboards and are 
 
 ## Opening an export URL directly
 
-The viewer uses tasks, but the export address can also be opened directly, for example from a script: `GET /datafor/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_<name>=<value>`. That call renders synchronously and returns **413** when the row limit is exceeded, so use it for small reports or when you need the file in the HTTP response; use a distribution for scheduled files.
+The viewer uses tasks, but the export address can also be opened directly, for example from a script: `GET /datafor/plugin/datafor-pagereport/api/render/export?path=<report path>&format=pdf&p_<name>=<value>`. That call renders synchronously and returns **413** when the row limit is exceeded, so use it for small reports or when you need the file in the HTTP response; use a subscription for scheduled files.
 
 ## Related topics
 

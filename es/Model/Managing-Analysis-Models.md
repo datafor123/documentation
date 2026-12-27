@@ -1,5 +1,5 @@
 ---
-source: a51ca85087
+source: a8f0b2ad92
 title: Administrar los modelos de análisis
 description: Agrupe, suba, descargue, copie, renombre, comparta y elimine modelos de análisis desde la lista Modelos, o cambie su fuente de datos, con el permiso que necesita cada acción.
 ---

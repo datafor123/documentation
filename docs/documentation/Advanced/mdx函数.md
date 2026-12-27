@@ -121,7 +121,7 @@ Aggregate(FilteredLoopPeriod([Time].[Time Hierarchy], -1), [Measures].[Sales Qua
 
 `FilteredParallelPeriod(<Hierarchy>, <Count>, <Interval>)` shifts by `<Count>` intervals: the year, quarter, month and week templates use `"yyyy"`, `"q"`, `"m"` and `"ww"`. `FilteredLoopPeriod(<Hierarchy>, <Count>)` takes the adjacent earlier period of the same length. `EnhancedParallelPeriod` and `EnhancedLoopPeriod` follow the same rules below.
 
-- **Without a date filter** on the hierarchy, each cell is compared with the period it shows itself. With months on rows, for example, a year-over-year measure compares every month with the same month a year earlier.
+- **Without a date filter** on the hierarchy, the period each cell shows is shifted. With months on rows, for example, a year-over-year measure compares every month with the same month a year earlier.
 - **No comparable period gives an empty cell.** When neither the cell nor the date filter names a specific period (the cell is on the All member, an empty member or a calculated total, and the date filter is absent or selects only the All member), the result is empty: not 0.00 %, not an error and not a comparison with all time. Earlier versions showed 0.00 % or a misleading value in these cells.
 - **With a date range filter**, each row's part of the range is shifted when a finer time level (for example month) is on rows; without a time level on rows, the whole range is shifted.
 - `FilteredLoopPeriod` with a negative count looks back by the length of the window in calendar periods, so a window of five months is compared with the five months before it.

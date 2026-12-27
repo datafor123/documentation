@@ -1,5 +1,5 @@
 ---
-source: 07bd0fce47
+source: 9d31e9804d
 title: Ações de clique e visibilidade
 description: Faça imagens, ícones, formas e botões executarem uma ação ao serem clicados e mostre ou oculte componentes conforme um parâmetro, o usuário ou a função.
 ---
@@ -8,7 +8,7 @@ description: Faça imagens, ícones, formas e botões executarem uma ação ao s
 
 ## Ações de clique
 
-Imagem, Ícone e Forma têm **Ações › Ação ao clicar › Ao clicar** (Texto e Texto formatado não têm). No Botão de ação, as mesmas ações, com os mesmos nomes, ficam em **Ações › Ação › Ação ao clicar**.
+Imagem, Ícone e Forma têm **Ações › Ação ao clicar › Ao clicar** (Texto e Texto formatado não têm). No Botão de ação, as mesmas ações, com os mesmos nomes, ficam em **Ações › Ação ao clicar › Ao clicar**.
 
 | Ação | O que faz | Configurações |
 | --- | --- | --- |
