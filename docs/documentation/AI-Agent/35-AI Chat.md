@@ -261,11 +261,11 @@ Drafts are kept until an administrator's retention settings delete them (30 days
 | Message | Meaning and next step |
 | --- | --- |
 | "You do not have access to this analytical model's metadata, so the analysis could not start. Ask an administrator for access." | You lack read permission on the analysis model or its data connection. Asking again does not help; ask an administrator for access. |
-| Banner **Vector index is temporarily unavailable** | The model has no usable knowledge index. You can keep asking, but recognition of business terms and member values is weaker. |
-| "This question names specific values (such as a store or a region), and matching them to this model's data needs the model's vector index, which is not ready yet. …" | The question needs the knowledge index. An administrator has to build it. |
+| Banner **Knowledge index is temporarily unavailable** | The model has no usable knowledge index. You can keep asking, but recognition of business terms and member values is weaker. |
+| "This question names specific values (such as a store or a region), and matching them to this model's data needs the model's knowledge index, which is not ready yet. …" | The question needs the knowledge index. An administrator has to build it. |
 | "…which is being built right now. It usually takes a few minutes; after that the question will work as asked." | The first build is running. Ask again in a few minutes. |
 
-The AI Agent still says "vector index" where the console now says **knowledge index**. See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
+To build an index, see [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
 
 ## 8. Continue or review conversations
 

@@ -226,7 +226,7 @@ Ask the client to turn the answers into a report, for example *Make a one-page r
 | `421 Invalid Host header` | The server is reached under a host name that is not in `MCP_ALLOWED_HOSTS` (section 8.2). |
 | Cannot connect, or the call times out | The MCP server is not running, or the address only works on the Datafor computer. Ask your administrator. |
 | The report link opens a blank report with "This AI report draft could not be opened…" | The draft belongs to another user, was replaced by a newer call, or was deleted by the retention settings. Ask the client to build the report again. |
-| The report link points to `127.0.0.1` or a wrong host | **Settings › Site address** is not set. Set it to the address users open (see [Site Address](/documentation/System/Site-Address/)). |
+| The report link points to `127.0.0.1` or a wrong host | **Settings › Access & Integration › Site address** is not set. Set it to the address users open (see [Site Address](/documentation/System/Site-Address/)). |
 | `compose_report` reports a preview error | The draft was created; only the picture failed. "Render service is not running" or "browser unavailable" means the render service on the Datafor server needs a restart. Open the link without the picture. |
 | Claude Desktop shows no report picture | Turn the Datafor extension off and on once in **Settings › Desktop app › Extensions** after upgrading. |
 | A question about a specific store or region loses its filter or cannot be answered | The model's knowledge index is not built or out of date. See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/). |
@@ -239,7 +239,7 @@ The Claude Desktop extension writes its log to `%LOCALAPPDATA%\Claude\logs\mcp-s
 - A personal token stands for you and all your permissions. Keep it only in your own AI client's configuration; do not paste it into a chat, commit it to a repository or forward it. On a shared computer, remove the configuration when you are done.
 - Use a separate token for each client and each computer, so that a leak costs you one token, not all of them.
 - Click **Allow** on Datafor's connection page only during a connection you started yourself from claude.ai or ChatGPT, and check the app name and the site the page says it will return to. The app receives a token and acts with your permissions until the token expires or you revoke it. Removing the connector in the app does not revoke the token; revoke it on **My account › Personal tokens**.
-- If a token may have leaked, revoke it on **My account › Personal tokens** and create a new one. Revocation takes effect at once and ends the sessions opened with the token; MCP clients and other nodes of a cluster follow within a minute. An administrator can also invalidate every token of a configuration at once by changing its secret (section 8.1).
+- If a token may have leaked, revoke it on **My account › Personal tokens** and create a new one. Revocation takes effect at once and ends the sessions opened with the token; MCP clients and other nodes of a cluster follow within a minute. An administrator can also invalidate every token of a configuration at once by changing its integration key (section 8.1).
 
 ## 8. For administrators
 
@@ -249,10 +249,10 @@ AI clients connect with personal tokens, and users create them for themselves on
 
 | Field | Value |
 | --- | --- |
-| **Name** | For example `ai-connect`. |
-| **Algorithm** | An HMAC algorithm such as `HS256`, with a **Secret** of at least 32 random characters. |
-| **Expiration time** | The longest validity a user may choose, in seconds; `7776000` is 90 days. The **Personal tokens** page offers shorter choices up to this value. Personal tokens never last more than one year (`31536000`): a larger or empty value counts as one year, and AI client tokens always get the full value. |
-| **Initialize user** | Off. |
+| **Configuration name** | For example `ai-connect`. |
+| **Integration key**, **Signature algorithm** | A key of at least 32 random characters, with an HMAC algorithm such as `HS256`. |
+| **Login validity** | The longest validity a user may choose, in days, hours or seconds, for example 90 days. The **Personal tokens** page offers shorter choices up to this value. Personal tokens never last more than one year: a larger value counts as one year, and AI client tokens always get the full value. |
+| **Create an account on first login** | Off. It is under **Advanced settings**. |
 | **Allow users to create personal access tokens** | On. |
 | **Share with all tenants** | Shown in the default tenant once the option above is on. Tick it to let users of every tenant without its own configuration create personal tokens from this one; such a token signs in only to its owner's tenant. |
 
@@ -260,7 +260,7 @@ See [JSON Web Token (JWT)](/documentation/System/JWT/) for the other fields. A t
 
 Whatever the expiry, a personal token that is not used for 90 days in a row stops working (status **Inactive**). Use counts once an hour, so a client in daily use never runs into it.
 
-Changing the **Secret** of the configuration invalidates every token issued from it at once. Users revoke individual tokens themselves on **My account › Personal tokens**.
+Changing the **Integration key** of the configuration invalidates every token issued from it at once. Users revoke individual tokens themselves on **My account › Personal tokens**.
 
 ### 8.2 Let other computers connect
 
@@ -295,9 +295,9 @@ Sign-in is on by default when the AI Agent is started with `app-console.bat` or 
 | Key in `ai-agent/.env` | Default | Effect |
 | --- | --- | --- |
 | `MCP_OAUTH_ENABLED` | on | `false` turns OAuth sign-in off; only clients configured with a token can connect. |
-| `DATAFOR_PUBLIC_URL` | `DATAFOR_URL` | Used only when **Settings › Site address** is empty. Since 10.03 the confirmation page and the report links of `compose_report` use the site address; set it to the Datafor address users open in their browser. It must be reachable from their browsers, not only from the MCP server. |
+| `DATAFOR_PUBLIC_URL` | `DATAFOR_URL` | Used only when **Settings › Access & Integration › Site address** is empty. Since 10.03 the confirmation page and the report links of `compose_report` use the site address; set it to the Datafor address users open in their browser. It must be reachable from their browsers, not only from the MCP server. |
 
-On start, `mcp-server.log` says "MCP OAuth sign-in is on" with the public address, or "MCP OAuth sign-in is off" with the reason. On the first connection it adds whether users confirm in the Datafor console or get the paste-a-token page, and in the second case why. The apps that registered and the one-time codes are kept in the AI Agent database, so every node of a cluster can serve any step of a sign-in. No refresh token is issued: when the token expires, the app asks the user to connect again. How long that takes is the **Expiration time** of the personal-token configuration (section 8.1).
+On start, `mcp-server.log` says "MCP OAuth sign-in is on" with the public address, or "MCP OAuth sign-in is off" with the reason. On the first connection it adds whether users confirm in the Datafor console or get the paste-a-token page, and in the second case why. The apps that registered and the one-time codes are kept in the AI Agent database, so every node of a cluster can serve any step of a sign-in. No refresh token is issued: when the token expires, the app asks the user to connect again. How long that takes is the **Login validity** of the personal-token configuration (section 8.1).
 
 Restart with `app-console.bat restart` or `./app-console.sh restart` after a change.
 
@@ -324,7 +324,7 @@ Set them in `ai-agent/.env` and restart with `app-console.bat restart` or `./app
 ### 8.6 Prepare the models and the server
 
 - Build the knowledge index of each model users will ask about (older versions called it the vector index). Without it, questions that name specific members can lose their filter. See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
-- Set **Settings › Site address** to the address users open, so that report links from `compose_report` work outside the server. Report pictures need the render service (port 38082), the same one subscriptions use.
+- Set **Settings › Access & Integration › Site address** to the address users open, so that report links from `compose_report` work outside the server. Report pictures need the render service (port 38082), the same one subscriptions use.
 - Report drafts stay in the AI Agent database until the retention settings delete them; see [Agent data retention](/documentation/AI-Agent/AI-Operations-and-Quotas/#_4-agent-data-retention).
 - Users of Claude Desktop download [datafor.mcpb](/downloads/datafor.mcpb) themselves. Where they cannot reach this site, hand them the copy that ships with the installation, `bi-server/ai-agent/claude-extension/datafor.mcpb`.
 

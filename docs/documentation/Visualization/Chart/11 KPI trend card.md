@@ -39,7 +39,7 @@ Open **Style › KPI**:
 | --- | --- | --- |
 | **Baseline** | **Auto**: the target if there is one, otherwise the previous valid actual. **Target value**: the latest actual against the target. **Previous value**: change from the previous valid actual. | **Auto** |
 | **Direction** | **Follow measure** (the measure's **Direction** in the model), **Higher is better**, **Lower is better**. | **Follow measure** for new cards, **Higher is better** in older reports |
-| **Correct color**, **Error color**, **Neutral color** | Color of the value and status icon when the status is correct, wrong or neutral. The trend area always uses **Neutral color**. | Green, red, grey |
+| **Good color**, **Bad color**, **Neutral color** | Color of the value and status icon when the status is good, bad or neutral. The trend area always uses **Neutral color**. | Green, red, grey |
 | **Area opacity** | Opacity of the trend area, 0–100%. | 16% |
 
 The status icon is ✓ (correct), ✕ (wrong) or • (neutral: equal values, no baseline, or a measure whose model direction is Neutral). The card itself has no Neutral option, and with **Follow measure** a measure without a direction counts as **Higher is better**. See [Measures](/documentation/Model/Measures-and-Calculated-Measures/) for the model's **Direction**.

@@ -61,7 +61,7 @@ curl builds the header `Authorization: Basic <base64 of user:password>` for you.
 
 ### JSON Web Token (JWT)
 
-Send a signed JWT, either in the `Authorization: Bearer` header or in a URL parameter whose name is the configuration's **Token name** (default `token`). Datafor accepts tokens on `/plugin/...` paths only.
+Send a signed JWT, either in the `Authorization: Bearer` header or in the URL parameter `token`. Datafor accepts tokens on `/plugin/...` paths only.
 
 ```bash
 curl -H "Authorization: Bearer <signed-jwt>" \

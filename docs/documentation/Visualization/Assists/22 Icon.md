@@ -21,7 +21,7 @@ createTime: 2026/10/09 16:00:00
 | Setting | Options |
 | --- | --- |
 | **Color** | **Single color** or, for SVG, **Original colors** |
-| **Size&Color** | Size and color of the icon |
+| **Size and color** | Size and color of the icon |
 | **Scale with component** | The icon grows with the component (on for new icons) |
 | **Position**, **Rotate**, **Flip** | Placement in the frame, rotation, flip horizontally, vertically or both |
 | **Background shape** | **None**, **Circle** or **Rounded square**, with **Shape color** |

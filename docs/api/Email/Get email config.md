@@ -8,7 +8,7 @@ description: Read the outgoing mail server settings, including the SMTP password
 createTime: 2026/09/01 22:03:26
 ---
 
-Returns the SMTP settings that Datafor uses to send email, as on **Settings › General › Email**.
+Returns the SMTP settings that Datafor uses to send email, as on **Settings › Notifications › Email**.
 
 | | |
 | --- | --- |

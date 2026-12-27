@@ -43,9 +43,9 @@ Details of each action and rule: [Click Actions and Visibility](/documentation/V
 
 **Go to report › Jump settings** opens the target report page with the current selections of the page's filters and the report parameters:
 
-- **Pass filters by matching field names** (on by default): every filter on the page is passed to the field with the same name in the target report, so a target that uses the same analysis model needs no mapping. For another model, pick the **target field** for each **page filter** in the table, or choose **Do not pass**.
+- **Pass filters**: the left column lists the filters of the page. Select one to see, for each analysis model of the target report, the field that receives its value. The boxes are pre-filled with the same field, so a target that uses the same analysis model needs no mapping. For another model, pick the field yourself; clear every box to not pass the filter. The dialog works as for a [drill-through](/documentation/Analysis/Drill-through/#pass-filters).
 - **Pass report parameters** (on by default): the current values of the report parameters go to the parameters with the same names in the target report.
-- Members the reader has selected in a chart on the page (cross-filtering, for example a bar clicked in a column chart) are passed too, so a button can carry the value the page is currently filtered by. Chart fields are listed in the table marked **(cross-filter)** and can be mapped or set to **Do not pass**; drill-down levels are not passed.
+- Members the reader has selected in a chart on the page (cross-filtering, for example a bar clicked in a column chart) are passed too, so a button can carry the value the page is currently filtered by. Chart fields are listed with the mark **(cross-filter)** and can be mapped or left out in the same way; drill-down levels are not passed.
 - Date filters pass their start and end; hierarchy tree filters with several selected paths, numeric ranges and advanced filter expressions are not passed.
 
 ## Data button (legacy)

@@ -18,7 +18,7 @@ createTime: 2026/09/01 22:03:26
 
 1. Add **Components › Filters › Numeric slider**.
 2. In **Data**, keep **Data source › Model field**, choose the **Analysis model** and a **Numeric field**.
-3. In **Style › Options › Style**, choose **Range**, **Less than or equal** or **Greater than or equal**.
+3. In **Style › Options › Filter type**, choose **Range**, **Less than or equal** or **Greater than or equal**.
 4. In **Actions › Interactions**, check the **Linked components**.
 
 The **Numeric field** list contains only dimension fields that the model defines as numeric (quantitative). Measures such as amounts cannot be range-filtered here; the list says **Empty** when the model has no such field. To filter by a measure value, use a [component filter](/documentation/Analysis/Component-Level-Filtering/) with a condition instead.

@@ -125,7 +125,7 @@ Metrics Library changes reach the Agent within about a minute; no index rebuild 
 
 ## 4. If you administer the platform: the knowledge index
 
-Without an index the Agent still answers, but noticeably worse: recognition of business terms, near-synonyms, and member values drops sharply, and the chat page shows **Vector index is temporarily unavailable** at the top (the AI Agent still uses the old term). Indexes are built or updated automatically when models are saved, as long as **Auto-build knowledge index** at the top of **Settings › AI Agent › Knowledge indexes** stays on (the default). Your part is to watch **Settings › AI Agent › Knowledge indexes** for failed builds, to run **Prep data for AI** for models that have no index yet, and to add a refresh schedule where member values change often. Details: [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
+Without an index the Agent still answers, but noticeably worse: recognition of business terms, near-synonyms, and member values drops sharply, and the chat page shows **Knowledge index is temporarily unavailable** at the top. Indexes are built or updated automatically when models are saved, as long as **Auto-build knowledge index** at the top of **Settings › AI Agent › Knowledge indexes** stays on (the default). Your part is to watch **Settings › AI Agent › Knowledge indexes** for failed builds, to run **Prep data for AI** for models that have no index yet, and to add a refresh schedule where member values change often. Details: [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/).
 
 One reminder: **after changing the embedding model, click Rebuild index for every index.** The old index was built with the old model and cannot be used with the new one; the list marks it **Invalid** and says why.
 
@@ -137,7 +137,7 @@ One reminder: **after changing the embedding model, click Rebuild index for ever
 | --- | --- | --- |
 | A business term never maps to a field, or maps to the wrong one | Model author | Add the wording to the field's description or aliases, then check that the knowledge index updated (§2.1 items 1–2, §2.3) |
 | The user names only a value ("East Region", "Completed") and the Agent asks which field it belongs to, or picks the wrong field | Model author | Add sample values to that field (§2.1 item 2) |
-| A region or product name is "not found" | Administrator / model author | Check for the **Vector index is temporarily unavailable** banner first; if it is there, check the model on **Knowledge indexes** and build its index, otherwise check the member value's spelling (§4) |
+| A region or product name is "not found" | Administrator / model author | Check for the **Knowledge index is temporarily unavailable** banner first; if it is there, check the model on **Knowledge indexes** and build its index, otherwise check the member value's spelling (§4) |
 | Two departments get different numbers for the same term | Model author + metric owner | Same name, different meaning: write both descriptions clearly; register the governed definition in Metrics Library and bind it (§2.1 items 1 and 7, §3.1 item 2) |
 | Asked with the library name, but a raw field was computed | Metric owner | The user's wording is not among the synonyms; add it (§3.1 item 1). Then confirm the metric is bound in the current model (§2.1 item 7) |
 | The answer says "definition not certified" | Metric owner | Review and **Mark as certified** (§3.1 item 5) |

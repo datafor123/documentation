@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="700" height="950" viewBox="0 0 700 950" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">How an embed token signs in the user of an embedded report</title>
-  <desc id="desc">1. The user opens a page of your application. 2. Your backend signs a JWT: the claim named by Username field holds the Datafor login name, plus an exp claim, signed with the Secret key for HS algorithms or your private key for RS and ES algorithms. 3. The browser receives the page with the token. 4a. With an iframe, the browser requests the report URL with the token in the parameter named by Token name. 4b. With the SDK, the browser first sends an OPTIONS preflight; Datafor answers with CORS headers if the origin is in Allowed origins and Authorization is in Allowed request headers; then the request carries Authorization: Bearer and the token. 5. If the request has no Datafor session, Datafor reads the token from the Authorization header or else the Token name parameter and verifies its signature and exp with the Signature algorithm and Secret key. 6. The login name is the Username field claim; a user who is not in Datafor is created if Initialize user is selected, with User type and Initialization role; existing users keep their type and roles. 7. The report is rendered as that user, with that user's file permissions and row and object security.</desc>
+  <desc id="desc">1. The user opens a page of your application. 2. Your backend signs a JWT: the claim named by Login account field holds the Datafor login name, plus an exp claim, signed with the Integration key for HS algorithms or your private key for RS and ES algorithms. 3. The browser receives the page with the token. 4a. With an iframe, the browser requests the report URL with the token in the token parameter. 4b. With the SDK, the browser first sends an OPTIONS preflight; Datafor answers with CORS headers if the origin is in Allowed origins and Authorization is in Allowed request headers; then the request carries Authorization: Bearer and the token. 5. If the request has no Datafor session, Datafor reads the token from the Authorization header or else the token parameter and verifies its signature and exp with the Signature algorithm and Integration key. 6. The login name is the Login account field claim; a user who is not in Datafor is created if Create an account on first login is selected, with the default user type and roles for new accounts; existing users keep their type and roles. 7. The report is rendered as that user, with that user's file permissions and row and object security.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
@@ -37,10 +37,10 @@
   <!-- 2. Sign -->
   <rect x="15" y="134" width="240" height="132" rx="12" fill="#FFF6E5" stroke="#F2C98A" stroke-width="1.5"/>
   <text x="30" y="157" font-size="15" font-weight="700" fill="#9A5B00">2  Sign a JWT</text>
-  <text x="30" y="180" font-size="14" fill="#2B2B3A">Claim named by Username field</text>
+  <text x="30" y="180" font-size="14" fill="#2B2B3A">Claim: Login account field</text>
   <text x="30" y="199" font-size="14" fill="#2B2B3A">= the Datafor login name</text>
   <text x="30" y="218" font-size="14" fill="#2B2B3A">plus an exp claim</text>
-  <text x="30" y="237" font-size="14" fill="#2B2B3A">HS*: the Secret key</text>
+  <text x="30" y="237" font-size="14" fill="#2B2B3A">HS*: the Integration key</text>
   <text x="30" y="256" font-size="14" fill="#2B2B3A">RS*, ES*: your private key</text>
 
   <!-- 5. Check token -->
@@ -48,16 +48,16 @@
   <text x="386" y="608" font-size="15" font-weight="700" fill="#1F4FD8">5  Check the token</text>
   <text x="386" y="631" font-size="14" fill="#2B2B3A">Only when there is no Datafor session</text>
   <text x="386" y="650" font-size="14" fill="#2B2B3A">Authorization header, else the</text>
-  <text x="386" y="669" font-size="14" fill="#2B2B3A">Token name URL parameter</text>
+  <text x="386" y="669" font-size="14" fill="#2B2B3A">token URL parameter</text>
   <text x="386" y="688" font-size="14" fill="#2B2B3A">Verify the signature and exp</text>
-  <text x="386" y="707" font-size="14" fill="#2B2B3A">(Signature algorithm, Secret key)</text>
+  <text x="386" y="707" font-size="14" fill="#2B2B3A">(Signature algorithm, Integration key)</text>
 
   <!-- 6. Map user -->
   <rect x="370" y="736" width="320" height="114" rx="12" fill="#EEF4FF" stroke="#B9CCFF" stroke-width="1.5"/>
   <text x="386" y="760" font-size="15" font-weight="700" fill="#1F4FD8">6  Find or create the user</text>
-  <text x="386" y="783" font-size="14" fill="#2B2B3A">Login name = Username field claim</text>
-  <text x="386" y="802" font-size="14" fill="#2B2B3A">Not in Datafor: created if Initialize</text>
-  <text x="386" y="821" font-size="14" fill="#2B2B3A">user (User type, Initialization role)</text>
+  <text x="386" y="783" font-size="14" fill="#2B2B3A">Login name = Login account field claim</text>
+  <text x="386" y="802" font-size="14" fill="#2B2B3A">Not in Datafor: created if Create an</text>
+  <text x="386" y="821" font-size="14" fill="#2B2B3A">account on first login is selected</text>
   <text x="386" y="840" font-size="14" fill="#2B2B3A">Existing users keep type and roles</text>
 
   <!-- Messages -->
@@ -71,7 +71,7 @@
 
   <!-- 4a iframe -->
   <text x="344" y="338" font-size="14" fill="#2B2B3A" class="h"><tspan font-weight="700">4a</tspan>  iframe: report URL with</text>
-  <text x="344" y="357" font-size="14" fill="#2B2B3A" class="h m">?&lt;Token name&gt;=&lt;jwt&gt;</text>
+  <text x="344" y="357" font-size="14" fill="#2B2B3A" class="h m">?token=&lt;jwt&gt;</text>
   <line x1="330" y1="370" x2="598" y2="370" stroke="#1F4FD8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
 
   <text x="344" y="402" font-size="14" font-weight="700" fill="#5B6472">or</text>

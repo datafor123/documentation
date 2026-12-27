@@ -37,7 +37,7 @@ On bar charts the **X axis** is the value axis and the **Y axis** holds the cate
 | **Bar › Bar spacing (%)** | Gap between rows, as a share of the row height (5–90). | 50 |
 | **Bar › Round corners** | **None**, 2px … 64px. | **None** |
 | **Bar › Right margin** | Space in px to the right of the plot. Empty = automatic; **0** = no margin. | Empty (**Auto**) |
-| **Data labels › Position** | **Inside left**, **Center**, **Inside right**, **Right**. | **Inside left** |
+| **Data labels › Position** | **Auto**, **Inside left**, **Center**, **Inside right**, **Right**. | **Inside left** |
 | **X axis › Scale** | Tick unit: **Auto**, **K**, **M**, **B**, **T**, **%**. | **Auto** |
 | **X axis › X-axis min value**, **X-axis max value** | Fixed bounds. Empty = automatic, from 0. | Empty |
 | **Y axis › Label width** | Width of the category labels (40–800 px); longer names are cut off with "..."; increase it or the chart width. | 50 px |
