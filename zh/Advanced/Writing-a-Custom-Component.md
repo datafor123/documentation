@@ -254,14 +254,14 @@ destroy: function (ctx) {
 
 ## 截图、PDF 和手机
 
-`ctx.mode` 说明组件画在什么场合：`edit`、`read`、`mobile` 或 `render`。`render` 表示 Datafor 正在为导出或订阅截图，没有人能滚动或悬停，所以要关掉动画，把内容全部放进框里；放不下时写明还缺多少，例如 *+12 more*。画图需要时间，就让 `render` 返回 Promise，Datafor 最多等 15 秒。
+`ctx.mode` 说明组件画在什么场合：`edit`、`read`、`mobile` 或 `render`。`render` 表示 Datafor 正在为导出或订阅截图，没有人能滚动或悬停，所以要关掉动画，在组件的显示区域内放下全部内容；放不下时写明还缺多少，例如 *+12 more*。画图需要时间，就让 `render` 返回 Promise，Datafor 最多等 15 秒。
 
 手机上没有鼠标指针。重要的数值不要只放在提示框里，可以点按的区域高度至少 24 像素。
 
 ## 组件不能做什么
 
 - **自己读取数据。** 组件只能看到框里的字段，而且已经按读者的权限过滤。用了 `fetch`、`XMLHttpRequest` 或 WebSocket，上传时会被拒绝。
-- **访问自己框外的内容。** `document.body`、其他组件、外层窗口、Cookie 和浏览器存储都不能用。需要保存的内容放在 `ctx.state` 里。
+- **访问组件以外的内容。** `document.body`、其他组件、外层窗口、Cookie 和浏览器存储都不能用。需要保存的内容放在 `ctx.state` 里。
 - **显示查询结果以外的行。** 结果超过查询行数上限而被截断时，`ctx.data.truncated` 是 `true`。
 - **按框里没有的字段排序。** 要用这个字段，就给组件加一个框。
 
