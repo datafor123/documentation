@@ -14,14 +14,14 @@ datafor.cc 和 datafor.com.cn 上 `/zh/docs/` 的内容。每页对应一个英�
 
 front matter 里的 `source` 是写这一页时英文页的指纹。英文页一改，指纹对不上，官网会在中文页顶部提示“英文版最近有更新”，直到中文页跟上：
 
-1. `node scripts/check-zh.mjs` 列出没跟上的页面。
+1. `node scripts/check-translations.mjs zh` 列出没跟上的页面。
 2. 用 `git log -p -- <英文文件>` 看英文改了什么，改中文页。
-3. `node scripts/check-zh.mjs <地址>`，例如 `Model/Query-Editor`，核对标题、图片、链接、代码和数字有没有遗漏。
-4. `node scripts/check-zh.mjs --stamp <地址>`，更新指纹。
+3. `node scripts/check-translations.mjs zh <地址>`，例如 `Model/Query-Editor`，核对标题、图片、链接、代码和数字有没有遗漏。
+4. `node scripts/check-translations.mjs zh --stamp <地址>`，更新指纹。
 
 英文页改名或移动时，中文文件跟着改名。
 
-## 不能改的（`scripts/check-zh.mjs` 会核对）
+## 不能改的（`scripts/check-translations.mjs` 会核对）
 - 标题的数量、级别和顺序（锚点靠它对应）。英文正文开头有 `# 标题` 就保留，写成页面标题；没有就不加。
 - 事实、数字、版本号、限制条件、权限要求、警告：不增、不减、不改轻重。英文没有的功能、好处、评价不许加。
 - 图片一张不少，位置跟着它说明的内容走；`<div><img …></div>` 整行照抄，只改 `alt`（中文，说清图里是什么，不能出现英文双引号）。src、width 不动。
