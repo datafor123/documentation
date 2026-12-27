@@ -9,7 +9,7 @@ createTime: 2026/12/27 12:00:00
 
 When none of the built-in charts shows what you need, you can add a chart type of your own. It appears in the component library, takes fields from the Analysis model pane and has its options on the **Style** tab. Datafor runs the query, applies permissions and filters, and formats the numbers; the component only draws.
 
-You do not have to be a programmer. The developer kit contains instructions for AI coding assistants such as Claude Code, Cursor or GitHub Copilot: you describe the chart, the assistant writes the component. To write it yourself, read [Writing a Custom Component](/documentation/Advanced/Writing-a-Custom-Component/) as well.
+You do not have to be a programmer. The developer kit contains instructions for AI coding assistants such as Claude Code, Codex, Cursor or GitHub Copilot: you describe the chart, the assistant writes the component. To write it yourself, read [Writing a Custom Component](/documentation/Advanced/Writing-a-Custom-Component/) as well.
 
 This page builds one component from start to finish, a **dumbbell chart** that shows two measures per category and the gap between them:
 
@@ -34,7 +34,7 @@ Nothing is installed on the Datafor server, and it does not need a restart.
 
 | In the kit | What it is for |
 | --- | --- |
-| `CLAUDE.md` | The instructions for the AI assistant |
+| `AGENTS.md` | The instructions for the AI assistant, whichever one you use. `CLAUDE.md` only points Claude Code to this file. |
 | `components/` | Three examples to start from, and the place for your component |
 | `preview.html` | Shows your component with sample data in the browser |
 | `types/datafor-component.d.ts` | Everything a component can use, for people who write the code |
@@ -60,7 +60,7 @@ A box for measures takes exactly one measure. If a chart needs three measures, p
 Open the unzipped folder in your assistant and describe the chart. For the dumbbell chart:
 
 ```text
-Read CLAUDE.md first, then build a component in this kit.
+Read AGENTS.md first, then build a component in this kit.
 
 Type: contoso.dumbbell, name "Dumbbell chart".
 Fields: one dimension "Category", two measures "From" and "To", all required.

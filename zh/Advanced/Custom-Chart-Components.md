@@ -1,5 +1,5 @@
 ---
-source: 7254c48363
+source: 71d23093f5
 title: 自定义图表组件
 description: 用 AI 编程助手或自己动手，做一个 Datafor 没有的图表类型：在自己电脑上检查，上传，在报表里试用，再发布给所有人。
 ---
@@ -8,7 +8,7 @@ description: 用 AI 编程助手或自己动手，做一个 Datafor 没有的图
 
 自带的图表都表达不了想看的内容时，可以自己加一种图表。它会出现在组件库里，字段照样从分析模型面板放入，选项在**样式**标签页里设置。查询数据、控制权限、筛选和数字格式都由 Datafor 负责，组件只管画图。
 
-不会编程也能做。开发包里有写给 AI 编程助手（如 Claude Code、Cursor、GitHub Copilot）的说明：描述想要的图，由助手写出组件。想自己写代码，再看[编写自定义组件](/documentation/Advanced/Writing-a-Custom-Component/)。
+不会编程也能做。开发包里有写给 AI 编程助手（如 Claude Code、Codex、Cursor、GitHub Copilot）的说明：描述想要的图，由助手写出组件。想自己写代码，再看[编写自定义组件](/documentation/Advanced/Writing-a-Custom-Component/)。
 
 本页从头到尾做一个组件：**哑铃图**，比较每个分类的两个度量，并显示两者的差距。
 
@@ -33,7 +33,7 @@ Datafor 服务器上不用安装任何东西，也不用重启。
 
 | 开发包里的内容 | 用途 |
 | --- | --- |
-| `CLAUDE.md` | 写给 AI 助手的说明 |
+| `AGENTS.md` | 写给 AI 助手的说明，哪一家的助手都适用。`CLAUDE.md` 只用来让 Claude Code 找到这份说明。 |
 | `components/` | 三个可以参照的示例，自己的组件也放在这里 |
 | `preview.html` | 在浏览器里用示例数据预览组件 |
 | `types/datafor-component.d.ts` | 组件能用的全部接口，给写代码的人查 |
@@ -59,7 +59,7 @@ Datafor 服务器上不用安装任何东西，也不用重启。
 用 AI 助手打开解压后的文件夹，描述想要的图，写中文也可以。哑铃图是这样描述的：
 
 ```text
-Read CLAUDE.md first, then build a component in this kit.
+Read AGENTS.md first, then build a component in this kit.
 
 Type: contoso.dumbbell, name "Dumbbell chart".
 Fields: one dimension "Category", two measures "From" and "To", all required.
