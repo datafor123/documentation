@@ -29,9 +29,8 @@ Datafor 在登录请求里也会带上 ACS 地址，取的是 `pentaho-solutions
 | 身份提供方 (IdP) | **IdP SSO URL** * | IdP 的单点登录地址，例如 `https://login.microsoftonline.com/<tenant-id>/saml2`。 | 没填时卡片显示**未配置**。 |
 | 身份提供方 (IdP) | **IdP 实体 ID** * | IdP 的实体 ID，例如 `https://sts.windows.net/<tenant-id>/`。 | |
 | 身份提供方 (IdP) | **IdP 签名证书** * | IdP 给响应签名所用的 X.509 证书。 | 粘贴时连同 `-----BEGIN CERTIFICATE-----` 和 `-----END CERTIFICATE-----` 两行。 |
-| 服务提供方 (SP) | **SP 实体 ID** * | 在 IdP 登记的 Datafor 实体 ID，例如 `bi`。 | 必须和 IdP 里的一致。 |
-| 服务提供方 (SP) | **允许的时钟偏差** * | Datafor 和 IdP 的时间最多可以相差多少分钟，例如 `2`。 | |
-| 服务提供方 (SP) | **消息生命周期** * | SAML 消息多长时间内有效，单位为秒，例如 `300`。 | 防止消息被重放。 |
+| 服务提供方 (SP) | **SP 实体 ID** * | 在 IdP 登记的 Datafor 实体 ID，例如 `bi`。 | 必须和 IdP 里的一致。响应的受众不是这个实体 ID 时，Datafor 会拒绝登录。 |
+| 服务提供方 (SP) | **允许的时钟偏差** * | Datafor 和 IdP 的时间最多可以相差多少分钟，例如 `2`。 | 判断 SAML 响应是否在有效期内时使用。填 `0` 按 `2` 计算。 |
 | 用户属性映射 | **用户名属性** * | 断言里存放用户名的属性，例如 `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`。 | 在哪个属性声明里都能读到，`xs:string` 或不带类型的文本都可以。 |
 | 用户属性映射 | **电子邮件属性** | 存放邮箱地址的属性，例如 `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress`。 | |
 | 用户属性映射 | **姓名属性** | 存放姓名的属性，例如 `http://schemas.microsoft.com/identity/claims/displayname`。 | |
@@ -40,6 +39,8 @@ Datafor 在登录请求里也会带上 ACS 地址，取的是 `pentaho-solutions
 | 新用户 | **首次登录时自动创建用户** | 勾选后，IdP 的用户第一次登录时自动创建 Datafor 用户。 | |
 | 新用户 | **默认用户类型** | 自动创建的用户属于哪种用户类型，例如 `Reader`（只读用户）。 | 勾选**首次登录时自动创建用户**后才能设置。 |
 | 新用户 | **默认角色** | 自动创建的用户有哪些角色，可以选多个。 | 同上。 |
+
+SAML 响应要同时满足四点才能登录：由 IdP 证书签名、在有效期内、受众是 **SP 实体 ID**、之前没有用过。
 
 ## 3. 保存并测试
 
@@ -56,6 +57,7 @@ Datafor 在登录请求里也会带上 ACS 地址，取的是 `pentaho-solutions
 | SAML 响应被拒绝 | **IdP SSO URL**、**IdP 实体 ID** 或 **IdP 签名证书**不对 | 从 IdP 元数据里重新复制这几个值，证书要粘贴完整，包括 BEGIN 和 END 两行。 |
 | IdP 不认识 Datafor | **SP 实体 ID** 和 IdP 里登记的不一致 | 两边填同一个实体 ID。 |
 | IdP 提示回复 URL 无效 | IdP 里登记的 ACS 地址不是 Datafor 的 | 登记 `https://your-server/datafor/saml/consumer`，主机名换成用户实际访问的地址。 |
-| 登录失败，报时间相关的错误 | Datafor 和 IdP 的时钟不一致 | 同步服务器时钟，或者调大**允许的时钟偏差**。 |
+| 每次登录都回到 Datafor 登录页 | 响应被拒绝：证书不对、已过期，或者是发给别的实体 ID 的 | 在 `tomcat/logs/datafor.log` 里搜索 `SAML sign-in refused`，那一行写明了原因。 |
+| 日志提示断言已过期或还没生效 | Datafor 和 IdP 的时钟不一致 | 同步服务器时钟，或者调大**允许的时钟偏差**。 |
 | 缺少用户名、邮箱或姓名 | 属性名和断言里的对不上 | 把**用户名属性**、**电子邮件属性**和**姓名属性**与 IdP 实际发送的声明对照。 |
 | 首次登录没有创建 Datafor 用户 | 没有勾选**首次登录时自动创建用户** | 勾选它，设好**默认用户类型**和**默认角色**，保存。 |

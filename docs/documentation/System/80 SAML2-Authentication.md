@@ -31,9 +31,8 @@ Select the **SAML 2.0** card ("Sign in through a SAML identity provider"). Field
 | Identity provider (IdP) | **IdP SSO URL** * | Single sign-on URL of the IdP, e.g. `https://login.microsoftonline.com/<tenant-id>/saml2`. | While empty, the card shows **Not set up**. |
 | Identity provider (IdP) | **IdP entity ID** * | Entity ID of the IdP, e.g. `https://sts.windows.net/<tenant-id>/`. | |
 | Identity provider (IdP) | **IdP signing certificate** * | X.509 certificate the IdP signs its responses with. | Paste it including `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`. |
-| Service provider (SP) | **SP entity ID** * | Entity ID of Datafor as registered at the IdP, e.g. `bi`. | Must match the IdP configuration. |
-| Service provider (SP) | **Allowed clock skew** * | Tolerated time difference between Datafor and the IdP, in minutes, e.g. `2`. | |
-| Service provider (SP) | **Message lifetime** * | How long a SAML message is accepted, in seconds, e.g. `300`. | Protects against replayed messages. |
+| Service provider (SP) | **SP entity ID** * | Entity ID of Datafor as registered at the IdP, e.g. `bi`. | Must match the IdP configuration. Datafor refuses a response whose audience is a different entity ID. |
+| Service provider (SP) | **Allowed clock skew** * | Tolerated time difference between Datafor and the IdP, in minutes, e.g. `2`. | Applies to the validity period in the SAML response. `0` counts as `2`. |
 | User attribute mapping | **Username attribute** * | Assertion attribute that holds the username, e.g. `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`. | Read from any attribute statement, as `xs:string` or untyped text. |
 | User attribute mapping | **Email attribute** | Attribute that holds the email address, e.g. `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress`. | |
 | User attribute mapping | **Name attribute** | Attribute that holds the full name, e.g. `http://schemas.microsoft.com/identity/claims/displayname`. | |
@@ -42,6 +41,8 @@ Select the **SAML 2.0** card ("Sign in through a SAML identity provider"). Field
 | New users | **Create users on first sign-in** | Select to create the Datafor user automatically the first time an IdP user signs in. | |
 | New users | **Default user type** | User type given to users created this way, e.g. `Reader`. | Available only when **Create users on first sign-in** is selected. |
 | New users | **Default role** | One or more roles given to users created this way. | Same as above. |
+
+Datafor accepts a SAML response only if it is signed with the IdP certificate, is within its validity period, names **SP entity ID** as its audience, and has not been used before.
 
 ## 3. Save and test
 
@@ -58,6 +59,7 @@ Select the **SAML 2.0** card ("Sign in through a SAML identity provider"). Field
 | The SAML response is rejected | Wrong **IdP SSO URL**, **IdP entity ID** or **IdP signing certificate** | Copy the values again from the IdP metadata; paste the full certificate with its BEGIN and END lines. |
 | The IdP does not recognize Datafor | **SP entity ID** differs from the value registered at the IdP | Use the same entity ID on both sides. |
 | The IdP reports an invalid reply URL | The ACS URL registered at the IdP is not Datafor's | Register `https://your-server/datafor/saml/consumer` with the address users actually use. |
-| Sign-in fails with time-related errors | Clocks of Datafor and the IdP differ | Synchronize the server clocks, or increase **Allowed clock skew**. |
+| Every sign-in returns to the Datafor sign-in page | The response was refused: wrong certificate, expired, or issued for another entity ID | Search `tomcat/logs/datafor.log` for `SAML sign-in refused`; the line gives the reason. |
+| The log says the assertion expired or is not valid yet | Clocks of Datafor and the IdP differ | Synchronize the server clocks, or increase **Allowed clock skew**. |
 | Username, email or name are missing | Attribute names do not match the assertion | Compare **Username attribute**, **Email attribute** and **Name attribute** with the claims the IdP sends. |
 | No Datafor user is created on first sign-in | **Create users on first sign-in** is off | Select it, set **Default user type** and **Default role**, then save. |
