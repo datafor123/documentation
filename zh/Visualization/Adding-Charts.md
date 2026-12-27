@@ -1,5 +1,5 @@
 ---
-source: 0699dce0d7
+source: 0b2b1cd428
 title: 添加组件
 description: 从组件库添加组件，用拖动或单击的方式从分析模型面板放入字段，选择和切换模型，在框之间移动字段，更换图表类型。
 ---
@@ -31,6 +31,8 @@ description: 从组件库添加组件，用拖动或单击的方式从分析模�
 - **辅助**：文本、富文本、图片、图标、形状、直线、操作按钮、网页、AI 洞察、标签页。
 - **筛选**：下拉框、列表框、按钮组、单选/复选框、层级表筛选、日期、数值滑块、翻页器、搜索、筛选按钮。
 - **大屏**：[滚动列表](/documentation/Visualization/Wallboard/#scroll-list)、[时钟](/documentation/Visualization/Wallboard/#clock)。
+
+管理员发布了[自定义图表组件](/documentation/Advanced/Custom-Chart-Components/)后，组件库里还会多出**自定义组件**一类。
 
 ### 放置组件
 
