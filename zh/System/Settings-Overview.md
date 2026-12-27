@@ -1,5 +1,5 @@
 ---
-source: a1e1ca53f1
+source: 302604cdcb
 title: 设置概览
 description: 列出控制台“设置”里的每个管理页面、各自的用途和详细说明的位置，并说明这些页面怎样保存修改。
 ---
@@ -13,6 +13,7 @@ description: 列出控制台“设置”里的每个管理页面、各自的用�
 | **常规** | **许可证** | 查看和更新许可证，获取机器码 | [许可证与激活](/documentation/System/License/) |
 | | **系统配置** | 平台或租户的时区、新报表和新模型的默认值、查询限制、一周起始日 | [系统配置](/documentation/System/System-Configuration/) |
 | | **品牌与外观** | Logo、产品名称、品牌色、登录页、首页标题、帮助菜单 | [品牌与外观（白标）](/documentation/Console/Branding/) |
+| | **扩展组件** | 上传、发布和停用自己的图表组件，下载开发包 | [自定义图表组件](/documentation/Advanced/Custom-Chart-Components/) |
 | **访问与集成** | **单点登录** | LDAP、OAuth 2.0、SAML 2.0 和 CAS | [单点登录概览](/documentation/System/Single-Sign-On/)、[LDAP](/documentation/System/LDAP/)、[OAuth2 认证](/documentation/System/OAuth2-Authentication/)、[SAML2 认证](/documentation/System/SAML2/)、[CAS 认证](/documentation/System/CAS-Authentication/) |
 | | **站点地址** | 服务器对外的访问地址 | [站点地址](/documentation/System/Site-Address/) |
 | | **嵌入令牌 (JWT)** | 嵌入报表的登录 | [JSON Web Token（JWT）](/documentation/System/JWT/) |

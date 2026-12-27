@@ -14,8 +14,9 @@ An existing installation is upgraded in place with an update package, a `.jar` f
 1. **Read the upgrade notes** of the release, for example [11.00 Upgrade notes](/release/11.00/#upgrade-notes). They list behavior changes and steps that apply only to that release.
 2. **Create a backup** with **Content and settings** selected and download it to another computer (see [Backup and Restore](/documentation/System/backup/)). If the repository runs on your own PostgreSQL server ([Repository Separation](/documentation/Setup/Repository-Separation-Deployment-Guide/)), back up those databases with your own tools as well.
 3. **Copy two AI Agent files** to a safe place: `bi-server/ai-agent/instance-secrets.env` and `bi-server/ai-agent/.env`. No Datafor backup contains them. `instance-secrets.env` holds the key that encrypts the LLM API keys stored in the database; without it a restored system cannot read them. `.env` holds your AI Agent settings, such as `DATABASE_URL`, the `MCP_*` keys and `AI_AGENT_DISPATCH_WORKERS`.
-4. **Write down what you changed in the files the package replaces** (section 3): the Java heap in the start script, database connections, passwords and ports in `server.xml`, and any other file under `pentaho-solutions/system` you edited by hand.
-5. **Have all components of the update package.** Install them together: several features need matching browser and server parts, and an older engine does not work with a newer plugin.
+4. **Write down what you changed in the files the package replaces** (section 3): the Java heap in the start script, ports and other settings in `server.xml`, and any other file under `pentaho-solutions/system` you edited by hand.
+5. **If the repository runs on your own PostgreSQL server and you upgrade to 11.00 or earlier**, also copy the files with its connections, listed in [Repository Separation](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server). The package replaces them. Later versions keep the connections in `repository.conf`, which no package replaces.
+6. **Have all components of the update package.** Install them together: several features need matching browser and server parts, and an older engine does not work with a newer plugin.
 
 ## 2. Apply the update package
 
@@ -68,6 +69,8 @@ docker restart datafor-ee
 
 See [Deploying Datafor Using Docker](/documentation/Setup/Deploying-Datafor-Using-Docker/) for the container itself.
 
+**If the update stops with "The repository connections of this installation do not agree"**, nothing was changed and the old version starts again. Follow [Repository Separation, Upgrades](/documentation/Setup/Repository-Separation-Deployment-Guide/#_6-upgrades).
+
 ## 3. Reapply your own settings
 
 The package replaces files in full; it does not merge your changes into them. Among them are the scripts `start-server.*`, `set-env.*`, `import-export.*` and `encr.*`, `tomcat/conf/server.xml`, `tomcat/webapps/datafor/WEB-INF/web.xml`, everything in `tomcat/webapps/datafor/WEB-INF/classes/` (including `log4j2.xml`), and files under `pentaho-solutions/system` such as `pentaho.xml`, `applicationContext-spring-security*.xml`, and the plugin folders with their `settings.xml` files and `datafor/mondrian.properties`. Check every file you changed by hand.
@@ -77,7 +80,8 @@ The replaced files are kept in `bi-server/update/backup<time stamp>/`, in the sa
 | What you may have changed | File | After the upgrade |
 | --- | --- | --- |
 | Java heap (`-Xms`/`-Xmx` in `CATALINA_OPTS`) | `start-server.sh` or `start-server.bat` | Set the values again. |
-| Repository connections, passwords, ports, `RemoteIpValve` | `tomcat/conf/server.xml` | Copy your `<Resource>`, `<Connector>` and `<Valve>` settings into the new file. Without this, a [separated repository](/documentation/Setup/Repository-Separation-Deployment-Guide/) is replaced by the built-in database again, and a [proxy setup](/documentation/Setup/Deploying-Datafor-Behind-Nginx/) loses its forwarded-header handling. |
+| Repository connections | After 11.00: `repository.conf`. Up to 11.00: `tomcat/conf/server.xml` and [other files](/documentation/Setup/Repository-Separation-Deployment-Guide/#_7-4-point-datafor-and-the-ai-agent-to-the-new-server) | `repository.conf`: nothing, the package does not contain it. Upgrading to 11.00 or earlier: put your connections back into the new files before anyone signs in; otherwise Datafor uses the built-in database again. |
+| Ports, `RemoteIpValve` | `tomcat/conf/server.xml` | Copy your `<Connector>` and `<Valve>` settings into the new file. Without this, a [proxy setup](/documentation/Setup/Deploying-Datafor-Behind-Nginx/) loses its forwarded-header handling. |
 | Connection pool defaults, engine properties | `pentaho-solutions/system/pentaho.xml`, `pentaho-solutions/system/datafor/mondrian.properties` | Set your values again. |
 | AI Agent shared secret, AI Agent on another server | `-Ddatafor.agent.secret` in `CATALINA_OPTS` in `start-server.sh` or `start-server.bat` | Add the option again, or move the value to the `DATAFOR_AGENT_SECRET` environment variable, which updates do not touch. A co-located AI Agent needs nothing: Datafor reads the value from `ai-agent/instance-secrets.env`. Since 10.01 `<agent-secret>` in the modeler's `settings.xml` is ignored ([AI Agent Shared Secret](/documentation/AI-Agent/Agent-Shared-Secret/#_7-upgrading-from-10-00)). |
 | AI Agent settings | `ai-agent/.env` | Since 10.03 the package does not contain `.env` and never replaces yours; it updates only the template `ai-agent/.env.example`. Before 10.03 the package could change `.env` (it then appeared in `change-list.md`): compare it with your copy and restore your settings. |
@@ -165,7 +169,7 @@ When you upgrade to 10.00, also do the following. The full list of changes is in
 ## 9. Check the upgrade
 
 1. Check the output of the update (`tomcat/logs/catalina.out` on Linux, the server console on Windows) and the server log `tomcat/logs/datafor.log` (`pentaho.log` before 11.00) for errors during the update and start.
-2. Sign in as an administrator. Open a few reports and models and check that they show data. If your content is missing and only the sample content appears, Datafor is connected to the built-in database: reapply `server.xml` (section 3).
+2. Sign in as an administrator. Open a few reports and models and check that they show data. If your content is missing and only the sample content appears, Datafor is connected to the built-in database: check the repository connections (section 3).
 3. Run `curl -i http://127.0.0.1:28081/ai/health` on the server. `HTTP/1.1 200` means the AI Agent is ready; a `503` body names the cause. Run `curl http://127.0.0.1:38082/health` for the render service; it answers `"ok":true`. Then send yourself a test of a dashboard subscription (**Subscribe › Send me a test**) and check that it has a screenshot.
 4. Open **AI Agent › LLM** and check that **Assignments** shows **16/16 assigned**.
 5. If **Dashboard Review**, **Model Brief** or **Question Suggestions** has no assignment of its own, try that feature as a user who is not an administrator. A model error there points to the shared secret.

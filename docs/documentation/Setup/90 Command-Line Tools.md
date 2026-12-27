@@ -69,7 +69,7 @@ Some configuration files hold passwords as `Encrypted 2be98afc86a…` instead of
 
 The script prints one line that starts with `Encrypted `. Copy the whole line, with that word and the space after it, over the old value, and restart Datafor.
 
-- Do this only where the file already has a value that starts with `Encrypted `. Other settings read the text as it is, and the sign-in would fail.
+- Do this only in `repository.conf`, or where the file already has a value that starts with `Encrypted `. Other settings read the text as it is, and the sign-in would fail.
 - This hides the password from a passing glance; it does not protect it. Anyone with the value can turn it back into the password, so restrict who can read the file.
 
 Related: [Upgrading Datafor](/documentation/Setup/Upgrading-Datafor/) · [Backup and Restore](/documentation/System/backup/)
