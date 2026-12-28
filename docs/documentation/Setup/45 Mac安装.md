@@ -31,16 +31,13 @@ Both scripts call `server.sh`, which you can also run in Terminal from the `bi-s
 ./server.sh stop
 ```
 
-The script writes its messages in Chinese:
+If Datafor does not start, the messages in the Terminal window tell you why. In 11.00 they are in Chinese; match them by the port number or the log names they contain:
 
-| Message | Meaning |
+| Message contains | Cause and what to do |
 | --- | --- |
-| `Datafor 正在启动，首次启动可能需要几分钟……` | Datafor is starting. The first start can take a few minutes. |
-| `Datafor 已启动  http://127.0.0.1:28080/datafor/` | Datafor is running at this address. |
-| `端口 28080 正在使用，请先关闭对应的实例。` | Another program uses the port named in the message, often a Datafor that is already running. Stop it, then start again. |
-| `此安装目录已在启动中` | A start is already under way in this folder. Wait for it to finish. |
-| `启动超时，请查看 … 下的 tomcat/logs、ai-agent/logs 和 run/postgres.log` | Datafor did not answer within about four minutes. The script stops what it had started. The cause is in one of the three logs it names, all under `bi-server`. |
-| `Datafor 已停止` | Datafor has stopped. |
+| A port number, such as `28080` | Another program uses that port, often a Datafor that is already running. Stop it, then start again. |
+| `tomcat/logs`, `ai-agent/logs` and `run/postgres.log` | Datafor did not answer within about four minutes, and the script stopped what it had started. Look for the cause in these three logs, all under `bi-server`. |
+| Neither | A start is already under way in this folder. Wait for it to finish. |
 
 ## Check the AI Agent
 
