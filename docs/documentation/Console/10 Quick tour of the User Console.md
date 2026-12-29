@@ -48,6 +48,7 @@ On an installation upgraded from before 10.02 there is no samples folder, so Hom
 | **Data › Metrics library** | Agreed definitions of business metrics. See [Metrics Library](/documentation/Metrics-Library/Metrics-Library/). |
 | **System › Tools** | Parameters, data dictionary, GeoJSON maps and other tools |
 | **System › Users** | Users, roles and their permissions |
+| **System › Portal** | A site for people who only read reports: navigation, style, sign-in page. See [Data Portal](/documentation/Console/Data-Portal/). |
 | **System › Settings** | Server administration. See [Settings Overview](/documentation/System/Settings-Overview/). |
 
 There is no Lineage entry in the navigation. To see what a report, model or data source uses and what uses it, open its actions menu › **View item lineage**; administrators find broken references and unused models under **Settings › Operations › Lineage check**. See [Understanding Lineage](/documentation/Lineage/Understanding-Lineage/).

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">What a user needs to see a report with data</title>
+  <desc id="desc">Three conditions in order. First, the report is in the portal navigation; if not, nobody finds it in the portal. Second, the user has Read on the report in Public; if not, the report is left out for this user, and groups and topics left empty disappear. Third, the user has Read on the analysis models the report uses and on their data sources; if not, the report opens but shows a message instead of data. When all three hold, the report opens with data, still limited by row and column rules.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#FFFFFF"/>
+  <text x="30" y="34" font-size="18" font-weight="700" fill="#2B2B3A">What a user needs to see a report with data</text>
+  <rect x="30" y="60" width="196" height="104" rx="8" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="2"/>
+  <text x="44" y="86" font-size="14" font-weight="700" fill="#2B2B3A">1. In the navigation</text>
+  <text x="44" y="106" font-size="11" font-weight="600" fill="#4C7BD9">System › Portal</text>
+  <text x="44" y="130" font-size="12" fill="#5B6472">An administrator added</text>
+  <text x="44" y="147" font-size="12" fill="#5B6472">the report to a topic</text>
+  <path d="M226,112 H250" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M128.0,164 V208" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="138.0" y="192" font-size="12" fill="#5B6472">missing</text>
+  <rect x="30" y="210" width="196" height="62" rx="8" fill="#FFFFFF" stroke="#C4CBD6" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="44" y="236" font-size="12" fill="#5B6472">Nobody finds it</text>
+  <text x="44" y="254" font-size="12" fill="#5B6472">in the portal</text>
+  <rect x="252" y="60" width="196" height="104" rx="8" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="2"/>
+  <text x="266" y="86" font-size="14" font-weight="700" fill="#2B2B3A">2. Read on the report</text>
+  <text x="266" y="106" font-size="11" font-weight="600" fill="#4C7BD9">Public › the report › permissions</text>
+  <text x="266" y="130" font-size="12" fill="#5B6472">Granted to the user, a role</text>
+  <text x="266" y="147" font-size="12" fill="#5B6472">or the user type</text>
+  <path d="M448,112 H472" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M350.0,164 V208" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="360.0" y="192" font-size="12" fill="#5B6472">missing</text>
+  <rect x="252" y="210" width="196" height="62" rx="8" fill="#FFFFFF" stroke="#C4CBD6" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="266" y="236" font-size="12" fill="#5B6472">Left out for this user; empty</text>
+  <text x="266" y="254" font-size="12" fill="#5B6472">groups and topics disappear</text>
+  <rect x="474" y="60" width="196" height="104" rx="8" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="2"/>
+  <text x="488" y="86" font-size="14" font-weight="700" fill="#2B2B3A">3. Read on its data</text>
+  <text x="488" y="106" font-size="11" font-weight="600" fill="#4C7BD9">Models, Data sources › permissions</text>
+  <text x="488" y="130" font-size="12" fill="#5B6472">The analysis models it uses</text>
+  <text x="488" y="147" font-size="12" fill="#5B6472">and their data sources</text>
+  <path d="M670,112 H694" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M572.0,164 V208" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="582.0" y="192" font-size="12" fill="#5B6472">missing</text>
+  <rect x="474" y="210" width="196" height="62" rx="8" fill="#FFFFFF" stroke="#C4CBD6" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="488" y="236" font-size="12" fill="#5B6472">The report opens, but a message</text>
+  <text x="488" y="254" font-size="12" fill="#5B6472">takes the place of the data</text>
+  <rect x="696" y="60" width="174" height="104" rx="8" fill="#F2FAF6" stroke="#2F9E6E" stroke-width="2"/>
+  <text x="710" y="86" font-size="14" font-weight="700" fill="#2B2B3A">Report with data</text>
+  <text x="710" y="108" font-size="12" fill="#5B6472">Row and column rules</text>
+  <text x="710" y="125" font-size="12" fill="#5B6472">(Data Security) still</text>
+  <text x="710" y="142" font-size="12" fill="#5B6472">apply.</text>
+</svg>
