@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">The portal navigation points at reports in Public</title>
+  <desc id="desc">On the left, the folder tree in Public as authors keep it: Samples with Larkwood - Sales Overview, Larkwood - Store Network and a Drafts folder with Q3 test. On the right, the portal navigation: topic Sales with group Overview holding Sales Overview, topic Stores holding Store Network and Sales by store, topic-level link Help Desk. Sales Overview and Sales by store both point at Larkwood - Sales Overview; Store Network points at Larkwood - Store Network. Q3 test is not in the portal. A web address is the source of the link. Permissions, data and design stay with the report in Public.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="390" height="420" rx="12" fill="#F4F7FB" stroke="#D5DEEA" stroke-width="1.5"/>
+  <text x="30" y="40" font-size="18" font-weight="700" fill="#2B2B3A">Public: where reports are kept</text>
+  <text x="30" y="60" font-size="12" fill="#5B6472">Authors edit here. Permissions are set here.</text>
+  <rect x="500" y="10" width="390" height="420" rx="12" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="2"/>
+  <text x="520" y="40" font-size="18" font-weight="700" fill="#2B2B3A">Portal: how users find them</text>
+  <text x="520" y="60" font-size="12" fill="#5B6472">Up to three levels. Set by an administrator.</text>
+  <path d="M30,87 h6 l2,2 h8 v11 h-16 z" fill="#F2B84B"/>
+  <text x="54" y="98" font-size="13" font-weight="600" fill="#2B2B3A">Samples</text>
+  <rect x="54" y="112" width="322" height="34" rx="6" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.5"/>
+  <text x="68" y="134" font-size="13" fill="#2B2B3A">Larkwood - Sales Overview</text>
+  <rect x="54" y="162" width="322" height="34" rx="6" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.5"/>
+  <text x="68" y="184" font-size="13" fill="#2B2B3A">Larkwood - Store Network</text>
+  <path d="M30,217 h6 l2,2 h8 v11 h-16 z" fill="#F2B84B"/>
+  <text x="54" y="228" font-size="13" font-weight="600" fill="#2B2B3A">Drafts</text>
+  <rect x="54" y="242" width="322" height="34" rx="6" fill="#FFFFFF" stroke="#C4CBD6" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="68" y="264" font-size="13" fill="#5B6472">Q3 test</text>
+  <text x="362" y="264" font-size="12" fill="#5B6472" text-anchor="end">not in the portal</text>
+  <text x="30" y="318" font-size="13" font-weight="600" fill="#2B2B3A">Outside Datafor</text>
+  <rect x="54" y="372" width="322" height="34" rx="6" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.5"/>
+  <text x="68" y="394" font-size="13" fill="#2B2B3A">https://help.example.com</text>
+  <text x="54" y="344" font-size="12" fill="#5B6472">Links need no permission in Datafor:</text>
+  <text x="54" y="361" font-size="12" fill="#5B6472">everyone who can sign in sees them.</text>
+  <text x="520" y="98" font-size="14" font-weight="700" fill="#2B2B3A">Sales</text>
+  <text x="870" y="98" font-size="11" font-weight="600" fill="#4C7BD9" text-anchor="end">topic</text>
+  <text x="540" y="126" font-size="13" font-weight="600" fill="#5B6472">Overview</text>
+  <text x="870" y="126" font-size="11" font-weight="600" fill="#4C7BD9" text-anchor="end">group (optional)</text>
+  <rect x="560" y="138" width="306" height="34" rx="6" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.5"/>
+  <text x="574" y="160" font-size="13" fill="#2B2B3A">Sales Overview</text>
+  <text x="520" y="214" font-size="14" font-weight="700" fill="#2B2B3A">Stores</text>
+  <text x="870" y="214" font-size="11" font-weight="600" fill="#4C7BD9" text-anchor="end">topic</text>
+  <rect x="540" y="226" width="326" height="34" rx="6" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.5"/>
+  <text x="554" y="248" font-size="13" fill="#2B2B3A">Store Network</text>
+  <rect x="540" y="272" width="326" height="34" rx="6" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.5"/>
+  <text x="554" y="294" font-size="13" fill="#2B2B3A">Sales by store</text>
+  <text x="540" y="326" font-size="12" fill="#5B6472">The same report can appear in several places, each</text>
+  <text x="540" y="343" font-size="12" fill="#5B6472">with its own display name.</text>
+  <text x="520" y="394" font-size="14" font-weight="700" fill="#2B2B3A">Help Desk</text>
+  <text x="870" y="394" font-size="11" font-weight="600" fill="#4C7BD9" text-anchor="end">link</text>
+  <path d="M558,155 H470 C440,155 440,129 378,129" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M538,289 H480 C440,289 450,135 378,133" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M538,243 H460 C430,243 430,179 378,179" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M512,389 H378" fill="none" stroke="#3B4252" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
