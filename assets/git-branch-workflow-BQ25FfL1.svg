@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">A branch for work and a branch for production</title>
+  <desc id="desc">Two development environments commit to and update from the branch develop. The test environment deploys develop automatically. A pull request on the Git platform is reviewed and merges develop into main. The production environment deploys main after an administrator has reviewed the changes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="900" height="380" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="220" height="360" rx="12" fill="#F4F7FB" stroke="#D5DEEA" stroke-width="1.5"/>
+  <text x="30" y="40" font-size="18" font-weight="700" fill="#2B2B3A">Development</text>
+  <rect x="30" y="70" width="180" height="66" rx="8" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="1.5"/>
+  <text x="120.0" y="99.0" font-size="16" font-weight="700" fill="#2B2B3A" text-anchor="middle">Team A</text>
+  <text x="120.0" y="119.0" font-size="14" fill="#5B6472" text-anchor="middle">branch develop</text>
+  <rect x="30" y="160" width="180" height="66" rx="8" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="1.5"/>
+  <text x="120.0" y="189.0" font-size="16" font-weight="700" fill="#2B2B3A" text-anchor="middle">Team B</text>
+  <text x="120.0" y="209.0" font-size="14" fill="#5B6472" text-anchor="middle">branch develop</text>
+  <rect x="290" y="10" width="320" height="360" rx="12" fill="#F6F3FC" stroke="#D9D0EE" stroke-width="1.5"/>
+  <text x="310" y="40" font-size="18" font-weight="700" fill="#2B2B3A">Git platform</text>
+  <text x="332" y="136" font-size="15" font-weight="700" fill="#7A6BB0">develop</text>
+  <line x1="310" y1="152" x2="590" y2="152" stroke="#7A6BB0" stroke-width="3"/>
+  <circle cx="340" cy="152" r="7" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <circle cx="390" cy="152" r="7" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <circle cx="440" cy="152" r="7" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <circle cx="490" cy="152" r="7" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <text x="332" y="286" font-size="15" font-weight="700" fill="#7A6BB0">main</text>
+  <line x1="310" y1="302" x2="590" y2="302" stroke="#7A6BB0" stroke-width="3"/>
+  <circle cx="340" cy="302" r="7" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <circle cx="550" cy="302" r="7" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <line x1="495" y1="160" x2="544" y2="292" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="326" y="202" width="176" height="50" rx="8" fill="#FFFFFF" stroke="#7A6BB0" stroke-width="1.5"/>
+  <text x="414.0" y="224.0" font-size="14" fill="#5B6472" text-anchor="middle">pull request</text>
+  <text x="414.0" y="242.0" font-size="14" fill="#5B6472" text-anchor="middle">reviewed, then merged</text>
+  <rect x="670" y="10" width="220" height="360" rx="12" fill="#F3F9F6" stroke="#CFE4DA" stroke-width="1.5"/>
+  <text x="690" y="40" font-size="18" font-weight="700" fill="#2B2B3A">Release</text>
+  <rect x="690" y="115" width="180" height="74" rx="8" fill="#FFFFFF" stroke="#3F8F6B" stroke-width="1.5"/>
+  <text x="780.0" y="139.0" font-size="16" font-weight="700" fill="#2B2B3A" text-anchor="middle">Test</text>
+  <text x="780.0" y="159.0" font-size="14" fill="#5B6472" text-anchor="middle">branch develop</text>
+  <text x="780.0" y="177.0" font-size="14" fill="#5B6472" text-anchor="middle">Deploy automatically</text>
+  <rect x="690" y="265" width="180" height="74" rx="8" fill="#FFFFFF" stroke="#3F8F6B" stroke-width="1.5"/>
+  <text x="780.0" y="289.0" font-size="16" font-weight="700" fill="#2B2B3A" text-anchor="middle">Production</text>
+  <text x="780.0" y="309.0" font-size="14" fill="#5B6472" text-anchor="middle">branch main</text>
+  <text x="780.0" y="327.0" font-size="14" fill="#5B6472" text-anchor="middle">Review and deploy</text>
+  <line x1="212" y1="103" x2="306" y2="146" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="212" y1="193" x2="306" y2="158" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="592" y1="152" x2="688" y2="152" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="592" y1="302" x2="688" y2="302" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Which versions are kept</title>
+  <desc id="desc">A timeline of versions from the oldest on the left to the newest on the right. The most recent 20 versions are all kept. Of the versions before them, only the last one of each day is kept, and only for 90 days. Everything older is removed. Named versions, shown in gold, are kept wherever they are on the timeline.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="900" height="350" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="215" height="276" rx="12" fill="#F8F8F9" stroke="#DADDE2" stroke-width="1.5"/>
+  <text x="117.5" y="42" font-size="18" font-weight="700" fill="#2B2B3A" text-anchor="middle">Older than 90 days</text>
+  <text x="117.5" y="66" font-size="14" fill="#5B6472" text-anchor="middle">removed</text>
+  <rect x="235" y="10" width="300" height="276" rx="12" fill="#F4F7FB" stroke="#D5DEEA" stroke-width="1.5"/>
+  <text x="385.0" y="42" font-size="18" font-weight="700" fill="#2B2B3A" text-anchor="middle">Before the last 20</text>
+  <text x="385.0" y="66" font-size="14" fill="#5B6472" text-anchor="middle">last version of each day,</text>
+  <text x="385.0" y="86" font-size="14" fill="#5B6472" text-anchor="middle">for 90 days</text>
+  <rect x="545" y="10" width="345" height="276" rx="12" fill="#F3F9F6" stroke="#CFE4DA" stroke-width="1.5"/>
+  <text x="717.5" y="42" font-size="18" font-weight="700" fill="#2B2B3A" text-anchor="middle">Last 20 versions</text>
+  <text x="717.5" y="66" font-size="14" fill="#5B6472" text-anchor="middle">all kept, however old</text>
+  <line x1="26" y1="196" x2="868" y2="196" stroke="#B9C4D2" stroke-width="2"/>
+  <line x1="860" y1="196" x2="882" y2="196" stroke="#B9C4D2" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <circle cx="46" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="74" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="118" cy="196" r="7" fill="#C9A96E" stroke="#C9A96E" stroke-width="1.8"/>
+  <circle cx="158" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="192" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <text x="118" y="156" font-size="14" font-weight="700" fill="#8A6D2F" text-anchor="middle">Q4 board meeting</text>
+  <line x1="118" y1="162" x2="118" y2="187" stroke="#C9A96E" stroke-width="1.4"/>
+  <circle cx="262" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="286" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="310" cy="196" r="7" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <line x1="253" y1="216" x2="319" y2="216" stroke="#9FB0C8" stroke-width="1.5"/>
+  <text x="286.0" y="238" font-size="14" fill="#7A8390" text-anchor="middle">Mon</text>
+  <circle cx="352" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="376" cy="196" r="7" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <line x1="343" y1="216" x2="385" y2="216" stroke="#9FB0C8" stroke-width="1.5"/>
+  <text x="364.0" y="238" font-size="14" fill="#7A8390" text-anchor="middle">Tue</text>
+  <circle cx="424" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="448" cy="196" r="7" fill="#C9A96E" stroke="#C9A96E" stroke-width="1.8"/>
+  <circle cx="472" cy="196" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <circle cx="496" cy="196" r="7" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <line x1="415" y1="216" x2="505" y2="216" stroke="#9FB0C8" stroke-width="1.5"/>
+  <text x="460.0" y="238" font-size="14" fill="#7A8390" text-anchor="middle">Wed</text>
+  <text x="448" y="156" font-size="14" font-weight="700" fill="#8A6D2F" text-anchor="middle">Before the redesign</text>
+  <line x1="448" y1="162" x2="448" y2="187" stroke="#C9A96E" stroke-width="1.4"/>
+  <circle cx="562.0" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="576.6" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="591.2" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="605.8" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="620.4" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="635.0" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="649.6" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="664.2" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="678.8" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="693.4" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="708.0" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="722.6" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="737.2" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="751.8" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="766.4" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="781.0" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="795.6" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="810.2" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="824.8" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <circle cx="839.4" cy="196" r="5.4" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <text x="701" y="238" font-size="14" fill="#7A8390" text-anchor="middle">20 versions</text>
+  <line x1="556" y1="216" x2="845" y2="216" stroke="#A9CDBC" stroke-width="1.5"/>
+  <text x="26" y="274" font-size="14" fill="#7A8390">oldest</text>
+  <text x="874" y="274" font-size="14" fill="#7A8390" text-anchor="end">newest</text>
+  <circle cx="150" cy="326" r="7" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <text x="166" y="331" font-size="15" fill="#2B2B3A">Kept</text>
+  <circle cx="290" cy="326" r="7" fill="#FFFFFF" stroke="#A9B2BF" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+  <text x="306" y="331" font-size="15" fill="#2B2B3A">Removed</text>
+  <circle cx="460" cy="326" r="7" fill="#C9A96E" stroke="#C9A96E" stroke-width="1.8"/>
+  <text x="476" y="331" font-size="15" fill="#2B2B3A">Named: always kept, not counted in the 20</text>
+</svg>
