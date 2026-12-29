@@ -31,6 +31,7 @@ Once at least one model is in a group, the list is divided into sections, one pe
 | **Permissions** | Opens **Access setting**, where you grant users and roles **Read**, **Edit**, **Delete** or **Full control**. See [Access Control List](/documentation/System/Access-Control-List/). | Full control |
 | **Copy permissions to...** | Copies this model's permissions to the models you tick in the **Copy** column. | Full control |
 | **View item lineage** | Shows the model, its data source and the reports that use it. See [Viewing an Item's Lineage](/documentation/Lineage/Viewing-an-Items-Lineage/). | Read |
+| **Version history** | Lists the saved versions of the model, to compare, restore, name or copy one. See [Version History](/documentation/Console/Version-History/). | Edit |
 | **Prep data for AI** | Builds or updates the model's knowledge index in the background and opens **Settings › AI Agent › Knowledge indexes**. See [Preparing Data for AI](/documentation/AI-Agent/Preparing-Data-for-AI/). | Administrator |
 
 **Apply data security** and **Cache expire** are set in the modeler, with the gear button in the toolbar: see [Data security and cache settings](/documentation/Model/Creating-an-Analysis-Model/#_6-data-security-and-cache-settings).

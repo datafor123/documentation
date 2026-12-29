@@ -1,5 +1,5 @@
 ---
-source: a8f0b2ad92
+source: 0029ab81de
 title: 管理分析模型
 description: 在分析模型列表里给模型分组、授权、复制、换数据源、上传下载和删除，并查清每项操作需要什么权限。
 ---
@@ -30,6 +30,7 @@ description: 在分析模型列表里给模型分组、授权、复制、换数�
 | **访问权限** | 在**权限设置**对话框里给用户和角色授予**查看**、**可编辑**、**可删除**或**完全控制**，见[访问控制列表（ACL）](/documentation/System/Access-Control-List/) | 完全控制 |
 | **将权限复制给...** | 把这个模型的权限复制给其他模型，在**复制**列里勾选 | 完全控制 |
 | **查看血缘关系** | 查看模型的数据源和用到它的报表，见[查看血缘关系](/documentation/Lineage/Viewing-an-Items-Lineage/) | 查看 |
+| **版本历史** | 列出模型保存过的版本，可以对比、恢复、命名或另存为副本，见[版本历史](/documentation/Console/Version-History/) | 可编辑 |
 | **为 AI 准备数据** | 在后台建立或更新模型的知识索引，并打开**设置 › AI 助手 › 知识索引**，见[为 AI 准备数据](/documentation/AI-Agent/Preparing-Data-for-AI/) | 管理员 |
 
 **应用数据权限**和**缓存过期时间**不在这里设置，要在模型编辑器里单击工具栏上的齿轮按钮，见[数据安全与缓存设置](/documentation/Model/Creating-an-Analysis-Model/#_6-data-security-and-cache-settings)。

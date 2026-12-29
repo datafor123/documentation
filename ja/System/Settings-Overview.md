@@ -1,5 +1,5 @@
 ---
-source: 8e2731e3c7
+source: ca7484fe71
 title: 設定の概要
 description: コンソールの「設定」にある管理画面の一覧と、それぞれの用途を説明します。
 ---
@@ -31,6 +31,7 @@ description: コンソールの「設定」にある管理画面の一覧と、�
 | **運用** | **バックアップと復元** | バックアップ、スケジュール、復元 | [バックアップと復元](/documentation/System/backup/) |
 | | **監査ログ** | 利用状況のダッシュボード、ログイン・変更・閲覧の記録の検索、記録する操作と保持期間 | [監査ログ](/documentation/System/Audit-Log/) |
 | | **リネージチェック** | 参照が壊れたレポート、どのレポートにも使われていないモデル、削除されたモデルにバインドされた指標の確認と、リネージのデータの再構築 | [リネージのチェック](/documentation/Lineage/Lineage-Check/) |
+| | **Git 連携** | Git リポジトリへの接続、データソースの対応付け、レポートとモデルのデプロイ、ロールバック | [How Git Integration Works](/documentation/Git-Integration/How-Git-Integration-Works/) |
 | | **マルチテナント** | テナントの作成と管理 | [マルチテナント](/documentation/Multi-tenancy/Multi-tenancy/) |
 
 画面にはそれぞれ固有のアドレス（例：`#/settings/sso/ldap`）があります。再読み込みしても同じ画面が開き、ブラウザーの戻るボタンで直前の設定画面に戻れます。

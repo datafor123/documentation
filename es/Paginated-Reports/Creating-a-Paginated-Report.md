@@ -1,5 +1,5 @@
 ---
-source: cba7f7ea94
+source: dd080e6587
 title: Crear un informe paginado
 description: Cree un informe paginado desde la consola, construya la primera tabla con el asistente y conozca el diseñador (panel de datos, esquema, lienzo y panel de propiedades); guarde, valide, vea la vista previa y abra el visor.
 ---
@@ -57,7 +57,7 @@ Para una segunda tabla o tabla cruzada, elija **Insertar › Tabla**: el mismo a
 
 | Zona | Qué contiene |
 | --- | --- |
-| **Barra de herramientas** | Deshacer, Rehacer, **Insertar** y Eliminar selección; a la derecha, **Guardar como**, **Guardar** y **Vista previa**. |
+| **Barra de herramientas** | Deshacer, Rehacer, **Insertar**, Eliminar selección e [**Historial de versiones**](/documentation/Console/Version-History/); a la derecha, **Guardar como**, **Guardar** y **Vista previa**. |
 | Pestaña **Datos** (izquierda) | Primero los **Parámetros**, cada uno con su tipo, y después los **Conjuntos de datos**, cada uno con el nombre de su modelo o conexión, botones para editarlo y eliminarlo (los de SQL, también **Ejecutar**) y su árbol de campos. Con un clic en el conjunto de datos se contrae. La flecha de arriba contrae el panel. |
 | Pestaña **Esquema** (izquierda) | La estructura del informe: elementos del encabezado, bloques del cuerpo con sus grupos y columnas, y elementos del pie. Un clic en un elemento lo selecciona en el lienzo, lo que ayuda con los bloques difíciles de acertar con el puntero. |
 | **Lienzo** | La página en sus proporciones reales: las bandas **Encabezado** y **Pie de página** y el cuerpo con sus bloques. La tabla muestra filas de ejemplo reales, los títulos de los grupos, los subtotales y el total general. La barra de zoom está abajo a la derecha. |

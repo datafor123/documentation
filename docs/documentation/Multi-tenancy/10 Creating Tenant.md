@@ -21,6 +21,7 @@ This page is for the **platform administrator**: the `superadmin` account, the o
 | [Time zone](/documentation/System/System-Configuration/#time-zone) | **Platform time zone**, the default of every tenant | Its own **System time zone**, or **Same as platform** |
 | Query engine, license, backup, JDBC drivers | Yes | Not shown |
 | Where the tenant's file datasets are stored | Allows or forbids the tenant's own PostgreSQL | Chooses it under **System configuration › File data** when allowed |
+| [Git integration](/documentation/Git-Integration/Connecting-to-a-Git-Repository/#tenants) | Allows the Git servers a tenant may connect to; connects the default tenant | Connects its own repository |
 | Users, roles, content, data sources, embed tokens, CORS and trusted domains, AI services, subscriptions and alerts settings | For the default tenant | For its own tenant |
 
 Settings that a tenant keeps for itself are not shared: a tenant needs its own [AI service](/documentation/AI-Agent/LLM-Configuration/) and its own embed token configurations. An embed token configuration created in the default tenant signs in to the default tenant only.

@@ -1,5 +1,5 @@
 ---
-source: 36aebf8f6a
+source: 0123d6afb6
 title: Multilocação
 description: Para o administrador da plataforma. Crie locatários com a senha do administrador, os limites de licenças e de usuários de IA e a data de término, permita que um locatário guarde os dados de arquivos no próprio PostgreSQL, redefina a senha do administrador de um locatário, repare permissões, desative e exclua locatários e saiba o que o administrador de um locatário pode ou não mudar.
 ---
@@ -20,6 +20,7 @@ Esta página é para o **administrador da plataforma**: a conta `superadmin`, a 
 | [Fuso horário](/documentation/System/System-Configuration/#time-zone) | **Fuso horário da plataforma**, o padrão de todos os locatários | O próprio **Fuso horário do sistema** ou **Igual à plataforma** |
 | Mecanismo de consulta, licença, backup, drivers JDBC | Sim | Não aparecem |
 | Onde ficam os conjuntos de dados de arquivo do locatário | Permite ou proíbe o PostgreSQL próprio do locatário | Se permitido, escolhe em **Configuração do sistema › Dados de arquivos** |
+| [Integração com Git](/documentation/Git-Integration/Connecting-to-a-Git-Repository/#tenants) | Permite os servidores Git aos quais um locatário pode se conectar; conecta o locatário padrão | Conecta o próprio repositório |
 | Usuários, funções, conteúdo, fontes de dados, tokens de incorporação, CORS e domínios confiáveis, serviços de IA, configurações de assinaturas e alertas | Do locatário padrão | Do próprio locatário |
 
 As configurações próprias de um locatário não são compartilhadas: ele precisa do próprio [serviço de IA](/documentation/AI-Agent/LLM-Configuration/) e das próprias configurações de token de incorporação. Uma configuração de token criada no locatário padrão só dá acesso ao locatário padrão.

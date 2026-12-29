@@ -1,5 +1,5 @@
 ---
-source: 36aebf8f6a
+source: 0123d6afb6
 title: 多租户
 description: 供平台管理员使用：创建租户，设定席位、AI 用户数和到期日，重置租户管理员密码，修复权限，禁用或删除租户，并分清哪些设置归平台、哪些归租户。
 ---
@@ -20,6 +20,7 @@ description: 供平台管理员使用：创建租户，设定席位、AI 用户�
 | [时区](/documentation/System/System-Configuration/#time-zone) | 设置**平台时区**，作为所有租户的默认值 | 设置自己的**系统时区**，或选**跟随平台** |
 | 查询引擎、许可证、备份、JDBC 驱动 | 可以设置 | 看不到 |
 | 租户的文件数据集存在哪里 | 决定是否允许租户使用自己的 PostgreSQL | 允许后，在**系统配置 › 文件数据**里选择 |
+| [Git 集成](/documentation/Git-Integration/Connecting-to-a-Git-Repository/#tenants) | 决定租户可以连接哪些 Git 服务器；连接默认租户的仓库 | 连接自己的仓库 |
 | 用户、角色、内容、数据源、嵌入令牌、CORS 和可信域名、AI 服务、订阅与预警设置 | 设置默认租户的 | 设置自己租户的 |
 
 归租户自己管的设置不共享。每个租户都要配置自己的 [AI 服务](/documentation/AI-Agent/LLM-Configuration/)和嵌入令牌。在默认租户里创建的嵌入令牌配置，只能登录默认租户。

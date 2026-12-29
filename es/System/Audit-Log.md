@@ -1,5 +1,5 @@
 ---
-source: c1bf6b7637
+source: e9cf9b56bc
 title: Registro de auditoría
 description: Averigüe quién hizo qué y cuándo, consulte el uso de la plataforma en los paneles integrados, exporte los registros y decida qué se registra y cuánto tiempo se conserva.
 ---
@@ -36,18 +36,18 @@ Esta es la lista completa, por grupos:
 | --- | --- |
 | **Autenticación** | Inicio de sesión, Cierre de sesión, Inicio de sesión fallido |
 | **Usuarios y roles** | Crear usuario, Editar usuario, Eliminar usuario, Transferir contenido privado, Importar usuarios, Restablecer contraseña, Cambiar la propia contraseña, Crear rol, Eliminar rol |
-| **Informes** | Abrir informe, Crear informe, Editar informe, Eliminar informe, Copiar informe, Mover informe, Restaurar informe, Eliminar informe definitivamente |
+| **Informes** | Abrir informe, Crear informe, Editar informe, Eliminar informe, Copiar informe, Mover informe, Restaurar informe, Eliminar informe definitivamente, Restaurar versión del informe |
 | **Uso compartido** | Abrir enlace compartido, Crear enlace compartido, Editar enlace compartido, Eliminar enlace compartido |
 | **Carpetas** | Crear carpeta, Editar carpeta, Eliminar carpeta, Copiar carpeta, Mover carpeta, Restaurar carpeta, Eliminar carpeta definitivamente |
 | **Datos** | Exportar datos |
-| **Modelos** | Crear modelo, Editar modelo, Eliminar modelo |
+| **Modelos** | Crear modelo, Editar modelo, Eliminar modelo, Restaurar versión del modelo |
 | **Orígenes de datos** | Crear origen de datos, Editar origen de datos, Eliminar origen de datos |
 | **Seguridad de datos** | Crear, Editar y Eliminar seguridad de filas; Crear, Editar y Eliminar seguridad de objetos; Cambiar permisos de acceso |
 | **Diccionarios** | Crear diccionario, Editar diccionario, Eliminar diccionario |
 | **Parámetros** | Crear parámetro, Editar parámetro, Eliminar parámetro |
 | **Tokens** | Crear token, Editar token, Eliminar token, Emitir token personal, Revocar token personal |
 | **IA** | Crear servicio de IA, Editar servicio de IA, Eliminar servicio de IA, Pregunta a la IA |
-| **Sistema** | Editar configuración del sistema, Editar configuración de auditoría, Limpiar registros de auditoría, Exportar registros de auditoría, Ver estadísticas de auditoría |
+| **Sistema** | Editar configuración del sistema, Editar configuración de auditoría, Limpiar registros de auditoría, Exportar registros de auditoría, Ver estadísticas de auditoría, Cambiar la configuración de Git, Confirmar en Git, Actualizar desde Git, Exportar un paquete de despliegue, Desplegar desde Git, Revertir un despliegue |
 | **Suscripciones y alertas** | Crear, Editar, Eliminar, Activar o desactivar, Transferir y Ejecutar suscripción; lo mismo para las alertas, además de Silenciar alerta; Dejar de recibir, Reanudar recepción; Crear, Editar, Eliminar y Probar canal de entrega; Editar configuración de suscripciones y alertas; Rotar token del sistema de notificaciones |
 | **Plataformas de mensajería** | Crear aplicación de mensajería, Editar aplicación de mensajería, Eliminar aplicación de mensajería, Vincular usuario de mensajería, Desvincular usuario de mensajería, Sincronizar contactos, Editar configuración de mensajería, Rotar token del sistema de mensajería |
 | **Copia de seguridad y restauración** | Ejecutar copia de seguridad, Restaurar copia de seguridad, Subir copia de seguridad, Descargar copia de seguridad, Eliminar copia de seguridad, Editar configuración de copia de seguridad |

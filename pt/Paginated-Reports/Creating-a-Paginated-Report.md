@@ -1,5 +1,5 @@
 ---
-source: cba7f7ea94
+source: dd080e6587
 title: Criar um relatório paginado
 description: Crie um relatório paginado no console, monte a primeira tabela com o assistente e conheça o painel de dados, a estrutura, a tela e o painel de propriedades do designer; depois salve, valide, visualize e abra no visualizador.
 ---
@@ -57,7 +57,7 @@ Para uma segunda tabela ou tabela cruzada, escolha **Inserir › Tabela**: o mes
 
 | Área | O que contém |
 | --- | --- |
-| **Barra de ferramentas** | Desfazer, Refazer, **Inserir**, Excluir seleção; à direita, **Salvar como**, **Salvar**, **Visualizar**. |
+| **Barra de ferramentas** | Desfazer, Refazer, **Inserir**, Excluir seleção, [**Histórico de versões**](/documentation/Console/Version-History/); à direita, **Salvar como**, **Salvar**, **Visualizar**. |
 | Aba **Dados** (à esquerda) | Primeiro os **Parâmetros**, cada um com o seu tipo; depois os **Conjuntos de dados**, cada um com o nome do modelo ou da conexão, os botões de editar e excluir (nos conjuntos SQL, também **Executar**) e a árvore de campos. Clique em um conjunto para recolhê-lo. A seta no alto recolhe o painel. |
 | Aba **Estrutura** (à esquerda) | A estrutura do relatório: elementos do cabeçalho, blocos do corpo com seus grupos e colunas, elementos do rodapé. Clicar em um item o seleciona na tela, o que ajuda com os blocos difíceis de acertar com o mouse. |
 | **Tela** | A página nas proporções reais, com as faixas **Cabeçalho** e **Rodapé** e o corpo com os blocos. A tabela mostra linhas de exemplo reais, títulos de grupo, subtotais e o total geral. O controle de zoom fica no canto inferior direito. |

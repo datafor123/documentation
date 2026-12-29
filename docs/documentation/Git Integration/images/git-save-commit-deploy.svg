@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Save, commit, deploy</title>
+  <desc id="desc">One report over time. In development it is saved five times, each save adding a version to the version history. Clicking Commit after the third and the fifth save puts versions 3 and 5 into the Git repository as two commits. Production deploys the second commit and so goes straight to version 5. Versions 1, 2 and 4 never leave the development environment.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3B4252"/>
+    </marker>
+  </defs>
+  <rect width="900" height="350" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="880" height="102" rx="12" fill="#F4F7FB" stroke="#D5DEEA" stroke-width="1.5"/>
+  <text x="30" y="58" font-size="18" font-weight="700" fill="#2B2B3A">Development</text>
+  <text x="30" y="78" font-size="14" fill="#7A8390">version history</text>
+  <rect x="10" y="124" width="880" height="102" rx="12" fill="#F6F3FC" stroke="#D9D0EE" stroke-width="1.5"/>
+  <text x="30" y="172" font-size="18" font-weight="700" fill="#2B2B3A">Git repository</text>
+  <text x="30" y="192" font-size="14" fill="#7A8390">commits</text>
+  <rect x="10" y="238" width="880" height="102" rx="12" fill="#F3F9F6" stroke="#CFE4DA" stroke-width="1.5"/>
+  <text x="30" y="286" font-size="18" font-weight="700" fill="#2B2B3A">Production</text>
+  <text x="30" y="306" font-size="14" fill="#7A8390">what readers see</text>
+  <line x1="190" y1="56" x2="860" y2="56" stroke="#B9C8E6" stroke-width="2"/>
+  <circle cx="210" cy="56" r="15" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="1.8"/>
+  <text x="210" y="60.5" font-size="14" font-weight="700" fill="#4C7BD9" text-anchor="middle">v1</text>
+  <text x="210" y="94" font-size="14" fill="#5B6472" text-anchor="middle">Save</text>
+  <circle cx="300" cy="56" r="15" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="1.8"/>
+  <text x="300" y="60.5" font-size="14" font-weight="700" fill="#4C7BD9" text-anchor="middle">v2</text>
+  <text x="300" y="94" font-size="14" fill="#5B6472" text-anchor="middle">Save</text>
+  <circle cx="390" cy="56" r="15" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <text x="390" y="60.5" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">v3</text>
+  <text x="390" y="94" font-size="14" fill="#5B6472" text-anchor="middle">Save</text>
+  <circle cx="530" cy="56" r="15" fill="#FFFFFF" stroke="#4C7BD9" stroke-width="1.8"/>
+  <text x="530" y="60.5" font-size="14" font-weight="700" fill="#4C7BD9" text-anchor="middle">v4</text>
+  <text x="530" y="94" font-size="14" fill="#5B6472" text-anchor="middle">Save</text>
+  <circle cx="620" cy="56" r="15" fill="#4C7BD9" stroke="#4C7BD9" stroke-width="1.8"/>
+  <text x="620" y="60.5" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">v5</text>
+  <text x="620" y="94" font-size="14" fill="#5B6472" text-anchor="middle">Save</text>
+  <line x1="190" y1="170" x2="860" y2="170" stroke="#CFC4EA" stroke-width="2"/>
+  <line x1="190" y1="284" x2="860" y2="284" stroke="#BFDDD0" stroke-width="2"/>
+  <line x1="406" y1="68" x2="452" y2="152" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <circle cx="462" cy="170" r="11" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <text x="446" y="112" font-size="15" font-weight="700" fill="#2B2B3A">Commit</text>
+  <text x="474" y="208" font-size="14" fill="#5B6472" text-anchor="end">commit with v3</text>
+  <line x1="636" y1="68" x2="682" y2="152" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <circle cx="692" cy="170" r="11" fill="#7A6BB0" stroke="#7A6BB0" stroke-width="1.8"/>
+  <text x="676" y="112" font-size="15" font-weight="700" fill="#2B2B3A">Commit</text>
+  <text x="704" y="208" font-size="14" fill="#5B6472" text-anchor="end">commit with v5</text>
+  <line x1="700" y1="181" x2="770" y2="266" stroke="#3B4252" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <circle cx="782" cy="284" r="15" fill="#3F8F6B" stroke="#3F8F6B" stroke-width="1.8"/>
+  <text x="782" y="288.5" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">v5</text>
+  <text x="756" y="228" font-size="15" font-weight="700" fill="#2B2B3A">Deploy</text>
+  <text x="782" y="322" font-size="14" fill="#5B6472" text-anchor="middle">readers get v5</text>
+</svg>

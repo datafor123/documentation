@@ -1,5 +1,5 @@
 ---
-source: 36aebf8f6a
+source: 0123d6afb6
 title: Arquitectura multiinquilino
 description: Para el administrador de la plataforma. Cree inquilinos con su contraseña de administrador, sus límites de plazas y de usuarios de IA y su fecha de fin, permita que un inquilino guarde los datos de archivos en su propio PostgreSQL, restablezca la contraseña del administrador de un inquilino, repare permisos, deshabilite y elimine inquilinos, y sepa qué puede cambiar el administrador de un inquilino y qué no.
 ---
@@ -20,6 +20,7 @@ Esta página es para el **administrador de la plataforma**: la cuenta `superadmi
 | [Zona horaria](/documentation/System/System-Configuration/#time-zone) | **Zona horaria de la plataforma**, la predeterminada de todos los inquilinos | Su propia **Zona horaria del sistema**, o **Igual que la plataforma** |
 | Motor de consultas, licencia, copia de seguridad, controladores JDBC | Sí | No los ve |
 | Dónde se guardan los conjuntos de datos de archivo del inquilino | Permite o no que el inquilino use su propio PostgreSQL | Si se le permite, lo elige en **Configuración del sistema › Datos de archivos** |
+| [Integración con Git](/documentation/Git-Integration/Connecting-to-a-Git-Repository/#tenants) | Permite los servidores Git a los que puede conectarse cada inquilino; conecta el inquilino predeterminado | Conecta su propio repositorio |
 | Usuarios, roles, contenido, fuentes de datos, tokens de incrustación, CORS y dominios de confianza, servicios de IA, configuración de suscripciones y alertas | En el inquilino predeterminado | En su propio inquilino |
 
 La configuración propia de un inquilino no se comparte: cada uno necesita su [servicio de IA](/documentation/AI-Agent/LLM-Configuration/) y sus configuraciones de tokens de incrustación. Una configuración de tokens de incrustación creada en el inquilino predeterminado inicia sesión solo en él.

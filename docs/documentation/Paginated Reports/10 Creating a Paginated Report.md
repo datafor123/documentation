@@ -58,7 +58,7 @@ For a second table or crosstab, choose **Insert › Table**: the same wizard add
 
 | Area | What it holds |
 | --- | --- |
-| **Toolbar** | Undo, Redo, **Insert**, Delete selection; on the right **Save as**, **Save**, **Preview**. |
+| **Toolbar** | Undo, Redo, **Insert**, Delete selection, [**Version history**](/documentation/Console/Version-History/); on the right **Save as**, **Save**, **Preview**. |
 | **Data** tab (left) | **Parameters** first, each with its type, then **Datasets**, each named after its model or connection, with edit and delete buttons (SQL datasets also **Run**) and its field tree. Click a dataset to fold it. The arrow at the top collapses the panel. |
 | **Outline** tab (left) | The report structure: header elements, body blocks with their groups and columns, footer elements. Clicking an item selects it on the canvas; use it for blocks that are hard to hit. |
 | **Canvas** | The page at its real proportions. **Header** and **Footer** bands, the body with its blocks. The table shows real sample rows, group titles, subtotals and the grand total. The zoom bar sits at the bottom right. |

@@ -1,5 +1,5 @@
 ---
-source: 8e2731e3c7
+source: ca7484fe71
 title: 设置概览
 description: 列出控制台“设置”里的每个管理页面、各自的用途和详细说明的位置，并说明这些页面怎样保存修改。
 ---
@@ -31,6 +31,7 @@ description: 列出控制台“设置”里的每个管理页面、各自的用�
 | **运维** | **备份和还原** | 备份、定时备份和还原 | [备份和还原](/documentation/System/backup/) |
 | | **审计日志** | 使用情况仪表板，登录、变更和查看记录的检索，以及记录哪些内容、保留多久 | [审计日志](/documentation/System/Audit-Log/) |
 | | **血缘检查** | 引用失效的报表、没有报表使用的模型、绑定到已删除模型的指标，以及重建血缘数据 | [血缘检查](/documentation/Lineage/Lineage-Check/) |
+| | **Git 集成** | 连接 Git 仓库、设置数据源对应表、部署报表和模型、回滚 | [认识 Git 集成](/documentation/Git-Integration/How-Git-Integration-Works/) |
 | | **多租户** | 创建和管理租户 | [多租户](/documentation/Multi-tenancy/Multi-tenancy/) |
 
 每个页面都有自己的地址，例如 `#/settings/sso/ldap`，刷新后仍停留在当前页，浏览器的后退按钮回到上一个设置页面。窗口宽度小于 1,280 像素时，二级导航变成页面顶部的列表。

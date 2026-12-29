@@ -1,5 +1,5 @@
 ---
-source: a8f0b2ad92
+source: 0029ab81de
 title: Administrar los modelos de análisis
 description: Agrupe, suba, descargue, copie, renombre, comparta y elimine modelos de análisis desde la lista Modelos, o cambie su fuente de datos, con el permiso que necesita cada acción.
 ---
@@ -30,6 +30,7 @@ En cuanto algún modelo está en un grupo, la lista se divide en secciones, una 
 | **Permisos** | Abre **Configuración de acceso**, donde se concede a usuarios y roles **Leer**, **Editar**, **Eliminar** o **Control total**. Consulte [Lista de control de acceso (ACL)](/documentation/System/Access-Control-List/). | Control total |
 | **Copiar permisos a...** | Copia los permisos de este modelo a los modelos marcados en la columna **Copiar**. | Control total |
 | **Ver linaje del elemento** | Muestra el modelo, su fuente de datos y los informes que lo usan. Consulte [Ver el linaje de un elemento](/documentation/Lineage/Viewing-an-Items-Lineage/). | Leer |
+| **Historial de versiones** | Muestra las versiones guardadas del modelo para compararlas, restaurarlas, nombrarlas o copiarlas. Consulte [Historial de versiones](/documentation/Console/Version-History/). | Editar |
 | **Agregar al índice** (Prep data for AI) | Construye o actualiza en segundo plano el índice de conocimiento del modelo y abre **Configuraciones › Agente de IA › Índices de conocimiento**. Consulte [Preparar los datos para la IA](/documentation/AI-Agent/Preparing-Data-for-AI/). | Administrador |
 
 **Aplicar seguridad de datos** y **Caducidad de la caché** se configuran en el modelador, con el engranaje de la barra de herramientas: consulte [Seguridad de datos y caché](/documentation/Model/Creating-an-Analysis-Model/#_6-data-security-and-cache-settings).

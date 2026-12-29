@@ -1,5 +1,5 @@
 ---
-source: c1bf6b7637
+source: e9cf9b56bc
 title: Registro de auditoria
 description: Descubra quem fez o quê e quando, acompanhe o uso da plataforma nos painéis prontos, exporte registros e defina o que é registrado e por quanto tempo fica guardado.
 ---
@@ -36,18 +36,18 @@ A lista completa, por grupo:
 | --- | --- |
 | **Autenticação** | Login, Logout, Falha de login |
 | **Usuários e funções** | Criar usuário, Editar usuário, Excluir usuário, Transferir conteúdo privado, Importar usuários, Redefinir senha, Alterar a própria senha, Criar função, Excluir função |
-| **Relatórios** | Abrir relatório, Criar relatório, Editar relatório, Excluir relatório, Copiar relatório, Mover relatório, Restaurar relatório, Excluir relatório permanentemente |
+| **Relatórios** | Abrir relatório, Criar relatório, Editar relatório, Excluir relatório, Copiar relatório, Mover relatório, Restaurar relatório, Excluir relatório permanentemente, Restaurar versão do relatório |
 | **Compartilhamento** | Abrir compartilhamento, Criar compartilhamento, Editar compartilhamento, Excluir compartilhamento |
 | **Pastas** | Criar pasta, Editar pasta, Excluir pasta, Copiar pasta, Mover pasta, Restaurar pasta, Excluir pasta permanentemente |
 | **Dados** | Exportar dados |
-| **Modelos** | Criar modelo, Editar modelo, Excluir modelo |
+| **Modelos** | Criar modelo, Editar modelo, Excluir modelo, Restaurar versão do modelo |
 | **Fontes de dados** | Criar fonte de dados, Editar fonte de dados, Excluir fonte de dados |
 | **Segurança de dados** | Criar, Editar e Excluir segurança de linhas; Criar, Editar e Excluir segurança de objetos; Alterar permissões de acesso |
 | **Dicionários** | Criar dicionário, Editar dicionário, Excluir dicionário |
 | **Parâmetros** | Criar parâmetro, Editar parâmetro, Excluir parâmetro |
 | **Tokens** | Criar token, Editar token, Excluir token, Emitir token pessoal, Revogar token pessoal |
 | **IA** | Criar serviço de IA, Editar serviço de IA, Excluir serviço de IA, Pergunta à IA |
-| **Sistema** | Editar configurações do sistema, Editar configurações de auditoria, Limpar registros de auditoria, Exportar registros de auditoria, Ver estatísticas de auditoria |
+| **Sistema** | Editar configurações do sistema, Editar configurações de auditoria, Limpar registros de auditoria, Exportar registros de auditoria, Ver estatísticas de auditoria, Alterar as configurações do Git, Fazer commit no Git, Atualizar a partir do Git, Exportar um pacote de implantação, Implantar a partir do Git, Reverter uma implantação |
 | **Assinaturas e alertas** | Criar, Editar, Excluir, Ativar ou desativar, Transferir e Executar assinatura; as mesmas para alerta, mais Silenciar alerta; Parar de receber, Retomar recebimento; Criar, Editar, Excluir e Testar canal de entrega; Editar configurações de assinaturas e alertas; Rotacionar token do sistema de notificações |
 | **Plataformas de IM** | Criar aplicativo de IM, Editar aplicativo de IM, Excluir aplicativo de IM, Vincular usuário de IM, Desvincular usuário de IM, Sincronizar contatos, Editar configurações de IM, Rotacionar token do sistema de IM |
 | **Backup e restauração** | Executar backup, Restaurar backup, Enviar backup, Baixar backup, Excluir backup, Editar configurações de backup |

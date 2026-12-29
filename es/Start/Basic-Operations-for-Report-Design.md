@@ -1,5 +1,5 @@
 ---
-source: a6d7b00bb0
+source: 1861947109
 title: El Visualizador, el editor de informes
 description: Las partes del editor de informes y cómo abrir paneles, seleccionar, colocar, ordenar y copiar componentes, dar estilo a varios a la vez, ampliar, deshacer, previsualizar y guardar.
 ---
@@ -40,7 +40,7 @@ De izquierda a derecha:
 - La lista de visualización de la página (**Ajustar a la página**, **Ajustar al ancho**, **Estirar**, **Tamaño real**) define cómo se muestra la página en la ventana de los lectores y se guarda con el informe; consulte [Configuración de la página](/documentation/Visualization/Size-Display/#display-mode). No cambia el zoom con el que usted edita.
 - **Ancho(px)** y **Altura(px)** muestran y cambian el tamaño de la selección o, sin nada seleccionado, el de la página. Presione **Enter** después de escribir un valor.
 - Botones para la selección: **Eliminar**, **Crear copia**, **Copiar formato**, **Mover capa**, alinear, distribuir y **Cambio de gráfico**.
-- Botones para todo el informe, a la derecha: **Compartir**, **Diseño móvil**, **Gestionar parámetros** y **Ver linaje del elemento**, y después **Guardar como**, **Guardar** y **Vista previa**.
+- Botones para todo el informe, a la derecha: **Compartir**, **Diseño móvil**, **Gestionar parámetros**, **Ver linaje del elemento** e [**Historial de versiones**](/documentation/Console/Version-History/), y después **Guardar como**, **Guardar** y **Vista previa**.
 
 Al situar el puntero sobre un botón aparecen su nombre y su atajo, por ejemplo *Deshacer (Ctrl+Z)*. Un botón atenuado explica por qué no está disponible: *Seleccione primero un componente*, *Seleccione 2 o más componentes para alinearlos* o *No hay nada que deshacer*, por ejemplo. Los botones que no caben en una ventana estrecha pasan a **…**.
 

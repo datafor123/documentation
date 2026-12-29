@@ -1,5 +1,5 @@
 ---
-source: 8e2731e3c7
+source: ca7484fe71
 title: Resumen de las configuraciones
 description: Dónde está cada página de administración en Configuraciones, dentro de la consola.
 ---
@@ -31,6 +31,7 @@ Los administradores abren **Configuraciones**, el icono de engranaje, en la nave
 | **Operaciones** | **Copia de seguridad y restauración** | Hacer copias, programarlas y restaurarlas | [Copia de seguridad y restauración](/documentation/System/backup/) |
 | | **Registro de auditoría** | Paneles de uso, búsqueda en los registros de inicios de sesión, cambios y aperturas de contenido, y qué se registra y durante cuánto tiempo | [Registro de auditoría](/documentation/System/Audit-Log/) |
 | | **Comprobación de linaje** | Informes con referencias rotas, modelos que no usa ningún informe y métricas vinculadas a modelos eliminados; reconstruir los datos de linaje | [Comprobación de linaje](/documentation/Lineage/Lineage-Check/) |
+| | **Integración con Git** | Conectar un repositorio Git, asignar fuentes de datos, desplegar informes y modelos, revertir | [How Git Integration Works](/documentation/Git-Integration/How-Git-Integration-Works/) |
 | | **Multitenencia** | Crear y administrar inquilinos | [Arquitectura multiinquilino](/documentation/Multi-tenancy/Multi-tenancy/) |
 
 Cada página tiene su propia dirección (por ejemplo, `#/settings/sso/ldap`): al recargar se sigue en la misma, y el botón Atrás del navegador vuelve a la página de configuración anterior. Con una ventana de menos de 1280 px de ancho, la navegación de segundo nivel pasa a ser una lista en la parte superior.

@@ -1,5 +1,5 @@
 ---
-source: a6d7b00bb0
+source: 1861947109
 title: Conhecer o editor de relatórios
 description: As partes do editor de relatórios e como abrir painéis, selecionar, posicionar, organizar e copiar componentes, formatar vários de uma vez, usar o zoom, desfazer, visualizar e salvar.
 ---
@@ -40,7 +40,7 @@ Da esquerda para a direita:
 - A lista de exibição da página (**Ajustar à página**, **Ajustar à largura**, **Esticar**, **Tamanho real**) define como a página aparece na janela de quem lê o relatório e é salva com ele; veja [Configurações da página](/documentation/Visualization/Size-Display/#display-mode). Ela não muda o zoom com que você edita.
 - **W(px)** e **H(px)** mostram e alteram a largura e a altura do que está selecionado ou, sem seleção, da página. Pressione **Enter** depois de digitar o valor.
 - Botões que agem sobre a seleção: **Excluir**, **Criar cópia**, **Pincel de formatação**, **Mover camada**, alinhar, distribuir e **Alternar gráfico**.
-- À direita, os botões que valem para o relatório inteiro: **Compartilhar**, **Layout mobile**, **Gerenciar parâmetros** e **Ver linhagem do item**; depois, **Salvar como**, **Salvar** e **Visualizar**.
+- À direita, os botões que valem para o relatório inteiro: **Compartilhar**, **Layout mobile**, **Gerenciar parâmetros**, **Ver linhagem do item** e [**Histórico de versões**](/documentation/Console/Version-History/); depois, **Salvar como**, **Salvar** e **Visualizar**.
 
 Passe o mouse sobre um botão para ver o nome e o atalho, por exemplo *Desfazer (Ctrl+Z)*. Um botão esmaecido diz por que não está disponível, por exemplo *Selecione primeiro um componente*, *Selecione 2 ou mais componentes para alinhar* ou *Nada para desfazer*. Se a janela for estreita demais para todos os botões, os que não couberem vão para **…**.
 

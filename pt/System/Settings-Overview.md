@@ -1,5 +1,5 @@
 ---
-source: 8e2731e3c7
+source: ca7484fe71
 title: Visão geral das configurações
 description: Onde fica cada página de administração na área Configurações do console.
 ---
@@ -31,6 +31,7 @@ Os administradores abrem **Configurações** (ícone de engrenagem) no menu late
 | **Operações** | **Backup e restauração** | Fazer backup, agendar e restaurar | [Backup e restauração](/documentation/System/backup/) |
 | | **Registro de auditoria** | Painéis de uso, registros pesquisáveis de logins, alterações e visualizações, e o que é registrado e por quanto tempo | [Registro de auditoria](/documentation/System/Audit-Log/) |
 | | **Verificação de linhagem** | Relatórios com referências quebradas, modelos que nenhum relatório usa, métricas vinculadas a modelos excluídos; reconstrução dos dados de linhagem | [Verificação de linhagem](/documentation/Lineage/Lineage-Check/) |
+| | **Integração com Git** | Conectar um repositório Git, mapear fontes de dados, implantar relatórios e modelos, reverter | [How Git Integration Works](/documentation/Git-Integration/How-Git-Integration-Works/) |
 | | **Multilocação** | Criar e gerenciar locatários | [Multilocação](/documentation/Multi-tenancy/Multi-tenancy/) |
 
 Cada página tem endereço próprio (por exemplo, `#/settings/sso/ldap`). Por isso, ao recarregar o navegador você continua na mesma página, e o botão Voltar leva à página de configurações anterior.

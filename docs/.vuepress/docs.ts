@@ -216,6 +216,17 @@ export const documentationNote = defineNoteConfig({
 			items: "auto",
 		},
 		{
+			text: "Git Integration",
+			collapsed: true,
+			prefix: "/documentation/Git-Integration/",
+			items: [
+				{ text: "How Git Integration Works", link: "/documentation/Git-Integration/How-Git-Integration-Works/" },
+				{ text: "Connecting to a Git Repository", link: "/documentation/Git-Integration/Connecting-to-a-Git-Repository/" },
+				{ text: "Committing and Updating Content", link: "/documentation/Git-Integration/Committing-and-Updating-Content/" },
+				{ text: "Deploying to Release Environments", link: "/documentation/Git-Integration/Deploying-to-Release-Environments/" },
+			],
+		},
+		{
 			text: "System",
 			collapsed: true,
 			prefix: "/documentation/System/",

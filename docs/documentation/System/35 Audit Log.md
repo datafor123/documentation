@@ -40,18 +40,18 @@ The full list, by group:
 | --- | --- |
 | **Authentication** | Log in, Log out, Failed login |
 | **Users & roles** | Create user, Edit user, Delete user, Hand over private content, Import users, Reset password, Change own password, Create role, Delete role |
-| **Reports** | Open report, Create report, Edit report, Delete report, Copy report, Move report, Restore report, Permanently delete report |
+| **Reports** | Open report, Create report, Edit report, Delete report, Copy report, Move report, Restore report, Permanently delete report, Restore report version |
 | **Sharing** | Open share, Create share, Edit share, Delete share |
 | **Folders** | Create folder, Edit folder, Delete folder, Copy folder, Move folder, Restore folder, Permanently delete folder |
 | **Data** | Export data |
-| **Models** | Create model, Edit model, Delete model |
+| **Models** | Create model, Edit model, Delete model, Restore model version |
 | **Data sources** | Create data source, Edit data source, Delete data source |
 | **Data security** | Create, Edit and Delete row security; Create, Edit and Delete object security; Change access permissions |
 | **Dictionaries** | Create dictionary, Edit dictionary, Delete dictionary |
 | **Parameters** | Create parameter, Edit parameter, Delete parameter |
 | **Tokens** | Create token, Edit token, Delete token, Issue personal token, Revoke personal token |
 | **AI** | Create AI service, Edit AI service, Delete AI service, Ask AI |
-| **System** | Edit system settings, Edit audit settings, Clear audit records, Export audit records, View audit statistics |
+| **System** | Edit system settings, Edit audit settings, Clear audit records, Export audit records, View audit statistics, Change Git settings, Commit to Git, Update from Git, Export a deployment package, Deploy from Git, Roll back a deployment |
 | **Subscriptions & alerts** | Create, Edit, Delete, Enable or disable, Transfer and Run subscription; the same for alerts, plus Silence alert; Stop receiving, Resume receiving; Create, Edit, Delete and Test delivery channel; Edit subscription & alert settings; Rotate notification system token |
 | **IM platforms** | Create IM app, Edit IM app, Delete IM app, Bind IM user, Unbind IM user, Sync contacts, Edit IM settings, Rotate IM system token |
 | **Backup & restore** | Run backup, Restore backup, Upload backup, Download backup, Delete backup, Edit backup settings |

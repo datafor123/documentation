@@ -43,7 +43,7 @@ From left to right:
 - The page display list (**Fit to page**, **Fit to width**, **Stretch**, **Actual size**) sets how readers' windows show the page and is saved with the report; see [Page Settings](/documentation/Visualization/Size-Display/#display-mode). It does not change the zoom you edit at.
 - **W(px)** and **H(px)** show and change the size of the selection, or of the page when nothing is selected. Press **Enter** after typing a value.
 - Buttons for the selection: **Delete**, **Create copy**, **Format painter**, **Move layer**, align, distribute and **Chart switch**.
-- Buttons for the whole report, on the right: **Share**, **Mobile layout**, **Manage parameters** and **View item lineage**, then **Save as**, **Save** and **Preview**.
+- Buttons for the whole report, on the right: **Share**, **Mobile layout**, **Manage parameters**, **View item lineage** and [**Version history**](/documentation/Console/Version-History/), then **Save as**, **Save** and **Preview**.
 
 Point to a button to see its name and shortcut, for example *Undo (Ctrl+Z)*. A dimmed button says why it is unavailable, for example *Select a component first*, *Select 2 or more components to align* or *Nothing to undo*. When the window is too narrow for every button, the ones that do not fit move into **…**.
 
