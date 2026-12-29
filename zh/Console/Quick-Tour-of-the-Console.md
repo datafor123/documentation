@@ -1,5 +1,5 @@
 ---
-source: 427e332635
+source: 43f6ef6a26
 title: 控制台快速上手
 description: 认识首页和左侧导航，了解示例报表和封面从哪里来，学会查找、整理报表和还原误删的内容。
 ---
@@ -53,6 +53,7 @@ description: 认识首页和左侧导航，了解示例报表和封面从哪里�
 | **数据 › 指标库** | 统一的业务指标定义，见[指标库](/documentation/Metrics-Library/Metrics-Library/) |
 | **系统 › 工具箱** | 参数、数据字典、GeoJSON 地图等工具 |
 | **系统 › 用户** | 用户、角色和他们的权限 |
+| **系统 › 门户** | 给只看报表的人用的站点：导航、样式和登录页，见[数据门户](/documentation/Console/Data-Portal/) |
 | **系统 › 设置** | 服务器管理，见[设置概览](/documentation/System/Settings-Overview/) |
 
 导航里没有“血缘”这一项。想知道一张报表、一个模型或数据源用到了什么、又被什么用到，打开它的操作菜单，选择**查看血缘关系**。失效的引用和没有报表使用的模型，由管理员在**设置 › 运维 › 血缘检查**里查。见[认识血缘](/documentation/Lineage/Understanding-Lineage/)。
