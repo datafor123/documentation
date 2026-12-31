@@ -1,5 +1,5 @@
 ---
-source: ce6b9d3c21
+source: b834977f05
 title: Funções MDX
 description: Onde se escreve MDX no Datafor, uma referência rápida das funções MDX aceitas e as funções que o Datafor acrescenta para cálculos ao longo das linhas, comparações de períodos e parâmetros.
 ---
@@ -93,7 +93,8 @@ Estas funções percorrem as linhas da tabela ou do gráfico na ordem em que apa
 | FilteredPrev | `FilteredPrev(<Numeric Expression>[, <Count>])` | O valor de `<Count>` linhas antes, no mesmo grupo (padrão: 1). Fica vazio se essa linha não existe. |
 
 - **Ordem de exibição.** As linhas são tomadas depois da ordenação, dos filtros e do limite de linhas (inclusive a linha “Outros”) e antes das linhas de total. “Linha anterior” segue, portanto, a ordem na tela, e não o calendário; para comparar períodos, use as funções de período descritas adiante.
-- **Grupos.** Com vários campos nas linhas, o cálculo recomeça em cada grupo externo. Quando o nível pai de um campo também está nas linhas, ele recomeça a cada membro pai.
+- **Grupos.** Quando o campo externo é outro campo, o cálculo recomeça em cada grupo externo; por exemplo, com o país por fora e a categoria de produto por dentro.
+- **Níveis de uma mesma hierarquia não formam grupos.** Com vários níveis da mesma hierarquia nas linhas, como o ano e o mês de uma data, o cálculo não recomeça ao passar para o próximo membro pai: o total acumulado de janeiro continua a partir de dezembro do ano anterior, a “linha anterior” de janeiro é esse dezembro e as posições abrangem todos os meses. Para que o acumulado recomece a cada ano, use a [medida calculada rápida](/documentation/Analysis/Quick-Calculated-Measures/) **YTD**, que sempre conta a partir de 1º de janeiro, mesmo que o filtro de data do relatório comece mais tarde.
 - **Colunas e filtros.** O cálculo é feito separadamente para cada membro de coluna e com os filtros atuais.
 - **Totais.** As linhas de total e de subtotal ficam vazias.
 - **Só em relatórios.** As funções leem o conjunto de linhas oculto `[~ROWS]`, que o Datafor acrescenta à consulta de um relatório. Em uma consulta MDX escrita à mão, sem ele, falham com o erro `<function> requires hidden named set [~ROWS]`.

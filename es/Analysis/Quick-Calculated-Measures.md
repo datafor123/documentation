@@ -1,5 +1,5 @@
 ---
-source: 4d31ee9914
+source: dce5184a7b
 title: Medidas rápidas
 description: Cree comparaciones de periodos, porcentajes, acumulados, medias móviles y posiciones a partir de plantillas, sin escribir MDX.
 ---
@@ -69,7 +69,8 @@ Estas plantillas recorren las filas **en el orden en que se muestran**, después
 
 ![Total acumulado de Net Sales en las 5 primeras provincias](./images/quick-measure-running-total.png)
 
-- Con varios campos en las filas, el cálculo vuelve a empezar en cada grupo exterior.
+- Si el campo exterior de las filas es otro campo, el cálculo vuelve a empezar en cada grupo exterior.
+- Con varios niveles de la misma jerarquía en las filas, como el año y el mes de una fecha, el cálculo **no** vuelve a empezar en el año siguiente: el total acumulado de enero continúa desde diciembre del año anterior. Para que el acumulado empiece de nuevo cada año, use **YTD**, que siempre cuenta desde el 1 de enero.
 - Las filas de total y subtotal quedan vacías en estas medidas.
 - La *fila anterior* es la que está encima en pantalla, no el periodo de calendario anterior. Para el crecimiento de un mes a otro, use las plantillas de periodos.
 - Para hacer un gráfico de Pareto (80/20) con un total acumulado, ordene por valor descendente y añada una plantilla de porcentaje.

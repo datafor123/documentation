@@ -1,5 +1,5 @@
 ---
-source: 4d31ee9914
+source: dce5184a7b
 title: Medidas calculadas rápidas
 description: Crie comparações de períodos, participações, totais acumulados, médias móveis e posições a partir de modelos prontos, sem escrever MDX.
 ---
@@ -69,7 +69,8 @@ Estes modelos trabalham com as linhas **na ordem em que aparecem**, depois da or
 
 ![Total acumulado de Net Sales nas 5 primeiras províncias](./images/quick-measure-running-total.png)
 
-- Com vários campos de linha, o cálculo recomeça em cada grupo externo.
+- Quando o campo externo das linhas é outro campo, o cálculo recomeça em cada grupo externo.
+- Com vários níveis da mesma hierarquia nas linhas, como o ano e o mês de uma data, o cálculo **não** recomeça no ano seguinte: o total acumulado de janeiro continua a partir de dezembro do ano anterior. Para que o acumulado recomece a cada ano, use **YTD**, que sempre conta a partir de 1º de janeiro.
 - As linhas de total e subtotal ficam vazias nestas medidas.
 - *Linha anterior* é a linha de cima na tela, não o período anterior do calendário. Para o crescimento de um mês para o outro, use os modelos de período.
 - Para montar um gráfico de Pareto (80/20) a partir de um total acumulado, ordene por valor, do maior para o menor, e acrescente um modelo de participação.

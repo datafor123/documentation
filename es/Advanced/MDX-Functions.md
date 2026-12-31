@@ -1,5 +1,5 @@
 ---
-source: ce6b9d3c21
+source: b834977f05
 title: Funciones MDX
 description: Dónde se escribe MDX en Datafor, una referencia rápida de las funciones MDX admitidas y las funciones que añade Datafor para cálculos a lo largo de las filas, comparaciones de periodos y parámetros.
 ---
@@ -93,7 +93,8 @@ Estas funciones recorren las filas de la tabla o del gráfico en el orden en que
 | FilteredPrev | `FilteredPrev(<Numeric Expression>[, <Count>])` | El valor de `<Count>` filas antes en el grupo (valor predeterminado: 1). Vacío si esa fila no existe. |
 
 - **Orden de visualización.** Las filas se toman después de aplicar el orden, los filtros y el límite de filas (incluida la fila “Otros”) y antes de las filas de totales. La “fila anterior” depende, por tanto, del orden en pantalla y no del calendario; para comparar un periodo con otro, use las funciones de periodo de más abajo.
-- **Grupos.** Con varios campos en las filas, el cálculo vuelve a empezar en cada grupo exterior. Si el nivel superior de un campo también está en las filas, vuelve a empezar en cada miembro de ese nivel.
+- **Grupos.** Si el campo exterior es otro campo, el cálculo vuelve a empezar en cada grupo exterior; por ejemplo, con el país fuera y la categoría de producto dentro.
+- **Los niveles de una misma jerarquía no forman grupos.** Con varios niveles de la misma jerarquía en las filas, como el año y el mes de una fecha, el cálculo no vuelve a empezar al pasar al siguiente miembro superior: el total acumulado de enero continúa desde diciembre del año anterior, la “fila anterior” de enero es ese diciembre y las posiciones abarcan todos los meses. Para que el acumulado empiece de nuevo cada año, use la [medida rápida](/documentation/Analysis/Quick-Calculated-Measures/) **YTD**, que siempre cuenta desde el 1 de enero, aunque el filtro de fecha del informe empiece más tarde.
 - **Columnas y filtros.** El cálculo se hace por separado para cada miembro de las columnas y con los filtros actuales.
 - **Totales.** Las filas de total y subtotal quedan vacías.
 - **Solo en informes.** Las funciones leen el conjunto de filas oculto `[~ROWS]` que Datafor añade a la consulta de un informe. En una consulta MDX escrita a mano que no lo tenga, fallan con el error `<function> requires hidden named set [~ROWS]`.

@@ -94,7 +94,8 @@ These functions work through the rows of the table or chart in the order they ar
 | FilteredPrev | `FilteredPrev(<Numeric Expression>[, <Count>])` | The value `<Count>` rows earlier in the group (default 1). Empty when there is no such row. |
 
 - **Display order.** The rows are taken after sorting, filters and the row limit (including an "Others" row), before total rows. "Previous row" therefore follows the display order, not the calendar; use the period functions below for period-over-period comparisons.
-- **Groups.** With several fields on rows, the calculation restarts in each outer group. When a field's parent level is also on rows, it restarts for each parent member.
+- **Groups.** When the outer field is a different field, the calculation restarts in each outer group, for example with country outside and product category inside.
+- **Levels of one hierarchy are not groups.** When several levels of the same hierarchy are on rows, such as the year and month of a date, the calculation does not restart at the next parent member: the running total for January continues from December of the year before, the "previous row" of January is that December, and ranks run across all months. For a running total that starts again each year, use the **YTD** [quick calculated measure](/documentation/Analysis/Quick-Calculated-Measures/). It always counts from January 1, even when the report's date filter starts later in the year.
 - **Columns and filters.** The calculation is made separately for each column member and for the current filters.
 - **Totals.** Total and subtotal rows are empty.
 - **Only in reports.** The functions read the hidden row set `[~ROWS]` that Datafor adds to a report's query. In a hand-written MDX query without it, they fail with the error `<function> requires hidden named set [~ROWS]`.
